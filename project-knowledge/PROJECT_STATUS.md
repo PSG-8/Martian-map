@@ -1,6 +1,6 @@
 # Project status — last updated 2026-11-28
 
-## v58 + DB v58 (2026-11-28): `sql/v58_staff_numbers.sql`
+## v58 + DB v58 (LIVE 2026-11-28, dpl_2KWc3V6BVEWGHucbrYXXt31vTn2b; live 140 screens 0 issues; Noor overlap 0/192): `sql/v58_staff_numbers.sql`
 - Temperature in Arabic shows °C (°م could be read as مساءً).
 - Noor stands above the cart bar and the tab bar wherever they really are, and moves when the cart bar appears (checker: `tools/qa/noorcover.js`).
 - Every active doctor and nurse shows experience, rating, reviews and visits/consultations (pilot starting figures added to real counts; real activity keeps adding on top). No more "—".
