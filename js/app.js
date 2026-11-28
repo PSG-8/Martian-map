@@ -138,7 +138,7 @@ function pkgCard(p, inCart){
     ${p.badge ? `<span class="chip ${p.badge === 'best' ? 'purple' : p.badge === 'kids' || p.badge === 'seniors' || p.badge === 'new' ? 'teal' : 'amber'} tag">${t(p.badge === 'best' ? 'best' : p.badge === 'kids' ? 'badge_kids' : p.badge === 'seniors' ? 'badge_seniors' : p.badge === 'new' ? 'badge_new' : 'popular')}</span>` : ''}
     ${A.catIcon('packages')}<h3>${esc(LN(p,'name'))}</h3><p class="muted small" style="margin:0">${esc(LN(p,'desc'))}</p>
     <ul>${p.test_ids.filter(id => S.catalog.T[id]).map(id => `<li>${esc(LN(S.catalog.T[id],'name'))}</li>`).join('')}</ul>
-    <div class="foot"><div><div class="price" style="font-size:1.3rem">${omr(p.price)} <small>${t('omr')}</small><span class="strike">${omr(full)}</span></div><span class="chip teal" style="margin-top:4px">${t('save',{x:omr(full - p.price)})}</span></div>
+    <div class="foot"><div><div class="price" style="font-size:1.3rem">${omr(p.price)} <small>${t('omr')}</small>${full > Number(p.price) + 0.0005 ? `<span class="strike">${omr(full)}</span>` : ''}</div>${full > Number(p.price) + 0.0005 ? `<span class="chip teal" style="margin-top:4px">${t('save',{x:omr(full - p.price)})}</span>` : ''}</div>
     <button class="btn ${inCart ? 'teal' : ''} sm" data-add="package:${p.id}">${inCart ? ic('check',18,2.4) + ' ' + t('in_cart') : ic('plus',18,2.4) + ' ' + t('add_cart')}</button></div></div>`;
 }
 function catalogBlock(cat, limit){
@@ -211,7 +211,8 @@ function footer(){
   return `<footer class="site"><div class="wrap-w"><div class="row wrap between" style="gap:20px;align-items:flex-start">
     <div style="max-width:520px"><div class="brand">${brandInner()}</div><p class="small" style="margin-top:12px">${t('foot_note')}</p><p class="xs" style="opacity:.75">${t('foot_team')}</p></div>
     <div class="stack small"><a href="#/tests">${t('nav_tests')}</a><a href="#/consult">${t('m_consult')}</a><a href="#/dental">${t('m_dental')}</a><a href="#/support">${t('m_support')}</a><a href="#/about">${t('m_about')}</a><a href="#/expat">${t('m_expat')}</a><a href="#/guarantee">${t('m_guarantee')}</a><a href="#/sources">${t('m_sources')}</a></div><div class="stack small ft-ct"><b>${t('m_contact')}</b><a href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener" class="ltr">WhatsApp ${CONTACT.phone}</a><a href="tel:${CONTACT.tel}" class="ltr">${CONTACT.phone}</a><a href="mailto:${CONTACT.email}" class="ltr">${CONTACT.email}</a><a href="${CONTACT.ig}" target="_blank" rel="noopener" class="ltr">Instagram ${CONTACT.igh}</a></div><div class="stack small"><a href="#/install">${t('m_install')}</a><a href="#/register/nurse">${t('r_nurse')}</a><a href="#/register/doctor">${t('r_doctor')}</a><a href="#/register/lab">${t('r_lab')}</a><a href="#/register/company">${t('r_company')}</a></div></div>
-    <p class="xs" style="opacity:.6;margin-top:24px">© 2026 iLab@home · Oman</p></div></footer>`;
+    <p class="xs foot-legal" style="opacity:.75;margin-top:24px"><a href="#/legal/privacy">${t('lg_privacy')}</a> · <a href="#/legal/terms">${t('lg_terms')}</a> · <a href="#/legal/cookies">${t('lg_cookies')}</a></p>
+    <p class="xs" style="opacity:.6;margin-top:6px">© 2026 iLab@home · Oman</p></div></footer>`;
 }
 /* map library: loaded only when a screen shows a map (it used to load on every page) */
 let LREQ = false;
@@ -309,7 +310,7 @@ function viewRegister(role){
         <label class="field"><span>${t('email_opt')}</span><input class="input" type="email" name="email" autocomplete="email"></label>
         ${pwField('newpass', t('password'), t('pass_rule'))}
         ${extra}
-        <label class="check"><input type="checkbox" name="consent"> <span>${t('consent')}</span></label>
+        <label class="check"><input type="checkbox" name="consent" required> <span>${window.LEGAL ? LEGAL[S.lang === 'ar' ? 'ar' : 'en'].agree : t('consent')}</span></label>
         ${r !== 'patient' ? `<div class="banner blue small">${ic('shield',20)}<span>${t('pending_p')}</span></div>` : ''}
         <div class="err" id="re"></div><button class="btn block">${t('finish')}</button></form>${st.role === 'patient' ? '<div id="gbox"></div>' : ''}
       <p class="center muted" style="margin-top:16px">${t('have_account')} <a href="#/login" class="b">${t('login')}</a></p>
@@ -321,6 +322,7 @@ function viewRegister(role){
     $('#rf').onsubmit = async e => { e.preventDefault(); const f = e.target; $('#re').textContent = '';
       const val = n => f[n] ? (f[n].value || '').trim() : '';
       if ((r === 'patient' || r === 'nurse' || r === 'doctor') && !st.gender) { $('#re').textContent = t('e_NEED_GENDER'); return; }
+      if (!f.consent.checked) { $('#re').textContent = t('e_NEED_CONSENT'); return; }
       const civ = val('civil_id').replace(/\D/g,'');
       if (['patient','nurse','courier'].includes(r) && !/^\d{6,10}$/.test(civ)) { $('#re').textContent = t(civ ? 'e_BAD_CIVIL' : 'e_NEED_CIVIL'); return; }
       const meta = {}; if (st.gender) meta.gender = st.gender;
@@ -1167,18 +1169,34 @@ async function viewAdminSettings(){
       <div class="banner blue small">${ic('users',18)}<span>${t('auto_manual_note')}</span></div></div>
     <div class="card stack"><h3>${ic('card',20)} ${t('fees_t')}</h3>
       <div class="grid g2"><label class="field"><span>${t('home_fee')} (${t('omr')})</span><input class="input num" id="hf" inputmode="decimal" value="${v('home_fee')}" ${own ? '' : 'disabled'}></label><label class="field"><span>${t('nurse_fee')} (${t('omr')})</span><input class="input num" id="nf" inputmode="decimal" value="${v('nurse_fee')}" ${own ? '' : 'disabled'}></label></div>
+      <div class="grid g2">${[['self_fee','fee_self'],['consult_fee','fee_consult'],['consult_post_fee','fee_consult_post'],['dental_home_fee','fee_dental'],['ref_reward','fee_ref']].map(([k, l]) => `<label class="field"><span>${t(l)} (${t('omr')})</span><input class="input num" data-fee="${k}" inputmode="decimal" value="${v(k)}" ${own ? '' : 'disabled'}></label>`).join('')}</div>
+      ${own ? `<a class="btn soft sm" style="align-self:flex-start" href="#/app/admin/catalog">${ic('coin',16)} ${t('prices_link')}</a>` : ''}
       <label class="field"><span>${t('fast_last')}</span><select class="input" id="fl" ${own ? '' : 'disabled'}>${['08:00','09:00','10:00','11:00'].map(x => `<option ${v('fasting_last_slot') === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>
     <div class="card stack"><h3>${ic('file',20)} ${t('demo_res_l')}</h3><p class="muted small" style="margin:0">${t('demo_res_p')}</p><select class="input" id="dr" ${own ? '' : 'disabled'}>${['mixed','normal','review','urgent'].map(x => `<option value="${x}" ${(v('demo_results') || 'mixed') === x ? 'selected' : ''}>${t('dr_'+x)}</option>`).join('')}</select></div>
     ${own ? `<div><button class="btn" id="sts">${t('save_changes')}</button></div>` : `<div class="banner blue small">${ic('eye',18)}<span>${t('readonly_note')}</span></div>`}</div>`);
-  if ($('#sts')) $('#sts').onclick = async () => { const b = $('#sts'); const sets = [['auto_mode', $('#am').checked], ['auto_step_minutes', +$('#as').value || 2], ['auto_accept_minutes', +$('#aa').value || 0], ['home_fee', +$('#hf').value], ['nurse_fee', +$('#nf').value], ['fasting_last_slot', $('#fl').value], ['demo_results', $('#dr').value]];
+  if ($('#sts')) $('#sts').onclick = async () => { const b = $('#sts'); const sets = [['auto_mode', $('#am').checked], ['auto_step_minutes', +$('#as').value || 2], ['auto_accept_minutes', +$('#aa').value || 0], ['home_fee', +$('#hf').value], ['nurse_fee', +$('#nf').value], ['fasting_last_slot', $('#fl').value], ['demo_results', $('#dr').value]].concat($$('[data-fee]').map(i => [i.dataset.fee, +String(i.value).replace(',', '.')]));
+    if (sets.some(([k, x]) => typeof x === 'number' && (isNaN(x) || x < 0))) { toast(t('e_BAD_PRICE'), true); return; }
     try { await busy(b, () => Promise.all(sets.map(([k, x]) => API.adminSetting(k, x)))); S.catalog = null; toast(t('saved')); } catch(e) {} };
 }
 
 async function viewAdminCatalog(){
-  await loadCatalog(true);
-  app.innerHTML = shell(t('m_catalog'), `<div class="card"><div class="scroll-x"><table class="table"><thead><tr><th>${t('analyte')}</th><th>${t('tube')}</th><th>${t('price')} (${t('omr')})</th><th></th></tr></thead><tbody>
+  await loadCatalog(true); const own = isOwner(); const C = S.catalog;
+  const pkRow = p => { const full = pkgFull(p); return `<div class="vline pk-row" data-pk="${p.id}"><div style="min-width:0"><b>${esc(LN(p,'name'))}</b><div class="xs muted">${p.test_ids.length} · ${t('pk_full')}: <b class="num">${omr(full)}</b> ${t('omr')}</div><div class="xs" data-pkinfo></div></div>
+    <div class="row wrap" style="gap:6px;justify-content:flex-end"><label class="field" style="margin:0"><span class="xs">${t('price')}</span><input class="input num" style="width:96px;min-height:38px;padding:6px 8px" inputmode="decimal" value="${omr(p.price)}" data-pkp ${own ? '' : 'disabled'}></label>
+    <label class="field" style="margin:0"><span class="xs">${t('pk_pct')}</span><input class="input num" style="width:76px;min-height:38px;padding:6px 8px" inputmode="decimal" value="${full > 0 ? Math.max(0, Math.round((1 - p.price / full) * 100)) : 0}" data-pkd ${own ? '' : 'disabled'}></label>
+    ${own ? `<button class="btn sm soft" style="align-self:flex-end" data-pks>${t('save_changes')}</button>` : ''}</div></div>`; };
+  app.innerHTML = shell(t('m_catalog'), `<div class="card"><h3>${ic('coin',20)} ${t('pk_prices')}</h3><p class="small muted" style="margin-top:0">${t('pk_prices_p')}</p>${C.packages.map(pkRow).join('')}</div>
+    <h3 style="margin:18px 0 8px">${t('test_prices')}</h3><div class="card"><div class="scroll-x"><table class="table"><thead><tr><th>${t('analyte')}</th><th>${t('tube')}</th><th>${t('price')} (${t('omr')})</th><th></th></tr></thead><tbody>
     ${S.catalog.tests.map(x => `<tr><td><b>${esc(LN(x,'name'))}</b><div class="xs muted">${x.analytes.length} · ${x.fasting_hours ? t('fasting',{h:x.fasting_hours}) : t('no_fasting')}</div></td><td class="small">${esc(x.tube)}</td><td><input class="input num" style="width:110px;min-height:38px;padding:6px 10px" inputmode="decimal" value="${omr(x.price)}" data-price="${x.id}"></td><td><button class="btn sm soft" data-sv="${x.id}">${t('save_changes')}</button></td></tr>`).join('')}</tbody></table></div></div>`);
-  $$('[data-sv]').forEach(b => b.onclick = async () => { const v = parseFloat($(`[data-price="${b.dataset.sv}"]`).value); try { await busy(b, () => API.adminTest(b.dataset.sv, v, true)); toast(t('saved')); loadCatalog(true).catch(() => {}); } catch(e) {} });
+  $$('[data-sv]').forEach(b => b.onclick = async () => { const v = parseFloat($(`[data-price="${b.dataset.sv}"]`).value); try { await busy(b, () => API.adminTest(b.dataset.sv, v, true)); toast(t('saved')); viewAdminCatalog(); } catch(e) {} });
+  $$('[data-pk]').forEach(row => { const p = C.packages.find(x => x.id === row.dataset.pk); const full = pkgFull(p); const pi = $('[data-pkp]', row), di = $('[data-pkd]', row), info = $('[data-pkinfo]', row);
+    const show = () => { const v = parseFloat(String(pi.value).replace(',', '.')); if (isNaN(v)) { info.textContent = ''; return; } const d = full - v;
+      info.innerHTML = d > 0.0005 ? `<span class="chip teal">${t('save', { x: omr(d) })} · ${Math.round(d / full * 100)}%</span>` : `<span class="chip red">${t('pk_warn')}</span>`; };
+    pi.oninput = () => { const v = parseFloat(String(pi.value).replace(',', '.')); if (!isNaN(v) && full > 0) di.value = Math.max(0, Math.round((1 - v / full) * 100)); show(); };
+    di.oninput = () => { const d = parseFloat(String(di.value).replace(',', '.')); if (!isNaN(d)) { pi.value = omr(Math.max(0, full * (1 - Math.min(100, Math.max(0, d)) / 100))); } show(); };
+    show(); const sb = $('[data-pks]', row);
+    if (sb) sb.onclick = async () => { const v = parseFloat(String(pi.value).replace(',', '.')); if (isNaN(v) || v < 0) { toast(t('e_BAD_PRICE'), true); return; }
+      try { await busy(sb, () => API.adminPackage(p.id, Math.round(v * 1000) / 1000, true)); toast(t('saved')); await loadCatalog(true); viewAdminCatalog(); } catch(e) {} }; });
 }
 
 /* ---------- profile & notifications ---------- */
@@ -1819,6 +1837,7 @@ async function renderNow(){
     else if (seg[0] === 'consult') await viewConsultPublic(false);
     else if (seg[0] === 'sources') await viewSources();
     else if (seg[0] === 'guarantee') viewGuarantee();
+    else if (seg[0] === 'legal') viewLegal(seg[1]);
     else if (seg[0] === 'expat') await viewExpat();
     else if (seg[0] === 'r' && seg[1]) await viewShared(seg[1]);
     else if (seg[0] === 'dental') await viewConsultPublic(true);
@@ -1857,7 +1876,7 @@ async function renderNow(){
     app.innerHTML = (S.user ? shell('', '') : topbar());
     const c = $('.content') || app; c.insertAdjacentHTML('beforeend', `<div class="card empty" style="margin:20px">${A.emptyArt}<p>${errMsg(e)}</p><div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">${S.user && location.hash.startsWith('#/app/') ? `<button class="btn ghost" data-goback>${t('back')}</button>` : ''}<button class="btn" onclick="location.reload()">${t('retry')}</button></div></div>`);
   }
-  bindGlobal(); botMount(); bindPush(); bindMail(); holoWake(); mascotSync(); fitTabbar();
+  bindGlobal(); botMount(); bindPush(); bindMail(); holoWake(); mascotSync(); fitTabbar(); ckBar();
   if (window.FX) FX.scan(app);
   if (window.LAH_OFFLINE) toast(t('offline_t'));
   if (!location.hash.includes('#', 1)) window.scrollTo(0, 0); else { const el = document.getElementById(location.hash.split('#')[2]); if (el) setTimeout(() => el.scrollIntoView({ behavior:'smooth', block:'start' }), 120); }
@@ -1938,7 +1957,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 56;
+const APP_V = 57;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -2141,7 +2160,7 @@ let GCFG = null;
 async function googleCfg(){ if (GCFG) return GCFG; try { const r = await fetch('api/google', { cache:'no-store' }); GCFG = r.ok ? await r.json() : {}; } catch(e) { GCFG = {}; } return GCFG; }
 async function mountGoogle(){
   const box = $('#gbox'); if (!box) return; const c = await googleCfg(); if (!c.client_id || !$('#gbox')) return;
-  box.innerHTML = `<div class="orline"><span>${t('or_with')}</span></div><div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div><div class="err center" id="ge"></div>`;
+  box.innerHTML = `<div class="orline"><span>${t('or_with')}</span></div><div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div><div class="err center" id="ge"></div>${window.LEGAL ? `<p class="xs muted center" style="margin-top:8px">${LEGAL[S.lang === 'ar' ? 'ar' : 'en'].gnote}</p>` : ''}`;
   const init = () => { if (!window.google || !google.accounts) return setTimeout(init, 200);
     google.accounts.id.initialize({ client_id: c.client_id, callback: async resp => { $('#ge').textContent = '';
       try { const r = await fetch('api/google', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ credential: resp.credential }) }); const j = await r.json().catch(() => ({}));
@@ -3134,6 +3153,23 @@ Object.assign(I18N.en, { m_guarantee:'Sample guarantee', guar_link:'Sample guara
   fq8:'What if my sample gets damaged?', fq8a:'It is never your loss: we take a new sample at home for free, or refund you in full. See our sample guarantee.' });
 Object.assign(I18N.ar, { m_guarantee:'ضمان العينة', guar_link:'ضمان العينة: إعادة السحب مجاناً أو استرجاع المبلغ كامل إذا صار أي خطأ من جهتنا.', guar_book:'بالتأكيد أنت موافق على ضمان العينة وسياستنا.',
   fq8:'وش يصير إذا تخربت عينتي؟', fq8a:'ما تتحمّل شي أبداً: نعيد السحب في البيت مجاناً، أو نرجّع لك المبلغ كامل. شوف ضمان العينة.' });
+/* v57: privacy policy, terms of use, cookies & storage (text in js/legal.js) */
+function viewLegal(tab){
+  const L = (window.LEGAL || {})[S.lang === 'ar' ? 'ar' : 'en']; if (!L) return;
+  const k = ['privacy', 'terms', 'cookies'].includes(tab) ? tab : 'privacy';
+  app.innerHTML = `${topbar()}<section class="section" style="padding-top:28px"><div class="wrap-w legal" style="max-width:860px">
+    <h1>${L.t}</h1><p class="muted">${L.intro}</p>
+    <div class="row wrap legal-tabs" role="tablist">${Object.entries(L.tabs).map(([id, n]) => `<a class="btn sm ${id === k ? '' : 'ghost'}" role="tab" aria-selected="${id === k}" href="#/legal/${id}">${n}</a>`).join('')}</div>
+    ${L[k].map(([h, ps]) => `<div class="card"><h3>${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}</div>`).join('')}
+    <div class="card"><div class="row wrap" style="gap:10px"><a class="btn" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="#/contact">${t('m_contact')}</a>${S.user ? `<a class="btn ghost" href="#/app/privacy">${t('m_privacy')}</a>` : ''}</div></div>
+    <p class="xs muted center">${L.upd}</p></div></section>${footer()}`;
+}
+/* v57: one small note on the first visit: only essential storage, no ads/tracking (no consent needed for essential storage; this is information) */
+function ckBar(){ try { if (localStorage.getItem('lah_ck') === '1' || $('#ckbar') || !window.LEGAL) return; } catch(e) { return; }
+  const L = LEGAL[S.lang === 'ar' ? 'ar' : 'en']; const el = document.createElement('div'); el.id = 'ckbar'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', L.ck_more);
+  el.innerHTML = `<span class="grow small">${L.ck_bar} <a href="#/legal/cookies">${L.ck_more}</a></span><button class="btn sm" type="button">${L.ck_ok}</button>`;
+  $('button', el).onclick = () => { try { localStorage.setItem('lah_ck', '1'); } catch(e) {} el.remove(); };
+  document.body.appendChild(el); }
 function viewGuarantee(){
   const G = GUAR[S.lang === 'ar' ? 'ar' : 'en'];
   app.innerHTML = `${topbar()}<section class="section gu" style="padding-top:28px"><div class="wrap-w" style="max-width:960px">
@@ -3225,6 +3261,7 @@ async function viewAdminSafety(){
 function secCard(s){ if (!s) return '';
   const lab = a => { const k = 'sa_' + String(a).replace(/^(setting|coupon|secret_config)_.*/, '$1'); return (I18N[S.lang][k] || I18N.en[k]) ? t(k) : esc(a); };
   const det = x => { const d = x.detail || {}; if (x.action === 'user_changed') return Object.keys(d).map(k => { const n = (I18N[S.lang]['sd_' + k] || I18N.en['sd_' + k]) ? t('sd_' + k) : esc(k); return Array.isArray(d[k]) ? `${n}: ${esc(String(d[k][0]))} → ${esc(String(d[k][1]))}` : n; }).join(S.lang === 'ar' ? '، ' : ', ');
+    if (x.action === 'price_change' && d.item) return `<span class="ltr">${esc(d.item)}: ${esc(String((d.price || [])[0]))} → ${esc(String((d.price || [])[1]))}</span>`;
     if (x.action === 'user_created') return d.role ? esc(t('r_' + d.role)) : ''; if (d.key) return `<span class="ltr">${esc(d.key)}</span>`; if (d.code) return `<span class="ltr">${esc(d.code)}</span>`; return ''; };
   return `<div class="card"><h3>${ic('shield',20)} ${t('sec_t')}</h3><p class="small muted" style="margin-top:0">${t('sec_p')}</p>
     <div class="pm-stats"><div><b>${s.failed_24h || 0}</b><span>${t('sec_f24')}</span></div><div><b>${s.sessions_active || 0}</b><span>${t('sec_sess')}</span></div><div><b>${s.my_sessions || 0}</b><span>${t('sec_mine')}</span></div></div>

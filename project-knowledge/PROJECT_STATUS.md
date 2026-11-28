@@ -1,4 +1,11 @@
-# Project status — last updated 2026-11-27
+# Project status — last updated 2026-11-28
+
+## v57 + DB v57 (2026-11-28): `sql/v57_prices.sql`
+- Prices: vitamin package was 22.000 while its tests cost 16.000 (showed a negative saving) → 14.000. Checkout now never charges a package more than its tests. Packages show a saving only when there is one.
+- Owner sets every price: Catalog page → package prices (type a price or a discount %, live saving) + test prices; Settings → home visit, self-kit, consultation, result consultation, dental home visit, invite reward. Every price change is in the activity log.
+- Legal: `js/legal.js` + `#/legal/privacy|terms|cookies` (Arabic/English, Oman PDPL), footer links, sign-up consent links to both and is required, Google button note, one-time storage note (essential storage only, no ads/tracking).
+- Noor: "واشيبي جاني دوار". Tools, subscriptions and security tips for the owner: `TOOLS_AND_SECURITY_AR.md`.
+- Fixed: the service worker list still pointed at v55 files (now all v57).
 
 ## v56 + DB v55/v55b/v56 — security hardening (LIVE 2026-11-27, deployment dpl_DzYpKgqoLwTADBin2QjFYahixJug; live check: 140 screens on Samsung + iPhone SE, 0 issues), full report: `SECURITY_AUDIT.md`
 - Fixed: Google sign-in could enter any existing account with the same email (team/owner accounts on labathome.om) → now patients only; tables closed to direct access; owner by internal id, protected from delete/demote/suspend, no second real admin; email change for team/staff/owner needs the current password; "log out of all devices"; audit log + owner-only security card on Safety & privacy (failed sign-ins, sessions).

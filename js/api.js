@@ -70,6 +70,7 @@ window.API = {
   adminUsers: (role, status) => rpc('admin_users', { p_token: tok(), p_role: role||null, p_status: status||null }),
   adminSetStatus: (id, s) => rpc('admin_set_status', { p_token: tok(), p_user:id, p_status:s }),
   adminTest: (id, price, active) => rpc('admin_test_update', { p_token: tok(), p_id:id, p_price:price, p_active:active }),
+  adminPackage: (id, price, active) => rpc('admin_package_update', { p_token: tok(), p_id:id, p_price:price, p_active:active }),
   adminNurses: (w, g) => rpc('admin_nurses', { p_token: tok(), p_wilayat:w, p_gender: g||null }),
   nursesToday: (w, g) => rpc('nurses_today', { p_token: tok(), p_wilayat:w, p_gender:g }),
   supportCreate: (p) => rpc('support_create', { p_token: tok() || '', p }),

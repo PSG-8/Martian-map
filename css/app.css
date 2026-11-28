@@ -1379,3 +1379,9 @@ body:has(#app .auth) #bot{display:none}
 .ns-peek .np-say{background:#fff;color:#0b2350;font-weight:700;font-size:.8rem;padding:6px 10px;border-radius:14px;box-shadow:0 6px 16px rgba(11,35,80,.14);white-space:nowrap}
 @keyframes npTilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @media (prefers-reduced-motion: reduce){.ns-peek .np-head{animation:none}}
+/* v57 legal pages + storage note + package price rows */
+.legal h1{margin-bottom:6px}.legal .card{margin-top:12px}.legal .card p{margin:6px 0;line-height:1.75}.legal-tabs{gap:8px;margin:14px 0 4px}
+#ckbar{position:fixed;inset-inline:12px;bottom:calc(var(--tbh,0px) + 12px);z-index:70;display:flex;align-items:center;gap:10px;max-width:560px;margin-inline:auto;padding:12px 14px;border-radius:16px;background:var(--card,#fff);color:inherit;box-shadow:0 10px 30px rgba(15,35,70,.18);border:1px solid rgba(15,35,70,.08)}
+#ckbar a{text-decoration:underline}
+.pk-row{gap:12px;align-items:flex-start;flex-wrap:wrap}.pk-row>div:first-child{flex:1 1 220px}
+.foot-legal a{color:inherit}

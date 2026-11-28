@@ -24,7 +24,7 @@ exports.open = async (opts = {}) => {
     if (u.hostname.includes('tile.openstreetmap') || u.hostname.includes('basemaps') || u.hostname.includes('arcgis')) return r.fulfill({ status: 200, contentType: 'image/png', body: PNG });
     return r.abort();
   });
-  await p.addInitScript(([l, tk]) => { localStorage.setItem('lah_seen', '1'); localStorage.setItem('lah_lang', l); sessionStorage.setItem('lah_splash', '1'); if (tk) localStorage.setItem('lah_token', tk); }, [opts.lang || 'en', opts.role && !opts.live ? 'tok-' + opts.role : null]);
+  await p.addInitScript(([l, tk]) => { localStorage.setItem('lah_seen', '1'); localStorage.setItem('lah_ck', '1'); localStorage.setItem('lah_lang', l); sessionStorage.setItem('lah_splash', '1'); if (tk) localStorage.setItem('lah_token', tk); }, [opts.lang || 'en', opts.role && !opts.live ? 'tok-' + opts.role : null]);
   return { b, ctx, p, errors };
 };
 exports.text = p => p.evaluate(() => document.querySelector('#app').innerText.replace(/\n+/g, ' | ').slice(0, 500));

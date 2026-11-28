@@ -476,3 +476,18 @@ Object.assign(window.I18N.ar, {
   own_next:'المالك: انقل إلى «{s}»',
   sd_role:'الدور', sd_status:'الحالة', sd_demo:'تجريبي', sd_email:'البريد', sd_phone:'الهاتف', sd_password:'كلمة المرور'
 });
+/* v57 prices + legal */
+Object.assign(window.I18N.en, {
+  pk_prices:'Package prices', pk_prices_p:'Type a price or a discount %; the other updates. A package can never be charged more than its tests (checked at checkout).',
+  sa_price_change:'Price changed', pk_full:'Tests separately', pk_pct:'Discount %', pk_warn:'No saving: price is not below the tests', test_prices:'Test prices', prices_link:'Test and package prices',
+  fee_self:'Self-kit fee', fee_consult:'Consultation fee', fee_consult_post:'Result consultation fee', fee_dental:'Dental home visit fee', fee_ref:'Invite reward',
+  e_BAD_PRICE:'Enter a valid price (0 or more).', e_NEED_CONSENT:'Please agree to the terms and privacy policy to continue.',
+  lg_privacy:'Privacy policy', lg_terms:'Terms of use', lg_cookies:'Cookies & storage'
+});
+Object.assign(window.I18N.ar, {
+  pk_prices:'أسعار الباقات', pk_prices_p:'اكتب السعر أو نسبة الخصم والثاني يتحدّث تلقائياً. ولا تُحسب الباقة أبداً بأغلى من مجموع فحوصاتها (يُفحص عند الدفع).',
+  sa_price_change:'تغيير سعر', pk_full:'الفحوصات منفصلة', pk_pct:'الخصم %', pk_warn:'بدون توفير: السعر ليس أقل من الفحوصات', test_prices:'أسعار الفحوصات', prices_link:'أسعار الفحوصات والباقات',
+  fee_self:'رسوم عدة الفحص الذاتي', fee_consult:'رسوم الاستشارة', fee_consult_post:'رسوم استشارة النتائج', fee_dental:'رسوم زيارة الأسنان المنزلية', fee_ref:'مكافأة الدعوة',
+  e_BAD_PRICE:'أدخل سعراً صحيحاً (صفر أو أكثر).', e_NEED_CONSENT:'يرجى الموافقة على الشروط وسياسة الخصوصية للمتابعة.',
+  lg_privacy:'سياسة الخصوصية', lg_terms:'شروط الاستخدام', lg_cookies:'ملفات الارتباط والتخزين'
+});
