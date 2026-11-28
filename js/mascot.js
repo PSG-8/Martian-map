@@ -10,7 +10,7 @@ const T = {
   en: { m: 'Good morning', e: 'Good evening', h: 'Hello', me: "I'm Noor, the iLab@home nurse.", ask: 'How can I help you today?', book: 'Book a test', kit: 'Self-kit', doc: 'Talk to a doctor', news: "What's new", close: 'Close', cheer: 'Great choice! It is in your cart.',
     tips: ['Drink water before a blood test: it makes the draw easier.', 'Fasting sugar and cholesterol tests need 8–12 hours without food. Water is fine.', 'Your sample travels in a 2–8 °C cold box all the way to the lab.', 'Every 5th home visit is free with the stamp card.', 'Results come to your phone with clear advice and a PDF.'], more: 'Another tip', hi: 'Hi' },
   ar: { m: 'صباح الخير', e: 'مساء الخير', h: 'أهلاً', me: 'أنا نور، ممرضة آي لاب@هوم.', ask: 'كيف أقدر أساعدك اليوم؟', book: 'احجز فحص', kit: 'عُدّة ذاتية', doc: 'كلّم طبيب', news: 'الجديد', close: 'إغلاق', cheer: 'اختيار موفّق! صار في سلتك.',
-    tips: ['اشرب ماي قبل سحب الدم، يسهّل السحب.', 'فحص السكر الصائم والدهون يحتاج صيام 8 إلى 12 ساعة، والماي مسموح.', 'عينتك تنتقل في صندوق تبريد ٢–٨ °م لين المختبر.', 'كل زيارة خامسة مجاناً مع بطاقة الأختام.', 'نتائجك توصل جوالك مع نصائح واضحة وملف PDF.'], more: 'نصيحة ثانية', hi: 'هلا' }
+    tips: ['اشرب ماي قبل سحب الدم، يسهّل السحب.', 'فحص السكر الصائم والدهون يحتاج صيام 8 إلى 12 ساعة، والماي مسموح.', 'عينتك تنتقل في صندوق تبريد ٢–٨ °C لين المختبر.', 'كل زيارة خامسة مجاناً مع بطاقة الأختام.', 'نتائجك توصل جوالك مع نصائح واضحة وملف PDF.'], more: 'نصيحة ثانية', hi: 'هلا' }
 };
 /* v52: warm welcomes, funny reactions and "show me where" guides */
 const X = {
@@ -108,12 +108,15 @@ function build(){
   el.innerHTML = `<div class="ns-bub" role="status" aria-live="polite"></div><div class="ns-body">${SVG}</div>`;
   document.body.appendChild(el); bub = el.querySelector('.ns-bub');
   /* v42: at the bottom of the page Noor steps aside, so she never stands on the footer links (tablets, open Fold, laptops) */
-  let ft = 0; addEventListener('scroll', () => { if (ft) return; ft = requestAnimationFrame(() => { ft = 0; if (!el) return; const f = document.querySelector('footer.site'); const away = !!(f && f.getBoundingClientRect().top < innerHeight - 30); el.classList.toggle('away', away); if (away && bub) bub.classList.remove('on'); }); }, { passive: true });
+  let ft = 0; addEventListener('scroll', () => { if (ft) return; ft = requestAnimationFrame(() => { ft = 0; if (!el) return; place(); const f = document.querySelector('footer.site'); const away = !!(f && f.getBoundingClientRect().top < innerHeight - 30); el.classList.toggle('away', away); if (away && bub) bub.classList.remove('on'); }); }, { passive: true });
   const tap = e => { if (e.target.closest('.ns-bub')) return; e.preventDefault(); if (bub.classList.contains('on')) funny(); else { jump(); say(true); } };
   el.querySelector('.ns-body').addEventListener('click', tap);
   el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); jump(); say(true); } });
   bub.addEventListener('click', e => { const x = e.target.closest('[data-nsx]'); if (x) { e.preventDefault(); if (!st.asked) askBye(); else hideBub(); return; }
     const by = e.target.closest('[data-nsb]'); if (by) { e.preventDefault(); if (by.dataset.nsb === 'yes') { bub.innerHTML = bubHtml(XL().g.where + ' 👀', guideChips()); hearts(5); } else { bub.innerHTML = bubHtml(XL().byeOk); hearts(10); wave(); later(hideBub, 1800); } return; } const m = e.target.closest('[data-nsm]'); if (m) { e.preventDefault(); tipNext(); return; } const g = e.target.closest('[data-nsg]'); if (g) { e.preventDefault(); if (g.dataset.nsg === 'where') { bub.innerHTML = bubHtml(XL().g.where + ' 👀', guideChips()); } else spot(g.dataset.nsg); return; } if (e.target.closest('a')) hideBub(); });
+  /* v58: the cart bar comes and goes as the user adds tests: keep Noor above it */
+  let mo = 0; new MutationObserver(() => { if (mo) return; mo = requestAnimationFrame(() => { mo = 0; place(); }); }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
+  addEventListener('resize', () => place(), { passive: true });
   if (FINE) addEventListener('pointermove', look, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearT(); });
 }
@@ -138,7 +141,9 @@ function hideBub(){ if (bub) bub.classList.remove('on'); if (!FINE || innerWidth
 function leave(){ if (!el) return; clearT(); later(peekShow, 1600); el.classList.remove('in'); el.classList.add('walk', 'out'); later(() => { if (el) { el.classList.remove('walk'); el.style.display = 'none'; } }, 1500); try { sessionStorage.setItem('lah_noor', 'bye'); } catch(e) {} }
 function place(){ if (!el) return; const tab = document.querySelector('.tabbar'); const cart = document.querySelector('.cart-bar');
   const vis = x => { if (!x) return 0; const r = x.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && getComputedStyle(x).display !== 'none' ? r.height : 0; };
-  let b = 14; const th = vis(tab), ch = vis(cart); if (th) b = th + 10; if (ch) b += ch + 8;
+  /* v58: stand just above whatever is lowest on screen: the tab bar or the cart bar (measured where they really are) */
+  let b = 14; const top = x => innerHeight - x.getBoundingClientRect().top;
+  if (vis(tab)) b = Math.max(b, top(tab) + 10); if (vis(cart)) b = Math.max(b, top(cart) + 10);
   el.style.bottom = `calc(${b}px + env(safe-area-inset-bottom, 0px))`;
   // v34: in the app on a computer, stand beside the side bar, never on top of its account block
   const nav = document.querySelector('.side-nav'); const nr = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;

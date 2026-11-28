@@ -1,5 +1,10 @@
 # Project status — last updated 2026-11-28
 
+## v58 + DB v58 (2026-11-28): `sql/v58_staff_numbers.sql`
+- Temperature in Arabic shows °C (°م could be read as مساءً).
+- Noor stands above the cart bar and the tab bar wherever they really are, and moves when the cart bar appears (checker: `tools/qa/noorcover.js`).
+- Every active doctor and nurse shows experience, rating, reviews and visits/consultations (pilot starting figures added to real counts; real activity keeps adding on top). No more "—".
+
 ## v57 + DB v57 (LIVE 2026-11-28, dpl_CMB6Y8MQV9EbYeUwLkrU6bqB16wS; live: 140 account screens 0 issues, vitamins 14.000, legal pages): `sql/v57_prices.sql`
 - Prices: vitamin package was 22.000 while its tests cost 16.000 (showed a negative saving) → 14.000. Checkout now never charges a package more than its tests. Packages show a saving only when there is one.
 - Owner sets every price: Catalog page → package prices (type a price or a discount %, live saving) + test prices; Settings → home visit, self-kit, consultation, result consultation, dental home visit, invite reward. Every price change is in the activity log.
