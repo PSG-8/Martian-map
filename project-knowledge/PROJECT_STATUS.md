@@ -1,6 +1,6 @@
 # Project status — last updated 2026-11-28
 
-## v59 (2026-11-28)
+## v59 (LIVE 2026-11-28, dpl_DyexCdQskB27K6XRJmRffyqjXiJm; live: loyalty card tap 358 px, not mirrored)
 - Loyalty card: tapping it turned the card into a thin mirrored strip. Cause: the card used the class name `flip`, which is also the site's "mirror this icon in Arabic" class (`html[dir=rtl] .flip{display:inline-flex;transform:scaleX(-1)}`). Renamed to `turned`, and the flip is now a 2D squeeze that works the same in Safari and Chrome. Noor's somersault class renamed `somer` for the same reason. Missed before because no checker tapped the card: new `tools/qa/mirrorchk.js` (208 views) does.
 - Noor steps aside whenever text or a button is under her (`noorcover.js`: 0 of 192 views).
 
