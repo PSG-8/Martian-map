@@ -15,19 +15,19 @@ const T = {
 /* v52: warm welcomes, funny reactions and "show me where" guides */
 const X = {
   ar: { wel: ['حيّ الله من زارنا 🌸', 'يا هلا بالطش والرش 🌧️💙', 'يا مرحبا عدد ما هلّ المطر 🌧️', 'هلا وغلا، توّه ما نوّر البرنامج ✨', 'نوّرت آي لاب@هوم {n}🤍', 'مرحبا ملايين، حيّاك في بيتك الثاني 🏠', 'يا هلا بالزين 🌹', 'يا أهلاً وسهلاً، الدار دارك 💙', 'هلا والله! البرنامج صار أحلى بوجودك 🌟'],
-    fun: [['لا تدغدغني! أنا في الدوام 😂', 'wiggle'], ['هوب! 🤸‍♀️ رياضة الصبح ولا بلاش', 'flip'], ['وابوي طحت! 🤕 … لا لا، أنا بخير 😅', 'fall'],
+    fun: [['لا تدغدغني! أنا في الدوام 😂', 'wiggle'], ['هوب! 🤸‍♀️ رياضة الصبح ولا بلاش', 'somer'], ['وابوي طحت! 🤕 … لا لا، أنا بخير 😅', 'fall'],
       ['واشيبي جاني دوار 😵‍💫 لحظة بس…', 'dizzy'], ['تبي سر؟ حتى أنا أخاف من الإبر… بس لا تقول لأحد 🤫', 'peek'], ['اشرب ماي! هذي نصيحتي ونصيحة حبوتي 💧😄', 'jump'],
       ['ما أقدر أوقف! فرحانة إنك هني 🎶💃', 'dance'], ['صحتك تاج على راسك، وأنت أدرى بقيمته 👑🤍', 'wave'], ['كل فحص تسويه خطوة لصحة أحسن، فخورة فيك 💪', 'jump'],
-      ['تعرف؟ الممرض يجيك لين البيت، وعيّنتك تنحفظ مبرّدة لين المختبر 🧊', 'peek'], ['أنا أسرع من سيارة الإسعاف… تقريباً 🚑😄', 'flip'], ['أنت قدها، وإحنا معك خطوة بخطوة 🤍', 'wave'],
+      ['تعرف؟ الممرض يجيك لين البيت، وعيّنتك تنحفظ مبرّدة لين المختبر 🧊', 'peek'], ['أنا أسرع من سيارة الإسعاف… تقريباً 🚑😄', 'somer'], ['أنت قدها، وإحنا معك خطوة بخطوة 🤍', 'wave'],
       ['تعرف؟ كل زيارة خامسة مجاناً مع بطاقة الأختام 🎁', 'jump'], ['اللي يهتم بصحته اليوم يرتاح بكرة 🌿', 'dance'], ['تعبك أجر ورفعة إن شاء الله، الله يشفي كل مريض 🤍', 'wave'],
       ['نصيحة: نام زين الليلة قبل الفحص، جسمك يشكرك 😴', 'peek'], ['تعرف؟ تقدر تكلم طبيب أو طبيبة أونلاين وأنت في بيتك 🩺', 'jump']],
     bye: 'أخدمك بشي، ولا أروح أكمل شغلي مع المستخدمين الثانيين؟ 🤍', byeYes: 'إيه، ساعديني', byeNo: 'روحي الله يحفظك 👋', byeOk: 'الله يحفظك ويعافيك، إذا احتجتني اضغط عليّ 🤍',
     g: { where: 'وريني وين', book: 'وين أحجز؟', res: 'وين نتايجي؟', doc: 'أكلم دكتور', help: 'أبي مساعدة', here: 'هني!', helpHere: 'خانة المساعدة تحت 👇 اضغطها والمساعد يرد عليك على طول', none: 'هالشي مب في هالصفحة، بوديك له 😉' } },
   en: { wel: ['Look who is here! Welcome 🌸', 'Welcome, welcome, a thousand times 🌧️💙', 'The app just got brighter ✨', 'Welcome to iLab@home {n}🤍', 'Hello and welcome, make yourself at home 🏠', 'So happy to see you 💙', 'Hey there! The app is better with you here 🌟'],
-    fun: [['Hey, no tickling, I am on duty! 😂', 'wiggle'], ['Hop! 🤸‍♀️ morning exercise', 'flip'], ['Oops, I fell! 🤕 … no no, I am fine 😅', 'fall'],
+    fun: [['Hey, no tickling, I am on duty! 😂', 'wiggle'], ['Hop! 🤸‍♀️ morning exercise', 'somer'], ['Oops, I fell! 🤕 … no no, I am fine 😅', 'fall'],
       ['Whoa, I am dizzy 😵‍💫 one second…', 'dizzy'], ['Secret? Even I am a bit scared of needles… shh 🤫', 'peek'], ['Drink water! My advice and my grandma\'s 💧😄', 'jump'],
       ['I cannot stop, I am happy you are here 🎶💃', 'dance'], ['Your health is a crown, and you know its worth 👑🤍', 'wave'], ['Every test you do is a step to better health, proud of you 💪', 'jump'],
-      ['Did you know? The nurse comes to your home and your sample stays cold all the way 🧊', 'peek'], ['I am faster than an ambulance… almost 🚑😄', 'flip'], ['You can do it, and we are with you every step 🤍', 'wave'],
+      ['Did you know? The nurse comes to your home and your sample stays cold all the way 🧊', 'peek'], ['I am faster than an ambulance… almost 🚑😄', 'somer'], ['You can do it, and we are with you every step 🤍', 'wave'],
       ['Did you know? Every 5th home visit is free with the stamp card 🎁', 'jump'], ['Caring for your health today means an easier tomorrow 🌿', 'dance'], ['Wishing every patient a quick recovery 🤍', 'wave'],
       ['Tip: sleep well the night before your test 😴', 'peek'], ['Did you know? You can talk to a doctor online from home 🩺', 'jump']],
     bye: 'Can I help you with anything, or shall I go back to helping other users? 🤍', byeYes: 'Yes, help me', byeNo: 'Go ahead, thank you 👋', byeOk: 'Take care! Tap me whenever you need me 🤍',
@@ -58,8 +58,8 @@ function spot(kind){
 function hearts(n){ if (RM || !el) return; for (let i = 0; i < (n || 8); i++) { const h = document.createElement('span'); h.className = 'ns-heart'; h.textContent = pick(['🤍', '💙', '💚', '💜', '❤️', '✨', '🩷']); h.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0) + 'px'); h.style.animationDelay = (i * 90) + 'ms'; h.style.fontSize = (14 + Math.random() * 10).toFixed(0) + 'px'; el.appendChild(h); later(() => h.remove(), 1700); } }
 let funI = -1;
 function funny(){ const l = XL(); funI = (funI + 1) % l.fun.length; const [line, move] = l.fun[funI];
-  const ms = { flip: 1100, fall: 2200, dizzy: 1800, dance: 2200, wiggle: 900, peek: 1400, jump: 650, wave: 1700 }[move] || 1000;
-  cls(move, ms); hearts(move === 'dance' || move === 'flip' ? 10 : 6);
+  const ms = { somer: 1100, fall: 2200, dizzy: 1800, dance: 2200, wiggle: 900, peek: 1400, jump: 650, wave: 1700 }[move] || 1000;
+  cls(move, ms); hearts(move === 'dance' || move === 'somer' ? 10 : 6);
   bub.innerHTML = bubHtml(line, guideChips()); bub.classList.add('on'); }
 function askBye(){ if (!bub) return; const l = XL(); st.asked = true;
   bub.innerHTML = bubHtml(l.bye, `<button data-nsb="yes">${l.byeYes}</button><button data-nsb="no">${l.byeNo}</button>`); bub.classList.add('on'); wave(); }

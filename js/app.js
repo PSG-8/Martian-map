@@ -1957,7 +1957,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 58;
+const APP_V = 59;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -3057,7 +3057,7 @@ async function viewLoyalty(){
       ${L.can_apply_ref ? `<hr class="sep"><div class="b small">${t('ref_have')}</div><div class="row" style="margin-top:8px"><input class="input grow ltr" id="rin" style="text-transform:uppercase" placeholder="IL•••••" autocomplete="off"><button class="btn soft" id="rapply">${t('ref_apply')}</button></div><div class="err" id="rerr"></div>` : ''}</div>
     <div class="card"><h3>${t('loy_hist')}</h3>${(L.history || []).length ? `<div class="stack" style="--g:8px">${L.history.map(h => `<div class="vline"><div><b class="ltr">${esc(h.code)}</b><div class="xs muted">${fmtDate(h.at)}</div></div>${h.free ? `<span class="chip teal">${ic('star',13)} ${t('loy_free')}</span>` : stChip(h.status)}</div>`).join('')}</div>` : `<p class="muted small" style="margin:0">${t('none_orders')}</p>`}</div>
   </div>`);
-  const card = $('#lcard'); card.onclick = card.onkeydown = e => { if (e.type === 'keydown' && !['Enter',' '].includes(e.key)) return; card.classList.toggle('flip'); };
+  const card = $('#lcard'); card.onclick = card.onkeydown = e => { if (e.type === 'keydown' && !['Enter',' '].includes(e.key)) return; card.classList.toggle('turned'); card.classList.remove('flipping'); void card.offsetWidth; card.classList.add('flipping'); clearTimeout(card._ft); card._ft = setTimeout(() => card.classList.remove('flipping'), 460); };
   $('#rcopy').onclick = () => copyText(L.ref_code);
   if ($('#rshare')) $('#rshare').onclick = () => navigator.share({ title: 'iLab@home', text: msg }).catch(() => {});
   if ($('#rapply')) $('#rapply').onclick = async () => { try { await busy($('#rapply'), () => API.referralApply($('#rin').value)); toast(t('ref_ok', { x: rw })); S.loy = undefined; viewLoyalty(); } catch(e) { $('#rerr').textContent = errMsg(e); } };

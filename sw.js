@@ -1,5 +1,5 @@
-const V = 'lah-v58';
-const CORE = ['./', 'index.html', 'css/app.css?v=58', 'js/store.js?v=58', 'js/i18n.js?v=58', 'js/art.js?v=58', 'js/api.js?v=58', 'js/qr.js?v=58', 'js/pdf.js?v=58', 'js/guide.js?v=58', 'js/motion.js?v=58', 'js/legal.js?v=58', 'js/app.js?v=58', 'icons/icon.svg', 'manifest.webmanifest', "img/hero/h0d.webp?v=58", "img/hero/h0m.webp?v=58"];
+const V = 'lah-v59';
+const CORE = ['./', 'index.html', 'css/app.css?v=59', 'js/store.js?v=59', 'js/i18n.js?v=59', 'js/art.js?v=59', 'js/api.js?v=59', 'js/qr.js?v=59', 'js/pdf.js?v=59', 'js/guide.js?v=59', 'js/motion.js?v=59', 'js/legal.js?v=59', 'js/app.js?v=59', 'icons/icon.svg', 'manifest.webmanifest', "img/hero/h0d.webp?v=59", "img/hero/h0m.webp?v=59"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -1,5 +1,9 @@
 # Project status — last updated 2026-11-28
 
+## v59 (2026-11-28)
+- Loyalty card: tapping it turned the card into a thin mirrored strip. Cause: the card used the class name `flip`, which is also the site's "mirror this icon in Arabic" class (`html[dir=rtl] .flip{display:inline-flex;transform:scaleX(-1)}`). Renamed to `turned`, and the flip is now a 2D squeeze that works the same in Safari and Chrome. Noor's somersault class renamed `somer` for the same reason. Missed before because no checker tapped the card: new `tools/qa/mirrorchk.js` (208 views) does.
+- Noor steps aside whenever text or a button is under her (`noorcover.js`: 0 of 192 views).
+
 ## v58 + DB v58 (LIVE 2026-11-28, dpl_2KWc3V6BVEWGHucbrYXXt31vTn2b; live 140 screens 0 issues; Noor overlap 0/192): `sql/v58_staff_numbers.sql`
 - Temperature in Arabic shows °C (°م could be read as مساءً).
 - Noor stands above the cart bar and the tab bar wherever they really are, and moves when the cart bar appears (checker: `tools/qa/noorcover.js`).
