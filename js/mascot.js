@@ -108,12 +108,15 @@ function build(){
   el.innerHTML = `<div class="ns-bub" role="status" aria-live="polite"></div><div class="ns-body">${SVG}</div>`;
   document.body.appendChild(el); bub = el.querySelector('.ns-bub');
   /* v42: at the bottom of the page Noor steps aside, so she never stands on the footer links (tablets, open Fold, laptops) */
-  let ft = 0; addEventListener('scroll', () => { if (ft) return; ft = requestAnimationFrame(() => { ft = 0; if (!el) return; place(); const f = document.querySelector('footer.site'); const away = !!(f && f.getBoundingClientRect().top < innerHeight - 30); el.classList.toggle('away', away); if (away && bub) bub.classList.remove('on'); }); }, { passive: true });
+  let ft = 0; addEventListener('scroll', () => { if (ft) return; ft = requestAnimationFrame(() => { ft = 0; if (!el) return; place(); const f = document.querySelector('footer.site'); const away = !!(f && f.getBoundingClientRect().top < innerHeight - 30) || covers(); el.classList.toggle('away', away); if (away && bub) bub.classList.remove('on'); }); }, { passive: true });
   const tap = e => { if (e.target.closest('.ns-bub')) return; e.preventDefault(); if (bub.classList.contains('on')) funny(); else { jump(); say(true); } };
   el.querySelector('.ns-body').addEventListener('click', tap);
   el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); jump(); say(true); } });
   bub.addEventListener('click', e => { const x = e.target.closest('[data-nsx]'); if (x) { e.preventDefault(); if (!st.asked) askBye(); else hideBub(); return; }
     const by = e.target.closest('[data-nsb]'); if (by) { e.preventDefault(); if (by.dataset.nsb === 'yes') { bub.innerHTML = bubHtml(XL().g.where + ' 👀', guideChips()); hearts(5); } else { bub.innerHTML = bubHtml(XL().byeOk); hearts(10); wave(); later(hideBub, 1800); } return; } const m = e.target.closest('[data-nsm]'); if (m) { e.preventDefault(); tipNext(); return; } const g = e.target.closest('[data-nsg]'); if (g) { e.preventDefault(); if (g.dataset.nsg === 'where') { bub.innerHTML = bubHtml(XL().g.where + ' 👀', guideChips()); } else spot(g.dataset.nsg); return; } if (e.target.closest('a')) hideBub(); });
+  /* v58: also re-check every second (bubble closed, content changed, animations): step aside if something readable is under her */
+  setInterval(() => { if (!el || el.style.display === 'none' || !el.classList.contains('in') || document.hidden) return; const f = document.querySelector('footer.site');
+    el.classList.toggle('away', !!(f && f.getBoundingClientRect().top < innerHeight - 30) || covers()); }, 1000);
   /* v58: the cart bar comes and goes as the user adds tests: keep Noor above it */
   let mo = 0; new MutationObserver(() => { if (mo) return; mo = requestAnimationFrame(() => { mo = 0; place(); }); }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
   addEventListener('resize', () => place(), { passive: true });
@@ -139,6 +142,15 @@ function say(full){ st.asked = false;
 function tipNext(){ const l = L(); st.tip = (st.tip + 1) % l.tips.length; bub.innerHTML = bubHtml(`<span class="ns-tip">💡</span> ${l.tips[st.tip]}`, `<button data-nsm>${l.more}</button><a href="#/${st.links.book}">${l.book}</a>`); bub.classList.add('on'); }
 function hideBub(){ if (bub) bub.classList.remove('on'); if (!FINE || innerWidth < 900) leave(); }
 function leave(){ if (!el) return; clearT(); later(peekShow, 1600); el.classList.remove('in'); el.classList.add('walk', 'out'); later(() => { if (el) { el.classList.remove('walk'); el.style.display = 'none'; } }, 1500); try { sessionStorage.setItem('lah_noor', 'bye'); } catch(e) {} }
+/* v58: Noor never stands on text or buttons: if anything readable or tappable is under her, she steps aside until the spot is clear
+   (not while her speech bubble is open, so a conversation is never cut) */
+function covers(){ if (!el || (bub && bub.classList.contains('on'))) return false; const body = el.querySelector('.ns-body'); if (!body) return false;
+  const r = body.getBoundingClientRect(); if (!r.width) return false; const old = el.style.pointerEvents; el.style.pointerEvents = 'none'; let hit = false;
+  try { for (const [fx, fy] of [[.3, .15], [.7, .15], [.5, .4], [.25, .65], [.75, .65], [.5, .9]]) {
+      for (const e of document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy)) { if (el.contains(e) || e === document.body || e === document.documentElement) continue;
+        if (e.closest('#bot, .ns-peek, #ckbar, .modal-bg')) continue;
+        if (e.matches('a, button, input, select, textarea, label, .cart-bar, .cart-bar *') || [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim().length > 1)) { hit = true; break; } }
+      if (hit) break; } } catch(err) {} el.style.pointerEvents = old; return hit; }
 function place(){ if (!el) return; const tab = document.querySelector('.tabbar'); const cart = document.querySelector('.cart-bar');
   const vis = x => { if (!x) return 0; const r = x.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && getComputedStyle(x).display !== 'none' ? r.height : 0; };
   /* v58: stand just above whatever is lowest on screen: the tab bar or the cart bar (measured where they really are) */

@@ -12,7 +12,7 @@ let bad = 0, checked = 0;
     await p.goto(B + '#/' + route); await p.waitForTimeout(2500);
     for (const y of [0, 0.5, 1.2]) { await p.evaluate(f => scrollTo(0, innerHeight * f), y); await p.waitForTimeout(y ? 2600 : 4500);
       const r = await p.evaluate(() => {
-        const n = document.getElementById('nurse'); if (!n || n.style.display === 'none' || !n.classList.contains('in') || n.classList.contains('away')) return { shown: false };
+        const n = document.getElementById('nurse'); if (!n || n.style.display === 'none' || !n.classList.contains('in') || n.classList.contains('away') || (n.querySelector('.ns-bub.on'))) return { shown: false };
         const body = n.querySelector('.ns-body').getBoundingClientRect(); const R = { l: body.left + body.width * .18, r: body.right - body.width * .18, t: body.top + body.height * .06, b: body.bottom - 4 };
         const hits = []; const seen = new Set();
         const els = [...document.querySelectorAll('#app *, .tabbar *, .cart-bar, footer *')].filter(e => !n.contains(e));
