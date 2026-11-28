@@ -1,6 +1,6 @@
 # Project status — last updated 2026-11-28
 
-## v57 + DB v57 (2026-11-28): `sql/v57_prices.sql`
+## v57 + DB v57 (LIVE 2026-11-28, dpl_CMB6Y8MQV9EbYeUwLkrU6bqB16wS; live: 140 account screens 0 issues, vitamins 14.000, legal pages): `sql/v57_prices.sql`
 - Prices: vitamin package was 22.000 while its tests cost 16.000 (showed a negative saving) → 14.000. Checkout now never charges a package more than its tests. Packages show a saving only when there is one.
 - Owner sets every price: Catalog page → package prices (type a price or a discount %, live saving) + test prices; Settings → home visit, self-kit, consultation, result consultation, dental home visit, invite reward. Every price change is in the activity log.
 - Legal: `js/legal.js` + `#/legal/privacy|terms|cookies` (Arabic/English, Oman PDPL), footer links, sign-up consent links to both and is required, Google button note, one-time storage note (essential storage only, no ads/tracking).
