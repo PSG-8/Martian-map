@@ -1,6 +1,6 @@
 # Project status — last updated 2026-11-29
 
-## v60 (2026-11-29)
+## v60 (LIVE 2026-11-29, dpl_Gfd5ZBWFFL8sC1ChXhSjwRypPAjK; live: Noor in and visible on iPhone 13 + Galaxy S24)
 - Noor: v58's "step aside when text is under her" (a check every second + a watcher on every page change) made her vanish right after walking in and made pages lag. Removed. Kept the simple part: she stands above the tab bar / cart bar (re-measured on scroll and when the cart changes) and only writes her position when it changes. New check `tools/qa/noorstay.js`: arrives, stays visible, above the bar, 61 fps while scrolling.
 
 ## v59 (LIVE 2026-11-28, dpl_DyexCdQskB27K6XRJmRffyqjXiJm; live: loyalty card tap 358 px, not mirrored)
