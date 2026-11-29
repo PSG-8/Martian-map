@@ -1292,7 +1292,7 @@ function toastCart(){
   el.className = 'show'; el.style.pointerEvents = 'auto'; clearTimeout(el._t); el._t = setTimeout(() => { el.className = ''; el.style.pointerEvents = 'none'; }, 3200);
 }
 
-function refreshCartBadges(){
+function refreshCartBadges(){ if (window.LAHMascot && LAHMascot.place) requestAnimationFrame(() => LAHMascot.place());
   const n = cartCount();
   $$('a[aria-label="' + t('m_cart') + '"], .tabbar a[href="#/app/cart"]').forEach(a => { const d = $('.dot', a); if (n) { if (d) d.textContent = n; else a.insertAdjacentHTML('afterbegin', `<span class="dot">${n}</span>`); } else if (d) d.remove(); });
   $$('.side a[href="#/app/cart"], .drawer a[href="#/app/cart"], nav a[href="#/app/cart"]').forEach(a => { if (a.closest('.tabbar')) return; const c = $('.chip.red', a); if (n) { if (c) c.textContent = n; else a.insertAdjacentHTML('beforeend', `<span class="chip red">${n}</span>`); } else if (c) c.remove(); });
@@ -1957,7 +1957,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 59;
+const APP_V = 60;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;

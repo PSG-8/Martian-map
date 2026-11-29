@@ -19,7 +19,8 @@ tools/qa/run-all.sh full     # + every screen on 20 devices (~45 min)
 | `v56sec.js` | Security screens: team/owner email change asks for the current password (patients don't), log out of all devices asks first and signs out, the owner-only security card shows for the owner only (not demo admin or staff); Samsung, iPhone SE, laptop × Arabic/English |
 | `v57prices.js` | Owner package prices (discount % ↔ price, warning when not cheaper), extra fees, demo admin read-only, no negative saving on packages, legal pages (privacy/terms/cookies), first-visit storage note, sign-up consent required |
 | `mirrorchk.js` | Every menu screen × 5 accounts × Arabic/English × iPhone/laptop, taps the loyalty card: no mirrored text, no card squeezed to a sliver |
-| `noorcover.js` | Noor never stands on text, buttons or the cart bar (4 devices, with items in the cart) |
+| `noorstay.js` | Noor walks in, stays visible (never vanishes), stands above the tab bar / cart bar, and scrolling stays smooth (Samsung, iPhone SE, iPhone 13 × Arabic/English) |
+| `noorcover.js` | (report only) where Noor stands over text; v58's auto-hide was removed in v60 because it made her vanish and lag |
 | `live-accounts.js` | **Live site**, read-only: signs in to every public demo account (password Demo@2026 is public) on Samsung 384 px + iPhone SE 320 px, opens every menu screen + first order/consultation: sideways scroll, squeezed text, error screens, JS errors |
 | `live-flows.js` | **Live site**: public pages on 4 devices, sign-in, app Back + phone Back, redirect while signed in, site opens with storage blocked |
 | `narrow.js role:route …` | Which element is the first to stick out at width `W` (default 300) |

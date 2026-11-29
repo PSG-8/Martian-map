@@ -22,7 +22,7 @@ run "Damaged saved data / storage blocked (in-app browsers)" tools/qa/storechk.j
 run "Security screens (email password, log out everywhere, owner card)" tools/qa/v56sec.js || fail=1
 run "Prices, legal pages, storage note, sign-up consent" tools/qa/v57prices.js || fail=1
 run "Mirrored or squeezed content after taps (loyalty card etc.)" tools/qa/mirrorchk.js || fail=1
-run "Noor never stands on text or buttons" tools/qa/noorcover.js || fail=1
+run "Noor arrives, stays visible above the bar, smooth scrolling" tools/qa/noorstay.js || fail=1
 run "Every menu item, every account, phone + laptop"      tools/qa/menutest.js || fail=1
 run "Every button on every screen (owner, phone + desktop)" tools/qa/clicksweep.js leader || fail=1
 run "Squeezed text (one word per line) at 320/384 px, every screen" env WIDTHS=320,384 node tools/qa/squeeze.js || fail=1
