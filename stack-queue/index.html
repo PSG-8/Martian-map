@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stack &amp; Queue</title>
-<meta name="description" content="Stack and Queue explained with live 3D demos, Python and C++ code. Data Structures and Algorithms, EGCO3140.">
+<meta name="description" content="Stack and Queue explained with live 3D demos, Python and C++ code. Object Oriented Programming.">
 <meta name="theme-color" content="#120E2B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,7 +238,7 @@ kbd{font:700 14px var(--fm);padding:5px 10px;border-radius:8px;background:#fff;b
 .legend span{display:inline-flex;gap:8px;align-items:center;font:700 clamp(14px,1.15vw,18px) var(--fb);padding:7px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
 .legend i{width:10px;height:10px;border-radius:3px;background:var(--st)}.legend span+span i{background:var(--qu);border-radius:50%}
 .pres{margin-top:28px;display:flex;gap:14px;align-items:center}
-.av{width:56px;height:56px;border-radius:18px;flex:none;display:grid;place-items:center;font:800 21px var(--fd);color:#170F33;background:linear-gradient(135deg,var(--st),var(--qu))}
+.av{width:56px;height:56px;border-radius:16px;flex:none;object-fit:cover;object-position:50% 40%;border:2px solid rgba(255,255,255,.22);box-shadow:0 10px 24px -12px rgba(0,0,0,.7);background:#2C2268}
 .pres small{display:block;font-size:14px;color:var(--mut)}
 .pres b{display:block;font:800 clamp(17px,1.5vw,24px) var(--fd);letter-spacing:.005em}
 .pres em{font-style:normal;font:600 14px var(--fm);color:var(--gold)}
@@ -287,11 +287,11 @@ kbd{font:700 14px var(--fm);padding:5px 10px;border-radius:8px;background:#fff;b
 <section class="slide" data-key="hero" data-tone="" data-auto="12">
  <div class="hero"><div class="gl" data-scene="hero"></div>
   <div class="hero-copy">
-   <div class="tagline">Data Structures and Algorithms, EGCO3140</div>
+   <div class="tagline">Object Oriented Programming</div>
    <h1 style="margin-top:18px"><span class="cs">Stack</span><span class="amp">and</span><span class="cq">Queue</span></h1>
    <p class="lead">Two simple ways to organize data. The only difference is the order in which things leave.</p>
    <div class="legend"><span><i></i>Stack: last in, first out</span><span><i></i>Queue: first in, first out</span></div>
-   <div class="pres"><div class="av" aria-hidden="true">BA</div><div><small>Presented by</small><b>BILARAB SUWAILAM ALMUSALLAMI</b><em>ID 32J2324</em></div></div>
+   <div class="pres"><img class="av" src="avatar.jpg" alt="" width="56" height="56"><div><small>Presented by</small><b>BILARAB SUWAILAM ALMUSALLAMI</b><em>ID 32J2324</em></div></div>
   </div>
  </div>
 </section>
@@ -426,8 +426,8 @@ kbd{font:700 14px var(--fm);padding:5px 10px;border-radius:8px;background:#fff;b
    <h1>Thank you</h1>
    <div class="q2">Questions?</div>
    <div class="legend"><span><i></i>Stack: last in, first out</span><span><i></i>Queue: first in, first out</span></div>
-   <div class="pres"><div class="av" aria-hidden="true">BA</div><div><small>Presented by</small><b>BILARAB SUWAILAM ALMUSALLAMI</b><em>ID 32J2324</em></div></div>
-   <div class="course">Data Structures and Algorithms, EGCO3140</div>
+   <div class="pres"><img class="av" src="avatar.jpg" alt="" width="56" height="56"><div><small>Presented by</small><b>BILARAB SUWAILAM ALMUSALLAMI</b><em>ID 32J2324</em></div></div>
+   <div class="course">Object Oriented Programming</div>
   </div>
  </div>
 </section>
@@ -534,7 +534,7 @@ const ENG=(()=>{let R=null,cv=null,cur=null,host=null,W=1,H=1,drag=null,ro=null,
 /* ---------- plates: the stack ---------- */
 let PLATE=null;function plateGeo(){if(PLATE)return PLATE;PLATE=new THREE.LatheGeometry([[0,0],[.86,0],[1.08,.04],[1.24,.15],[1.27,.2],[1.2,.21],[1.04,.12],[.86,.09],[0,.09]].map(p=>new THREE.Vector2(p[0],p[1])),60);PLATE.computeVertexNormals();return PLATE}
 const PCOL=[0xFF8A5B,0xFFC15E,0xFF6F91,0xC792EA,0xFFD166,0xF7A072,0xFF9E7A];
-function PlateStack(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const max=o.max||5,PH=.215,quiet=!!o.quiet;
+function PlateStack(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const max=o.max||5,PH=.3,quiet=!!o.quiet,noVals=!!o.noVals;
  const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.78,.9,56),new THREE.MeshStandardMaterial({color:0x2C2268,roughness:.45,metalness:.2,emissive:0xFF5470,emissiveIntensity:0}));ped.position.y=-.45;ped.castShadow=ped.receiveShadow=true;g.add(ped);
  const rim=new THREE.Mesh(new THREE.TorusGeometry(1.56,.035,8,96),new THREE.MeshBasicMaterial({color:0xFF8A5B}));rim.rotation.x=Math.PI/2;g.add(rim);
  let ghostL=null;if(!o.noMax){const gy=max*PH+.1;const gh=new THREE.Mesh(new THREE.TorusGeometry(1.3,.018,8,96),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.3}));gh.rotation.x=Math.PI/2;gh.position.y=gy;g.add(gh);
@@ -543,9 +543,9 @@ function PlateStack(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const 
  const items=[],gone=[];let flash=0,ci=0;
  function mk(v){const col=PCOL[ci++%PCOL.length];const m=new THREE.Mesh(plateGeo(),new THREE.MeshPhysicalMaterial({color:col,roughness:.3,metalness:.04,clearcoat:.8,clearcoatRoughness:.2,side:THREE.DoubleSide,transparent:true,emissive:col,emissiveIntensity:0}));m.castShadow=true;m.receiveShadow=true;
   const rg=new THREE.Mesh(new THREE.TorusGeometry(1.12,.022,6,64),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.75}));rg.rotation.x=Math.PI/2;rg.position.y=.135;m.add(rg);
-  const a=new THREE.Object3D();a.position.set(1.3,.1,0);m.add(a);const lab=tag(S,esc(v),'tg-val',a,.14,0,'0%');lab.el.style.setProperty('--c','#'+col.toString(16).padStart(6,'0'));g.add(m);return {m,rg,v,lab,vy:0,pk:9,t:0}}
+  let lab=null;if(!noVals){const a=new THREE.Object3D();a.position.set(1.3,.1,0);m.add(a);lab=tag(S,esc(v),'tg-val',a,.14,0,'0%');lab.el.style.setProperty('--c','#'+col.toString(16).padStart(6,'0'))}g.add(m);return {m,rg,v,lab,vy:0,pk:9,t:0}}
  const Y=i=>i*PH;
- function fade(it,a){a=Math.max(0,Math.min(1,a));it.m.material.opacity=a;it.rg.material.opacity=a*.75;it.lab.el.style.opacity=a}
+ function fade(it,a){a=Math.max(0,Math.min(1,a));it.m.material.opacity=a;it.rg.material.opacity=a*.75;if(it.lab)it.lab.el.style.opacity=a}
  function kill(it){g.remove(it.m);it.m.material.dispose();untag(S,it.lab)}
  const api={g,max,items,
   get size(){return items.length},
@@ -564,13 +564,15 @@ function PlateStack(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const 
 
 /* ---------- people: the queue ---------- */
 const SHIRT=[0x3BE8B0,0x5AC8FA,0xB79CFF,0x2DD4BF,0x60A5FA,0x8BE9FD,0x7EE8A2,0xA5B4FC],SKIN=[0xF1C7A0,0xD9A47E,0xC68A63,0xE8B98F,0xB57A55],HAIR=[0x2B1D16,0x15121C,0x4A3020,0x3A2A22];
-function person(i){const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o||{}));const col=SHIRT[i%SHIRT.length],g=new THREE.Group();
+const GIRLS=new Set(['Sara','Huda','Maryam','Noor','Fatma','Aisha','Salma','Reem','#2','#4']),DRESS=[0xC792EA,0xF4A6D7,0xB79CFF,0xF7B2E1,0x8BE9FD];
+function person(i,fem){const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o||{}));const col=fem?DRESS[i%DRESS.length]:SHIRT[i%SHIRT.length],g=new THREE.Group();
  const legM=M(0x2A2F5A),shirt=M(col,{roughness:.45,emissive:col,emissiveIntensity:.1}),skin=M(SKIN[i%SKIN.length]),shoe=M(0x16122E);
  const legs=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.12,.5,0);const l=new THREE.Mesh(new THREE.CylinderGeometry(.075,.07,.5,10),legM);l.position.y=-.25;l.castShadow=true;p.add(l);const f=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),shoe);f.scale.set(1,.6,1.5);f.position.set(0,-.5,.04);p.add(f);g.add(p);return p});
- const body=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.25,0],[.3,.1],[.31,.45],[.27,.62],[.15,.71],[0,.71]].map(p=>new THREE.Vector2(p[0],p[1])),22),shirt);body.position.y=.47;body.castShadow=true;g.add(body);
+ const prof=fem?[[0,0],[.38,0],[.35,.14],[.29,.42],[.26,.62],[.15,.71],[0,.71]]:[[0,0],[.25,0],[.3,.1],[.31,.45],[.27,.62],[.15,.71],[0,.71]];const body=new THREE.Mesh(new THREE.LatheGeometry(prof.map(p=>new THREE.Vector2(p[0],p[1])),22),shirt);body.position.y=.47;body.castShadow=true;g.add(body);
  const arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.34,1.08,0);const a=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,.5,8),shirt);a.position.y=-.24;a.castShadow=true;p.add(a);const h=new THREE.Mesh(new THREE.SphereGeometry(.068,8,6),skin);h.position.y=-.5;p.add(h);g.add(p);return p});
  const head=new THREE.Group();head.position.y=1.42;g.add(head);const hd=new THREE.Mesh(new THREE.SphereGeometry(.24,22,16),skin);hd.castShadow=true;head.add(hd);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.255,22,12,0,Math.PI*2,0,Math.PI*.45),M(HAIR[i%HAIR.length]));hair.position.set(0,.02,-.015);head.add(hair);
+ const hm=M(HAIR[i%HAIR.length]);const hair=new THREE.Mesh(new THREE.SphereGeometry(.255,22,12,0,Math.PI*2,0,Math.PI*(fem?.5:.45)),hm);hair.position.set(0,.02,-.015);head.add(hair);
+ if(fem){const back=new THREE.Mesh(new THREE.SphereGeometry(.25,18,14),hm);back.scale.set(1.08,1.75,.72);back.position.set(0,-.2,-.1);back.castShadow=true;head.add(back);[-1,1].forEach(s=>{const lk=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),hm);lk.scale.set(.75,2.3,.8);lk.position.set(s*.215,-.14,.03);head.add(lk)})}
  [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),M(0x101010));e.position.set(s*.085,.03,.215);head.add(e)});
  const sm=new THREE.Mesh(new THREE.TorusGeometry(.06,.013,6,12,Math.PI),M(0x7A3B2E));sm.position.set(0,-.06,.222);sm.rotation.z=Math.PI;head.add(sm);
  const tk=new THREE.Mesh(new THREE.BoxGeometry(.24,.13,.02),new THREE.MeshStandardMaterial({color:0xFFD166,emissive:0xFFD166,emissiveIntensity:.5}));tk.position.set(0,-.56,.09);tk.visible=false;arms[1].add(tk);
@@ -590,7 +592,7 @@ function PeopleQueue(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const
  const slotX=i=>bx+1.35+i*SP;
  const fA=new THREE.Object3D(),rA=new THREE.Object3D();g.add(fA);g.add(rA);const fL=o.noTags?null:tag(S,'front','tg-front',fA,0,0),rL=o.noTags?null:tag(S,'rear','tg-rear',rA,0,0);
  const items=[],gone=[];
- function mk(name){const p=person(pi++);p.g.rotation.y=-Math.PI/2;g.add(p.g);const a=new THREE.Object3D();a.position.y=1.98;p.g.add(a);const lab=tag(S,esc(name),'tg-name',a,0,0);return {p,name,lab,x:0,z:0,tx:0,tz:0,rot:-Math.PI/2,wt:Math.random()*6,pk:9,t:0}}
+ function mk(name){const p=person(pi++,GIRLS.has(name));p.g.rotation.y=-Math.PI/2;g.add(p.g);const a=new THREE.Object3D();a.position.y=1.98;p.g.add(a);const lab=tag(S,esc(name),'tg-name',a,0,0);return {p,name,lab,x:0,z:0,tx:0,tz:0,rot:-Math.PI/2,wt:Math.random()*6,pk:9,t:0}}
  function fade(it,a){a=Math.max(0,Math.min(1,a));it.p.mats.forEach(m=>m.opacity=a);it.lab.el.style.opacity=a}
  function kill(it){g.remove(it.p.g);it.p.mats.forEach(m=>m.dispose());untag(S,it.lab)}
  function animate(it,dt,moving){const P=it.p;if(moving){it.wt+=dt*9}const sw=moving?Math.sin(it.wt):0;P.legs[0].rotation.x+=((sw*.55)-P.legs[0].rotation.x)*.3;P.legs[1].rotation.x+=((-sw*.55)-P.legs[1].rotation.x)*.3;P.arms[0].rotation.x+=((-sw*.45)-P.arms[0].rotation.x)*.3;P.arms[1].rotation.x+=((it.ticket?-1.1:sw*.45)-P.arms[1].rotation.x)*.3;
@@ -617,22 +619,22 @@ function PeopleQueue(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const
 
 /* ---------- scenes ---------- */
 const POOL=['Ahmed','Sara','Omar','Huda','Salim','Maryam','Khalid','Noor','Ali','Fatma','Yousef','Aisha'];
-ENG.reg('hero',{cam:{az:.3,el:.3,r:6.4,tx:-.9,ty:1.05,fov:30,sway:.16,shift:.22},
- build(S){stageFloor(S.sc,9.5);S.sp=sparkles(S.sc,90,9);S.st=PlateStack(S,S.sc,{max:6,quiet:true,noMax:true,noTop:true});S.st.g.position.set(-4.5,.9,.2);
+ENG.reg('hero',{cam:{az:.3,el:.3,r:7,tx:-1.9,ty:1.05,fov:30,sway:.16,shift:.22},
+ build(S){stageFloor(S.sc,9.5);S.sp=sparkles(S.sc,90,9);S.st=PlateStack(S,S.sc,{max:5,quiet:true,noMax:true,noTop:true,noVals:true});S.st.g.position.set(-6.3,.9,.2);
   S.q=PeopleQueue(S,S.sc,{max:5,quiet:true,noTags:true});S.q.g.position.set(1.7,0,0);
-  const a1=new THREE.Object3D();a1.position.set(-4.5,3.5,0);S.sc.add(a1);tag(S,'Stack','tg-big tg-bs',a1,0,0);const a2=new THREE.Object3D();a2.position.set(1.4,3.4,0);S.sc.add(a2);tag(S,'Queue','tg-big tg-bq',a2,0,0);
+  const a1=new THREE.Object3D();a1.position.set(-6.3,3.6,0);S.sc.add(a1);tag(S,'Stack','tg-big tg-bs',a1,0,0);const a2=new THREE.Object3D();a2.position.set(1.4,3.4,0);S.sc.add(a2);tag(S,'Queue','tg-big tg-bq',a2,0,0);
   S.st.set([10,20,30]);S.q.set(['Ahmed','Sara','Omar']);S.ni=3;S.tp=1;S.tq=1.8},
  frame(dt,t,S){S.sp.rotation.y=t*.02;S.tp-=dt;if(S.tp<=0){S.tp=1.25;const n=S.st.size;if(n>=5||(n>2&&Math.random()<.45))S.st.pop();else S.st.push(10*(1+Math.floor(Math.random()*9)))}
   S.tq-=dt;if(S.tq<=0){S.tq=2.2;const n=S.q.size;if(n>=5||(n>2&&Math.random()<.5))S.q.dequeue();else S.q.enqueue(POOL[S.ni++%POOL.length])}S.st.update(dt);S.q.update(dt)}});
-ENG.reg('stack',{cam:{az:.38,el:.3,r:2.75,tx:.25,ty:1.45,fov:30,sway:.14},
+ENG.reg('stack',{cam:{az:.38,el:.3,r:3.05,tx:.25,ty:1.65,fov:30,sway:.14},
  build(S){stageFloor(S.sc,4.5);S.st=PlateStack(S,S.sc,{max:5});S.st.g.position.set(0,.9,0);S.sp=sparkles(S.sc,40,4)},
  frame(dt,t,S){S.sp.rotation.y=t*.03;S.st.update(dt)}});
 ENG.reg('queue',{cam:{az:.32,el:.26,r:4.25,tx:-.8,ty:1.15,fov:30,sway:.14},
  build(S){stageFloor(S.sc,7.5);S.q=PeopleQueue(S,S.sc,{max:5});S.sp=sparkles(S.sc,40,6)},
  frame(dt,t,S){S.sp.rotation.y=t*.03;S.q.update(dt)}});
-ENG.reg('versus',{cam:{az:.28,el:.3,r:6.6,tx:-.9,ty:1.3,fov:30,sway:.12},
- build(S){stageFloor(S.sc,9.5);S.st=PlateStack(S,S.sc,{max:5,noMax:true});S.st.g.position.set(-4.5,.9,.2);S.q=PeopleQueue(S,S.sc,{max:5,noTags:true});S.q.g.position.set(1.7,0,0);
-  const a1=new THREE.Object3D();a1.position.set(-4.5,3.2,0);S.sc.add(a1);tag(S,'Stack','tg-big tg-bs',a1,0,0);const a2=new THREE.Object3D();a2.position.set(1.4,3.4,0);S.sc.add(a2);tag(S,'Queue','tg-big tg-bq',a2,0,0)},
+ENG.reg('versus',{cam:{az:.28,el:.3,r:7.3,tx:-1.9,ty:1.3,fov:30,sway:.12},
+ build(S){stageFloor(S.sc,9.5);S.st=PlateStack(S,S.sc,{max:5,noMax:true});S.st.g.position.set(-6.3,.9,.2);S.q=PeopleQueue(S,S.sc,{max:5,noTags:true});S.q.g.position.set(1.7,0,0);
+  const a1=new THREE.Object3D();a1.position.set(-6.3,3.4,0);S.sc.add(a1);tag(S,'Stack','tg-big tg-bs',a1,0,0);const a2=new THREE.Object3D();a2.position.set(1.4,3.4,0);S.sc.add(a2);tag(S,'Queue','tg-big tg-bq',a2,0,0)},
  frame(dt,t,S){S.st.update(dt);S.q.update(dt)}});
 
 /* ---------- slide controllers ---------- */
