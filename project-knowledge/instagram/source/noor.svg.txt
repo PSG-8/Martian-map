@@ -1,0 +1,29 @@
+<svg class="ns-svg" viewBox="0 0 120 172" aria-hidden="true">
+<defs>
+ <radialGradient id="nsHj" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#5677b6"/><stop offset=".55" stop-color="#2f4d82"/><stop offset="1" stop-color="#1b3260"/></radialGradient>
+ <linearGradient id="nsSc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43d3c0"/><stop offset="1" stop-color="#0a8a7a"/></linearGradient>
+ <radialGradient id="nsSk" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#f7d3b5"/><stop offset="1" stop-color="#dda27b"/></radialGradient>
+ <linearGradient id="nsPt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d3d7a"/><stop offset="1" stop-color="#12285a"/></linearGradient>
+</defs>
+<ellipse class="ns-sh" cx="60" cy="166" rx="30" ry="5" fill="#0b2350" opacity=".18"/>
+<g class="ns-fig">
+ <g class="ns-ll"><rect x="46" y="122" width="12" height="40" rx="6" fill="url(#nsPt)"/><ellipse cx="51" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <g class="ns-lr"><rect x="62" y="122" width="12" height="40" rx="6" fill="url(#nsPt)"/><ellipse cx="69" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <path d="M33 130 Q31 94 44 86 L76 86 Q89 94 87 130 Q60 137 33 130Z" fill="url(#nsSc)"/>
+ <path d="M40 104 h40" stroke="#0a8a7a" stroke-width="1.4" opacity=".35"/>
+ <g class="ns-al"><rect x="27" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(12 32 92)"/><circle cx="26.5" cy="123" r="5.6" fill="url(#nsSk)"/>
+  <g class="ns-box"><rect x="13" y="114" width="25" height="19" rx="4" fill="#fff" stroke="#c9d6ea"/><rect x="13" y="114" width="25" height="5.5" rx="2.5" fill="#1257d6"/><path d="M25.5 122.5v7M22 126h7" stroke="#e2474f" stroke-width="2.2" stroke-linecap="round"/></g></g>
+ <g class="ns-ar"><rect x="82" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(-10 88 92)"/><circle cx="92.5" cy="123" r="5.6" fill="url(#nsSk)"/></g>
+ <g class="ns-head">
+  <path d="M29 94 Q25 50 60 28 Q95 50 91 94 Q77 106 60 107 Q43 106 29 94Z" fill="url(#nsHj)"/>
+  <ellipse cx="60" cy="58" rx="27.5" ry="29.5" fill="url(#nsHj)"/>
+  <ellipse cx="60" cy="63" rx="17.5" ry="20" fill="url(#nsSk)"/>
+  <path d="M41.5 58 Q60 35 78.5 58" stroke="#1b3260" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <g class="ns-eyes"><ellipse cx="53" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><ellipse cx="67" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><circle cx="54" cy="61.8" r=".95" fill="#fff"/><circle cx="68" cy="61.8" r=".95" fill="#fff"/></g>
+  <circle cx="48" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/><circle cx="72" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/>
+  <path class="ns-mouth" d="M55 72 Q60 76.5 65 72" stroke="#8a3f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="46" cy="42" rx="9" ry="4" fill="#fff" opacity=".16" transform="rotate(-28 46 42)"/>
+ </g>
+ <path d="M49 100 Q47 113 56.5 117 Q66 113 64 100" stroke="#1f2633" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="56.5" cy="118.5" r="3.2" fill="#d9e0ea" stroke="#1f2633" stroke-width="1.4"/>
+ <rect x="68" y="106" width="11" height="8" rx="1.6" fill="#fff"/><path d="M73.5 107.6v4.8M71.1 110h4.8" stroke="#0fae9b" stroke-width="1.5"/>
+</g></svg>
