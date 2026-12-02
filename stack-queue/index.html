@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stack &amp; Queue</title>
+<meta name="description" content="Stack and Queue explained with live 3D demos, Python and C++ code. Data Structures and Algorithms, EGCO3140.">
+<meta name="theme-color" content="#120E2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Stage at night. Coral = stack, mint = queue, gold = the line running now, red = an error. */
+:root{--bg:#120E2B;--bg2:#1B1540;--ink:#F6F3FF;--mut:#BDB5E2;--dim:#857DB0;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.1);
+ --st:#FF8A5B;--st2:#FFC15E;--qu:#3BE8B0;--qu2:#5AC8FA;--li:#B79CFF;--gold:#FFD166;--bad:#FF5470;--ok:#3BE8B0;
+ --fd:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--fb:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--fm:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+ --e:cubic-bezier(.2,.75,.15,1);--tb:58px;--nb:74px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.sky{position:fixed;inset:-15%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.6}
+.sky i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+.sky i:nth-child(1){width:48vmax;height:48vmax;left:0;top:-6%;background:radial-gradient(circle,#4F35E8 0,transparent 66%)}
+.sky i:nth-child(2){width:38vmax;height:38vmax;right:-4%;top:18%;background:radial-gradient(circle,#E8507A 0,transparent 66%);opacity:.55;animation-duration:31s}
+.sky i:nth-child(3){width:40vmax;height:40vmax;left:34%;bottom:-16%;background:radial-gradient(circle,#0FA88A 0,transparent 66%);opacity:.5;animation-duration:37s}
+@keyframes drift{to{transform:translate(5vmax,-4vmax) scale(1.1)}}
+
+/* top bar */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;height:calc(var(--tb) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,3vw,env(safe-area-inset-right,0px)) 0 max(16px,3vw,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:16px;color:var(--mut);font-size:14px;font-weight:600}
+.brand{display:flex;align-items:center;gap:9px;font:800 18px var(--fd);color:var(--ink);letter-spacing:-.01em}
+.brand i{width:11px;height:11px;border-radius:3px;background:var(--st)}.brand i+i{background:var(--qu);border-radius:50%;margin-left:-4px}
+.who{margin-left:auto}
+#count{font-variant-numeric:tabular-nums;color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+
+/* slides */
+#deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;padding:calc(var(--tb) + env(safe-area-inset-top,0px) + 6px) max(16px,3.2vw,env(safe-area-inset-right,0px)) calc(var(--nb) + env(safe-area-inset-bottom,0px) + 6px) max(16px,3.2vw,env(safe-area-inset-left,0px));opacity:0;visibility:hidden;transform:translateX(36px);transition:opacity .55s var(--e),transform .8s var(--e),visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--e),transform .8s var(--e),visibility 0s}
+.slide.past{transform:translateX(-36px)}
+.lay{height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"vis head" "vis panel" "cap panel" "chips panel";column-gap:clamp(20px,2.8vw,46px);row-gap:12px}
+.head{grid-area:head;padding-top:4px}.vis{grid-area:vis}.cap{grid-area:cap}.chips{grid-area:chips}.panel{grid-area:panel;min-height:0;overflow:auto;scrollbar-width:thin}
+.tagline{display:inline-flex;align-items:center;gap:8px;font:700 clamp(13px,1.05vw,16px) var(--fb);color:var(--c,var(--li));background:color-mix(in srgb,var(--c,var(--li)) 13%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--li)) 35%,transparent);padding:4px 12px;border-radius:99px}
+.tagline i{width:9px;height:9px;border-radius:2px;background:currentColor}.q .tagline i,.tagline.qi i{border-radius:50%}
+.s{--c:var(--st)}.q{--c:var(--qu)}
+h1{font:800 clamp(58px,9.4vw,160px)/.88 var(--fd);letter-spacing:-.045em}
+h2{font:800 clamp(30px,3.4vw,58px)/1.02 var(--fd);letter-spacing:-.03em;margin-top:10px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.4vw,23px);color:var(--mut);margin-top:10px;max-width:38ch;line-height:1.45}
+.cs{color:var(--st)}.cq{color:var(--qu)}
+
+/* visual frame */
+.vis{position:relative;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,rgba(183,156,255,.16),rgba(255,255,255,.015) 62%),rgba(9,7,24,.4);border:1px solid var(--line);overflow:hidden;min-height:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 34px 70px -36px rgba(0,0,0,.7)}
+.gl{position:absolute;inset:0}
+.glc{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.glc:active{cursor:grabbing}
+.lbl-l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;white-space:nowrap;font:700 clamp(12px,1.05vw,16px)/1.2 var(--fb);padding:5px 11px;border-radius:99px;background:rgba(18,14,43,.78);border:1px solid var(--line);color:var(--ink);transition:opacity .35s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tg.out{opacity:0}
+.tg-val{background:var(--c);color:#1E1236;border-color:transparent;font-family:var(--fm)}
+.tg-top{color:var(--gold);border-color:rgba(255,209,102,.55);font-family:var(--fm)}
+.tg-ghost{color:var(--mut);background:transparent;border-style:dashed}
+.tg-name{background:rgba(255,255,255,.12)}
+.tg-front{background:var(--qu);color:#06261D;border:0}.tg-rear{background:var(--qu2);color:#05253A;border:0}
+.tg-big{font:800 clamp(15px,1.5vw,24px) var(--fd);padding:6px 16px}
+.tg-bs{background:var(--st);color:#2A1206;border:0}.tg-bq{background:var(--qu);color:#06261D;border:0}
+.tg-bub{font-family:var(--fm);font-weight:700}
+.tg-bad{background:var(--bad);color:#fff;border:0}.tg-ok{background:var(--ok);color:#06261D;border:0}.tg-gold{background:var(--gold);color:#2A1E00;border:0}
+
+/* caption + chapter chips */
+.cap{position:relative;border-radius:18px;background:rgba(10,8,28,.78);border:1px solid var(--line);padding:12px 18px 15px 26px;overflow:hidden;--c:var(--li)}
+.cap:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c);transition:background .4s}
+.cap .t{font:800 clamp(18px,1.75vw,29px)/1.18 var(--fd);letter-spacing:-.01em}
+.cap .d{font:500 clamp(14px,1.12vw,18px)/1.45 var(--fm);color:var(--c);margin-top:4px}
+.cap.new .t,.cap.new .d{animation:capin .45s var(--e)}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}}
+.cap .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}.cap .bar i{display:block;height:100%;width:0;background:var(--c);transition:width .6s var(--e)}
+.chips{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip,.pp{all:unset;cursor:pointer;flex:none;padding:8px 15px;border-radius:99px;font:600 clamp(13px,1vw,15px) var(--fb);background:var(--glass);border:1px solid var(--line);color:var(--mut);transition:background .25s,color .25s,border-color .25s}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.chip.on{background:var(--cc,var(--li));border-color:var(--cc,var(--li));color:#170F33}
+.pp{display:inline-flex;gap:7px;align-items:center;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pp svg{width:13px;height:13px}
+.chip:focus-visible,.pp:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* operations list */
+.ops{list-style:none;padding:0;margin-top:18px;display:grid;gap:2px}
+.ops li{display:grid;grid-template-columns:minmax(0,9.5em) 1fr;gap:12px;align-items:baseline;padding:10px 14px;border-radius:14px;transition:background .3s}
+.ops b{font:700 clamp(15px,1.2vw,20px) var(--fm);color:var(--c)}
+.ops span{font-size:clamp(15px,1.15vw,19px);color:var(--mut)}
+.ops li.on{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.ops li.on span{color:var(--ink)}
+.ops li.warn b{color:var(--bad)}
+.ops li.warn.on{background:rgba(255,84,112,.15)}
+.rule{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--c) 50%,transparent);font:700 clamp(17px,1.4vw,23px) var(--fd);color:var(--ink)}
+.rule small{display:block;font:500 clamp(13px,1vw,16px) var(--fb);color:var(--mut);margin-top:2px}
+
+/* code panel */
+.code{margin-top:14px;border-radius:18px;background:#0B0920;border:1px solid var(--line);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:7px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03);align-items:center}
+.tab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:10px;font:600 14px var(--fb);color:var(--mut)}
+.tab i{width:8px;height:8px;border-radius:50%;background:#FFD166}.tab[data-l=cpp] i{background:#5AC8FA}
+.tab.on{background:var(--glass2);color:var(--ink)}
+.tabs .fn{margin-left:auto;font:600 13px var(--fm);color:var(--dim);padding-right:6px}
+.src{font:500 clamp(12.5px,1vw,16.5px)/1.62 var(--fm);padding:10px 0;overflow-x:auto}
+.src .ln{display:block;padding:0 16px;white-space:pre;transition:background .25s}
+.src .hd{color:var(--dim)}
+.src .gap{height:8px}
+.src .ln.hl{background:rgba(255,209,102,.15);box-shadow:inset 3px 0 0 var(--gold)}
+.src i{font-style:normal}.src .k{color:#C9A6FF}.src .s{color:#FFD166}.src .n{color:#FF9E7A}.src .c{color:#6F6894}.src .o{color:#6FD3FF}
+.src .hd i{color:inherit}
+.short{padding:10px 16px;border-top:1px solid var(--line);font:500 clamp(12px,.92vw,14px)/1.55 var(--fm);color:var(--mut);white-space:pre-wrap}
+
+/* array trace */
+.trace{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:clamp(14px,2vw,26px)}
+.arr{position:relative;display:flex;align-items:center;justify-content:center}
+.cells{display:flex;gap:9px}
+.arr.v .cells{flex-direction:column-reverse}
+.cell{position:relative;width:clamp(96px,9.5vw,150px);height:clamp(40px,6.6vh,64px);border-radius:14px;border:2px dashed rgba(255,255,255,.2);display:grid;place-items:center;font:700 clamp(18px,1.7vw,28px) var(--fm);color:#1E1236;transition:background .3s,border-color .3s,box-shadow .3s}
+.arr.h .cell{width:clamp(60px,6.2vw,100px);height:clamp(60px,9vh,92px)}
+.cell .ix{position:absolute;font:600 13px var(--fm);color:var(--dim)}
+.arr.v .cell .ix{left:-38px}.arr.h .cell .ix{bottom:-24px}
+.cell.full{border:2px solid transparent;background:linear-gradient(135deg,var(--st),var(--st2));animation:drop .45s var(--e)}
+.arr.h .cell.full{background:linear-gradient(135deg,var(--qu),var(--qu2))}
+.cell.read{box-shadow:0 0 0 4px var(--gold)}
+.cell.bad{border-color:var(--bad);animation:shake .45s}
+.cell.waste{background:repeating-linear-gradient(45deg,rgba(255,84,112,.22) 0 8px,transparent 8px 16px);border:2px solid rgba(255,84,112,.6)}
+@keyframes drop{from{transform:translateY(-26px);opacity:0}}
+@keyframes shake{20%{translate:-7px}40%{translate:7px}60%{translate:-4px}80%{translate:4px}}
+.ptr{position:absolute;left:0;top:0;font:700 clamp(13px,1.05vw,17px) var(--fm);padding:5px 10px;border-radius:10px;white-space:nowrap;transition:transform .55s var(--e)}
+.ptr.ptop{background:var(--gold);color:#2A1E00}
+.ptr.front{background:var(--qu);color:#06261D}.ptr.rear{background:var(--qu2);color:#05253A}
+.wrapnote{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:700 clamp(13px,1vw,16px) var(--fm);color:var(--gold);opacity:0;transition:opacity .4s}
+.wrapnote.on{opacity:1}
+.cons{border-radius:16px;background:#08061A;border:1px solid var(--line);padding:9px 14px 10px;font:500 clamp(13px,1.02vw,16px)/1.55 var(--fm);color:#9F97CB;height:clamp(110px,17vh,170px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.cons .h{font:600 12px var(--fb);color:var(--dim);margin-bottom:auto}
+.cons .nw{color:var(--ink)}.cons .bad{color:var(--bad)}.cons .okl{color:var(--ok)}
+.cons div{animation:capin .35s var(--e)}
+
+/* uses */
+.uses{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;padding:clamp(14px,2vw,24px)}
+.ill{position:relative;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;padding:16px}
+.mwrap{display:flex;flex-direction:column;gap:8px;min-height:0}
+.mh{font:700 14px var(--fb);color:var(--mut)}
+.mini{flex:1;min-height:0;border-radius:20px;border:2px dashed rgba(255,255,255,.14);padding:10px;display:flex;gap:8px;overflow:hidden}
+.mini.s{flex-direction:column-reverse;justify-content:flex-start;border-top-color:transparent;border-radius:6px 6px 20px 20px}
+.mini.q{flex-direction:row;align-items:center;border-left-color:rgba(59,232,176,.6);border-right-color:rgba(90,200,250,.6)}
+.mc{flex:none;padding:9px 12px;border-radius:12px;font:700 clamp(13px,1.05vw,16px) var(--fm);background:linear-gradient(135deg,var(--st),var(--st2));color:#2A1206;animation:mcin .4s var(--e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uses.qrow{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+.uses.qrow .mini{flex:none;height:clamp(64px,9vh,84px)}
+.mini.q .mc{background:linear-gradient(135deg,var(--qu),var(--qu2));color:#06261D}
+.mc.go{animation:mcout .45s var(--e) forwards}
+.mini.q .mc.go{animation-name:mcqout}
+@keyframes mcin{from{opacity:0;transform:translateY(-22px) scale(.9)}}
+@keyframes mcout{to{opacity:0;transform:translate(40px,-30px) rotate(8deg)}}
+@keyframes mcqout{to{opacity:0;transform:translateX(-60px)}}
+.uselist{list-style:none;padding:0;margin-top:16px;display:grid;gap:4px}
+.uselist li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;padding:9px 12px;border-radius:14px;transition:background .3s}
+.uselist li.on{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.uselist svg{width:34px;height:34px;padding:7px;border-radius:11px;background:var(--glass2);color:var(--c)}
+.uselist b{display:block;font:700 clamp(15px,1.2vw,20px) var(--fd)}
+.uselist span{font-size:clamp(14px,1.05vw,17px);color:var(--mut)}
+.also{margin-top:12px;font-size:clamp(14px,1vw,16px);color:var(--mut)}
+/* illustrations */
+.win{width:min(100%,440px);border-radius:16px;background:#F6F3FF;color:#1E1838;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#E4DEF7;font:600 13px var(--fb);color:#5B5385}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#FF6F91}.wbar i:nth-child(2){background:#FFC15E}.wbar i:nth-child(3){background:#3BE8B0}
+.wbar span{margin-left:8px}
+.wbody{padding:22px 20px;min-height:110px;font:500 clamp(18px,1.7vw,26px) var(--fb)}
+.ed-t.b{font-weight:800}
+.caret{display:inline-block;width:2px;height:1.1em;background:#5B3DF5;vertical-align:-3px;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.keys{display:flex;gap:6px;align-items:center;justify-content:center;padding:0 0 16px;color:#5B5385;font:600 14px var(--fb);opacity:.35;transition:opacity .2s,transform .2s}
+.keys.on{opacity:1;transform:scale(1.08)}
+kbd{font:700 14px var(--fm);padding:5px 10px;border-radius:8px;background:#fff;border:1px solid #CFC6EE;box-shadow:0 2px 0 #CFC6EE}
+.url{flex:1;background:#fff;border-radius:99px;padding:5px 12px;font:600 13px var(--fm);color:#3E3768}
+.bk{all:unset;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#5B3DF5;transition:background .2s,transform .2s}
+.bk.on{background:#5B3DF5;color:#fff;transform:scale(1.15)}
+.page b{display:block;font:800 clamp(24px,2.4vw,36px) var(--fd)}.page small{font-size:15px;color:#6B6395}
+.codebox{width:min(100%,440px);border-radius:16px;background:#0B0920;border:1px solid var(--line);padding:12px 0;font:500 clamp(14px,1.2vw,18px)/1.75 var(--fm)}
+.codebox .ln{display:block;padding:0 16px;white-space:pre;color:#CFC8F5;transition:background .25s}
+.codebox .ln.hl{background:rgba(255,209,102,.16);box-shadow:inset 3px 0 0 var(--gold)}
+.codebox .out{color:var(--ok);padding:6px 16px 0;min-height:1.8em}
+.tokens{display:flex;gap:clamp(6px,1vw,12px)}
+.tok{width:clamp(42px,4.4vw,62px);height:clamp(52px,6.4vw,78px);border-radius:14px;display:grid;place-items:center;font:700 clamp(24px,2.6vw,40px) var(--fm);background:rgba(255,255,255,.06);border:2px solid var(--line);transition:all .3s}
+.tok.cur{border-color:var(--gold);transform:translateY(-6px)}
+.tok.okk{background:rgba(59,232,176,.2);border-color:var(--ok)}
+.tok.bad{background:rgba(255,84,112,.22);border-color:var(--bad)}
+.verdict{margin-top:18px;text-align:center;font:800 clamp(18px,1.8vw,28px) var(--fd);min-height:1.3em}
+.printer{position:relative;width:min(80%,300px);height:200px}
+.pr-body{position:absolute;left:0;right:0;bottom:30px;height:110px;border-radius:20px;background:linear-gradient(180deg,#EDE8FF,#CFC6EE);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.pr-screen{position:absolute;left:18px;top:18px;right:18px;height:34px;border-radius:9px;background:#120E2B;color:var(--qu);font:600 13px var(--fm);display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
+.pr-prog{position:absolute;left:18px;right:18px;bottom:18px;height:8px;border-radius:9px;background:rgba(18,14,43,.2);overflow:hidden}.pr-prog i{display:block;height:100%;width:0;background:var(--qu)}
+.pr-slot{position:absolute;left:30px;right:30px;bottom:24px;height:10px;border-radius:5px;background:#120E2B}
+.paper{position:absolute;left:44px;right:44px;bottom:30px;height:70px;border-radius:4px;background:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.4);transform:translateY(0);opacity:0;font:600 12px var(--fm);color:#5B5385;display:grid;place-items:center}
+.paper.out{animation:paper 1.4s var(--e) forwards}
+@keyframes paper{0%{opacity:1;transform:translateY(-10px)}100%{opacity:1;transform:translateY(64px)}}
+.cpu{display:grid;place-items:center;gap:12px}
+.chipc{position:relative;width:min(56vw,200px);aspect-ratio:1;border-radius:26px;background:linear-gradient(145deg,#2C2470,#1B1548);border:2px solid rgba(183,156,255,.45);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 10px rgba(183,156,255,.08)}
+.chipc b{font:800 clamp(22px,2.2vw,32px) var(--fd);color:var(--li)}
+.chipc span{display:block;font:700 clamp(15px,1.3vw,20px) var(--fm);color:var(--qu)}
+.chipc svg{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px)}
+.cpu small{color:var(--mut);font-size:15px}
+.net{width:100%;display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:8px;position:relative}
+.dev{padding:12px 14px;border-radius:14px;background:var(--glass2);font:700 clamp(13px,1.1vw,16px) var(--fb);text-align:center}
+.router{padding:14px 18px;border-radius:16px;background:linear-gradient(145deg,#2C2470,#1B1548);border:2px solid rgba(90,200,250,.5);text-align:center;font:800 15px var(--fd)}
+.router i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--qu);margin:0 2px 6px;animation:blink 1s infinite}.router i:nth-child(2){animation-delay:.3s}.router i:nth-child(3){animation-delay:.6s}
+.wire{height:3px;background:rgba(255,255,255,.15);border-radius:2px;position:relative}
+.pkt{position:absolute;top:-11px;width:26px;height:24px;border-radius:7px;background:var(--qu2);color:#05253A;font:700 12px var(--fm);display:grid;place-items:center;transition:left .9s linear,opacity .3s}
+.board{width:min(90%,320px);border-radius:22px;background:#08061A;border:2px solid rgba(59,232,176,.4);padding:22px;text-align:center;box-shadow:0 0 40px -10px rgba(59,232,176,.4)}
+.board small{font:600 15px var(--fb);color:var(--mut)}
+.board .num{display:block;font:800 clamp(56px,6vw,92px)/1 var(--fm);color:var(--qu);margin:6px 0}
+.board .num.flip{animation:capin .45s var(--e)}
+.board span{font-size:14px;color:var(--dim)}
+
+/* versus */
+.outs{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:8px;pointer-events:none}
+.orow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(10,8,28,.72);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.orow b{font:700 clamp(13px,1.05vw,16px) var(--fb);width:6.5em;flex:none}
+.orow.s b{color:var(--st)}.orow.q b{color:var(--qu)}
+.oc{width:clamp(30px,2.6vw,40px);height:clamp(30px,2.6vw,40px);border-radius:10px;display:grid;place-items:center;font:700 clamp(15px,1.3vw,20px) var(--fm);animation:mcin .35s var(--e)}
+.orow.s .oc{background:var(--st);color:#2A1206}.orow.q .oc{background:var(--qu);color:#06261D}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:clamp(14px,1.05vw,17px)}
+.cmp th,.cmp td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font:800 clamp(16px,1.3vw,21px) var(--fd)}
+.cmp th.s{color:var(--st)}.cmp th.q{color:var(--qu)}
+.cmp td:first-child{color:var(--dim);font-weight:600;white-space:nowrap}
+.cmp code{font:600 .92em var(--fm);color:var(--ink)}
+.tablebox{overflow-x:auto}
+
+/* title + thanks */
+.hero{position:absolute;inset:0}
+.hero .gl{position:absolute;inset:0}
+.hero-copy{position:absolute;left:max(16px,4vw);top:50%;transform:translateY(-50%);width:min(46%,640px);z-index:2;pointer-events:none}
+.hero-copy *{pointer-events:auto}
+.hero h1 .cs,.hero h1 .cq{display:block}
+.hero h1 .amp{font-weight:600;color:var(--li);font-size:.55em;display:block;margin:.05em 0 .02em .06em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.legend span{display:inline-flex;gap:8px;align-items:center;font:700 clamp(14px,1.15vw,18px) var(--fb);padding:7px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--st)}.legend span+span i{background:var(--qu);border-radius:50%}
+.pres{margin-top:28px;display:flex;gap:14px;align-items:center}
+.av{width:56px;height:56px;border-radius:18px;flex:none;display:grid;place-items:center;font:800 21px var(--fd);color:#170F33;background:linear-gradient(135deg,var(--st),var(--qu))}
+.pres small{display:block;font-size:14px;color:var(--mut)}
+.pres b{display:block;font:800 clamp(17px,1.5vw,24px) var(--fd);letter-spacing:.005em}
+.pres em{font-style:normal;font:600 14px var(--fm);color:var(--gold)}
+.course{margin-top:14px;font:600 clamp(14px,1.1vw,17px) var(--fb);color:var(--mut)}
+.thx h1{font-size:clamp(56px,8.6vw,150px)}
+.thx .q2{font:800 clamp(28px,3vw,48px) var(--fd);color:var(--gold);margin-top:8px}
+
+/* nav */
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:rgba(18,14,43,.82);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);max-width:calc(100% - 24px)}
+.nb{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
+.nb:hover{background:var(--glass2)}.nb:focus-visible{outline:2px solid var(--gold)}
+.nb svg{width:20px;height:20px}
+.nb.on{background:var(--li);color:#170F33}
+.dots{display:flex;gap:6px;padding:0 8px}
+.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s}
+.dots button.on{width:26px;border-radius:5px;background:var(--ink)}
+.dots button.s.on{background:var(--st)}.dots button.q.on{background:var(--qu)}
+.sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+#notes{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:min(900px,calc(100% - 24px));max-height:36vh;overflow:auto;z-index:21;padding:18px 22px;border-radius:20px;background:rgba(8,6,22,.95);border:1px solid var(--line);font-size:17px;line-height:1.6;color:#E2DCFF;opacity:0;pointer-events:none;transition:all .35s var(--e)}
+#notes.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+
+@media (max-width:900px),(max-aspect-ratio:4/5){
+ .slide{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .lay{height:auto;grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "vis" "cap" "chips" "panel";row-gap:12px}
+ .vis{height:min(48vh,460px)}
+ .panel{overflow:visible}
+ .uses{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+ .mini.s{flex-direction:row-reverse;justify-content:flex-end;align-items:center;border:2px dashed rgba(255,255,255,.14);border-left-color:transparent;border-radius:20px 6px 6px 20px}
+ .who,.dots,.sep.d,.nb.d{display:none}
+ .hero-copy{left:16px;right:16px;width:auto;top:auto;bottom:calc(var(--nb) + 18px);transform:none}
+ .hero .gl{bottom:42%}
+ .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,transparent,rgba(18,14,43,.92) 35%);pointer-events:none;z-index:1}
+ .lead{max-width:none}
+}
+@media (max-height:560px) and (min-width:901px){.cons{height:90px}.lead{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><div class="brand"><i></i><i></i>Stack &amp; Queue</div><div class="who">Bilarab Suwailam Almusallami, 32J2324</div><div id="count">1 / 9</div></header>
+
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide" data-key="hero" data-tone="" data-auto="12">
+ <div class="hero"><div class="gl" data-scene="hero"></div>
+  <div class="hero-copy">
+   <div class="tagline">Data Structures and Algorithms, EGCO3140</div>
+   <h1 style="margin-top:18px"><span class="cs">Stack</span><span class="amp">and</span><span class="cq">Queue</span></h1>
+   <p class="lead">Two simple ways to organize data. The only difference is the order in which things leave.</p>
+   <div class="legend"><span><i></i>Stack: last in, first out</span><span><i></i>Queue: first in, first out</span></div>
+   <div class="pres"><div class="av" aria-hidden="true">BA</div><div><small>Presented by</small><b>BILARAB SUWAILAM ALMUSALLAMI</b><em>ID 32J2324</em></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide s" data-key="stack3d" data-tone="s">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Stack</span><h2>Last in, first out</h2><p class="lead">Like a pile of plates: you add and remove only at the top.</p></div>
+  <div class="vis"><div class="gl" data-scene="stack"></div></div>
+  <div class="cap"><div class="t">Stack</div><div class="d">The demo starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="ops">
+    <li data-op="push"><b>push(x)</b><span>put a new item on top</span></li>
+    <li data-op="pop"><b>pop()</b><span>remove the item on top</span></li>
+    <li data-op="peek"><b>peek()</b><span>look at the top without removing it</span></li>
+    <li data-op="isEmpty"><b>isEmpty()</b><span>True when nothing is left</span></li>
+    <li data-op="overflow" class="warn"><b>Overflow</b><span>push on a full stack</span></li>
+    <li data-op="underflow" class="warn"><b>Underflow</b><span>pop on an empty stack</span></li>
+   </ul>
+   <div class="rule">The last item in is always the first one out.<small>Every operation takes the same tiny time: O(1).</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide s" data-key="stackcode" data-tone="s">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Stack in code</span><h2>One array and one number</h2><p class="lead">The number <b class="cs">top</b> always points at the last item. Watch the gold line: it is the line running now.</p></div>
+  <div class="vis"><div class="trace"><div class="arr v"><div class="cells"></div><div class="ptr ptop">top = -1</div></div><div class="cons"><div class="h">Output</div></div></div></div>
+  <div class="cap"><div class="t">Stack in code</div><div class="d">The trace starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel"><div class="code"><div class="tabs"><button class="tab on" data-l="py"><i></i>Python</button><button class="tab" data-l="cpp"><i></i>C++</button><span class="fn"></span></div><div class="src"></div><div class="short"></div></div></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide s" data-key="stackuses" data-tone="s">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Stacks in real life</span><h2>You use a stack every day</h2></div>
+  <div class="vis"><div class="uses"><div class="ill"></div><div class="mwrap"><div class="mh">The stack</div><div class="mini s"></div></div></div></div>
+  <div class="cap"><div class="t">Stacks in real life</div><div class="d">The examples play by themselves</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="uselist">
+    <li data-u="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><div><b>Undo and redo</b><span>Ctrl + Z reverses your last action first</span></div></li>
+    <li data-u="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14 8l-4 4 4 4"/></svg><div><b>Browser back button</b><span>returns to the last page you opened</span></div></li>
+    <li data-u="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg><div><b>Function calls</b><span>the call stack remembers where to return</span></div></li>
+    <li data-u="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c-2 2-3 5-3 8s1 6 3 8M17 4c2 2 3 5 3 8s-1 6-3 8"/></svg><div><b>Checking brackets</b><span>compilers check that ( [ { } ] ) match</span></div></li>
+   </ul>
+   <p class="also">Also: evaluating math expressions, and checking palindromes like “madam”.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide q" data-key="queue3d" data-tone="q">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Queue</span><h2>First in, first out</h2><p class="lead">Like a line at a ticket counter: join at the rear, leave from the front.</p></div>
+  <div class="vis"><div class="gl" data-scene="queue"></div></div>
+  <div class="cap"><div class="t">Queue</div><div class="d">The demo starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="ops">
+    <li data-op="enqueue"><b>enqueue(x)</b><span>join at the rear</span></li>
+    <li data-op="dequeue"><b>dequeue()</b><span>leave from the front</span></li>
+    <li data-op="peek"><b>peek()</b><span>see who is at the front</span></li>
+    <li data-op="isEmpty"><b>isEmpty()</b><span>True when nobody is waiting</span></li>
+    <li data-op="overflow" class="warn"><b>Overflow</b><span>enqueue on a full queue</span></li>
+    <li data-op="underflow" class="warn"><b>Underflow</b><span>dequeue on an empty queue</span></li>
+   </ul>
+   <div class="rule">The first to arrive is always the first served.<small>Enqueue and dequeue both take O(1).</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide q" data-key="queuecode" data-tone="q">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Queue in code</span><h2>One array and two numbers</h2><p class="lead"><b class="cq">front</b> is who leaves next, <b style="color:var(--qu2)">rear</b> is where the next one joins.</p></div>
+  <div class="vis"><div class="trace"><div class="arr h"><div class="wrapnote">rear = (rear + 1) % MAX</div><div class="cells"></div><div class="ptr front">front = -1</div><div class="ptr rear">rear = -1</div></div><div class="cons"><div class="h">Output</div></div></div></div>
+  <div class="cap"><div class="t">Queue in code</div><div class="d">The trace starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel"><div class="code"><div class="tabs"><button class="tab on" data-l="py"><i></i>Python</button><button class="tab" data-l="cpp"><i></i>C++</button><span class="fn"></span></div><div class="src"></div><div class="short"></div></div></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide q" data-key="queueuses" data-tone="q">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Queues in real life</span><h2>Queues keep things fair</h2></div>
+  <div class="vis"><div class="uses qrow"><div class="ill"></div><div class="mwrap"><div class="mh">The queue: front on the left, rear on the right</div><div class="mini q"></div></div></div></div>
+  <div class="cap"><div class="t">Queues in real life</div><div class="d">The examples play by themselves</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="uselist">
+    <li data-u="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><div><b>Printer queue</b><span>documents print in the order they were sent</span></div></li>
+    <li data-u="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>CPU scheduling</b><span>programs take turns on the processor</span></div></li>
+    <li data-u="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M8 10a6 6 0 0 1 8 0M5 7a10 10 0 0 1 14 0"/></svg><div><b>Network packets</b><span>routers forward packets in arrival order</span></div></li>
+    <li data-u="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z"/><path d="M13 4v12"/></svg><div><b>Ticket systems</b><span>banks and hospitals serve numbers in order</span></div></li>
+   </ul>
+   <p class="also">Also: messages waiting to be sent, and customer service calls.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-key="versus" data-tone="">
+ <div class="lay">
+  <div class="head"><span class="tagline">Side by side</span><h2>Same input, opposite order</h2></div>
+  <div class="vis"><div class="gl" data-scene="versus"></div><div class="outs"><div class="orow s"><b>Stack out</b><span class="ol"></span></div><div class="orow q"><b>Queue out</b><span class="ol"></span></div></div></div>
+  <div class="cap"><div class="t">Same input: 1, 2, 3, 4, 5</div><div class="d">The demo starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel"><div class="tablebox"><table class="cmp">
+   <tr><th></th><th class="s">Stack</th><th class="q">Queue</th></tr>
+   <tr><td>Order</td><td>last in, first out</td><td>first in, first out</td></tr>
+   <tr><td>Add</td><td><code>push</code> on top</td><td><code>enqueue</code> at rear</td></tr>
+   <tr><td>Remove</td><td><code>pop</code> from top</td><td><code>dequeue</code> from front</td></tr>
+   <tr><td>Look</td><td><code>peek</code> / top</td><td><code>peek</code> / front</td></tr>
+   <tr><td>Python</td><td><code>list</code>: append, pop, [-1]</td><td><code>deque</code>: append, popleft, [0]</td></tr>
+   <tr><td>C++</td><td><code>std::stack</code>: push, pop, top</td><td><code>std::queue</code>: push, pop, front</td></tr>
+   <tr><td>Speed</td><td>O(1)</td><td>O(1)</td></tr>
+   <tr><td>Used for</td><td>undo, back button, function calls</td><td>printing, CPU turns, network</td></tr>
+  </table></div></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide thx" data-key="hero" data-tone="">
+ <div class="hero"><div class="gl" data-scene="hero"></div>
+  <div class="hero-copy">
+   <h1>Thank you</h1>
+   <div class="q2">Questions?</div>
+   <div class="legend"><span><i></i>Stack: last in, first out</span><span><i></i>Queue: first in, first out</span></div>
+   <div class="pres"><div class="av" aria-hidden="true">BA</div><div><small>Presented by</small><b>BILARAB SUWAILAM ALMUSALLAMI</b><em>ID 32J2324</em></div></div>
+   <div class="course">Data Structures and Algorithms, EGCO3140</div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Presentation controls">
+ <button class="nb" id="bPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="dots" id="dots"></div>
+ <button class="nb" id="bNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+ <span class="sep"></span>
+ <button class="nb" id="bAuto" aria-label="Play the whole presentation automatically" title="Auto play (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg></button>
+ <button class="nb" id="bSnd" aria-label="Mute sound" title="Sound (M)"></button>
+ <button class="nb d" id="bNotes" aria-label="Speaker notes" title="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></button>
+ <button class="nb d" id="bFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<aside id="notes" aria-live="polite"></aside>
+
+<script src="three.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EZ=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+/* ---------- sound ---------- */
+const AU={c:null,on:true};try{AU.on=localStorage.getItem('sq-sound')!=='off'}catch(e){}
+function auInit(){if(AU.c)return;const C=window.AudioContext||window.webkitAudioContext;if(C)try{AU.c=new C()}catch(e){}}
+function tone(f,d,v,type,f2,dl){const c=AU.c;if(!c||!AU.on)return;if(c.state==='suspended')c.resume();const t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={clink(){tone(1900,.22,.025,'sine',1500);tone(2700,.16,.012,'sine',2300,.01)},up(){tone(520,.16,.035,'triangle',820)},down(){tone(760,.18,.035,'triangle',400)},step(){tone(900,.06,.014)},
+ bad(){tone(230,.32,.04,'square',150)},good(){tone(660,.16,.03,'triangle');tone(990,.22,.03,'triangle',null,.09)},slide(){tone(392,.22,.018,'sine',523)},tick(){tone(1250,.04,.01)}};
+function sndIcon(){$('#bSnd').innerHTML=AU.on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';$('#bSnd').setAttribute('aria-label',AU.on?'Mute sound':'Turn sound on')}
+function setSound(on){AU.on=on;try{localStorage.setItem('sq-sound',on?'on':'off')}catch(e){}sndIcon()}
+
+/* ---------- code highlighter ---------- */
+function hl(line){const re=/(#.*$|\/\/.*$)|("(?:[^"\\]|\\.)*")|\b(def|if|else|global|return|print|void|int|const|or|cout|None|from|import)\b|\b(\d+)\b|(<<|==|\|\||%)/g;let o='',i=0,m;
+ while((m=re.exec(line))){o+=esc(line.slice(i,m.index));const t=esc(m[0]);o+=m[1]?`<i class="c">${t}</i>`:m[2]?`<i class="s">${t}</i>`:m[3]?`<i class="k">${t}</i>`:m[4]?`<i class="n">${t}</i>`:`<i class="o">${t}</i>`;i=re.lastIndex}return o+esc(line.slice(i))}
+
+/* ---------- guided demo runner: plays chapters by itself, with captions ---------- */
+const STOP={};
+function Runner(el,chapters,o){o=o||{};const capEl=$('.cap',el),capT=$('.cap .t',el),capD=$('.cap .d',el),bar=$('.cap .bar i',el),chips=$('.chips',el);
+ let tok=0,paused=false,cur=0,run=false;
+ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Play',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>Pause';
+ const pp=document.createElement('button');pp.className='pp';chips.appendChild(pp);
+ chapters.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=c.k;b.style.setProperty('--cc',c.c==='bad'?'var(--bad)':c.c==='ok'?'var(--ok)':el.classList.contains('q')||c.c==='q'?'var(--qu)':c.c==='s'?'var(--st)':el.classList.contains('s')?'var(--st)':'var(--li)');
+  b.addEventListener('click',e=>{e.stopPropagation();auInit();play(i,true)});chips.appendChild(b)});
+ const ui=()=>{pp.innerHTML=run&&!paused?PAUSE:PLAY;$$('.chip',chips).forEach((c,i)=>c.classList.toggle('on',i===cur));const on=chips.children[cur+1];if(on&&on.scrollIntoView&&chips.scrollWidth>chips.clientWidth)chips.scrollTo({left:on.offsetLeft-40,behavior:'smooth'})};
+ pp.addEventListener('click',e=>{e.stopPropagation();auInit();if(!run)play(cur,true);else{paused=!paused;ui()}});
+ const x={
+  wait:async ms=>{const my=tok;let left=ms;while(left>0){await sleep(50);if(my!==tok)throw STOP;if(!paused)left-=50}},
+  go:async p=>{const my=tok,r=await p;if(my!==tok)throw STOP;return r},
+  cap:(t,d,kind)=>{capT.textContent=t;capD.textContent=d||'';capEl.style.setProperty('--c',kind==='bad'?'var(--bad)':kind==='ok'?'var(--ok)':kind==='gold'?'var(--gold)':o.color||'var(--li)');capEl.classList.remove('new');void capEl.offsetWidth;capEl.classList.add('new')},
+  get paused(){return paused}
+ };
+ async function play(from,jump){const my=++tok;paused=false;run=true;let i=from||0;if(o.setup)o.setup(chapters[i],i,jump);
+  try{for(;;){cur=i;ui();bar.style.width=((i+1)/chapters.length*100)+'%';if(o.onChapter)o.onChapter(chapters[i],i);await chapters[i].run(x);await x.wait(500);
+   i++;if(i>=chapters.length){i=0;if(o.loopEnd)await o.loopEnd(x);slideDone(el);if(o.setup)o.setup(chapters[0],0,true)}}}catch(e){if(e!==STOP)console.error(e)}}
+ return {start(){play(0,true)},stop(){tok++;run=false;paused=false;ui()},toggle(){if(run){paused=!paused;ui()}},x};
+}
+
+/* ---------- 3D engine: one renderer that moves into the slide on screen ---------- */
+function rbox(w,h,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;r=Math.min(r||.1,w/2-.01,d/2-.01);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.01,h-.06),bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,.03,0);return g}
+function tag(S,html,cls,o,dx,dy,ax){const el=document.createElement('div');el.className='tg '+(cls||'');el.innerHTML=html;S.L.appendChild(el);const l={el,o,dx:dx||0,dy:dy||0,ax:ax||'-50%'};S.labels.push(l);return l}
+function untag(S,l){if(!l)return;l.el.classList.add('out');setTimeout(()=>{l.el.remove();const i=S.labels.indexOf(l);if(i>=0)S.labels.splice(i,1)},380)}
+function bubble(S,o,dy,txt,cls,ms){const l=tag(S,txt,'tg-bub '+(cls||''),o,0,dy);l.el.style.opacity=0;requestAnimationFrame(()=>l.el.style.opacity='');setTimeout(()=>untag(S,l),ms||2200);return l}
+function lights(sc){sc.add(new THREE.HemisphereLight(0xD8D0FF,0x1C1546,1));const k=new THREE.DirectionalLight(0xFFF2E6,.95);k.position.set(5,11,8);k.castShadow=true;k.shadow.mapSize.set(2048,2048);
+ Object.assign(k.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:45});k.shadow.camera.updateProjectionMatrix();k.shadow.bias=-.0005;sc.add(k);
+ const p1=new THREE.PointLight(0xFF8A5B,.9,26);p1.position.set(-7,5,4);sc.add(p1);const p2=new THREE.PointLight(0x3BE8B0,.85,26);p2.position.set(7,5,4);sc.add(p2)}
+function stageFloor(sc,r){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);
+ gr.addColorStop(0,'rgba(183,156,255,.34)');gr.addColorStop(.55,'rgba(110,80,255,.12)');gr.addColorStop(1,'rgba(110,80,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+ const f=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));f.rotation.x=-Math.PI/2;sc.add(f);
+ const s=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.ShadowMaterial({opacity:.5}));s.rotation.x=-Math.PI/2;s.position.y=.004;s.receiveShadow=true;sc.add(s);
+ [r*.5,r*.82].forEach(rr=>{const m=new THREE.Mesh(new THREE.RingGeometry(rr-.015,rr+.015,128),new THREE.MeshBasicMaterial({color:0xB79CFF,transparent:true,opacity:.16,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.008;sc.add(m)})}
+let SPR=null;function sprTex(){if(SPR)return SPR;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return SPR=new THREE.CanvasTexture(c)}
+function sparkles(sc,n,r){const p=new Float32Array(n*3),col=new Float32Array(n*3),pal=[[1,.54,.36],[.23,.91,.69],[.72,.61,1],[1,.82,.4]];for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*r*2;p[i*3+1]=Math.random()*r*.8;p[i*3+2]=(Math.random()-.5)*r*1.4;const c=pal[i%4];col.set(c,i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.16,map:sprTex(),vertexColors:true,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);return pts}
+
+const ENG=(()=>{let R=null,cv=null,cur=null,host=null,W=1,H=1,drag=null,ro=null,V=null;const defs={},built={};
+ function init(){if(!window.THREE)return false;try{cv=document.createElement('canvas');cv.className='glc';R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){R=null;return false}
+  R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;V=new THREE.Vector3();if(window.ResizeObserver)ro=new ResizeObserver(()=>resize());else addEventListener('resize',()=>resize());
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY}});
+  addEventListener('pointermove',e=>{if(!drag||!cur)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};cur.uaz-=dx*.007;cur.uel=Math.max(-.22,Math.min(.4,cur.uel+dy*.003));cur.userT=performance.now()});
+  addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});return true}
+ function get(n){if(!built[n]){const d=defs[n],sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(d.cam.fov||30,1,.1,200),L=document.createElement('div');L.className='lbl-l';
+  const S={d,sc,cam,L,labels:[],uaz:0,uel:0,userT:-1e9,t:0};lights(sc);d.build(S);built[n]=S}return built[n]}
+ function mount(slide){const el=slide&&slide.querySelector('.gl');if(cur&&cur.d.leave)cur.d.leave(cur);if(host&&ro)ro.unobserve(host);
+  if(!R||!el){cur=null;host=null;if(cv&&cv.parentNode)cv.remove();return}
+  cur=get(el.dataset.scene);host=el;el.prepend(cv);el.appendChild(cur.L);if(ro)ro.observe(el);cur.uaz=0;cur.uel=0;resize();if(cur.d.enter)cur.d.enter(cur)}
+ function resize(){if(!host||!cur)return;W=host.clientWidth||1;H=host.clientHeight||1;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(W,H,false);cur.cam.aspect=W/H;cur.cam.updateProjectionMatrix()}
+ function frame(dt,now){if(!cur)return;const S=cur,c=S.d.cam,t=now/1000;S.t+=dt;if(!drag&&now-S.userT>5000){S.uaz*=.975;S.uel*=.975}
+  const sh=c.shift&&S.cam.aspect>1.15?c.shift:0;if(sh){S.cam.setViewOffset(W,H,-W*sh,0,W,H)}else if(S.cam.view&&S.cam.view.enabled){S.cam.clearViewOffset()}
+  const vf=(c.fov||30)*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*S.cam.aspect*(1-2*sh)),dist=c.r/Math.sin(Math.min(vf,hf)/2);
+  const az=c.az+S.uaz+(RM?0:Math.sin(t*.2)*(c.sway==null?.1:c.sway)),el=c.el+S.uel;
+  S.cam.position.set(c.tx+Math.sin(az)*Math.cos(el)*dist,c.ty+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);S.cam.lookAt(c.tx,c.ty,0);
+  if(S.d.frame)S.d.frame(dt,t,S);R.render(S.sc,S.cam);
+  for(const l of S.labels){l.o.getWorldPosition(V);V.x+=l.dx;V.y+=l.dy;V.project(S.cam);l.el.style.transform=`translate(${((V.x+1)/2*W).toFixed(1)}px,${((1-V.y)/2*H).toFixed(1)}px) translate(${l.ax},-50%)`}}
+ return {init,reg:(n,d)=>{defs[n]=d},get,mount,frame,ok:()=>!!R}})();
+
+/* ---------- plates: the stack ---------- */
+let PLATE=null;function plateGeo(){if(PLATE)return PLATE;PLATE=new THREE.LatheGeometry([[0,0],[.86,0],[1.08,.04],[1.24,.15],[1.27,.2],[1.2,.21],[1.04,.12],[.86,.09],[0,.09]].map(p=>new THREE.Vector2(p[0],p[1])),60);PLATE.computeVertexNormals();return PLATE}
+const PCOL=[0xFF8A5B,0xFFC15E,0xFF6F91,0xC792EA,0xFFD166,0xF7A072,0xFF9E7A];
+function PlateStack(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const max=o.max||5,PH=.215,quiet=!!o.quiet;
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.78,.9,56),new THREE.MeshStandardMaterial({color:0x2C2268,roughness:.45,metalness:.2,emissive:0xFF5470,emissiveIntensity:0}));ped.position.y=-.45;ped.castShadow=ped.receiveShadow=true;g.add(ped);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.56,.035,8,96),new THREE.MeshBasicMaterial({color:0xFF8A5B}));rim.rotation.x=Math.PI/2;g.add(rim);
+ let ghostL=null;if(!o.noMax){const gy=max*PH+.1;const gh=new THREE.Mesh(new THREE.TorusGeometry(1.3,.018,8,96),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.3}));gh.rotation.x=Math.PI/2;gh.position.y=gy;g.add(gh);
+  const ga=new THREE.Object3D();ga.position.set(1.3,gy,0);g.add(ga);ghostL=tag(S,`MAX = ${max}`,'tg-ghost',ga,.18,0,'0%')}
+ const topA=new THREE.Object3D();g.add(topA);const topL=o.noTop?null:tag(S,'top = -1','tg-top',topA,-.25,0,'-100%');let lastN=-2;
+ const items=[],gone=[];let flash=0,ci=0;
+ function mk(v){const col=PCOL[ci++%PCOL.length];const m=new THREE.Mesh(plateGeo(),new THREE.MeshPhysicalMaterial({color:col,roughness:.3,metalness:.04,clearcoat:.8,clearcoatRoughness:.2,side:THREE.DoubleSide,transparent:true,emissive:col,emissiveIntensity:0}));m.castShadow=true;m.receiveShadow=true;
+  const rg=new THREE.Mesh(new THREE.TorusGeometry(1.12,.022,6,64),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.75}));rg.rotation.x=Math.PI/2;rg.position.y=.135;m.add(rg);
+  const a=new THREE.Object3D();a.position.set(1.3,.1,0);m.add(a);const lab=tag(S,esc(v),'tg-val',a,.14,0,'0%');lab.el.style.setProperty('--c','#'+col.toString(16).padStart(6,'0'));g.add(m);return {m,rg,v,lab,vy:0,pk:9,t:0}}
+ const Y=i=>i*PH;
+ function fade(it,a){a=Math.max(0,Math.min(1,a));it.m.material.opacity=a;it.rg.material.opacity=a*.75;it.lab.el.style.opacity=a}
+ function kill(it){g.remove(it.m);it.m.material.dispose();untag(S,it.lab)}
+ const api={g,max,items,
+  get size(){return items.length},
+  vals(){return items.map(i=>i.v)},
+  push(v){const it=mk(v);if(items.length>=max){it.m.position.y=Y(max)+3;it.over=1;gone.push(it);flash=1;return false}it.m.position.y=Y(items.length)+3.2;items.push(it);if(!quiet)SFX.up();return true},
+  pop(){if(!items.length){flash=1;if(!quiet)SFX.bad();return null}const it=items.pop();it.t=0;gone.push(it);if(!quiet)SFX.down();return it.v},
+  peek(){const it=items[items.length-1];if(it)it.pk=0;else flash=1;return it?it.v:null},
+  set(vals){items.splice(0).forEach(kill);gone.splice(0).forEach(kill);ci=0;vals.forEach(v=>{const it=mk(v);it.m.position.y=Y(items.length);items.push(it)})},
+  update(dt){items.forEach((it,i)=>{const ty=Y(i);let y=it.m.position.y;if(y>ty+.001||it.vy){it.vy-=24*dt;y+=it.vy*dt;if(y<=ty){y=ty;if(it.vy<-3){if(!quiet)SFX.clink();it.vy=-it.vy*.2}else it.vy=0}}
+    if(it.pk<.9){it.pk+=dt;const k=Math.sin(Math.min(1,it.pk/.9)*Math.PI);y=Math.max(y,ty+k*.5);it.m.material.emissiveIntensity=k*.55}else it.m.material.emissiveIntensity=0;it.m.position.y=y});
+   for(let i=gone.length-1;i>=0;i--){const it=gone[i];it.t+=dt;
+    if(it.over){if(!it.hit){it.vy-=24*dt;it.m.position.y+=it.vy*dt;if(it.m.position.y<=Y(max)+.12){it.hit=1;it.vy=4;it.t=0;if(!quiet)SFX.bad()}}else{it.vy-=14*dt;it.m.position.y+=it.vy*dt;it.m.position.x+=dt*3.4;it.m.rotation.z-=dt*2.6;fade(it,1-it.t/1.1);if(it.t>1.1){kill(it);gone.splice(i,1)}}continue}
+    it.m.position.y+=dt*(2.2+it.t*5);it.m.position.x+=dt*(2.2+it.t*3);it.m.rotation.z-=dt*1.5;fade(it,1-it.t/.9);if(it.t>.9){kill(it);gone.splice(i,1)}}
+   flash=Math.max(0,flash-dt*1.3);ped.material.emissiveIntensity=flash;const n=items.length;topA.position.set(-1.3,n?Y(n-1)+.1:-.25,0);if(topL&&n!==lastN){lastN=n;topL.el.textContent=`top = ${n-1}`}}};
+ return api}
+
+/* ---------- people: the queue ---------- */
+const SHIRT=[0x3BE8B0,0x5AC8FA,0xB79CFF,0x2DD4BF,0x60A5FA,0x8BE9FD,0x7EE8A2,0xA5B4FC],SKIN=[0xF1C7A0,0xD9A47E,0xC68A63,0xE8B98F,0xB57A55],HAIR=[0x2B1D16,0x15121C,0x4A3020,0x3A2A22];
+function person(i){const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o||{}));const col=SHIRT[i%SHIRT.length],g=new THREE.Group();
+ const legM=M(0x2A2F5A),shirt=M(col,{roughness:.45,emissive:col,emissiveIntensity:.1}),skin=M(SKIN[i%SKIN.length]),shoe=M(0x16122E);
+ const legs=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.12,.5,0);const l=new THREE.Mesh(new THREE.CylinderGeometry(.075,.07,.5,10),legM);l.position.y=-.25;l.castShadow=true;p.add(l);const f=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),shoe);f.scale.set(1,.6,1.5);f.position.set(0,-.5,.04);p.add(f);g.add(p);return p});
+ const body=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.25,0],[.3,.1],[.31,.45],[.27,.62],[.15,.71],[0,.71]].map(p=>new THREE.Vector2(p[0],p[1])),22),shirt);body.position.y=.47;body.castShadow=true;g.add(body);
+ const arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.34,1.08,0);const a=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,.5,8),shirt);a.position.y=-.24;a.castShadow=true;p.add(a);const h=new THREE.Mesh(new THREE.SphereGeometry(.068,8,6),skin);h.position.y=-.5;p.add(h);g.add(p);return p});
+ const head=new THREE.Group();head.position.y=1.42;g.add(head);const hd=new THREE.Mesh(new THREE.SphereGeometry(.24,22,16),skin);hd.castShadow=true;head.add(hd);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.255,22,12,0,Math.PI*2,0,Math.PI*.45),M(HAIR[i%HAIR.length]));hair.position.set(0,.02,-.015);head.add(hair);
+ [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),M(0x101010));e.position.set(s*.085,.03,.215);head.add(e)});
+ const sm=new THREE.Mesh(new THREE.TorusGeometry(.06,.013,6,12,Math.PI),M(0x7A3B2E));sm.position.set(0,-.06,.222);sm.rotation.z=Math.PI;head.add(sm);
+ const tk=new THREE.Mesh(new THREE.BoxGeometry(.24,.13,.02),new THREE.MeshStandardMaterial({color:0xFFD166,emissive:0xFFD166,emissiveIntensity:.5}));tk.position.set(0,-.56,.09);tk.visible=false;arms[1].add(tk);
+ const mats=[];g.traverse(o=>{if(o.isMesh){o.material.transparent=true;if(!mats.includes(o.material))mats.push(o.material)}});return {g,legs,arms,head,tk,mats}}
+function signTex(){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);const draw=()=>{g.fillStyle='#120E2B';g.fillRect(0,0,512,128);g.fillStyle='#FFD166';g.font='800 72px "Bricolage Grotesque", Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('TICKETS',256,68);t.needsUpdate=true};draw();if(document.fonts)document.fonts.ready.then(draw);return t}
+function PeopleQueue(S,par,o){o=o||{};const g=new THREE.Group();par.add(g);const max=o.max||5,SP=1.08,quiet=!!o.quiet;const bx=-(max*SP)/2-.95;let flash=0,pi=0;
+ const booth=new THREE.Group();booth.position.set(bx,0,0);g.add(booth);
+ const bm=new THREE.MeshStandardMaterial({color:0x3B2F86,roughness:.45,metalness:.1,emissive:0xFF5470,emissiveIntensity:0});const bb=new THREE.Mesh(rbox(1.5,2.3,1.6,.12),bm);bb.castShadow=bb.receiveShadow=true;booth.add(bb);
+ const win=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.72),new THREE.MeshBasicMaterial({color:0x0B0920}));win.position.set(.765,1.36,0);win.rotation.y=Math.PI/2;booth.add(win);
+ const shelf=new THREE.Mesh(rbox(.42,.07,1.1,.03),new THREE.MeshStandardMaterial({color:0xFFC15E,roughness:.4}));shelf.position.set(.9,.94,0);booth.add(shelf);
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),new THREE.MeshBasicMaterial({color:0x3BE8B0}));lamp.position.set(.78,1.9,0);booth.add(lamp);
+ const roof=new THREE.Mesh(rbox(1.85,.14,1.95,.06),new THREE.MeshStandardMaterial({color:0xFF8A5B,roughness:.4}));roof.position.y=2.3;roof.castShadow=true;booth.add(roof);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.42),new THREE.MeshBasicMaterial({map:signTex()}));sign.position.set(.2,2.72,.3);sign.rotation.y=.55;booth.add(sign);
+ const pm=new THREE.MeshStandardMaterial({color:0xFFD166,metalness:.6,roughness:.3}),rm=new THREE.MeshStandardMaterial({color:0xFF6F91,roughness:.5});
+ const x0=bx+1.15,x1=bx+1.35+(max-1)*SP+.7;[-.78,.78].forEach(z=>{const n=Math.max(2,Math.round((x1-x0)/1.6)+1);let prev=null;for(let k=0;k<n;k++){const x=x0+(x1-x0)*k/(n-1);const p=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.85,10),pm);p.position.set(x,.425,z);p.castShadow=true;g.add(p);const tp=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),pm);tp.position.set(x,.88,z);g.add(tp);
+  if(prev!=null){const len=x-prev;const rope=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,len,6),rm);rope.rotation.z=Math.PI/2;rope.position.set((x+prev)/2,.74,z);g.add(rope)}prev=x}});
+ const slotX=i=>bx+1.35+i*SP;
+ const fA=new THREE.Object3D(),rA=new THREE.Object3D();g.add(fA);g.add(rA);const fL=o.noTags?null:tag(S,'front','tg-front',fA,0,0),rL=o.noTags?null:tag(S,'rear','tg-rear',rA,0,0);
+ const items=[],gone=[];
+ function mk(name){const p=person(pi++);p.g.rotation.y=-Math.PI/2;g.add(p.g);const a=new THREE.Object3D();a.position.y=1.98;p.g.add(a);const lab=tag(S,esc(name),'tg-name',a,0,0);return {p,name,lab,x:0,z:0,tx:0,tz:0,rot:-Math.PI/2,wt:Math.random()*6,pk:9,t:0}}
+ function fade(it,a){a=Math.max(0,Math.min(1,a));it.p.mats.forEach(m=>m.opacity=a);it.lab.el.style.opacity=a}
+ function kill(it){g.remove(it.p.g);it.p.mats.forEach(m=>m.dispose());untag(S,it.lab)}
+ function animate(it,dt,moving){const P=it.p;if(moving){it.wt+=dt*9}const sw=moving?Math.sin(it.wt):0;P.legs[0].rotation.x+=((sw*.55)-P.legs[0].rotation.x)*.3;P.legs[1].rotation.x+=((-sw*.55)-P.legs[1].rotation.x)*.3;P.arms[0].rotation.x+=((-sw*.45)-P.arms[0].rotation.x)*.3;P.arms[1].rotation.x+=((it.ticket?-1.1:sw*.45)-P.arms[1].rotation.x)*.3;
+  let y=moving?Math.abs(Math.sin(it.wt))*.05:0;if(it.pk<.8){it.pk+=dt;y+=Math.sin(Math.min(1,it.pk/.8)*Math.PI)*.35}P.g.position.set(it.x,y,it.z);let dr=it.rot-P.g.rotation.y;P.g.rotation.y+=dr*.15}
+ function walk(it,dt,sp){const dx=it.tx-it.x,dz=it.tz-it.z,d=Math.hypot(dx,dz);if(d<.02){it.x=it.tx;it.z=it.tz;return false}const s=Math.min(d,dt*(sp||2.3));it.x+=dx/d*s;it.z+=dz/d*s;return true}
+ const api={g,max,items,
+  get size(){return items.length},
+  names(){return items.map(i=>i.name)},
+  enqueue(name){const it=mk(name);it.x=slotX(max)+2.8;it.p.g.position.x=it.x;if(items.length>=max){it.over=1;it.tx=slotX(max)+.35;gone.push(it);return false}it.tx=slotX(items.length);items.push(it);if(!quiet)SFX.step();return true},
+  dequeue(){if(!items.length){flash=1;if(!quiet)SFX.bad();return null}const it=items.shift();it.leave=1;it.ph=0;it.tx=bx+1.08;it.tz=0;gone.push(it);items.forEach((x,i)=>x.tx=slotX(i));return it.name},
+  peek(){const it=items[0];if(it)it.pk=0;else flash=1;return it?it.name:null},
+  set(names){items.splice(0).forEach(kill);gone.splice(0).forEach(kill);names.forEach((n,i)=>{const it=mk(n);it.x=it.tx=slotX(i);it.p.g.position.x=it.x;items.push(it)})},
+  update(dt){items.forEach(it=>{const mv=walk(it,dt);it.rot=-Math.PI/2;animate(it,dt,mv)});
+   for(let i=gone.length-1;i>=0;i--){const it=gone[i];it.t+=dt;
+    if(it.leave){if(it.ph===0){const mv=walk(it,dt);animate(it,dt,mv);if(!mv){it.ph=1;it.t=0}}
+     else if(it.ph===1){animate(it,dt,false);if(it.t>.35&&!it.ticket){it.ticket=1;it.p.tk.visible=true;if(!quiet)SFX.good();if(api.onServe)api.onServe(it.name)}if(it.t>1.1){it.ph=2;it.t=0;it.rot=0;it.tx=it.x+.5;it.tz=3.4}}
+     else{const mv=walk(it,dt,1.9);animate(it,dt,mv);if(it.z>1.4)fade(it,1-(it.z-1.4)/1.8);if(!mv||it.z>3.2){kill(it);gone.splice(i,1)}}continue}
+    if(it.over){if(!it.ph){const mv=walk(it,dt);animate(it,dt,mv);if(!mv){it.ph=1;it.t=0;flash=1;if(!quiet)SFX.bad()}}
+     else if(it.ph===1){animate(it,dt,false);it.p.head.rotation.y=Math.sin(it.t*14)*.5*(1-it.t/1.2);if(it.t>1.2){it.ph=2;it.p.head.rotation.y=0;it.rot=Math.PI/2;it.tx=it.x+3.5;it.t=0}}
+     else{const mv=walk(it,dt,2);animate(it,dt,mv);fade(it,1-it.t/1.4);if(it.t>1.4){kill(it);gone.splice(i,1)}}}}
+   flash=Math.max(0,flash-dt*1.3);bm.emissiveIntensity=flash*.9;const n=items.length;
+   if(fL){fL.el.style.opacity=n?1:0;rL.el.style.opacity=n?1:0;if(n){fA.position.set(items[0].x,.03,.95);rA.position.set(items[n-1].x,.03,.95)}}}};
+ return api}
+
+/* ---------- scenes ---------- */
+const POOL=['Ahmed','Sara','Omar','Huda','Salim','Maryam','Khalid','Noor','Ali','Fatma','Yousef','Aisha'];
+ENG.reg('hero',{cam:{az:.3,el:.3,r:6.4,tx:-.9,ty:1.05,fov:30,sway:.16,shift:.22},
+ build(S){stageFloor(S.sc,9.5);S.sp=sparkles(S.sc,90,9);S.st=PlateStack(S,S.sc,{max:6,quiet:true,noMax:true,noTop:true});S.st.g.position.set(-4.5,.9,.2);
+  S.q=PeopleQueue(S,S.sc,{max:5,quiet:true,noTags:true});S.q.g.position.set(1.7,0,0);
+  const a1=new THREE.Object3D();a1.position.set(-4.5,3.5,0);S.sc.add(a1);tag(S,'Stack','tg-big tg-bs',a1,0,0);const a2=new THREE.Object3D();a2.position.set(1.4,3.4,0);S.sc.add(a2);tag(S,'Queue','tg-big tg-bq',a2,0,0);
+  S.st.set([10,20,30]);S.q.set(['Ahmed','Sara','Omar']);S.ni=3;S.tp=1;S.tq=1.8},
+ frame(dt,t,S){S.sp.rotation.y=t*.02;S.tp-=dt;if(S.tp<=0){S.tp=1.25;const n=S.st.size;if(n>=5||(n>2&&Math.random()<.45))S.st.pop();else S.st.push(10*(1+Math.floor(Math.random()*9)))}
+  S.tq-=dt;if(S.tq<=0){S.tq=2.2;const n=S.q.size;if(n>=5||(n>2&&Math.random()<.5))S.q.dequeue();else S.q.enqueue(POOL[S.ni++%POOL.length])}S.st.update(dt);S.q.update(dt)}});
+ENG.reg('stack',{cam:{az:.38,el:.3,r:2.75,tx:.25,ty:1.45,fov:30,sway:.14},
+ build(S){stageFloor(S.sc,4.5);S.st=PlateStack(S,S.sc,{max:5});S.st.g.position.set(0,.9,0);S.sp=sparkles(S.sc,40,4)},
+ frame(dt,t,S){S.sp.rotation.y=t*.03;S.st.update(dt)}});
+ENG.reg('queue',{cam:{az:.32,el:.26,r:4.25,tx:-.8,ty:1.15,fov:30,sway:.14},
+ build(S){stageFloor(S.sc,7.5);S.q=PeopleQueue(S,S.sc,{max:5});S.sp=sparkles(S.sc,40,6)},
+ frame(dt,t,S){S.sp.rotation.y=t*.03;S.q.update(dt)}});
+ENG.reg('versus',{cam:{az:.28,el:.3,r:6.6,tx:-.9,ty:1.3,fov:30,sway:.12},
+ build(S){stageFloor(S.sc,9.5);S.st=PlateStack(S,S.sc,{max:5,noMax:true});S.st.g.position.set(-4.5,.9,.2);S.q=PeopleQueue(S,S.sc,{max:5,noTags:true});S.q.g.position.set(1.7,0,0);
+  const a1=new THREE.Object3D();a1.position.set(-4.5,3.2,0);S.sc.add(a1);tag(S,'Stack','tg-big tg-bs',a1,0,0);const a2=new THREE.Object3D();a2.position.set(1.4,3.4,0);S.sc.add(a2);tag(S,'Queue','tg-big tg-bq',a2,0,0)},
+ frame(dt,t,S){S.st.update(dt);S.q.update(dt)}});
+
+/* ---------- slide controllers ---------- */
+const CTRL={};
+function setOp(el,op){$$('.ops li',el).forEach(li=>li.classList.toggle('on',li.dataset.op===op))}
+const list=a=>'['+a.join(', ')+']';
+const qlist=a=>'['+a.map(n=>`"${n}"`).join(', ')+']';
+
+/* stack with plates */
+CTRL.stack3d=(el)=>{const S=()=>ENG.get('stack'),st=()=>S().st;
+ const R=Runner(el,[
+  {k:'Push',state:[],run:async x=>{for(const v of [10,20,30]){setOp(el,'push');st().push(v);x.cap(`push(${v})`,`${v} goes on top  →  stack = ${list(st().vals())}`);await x.wait(1500)}x.cap('The top moves up with every push',`top = 2, it points at 30`,'gold');await x.wait(1900)}},
+  {k:'Peek',state:[10,20,30],run:async x=>{setOp(el,'peek');st().peek();x.cap('peek()','Look at the top without removing it  →  returns 30');await x.wait(2300);x.cap('Nothing moved','peek() never changes the stack','gold');await x.wait(1600)}},
+  {k:'Pop',state:[10,20,30],run:async x=>{setOp(el,'pop');const v=st().pop();x.cap('pop()',`Only the top can leave  →  removes ${v}, stack = ${list(st().vals())}`);await x.wait(1900);x.cap('Last in, first out','30 came in last, so it left first','gold');await x.wait(2100)}},
+  {k:'Overflow',c:'bad',state:[10,20],run:async x=>{setOp(el,'push');for(const v of [40,50,60]){st().push(v);x.cap(`push(${v})`,`stack = ${list(st().vals())}`);await x.wait(1050)}x.cap('The stack is full','5 plates = MAX','gold');await x.wait(1300);
+   setOp(el,'overflow');st().push(70);x.cap('push(70)','Stack Overflow! There is no room on top','bad');await x.wait(2600)}},
+  {k:'Underflow',c:'bad',state:[10,20,40,50,60],run:async x=>{setOp(el,'pop');for(let i=0;i<5;i++){const v=st().pop();x.cap(`pop()  →  ${v}`,`stack = ${list(st().vals())}`);await x.wait(950)}
+   setOp(el,'underflow');st().pop();x.cap('pop() on an empty stack','Stack Underflow! There is nothing to remove','bad');await x.wait(2300);setOp(el,'isEmpty');x.cap('isEmpty()  →  True','top = -1 means the stack is empty','ok');await x.wait(2100)}}
+ ],{color:'var(--st)',setup:(c)=>{st().set(c.state);setOp(el,'')}});
+ return {enter(){ENG.mount(el);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* queue with people */
+CTRL.queue3d=(el)=>{const q=()=>ENG.get('queue').q;
+ const R=Runner(el,[
+  {k:'Enqueue',state:[],run:async x=>{for(const n of ['Ahmed','Ali','Mohammed']){setOp(el,'enqueue');q().enqueue(n);x.cap(`enqueue("${n}")`,`${n} joins at the rear  →  ${qlist(q().names())}`);await x.wait(1800)}}},
+  {k:'Peek',state:['Ahmed','Ali','Mohammed'],run:async x=>{setOp(el,'peek');q().peek();x.cap('peek()','Who is at the front?  →  returns "Ahmed"');await x.wait(2300);x.cap('Nobody moved','peek() only looks','gold');await x.wait(1500)}},
+  {k:'Dequeue',state:['Ahmed','Ali','Mohammed'],run:async x=>{setOp(el,'dequeue');q().dequeue();x.cap('dequeue()','The front person is served  →  "Ahmed" gets the ticket');await x.wait(2900);x.cap('First in, first out','Ahmed came first, so Ahmed is served first','gold');await x.wait(2100)}},
+  {k:'Overflow',c:'bad',state:['Ali','Mohammed'],run:async x=>{setOp(el,'enqueue');for(const n of ['Sara','Omar','Fatma']){q().enqueue(n);x.cap(`enqueue("${n}")`,qlist(q().names()));await x.wait(1300)}x.cap('The line is full','5 people = MAX','gold');await x.wait(1500);
+   setOp(el,'overflow');q().enqueue('Khalid');x.cap('enqueue("Khalid")','Queue Overflow! There is no room in the line','bad');await x.wait(3300)}},
+  {k:'Underflow',c:'bad',state:['Ali','Mohammed','Sara','Omar','Fatma'],run:async x=>{setOp(el,'dequeue');for(let i=0;i<5;i++){const n=q().dequeue();x.cap(`dequeue()  →  "${n}"`,qlist(q().names()));await x.wait(1450)}
+   await x.wait(800);setOp(el,'underflow');q().dequeue();x.cap('dequeue() on an empty line','Queue Underflow! No people in the queue','bad');await x.wait(2300);setOp(el,'isEmpty');x.cap('isEmpty()  →  True','Nobody is waiting','ok');await x.wait(2000)}}
+ ],{color:'var(--qu)',setup:(c)=>{q().set(c.state);setOp(el,'')}});
+ return {enter(){ENG.mount(el);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* code traces */
+const CODE={
+ stack:{py:{hdr:['MAX = 5','stack = [None] * MAX','top = -1'],fn:{
+   push:['def push(x):','    global top','    if top == MAX - 1:','        print("Stack Overflow!")','    else:','        top = top + 1','        stack[top] = x','        print(x, "pushed")'],
+   pop:['def pop():','    global top','    if top == -1:','        print("Stack Underflow!")','    else:','        x = stack[top]','        top = top - 1','        print(x, "popped")'],
+   peek:['def peek():','    if top == -1:','        print("Stack is empty")','    else:','        print("Top:", stack[top])']},
+   short:'# Built in, the easy way:\nstack = []\nstack.append(10)   # push\nstack.pop()        # pop\nstack[-1]          # peek'},
+  cpp:{hdr:['const int MAX = 5;','int stack[MAX];','int top = -1;'],fn:{
+   push:['void push(int x) {','    if (top == MAX - 1) {','        cout << "Stack Overflow!\\n";','    } else {','        top = top + 1;','        stack[top] = x;','        cout << x << " pushed\\n";','    }','}'],
+   pop:['void pop() {','    if (top == -1) {','        cout << "Stack Underflow!\\n";','    } else {','        int x = stack[top];','        top = top - 1;','        cout << x << " popped\\n";','    }','}'],
+   peek:['void peek() {','    if (top == -1) {','        cout << "Stack is empty\\n";','    } else {','        cout << "Top: " << stack[top] << "\\n";','    }','}']},
+   short:'// Built in, the easy way:\nstd::stack<int> s;\ns.push(10);   // push\ns.pop();      // pop\ns.top();      // peek'}},
+ queue:{py:{hdr:['MAX = 5','queue = [None] * MAX','front = rear = -1'],fn:{
+   enqueue:['def enqueue(x):','    global front, rear','    if rear == MAX - 1:','        print("Queue Overflow!")','    else:','        if front == -1:','            front = 0','        rear = rear + 1','        queue[rear] = x','        print(x, "inserted")'],
+   dequeue:['def dequeue():','    global front','    if front == -1 or front > rear:','        print("Queue Underflow!")','    else:','        x = queue[front]','        front = front + 1','        print(x, "deleted")'],
+   circular:['def enqueue(x):  # circular queue','    global rear','    if (rear + 1) % MAX == front:','        print("Queue Overflow!")','    else:','        rear = (rear + 1) % MAX','        queue[rear] = x','        print(x, "inserted")']},
+   short:'# Built in, the easy way:\nfrom collections import deque\nq = deque()\nq.append(10)   # enqueue\nq.popleft()    # dequeue\nq[0]           # peek'},
+  cpp:{hdr:['const int MAX = 5;','int queue[MAX];','int front = -1, rear = -1;'],fn:{
+   enqueue:['void enqueue(int x) {','    if (rear == MAX - 1) {','        cout << "Queue Overflow!\\n";','    } else {','        if (front == -1) front = 0;','        rear = rear + 1;','        queue[rear] = x;','        cout << x << " inserted\\n";','    }','}'],
+   dequeue:['void dequeue() {','    if (front == -1 || front > rear) {','        cout << "Queue Underflow!\\n";','    } else {','        int x = queue[front];','        front = front + 1;','        cout << x << " deleted\\n";','    }','}'],
+   circular:['void enqueue(int x) {  // circular queue','    if ((rear + 1) % MAX == front) {','        cout << "Queue Overflow!\\n";','    } else {','        rear = (rear + 1) % MAX;','        queue[rear] = x;','        cout << x << " inserted\\n";','    }','}']},
+   short:'// Built in, the easy way:\nstd::queue<int> q;\nq.push(10);   // enqueue\nq.pop();      // dequeue\nq.front();    // peek'}}};
+function CodeView(el,kind){const src=$('.src',el),short=$('.short',el),fnl=$('.tabs .fn',el);let lang='py',pinned=false,fn=null,lines=[];
+ function render(){const c=CODE[kind][lang];let h=c.hdr.map(l=>`<span class="ln hd">${hl(l)}</span>`).join('')+'<span class="ln gap"></span>';if(fn){h+=c.fn[fn].map((l,i)=>`<span class="ln" data-i="${i}">${hl(l)}</span>`).join('')}src.innerHTML=h;lines=$$('.ln[data-i]',src);short.innerHTML=hl(c.short).replace(/\n/g,'<br>').replace(/<br>/g,'\n');short.textContent='';short.innerHTML=c.short.split('\n').map(hl).join('\n');fnl.textContent=fn?fn+'()':''}
+ $$('.tab',el).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();lang=b.dataset.l;pinned=true;$$('.tab',el).forEach(t=>t.classList.toggle('on',t===b));render()}));
+ render();
+ return {get lang(){return lang},show(f){fn=f;render()},line(i){lines.forEach((l,k)=>l.classList.toggle('hl',k===i))},flip(){if(pinned)return;lang=lang==='py'?'cpp':'py';$$('.tab',el).forEach(t=>t.classList.toggle('on',t.dataset.l===lang));render()},clear(){lines.forEach(l=>l.classList.remove('hl'))}}}
+function Console(el){const box=$('.cons',el);return {out(t,cls){$$('.nw',box).forEach(d=>d.classList.remove('nw'));const d=document.createElement('div');d.className='nw '+(cls||'');d.textContent=t;box.appendChild(d);const rows=$$('div:not(.h)',box);while(rows.length>5){rows.shift().remove()}},clear(){$$('div:not(.h)',box).forEach(d=>d.remove())}}}
+function Cells(el,n,dir){const arr=$('.arr',el),cells=$('.cells',el);cells.innerHTML='';const C=[];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='cell';c.innerHTML=`<span class="v"></span><span class="ix">[${i}]</span>`;cells.appendChild(c);C.push(c)}
+ return {C,arr,set(i,v){const c=C[i];c.classList.remove('waste','bad');if(v==null){c.classList.remove('full');c.querySelector('.v').textContent=''}else{c.classList.remove('full');void c.offsetWidth;c.classList.add('full');c.querySelector('.v').textContent=v}},
+  flag(i,cls,ms){const c=C[i];if(!c)return;c.classList.remove(cls);void c.offsetWidth;c.classList.add(cls);if(ms)setTimeout(()=>c.classList.remove(cls),ms)},waste(i,on){C[i].classList.toggle('waste',on)},clearAll(){C.forEach((c,i)=>{c.className='cell';c.querySelector('.v').textContent=''})}}}
+
+CTRL.stackcode=(el)=>{const V=CodeView(el,'stack'),K=Console(el),A=Cells(el,5,'v'),ptr=$('.ptr.ptop',el);let arr=[],top=-1;
+ function place(){const c=top>=0?A.C[top]:A.C[0];const ar=A.arr.getBoundingClientRect(),r=c.getBoundingClientRect();const x=r.right-ar.left+16,y=top>=0?r.top-ar.top+r.height/2-ptr.offsetHeight/2:r.bottom-ar.top+12;ptr.style.transform=`translate(${x}px,${y}px)`;ptr.textContent=`top = ${top}`}
+ if(window.ResizeObserver)new ResizeObserver(place).observe(A.arr);
+ function state(vals){arr=vals.slice();top=arr.length-1;A.clearAll();arr.forEach((v,i)=>A.set(i,v));place()}
+ const MAP={push:{ok:[[0,0],[2,1],[5,4,'inc'],[6,5,'set'],[7,6,'out']],no:[[0,0],[2,1],[3,2,'over']]},pop:{ok:[[0,0],[2,1],[5,4,'read'],[6,5,'dec'],[7,6,'out']],no:[[0,0],[2,1],[3,2,'under']]},peek:{ok:[[0,0],[1,1],[4,4,'peek']],no:[[0,0],[1,1],[2,2,'empty']]}};
+ async function op(x,f,v,speed){speed=speed||1;V.show(f);const ok=f==='push'?top<4:top>=0;const seq=MAP[f][ok?'ok':'no'];let val=null;
+  for(const [p,c,a] of seq){V.line(V.lang==='py'?p:c);
+   if(a==='inc'){top++;place()}else if(a==='set'){arr[top]=v;A.set(top,v)}else if(a==='out'){K.out(f==='push'?`${v} pushed`:`${val} popped`);SFX.tick()}
+   else if(a==='over'){K.out('Stack Overflow!','bad');A.C.forEach((c,i)=>A.flag(i,'bad',600));SFX.bad()}else if(a==='under'){K.out('Stack Underflow!','bad');SFX.bad();ptr.animate([{transform:ptr.style.transform+' translateX(-6px)'},{transform:ptr.style.transform+' translateX(6px)'},{transform:ptr.style.transform}],{duration:400})}
+   else if(a==='read'){val=arr[top];A.flag(top,'read',900)}else if(a==='dec'){A.set(top,null);arr.pop();top--;place()}else if(a==='peek'){A.flag(top,'read',1200);K.out(`Top: ${arr[top]}`,'okl')}else if(a==='empty'){K.out('Stack is empty','bad')}
+   await x.wait(720/speed)}V.clear();return ok}
+ const R=Runner(el,[
+  {k:'push',state:[],run:async x=>{for(const v of [10,20,30]){x.cap(`push(${v})`,`top = ${top} → ${top+1}, then stack[${top+1}] = ${v}`);await op(x,'push',v)}x.cap('Three pushes','top = 2 points at the last item, 30','gold');await x.wait(1600)}},
+  {k:'peek',state:[10,20,30],run:async x=>{x.cap('peek()','Read stack[top] and leave everything as it is');await op(x,'peek');await x.wait(900)}},
+  {k:'pop',state:[10,20,30],run:async x=>{x.cap('pop()','Read stack[top], then top = top - 1');await op(x,'pop');x.cap('30 left first','The last one in is the first one out','gold');await x.wait(1500)}},
+  {k:'Overflow',c:'bad',state:[10,20],run:async x=>{for(const v of [40,50,60]){x.cap(`push(${v})`,`top → ${top+1}`);await op(x,'push',v,1.6)}x.cap('push(70) when top == MAX - 1','The array is full: Stack Overflow!','bad');await op(x,'push',70);await x.wait(1200)}},
+  {k:'Underflow',c:'bad',state:[10,20,40,50,60],run:async x=>{for(let i=0;i<5;i++){x.cap('pop()',`top → ${top-1}`);await op(x,'pop',null,2)}x.cap('pop() when top == -1','Nothing to remove: Stack Underflow!','bad');await op(x,'pop');await x.wait(1300)}}
+ ],{color:'var(--st)',setup:(c)=>{state(c.state);K.clear();V.show(null)},loopEnd:async x=>{V.flip();x.cap(V.lang==='py'?'Now the same program in Python':'Now the same program in C++','Same logic, different syntax','gold');await x.wait(1800)}});
+ return {enter(){ENG.mount(el);requestAnimationFrame(place);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+CTRL.queuecode=(el)=>{const V=CodeView(el,'queue'),K=Console(el),A=Cells(el,5,'h'),pf=$('.ptr.front',el),pr=$('.ptr.rear',el),note=$('.wrapnote',el);let arr=[null,null,null,null,null],front=-1,rear=-1;
+ function pos(p,i,above){const ar=A.arr.getBoundingClientRect(),c0=A.C[0].getBoundingClientRect();let r=i>=0?A.C[i].getBoundingClientRect():{left:c0.left-c0.width-10,width:c0.width,top:c0.top,bottom:c0.bottom};const x=r.left-ar.left+r.width/2-p.offsetWidth/2,y=above?r.top-ar.top-p.offsetHeight-12:r.bottom-ar.top+34;p.style.transform=`translate(${x}px,${y}px)`}
+ function place(){pf.textContent=`front = ${front}`;pr.textContent=`rear = ${rear}`;pos(pf,front>4?-1:front,true);pos(pr,rear,false)}
+ if(window.ResizeObserver)new ResizeObserver(place).observe(A.arr);
+ function state(s){arr=[null,null,null,null,null];A.clearAll();front=s.front;rear=s.rear;(s.vals||[]).forEach(([i,v])=>{arr[i]=v;A.set(i,v)});(s.waste||[]).forEach(i=>A.waste(i,true));note.classList.remove('on');place()}
+ const MAP={enqueue:{no:[[0,0],[2,1],[3,2,'over']]},dequeue:{ok:[[0,0],[2,1],[5,4,'read'],[6,5,'finc'],[7,6,'out']],no:[[0,0],[2,1],[3,2,'under']]},circular:{ok:[[0,0],[2,1],[5,4,'wrap'],[6,5,'set'],[7,6,'out']]}};
+ async function op(x,f,v,speed){speed=speed||1;V.show(f);let seq,val=null;
+  if(f==='enqueue'){if(rear===4)seq=MAP.enqueue.no;else{seq=[[0,0],[2,1],[5,4]];if(front===-1)seq.push([6,4,'f0']);seq.push([7,5,'rinc'],[8,6,'set'],[9,7,'out'])}}
+  else if(f==='dequeue')seq=(front===-1||front>rear)?MAP.dequeue.no:MAP.dequeue.ok;else seq=MAP.circular.ok;
+  for(const [p,c,a] of seq){V.line(V.lang==='py'?p:c);
+   if(a==='f0'){front=0;place()}else if(a==='rinc'){rear++;place()}else if(a==='set'){arr[rear]=v;A.set(rear,v)}else if(a==='out'){K.out(f==='dequeue'?`${val} deleted`:`${v} inserted`);SFX.tick()}
+   else if(a==='over'){K.out('Queue Overflow!','bad');A.C.forEach((c,i)=>{if(arr[i]!=null)A.flag(i,'bad',600)});SFX.bad()}else if(a==='under'){K.out('Queue Underflow!','bad');SFX.bad()}
+   else if(a==='read'){val=arr[front];A.flag(front,'read',900)}else if(a==='finc'){A.set(front,null);arr[front]=null;A.waste(front,true);front++;place()}
+   else if(a==='wrap'){rear=(rear+1)%5;note.classList.add('on');place();A.waste(rear,false)}
+   await x.wait(720/speed)}V.clear()}
+ const R=Runner(el,[
+  {k:'enqueue',state:{front:-1,rear:-1},run:async x=>{for(const v of [10,20,30]){x.cap(`enqueue(${v})`,front===-1?'First item: front = 0, then rear = rear + 1':`rear = ${rear} → ${rear+1}, then queue[${rear+1}] = ${v}`);await op(x,'enqueue',v)}x.cap('Three items','front = 0 leaves next, rear = 2 joined last','gold');await x.wait(1700)}},
+  {k:'dequeue',state:{front:0,rear:2,vals:[[0,10],[1,20],[2,30]]},run:async x=>{x.cap('dequeue()','Read queue[front], then front = front + 1');await op(x,'dequeue');x.cap('10 left first','The first one in is the first one out','gold');await x.wait(1600)}},
+  {k:'The problem',c:'bad',state:{front:1,rear:2,vals:[[1,20],[2,30]],waste:[0]},run:async x=>{for(const v of [40,50]){x.cap(`enqueue(${v})`,`rear → ${rear+1}`);await op(x,'enqueue',v,1.5)}
+   x.cap('enqueue(60) when rear == MAX - 1','Queue Overflow! But cell [0] is empty','bad');await op(x,'enqueue',60);A.flag(0,'read',1800);x.cap('Wasted space','The simple array queue cannot reuse cells before front','bad');await x.wait(2300)}},
+  {k:'Circular fix',c:'ok',state:{front:1,rear:4,vals:[[1,20],[2,30],[3,40],[4,50]],waste:[0]},run:async x=>{x.cap('Circular queue: wrap around','rear = (rear + 1) % MAX  →  (4 + 1) % 5 = 0','ok');await x.wait(900);await op(x,'circular',60);x.cap('60 went into cell [0]','The end of the array connects back to the start','ok');await x.wait(2400)}}
+ ],{color:'var(--qu)',setup:(c)=>{state(c.state);K.clear();V.show(null)},loopEnd:async x=>{V.flip();x.cap(V.lang==='py'?'Now the same program in Python':'Now the same program in C++','Same logic, different syntax','gold');await x.wait(1800)}});
+ return {enter(){ENG.mount(el);requestAnimationFrame(place);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* real life uses */
+function Mini(box,q){const live=()=>$$('.mc:not(.go)',box);return {clear(){box.innerHTML=''},add(t){const d=document.createElement('div');d.className='mc';d.textContent=t;box.appendChild(d);SFX.up()},
+ take(){const L=live();const d=q?L[0]:L[L.length-1];if(!d)return null;d.classList.add('go');setTimeout(()=>d.remove(),460);SFX.down();return d.textContent},peek(){const L=live();return L.length?(q?L[0]:L[L.length-1]).textContent:null},size(){return live().length}}}
+async function typeIn(x,el,txt){for(const ch of txt){el.textContent+=ch;SFX.tick();await x.wait(55)}}
+CTRL.stackuses=(el)=>{const ill=$('.ill',el),M=Mini($('.mini',el),false),mh=$('.mh',el);
+ const use=i=>$$('.uselist li',el).forEach(li=>li.classList.toggle('on',+li.dataset.u===i));
+ const R=Runner(el,[
+  {k:'Undo',run:async x=>{use(0);mh.textContent='Undo stack';ill.innerHTML='<div class="win"><div class="wbar"><i></i><i></i><i></i><span>notes.txt</span></div><div class="wbody"><span class="ed-t"></span><span class="caret"></span></div><div class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></div></div>';
+   const t=$('.ed-t',ill),k=$('.keys',ill);
+   x.cap('You type “Hello”','The action is pushed onto the undo stack');await typeIn(x,t,'Hello');M.add('type “Hello”');await x.wait(900);
+   x.cap('You type “ world”','push');await typeIn(x,t,' world');M.add('type “ world”');await x.wait(900);
+   x.cap('You make it bold','push');t.classList.add('b');M.add('make bold');await x.wait(1300);
+   k.classList.add('on');x.cap('Ctrl + Z','pop() → undo the last action: “make bold”','gold');M.take();t.classList.remove('b');await x.wait(700);k.classList.remove('on');await x.wait(900);
+   k.classList.add('on');x.cap('Ctrl + Z again','pop() → undo “ world”','gold');M.take();t.textContent='Hello';await x.wait(700);k.classList.remove('on');await x.wait(900);
+   x.cap('Undo always reverses the newest action first','Last in, first out','ok');await x.wait(1800)}},
+  {k:'Back button',run:async x=>{use(1);mh.textContent='History stack';const P=[['google.com','Google','Search the web'],['youtube.com','YouTube','Videos'],['youtube.com/watch?v=stack','Stack video','Now playing']];
+   ill.innerHTML='<div class="win"><div class="wbar"><button class="bk" aria-hidden="true" tabindex="-1">&larr;</button><div class="url"></div></div><div class="wbody page"><b class="pt"></b><small class="ps"></small></div></div>';
+   const u=$('.url',ill),pt=$('.pt',ill),ps=$('.ps',ill),bk=$('.bk',ill);const show=p=>{u.textContent=p[0];pt.textContent=p[1];ps.textContent=p[2]};
+   for(const p of P){show(p);M.add(p[0]);x.cap(`You open ${p[0]}`,'Each page you visit is pushed');await x.wait(1500)}
+   for(let i=0;i<2;i++){bk.classList.add('on');M.take();show(P[1-i]);x.cap('You press Back',`pop() → you return to ${P[1-i][0]}`,'gold');await x.wait(700);bk.classList.remove('on');await x.wait(1100)}
+   x.cap('Back always goes to the most recent page','Last in, first out','ok');await x.wait(1600)}},
+  {k:'Function calls',run:async x=>{use(2);mh.textContent='Call stack';const L=['def main():','    greet()','','def greet():','    show("Hi")','','def show(msg):','    print(msg)'];
+   ill.innerHTML='<div class="codebox">'+L.map(l=>`<span class="ln">${hl(l)||' '}</span>`).join('')+'<div class="out"></div></div>';const ln=$$('.ln',ill),out=$('.out',ill),H=i=>ln.forEach((l,k)=>l.classList.toggle('hl',k===i));
+   H(0);M.add('main()');x.cap('The program starts in main()','main() is pushed onto the call stack');await x.wait(1500);
+   H(1);await x.wait(500);H(3);M.add('greet()');x.cap('main() calls greet()','greet() is pushed on top');await x.wait(1500);
+   H(4);await x.wait(500);H(6);M.add('show("Hi")');x.cap('greet() calls show("Hi")','show() is pushed on top');await x.wait(1500);
+   H(7);out.textContent='Hi';x.cap('show() prints “Hi” and finishes','pop() → return to greet()','gold');await x.wait(900);M.take();H(4);await x.wait(1200);
+   M.take();H(1);x.cap('greet() finishes','pop() → return to main()','gold');await x.wait(1300);M.take();H(-1);x.cap('main() finishes, the stack is empty','This is why too deep recursion causes a “stack overflow”','ok');await x.wait(2200)}},
+  {k:'Brackets',run:async x=>{use(3);mh.textContent='Bracket stack';
+   const check=async(expr)=>{ill.innerHTML='<div><div class="tokens">'+[...expr].map(c=>`<div class="tok">${esc(c)}</div>`).join('')+'</div><div class="verdict"></div></div>';const T=$$('.tok',ill),vd=$('.verdict',ill);M.clear();const pairs={')':'(',']':'[','}':'{'};
+    for(let i=0;i<expr.length;i++){const c=expr[i];T.forEach((t,k)=>t.classList.toggle('cur',k===i));
+     if('([{'.includes(c)){M.add(c);x.cap(`Read “${c}”`,'An opening bracket is pushed')}
+     else{const top=M.peek();if(top===pairs[c]){M.take();T[i].classList.add('okk');x.cap(`Read “${c}”`,`It matches the top “${top}” → pop()`,'ok')}else{T[i].classList.add('bad');vd.textContent='Not balanced';vd.style.color='var(--bad)';x.cap(`Read “${c}”`,`The top is “${top}”, not “${pairs[c]}” → mismatch`,'bad');SFX.bad();return false}}
+     await x.wait(1150)}
+    T.forEach(t=>t.classList.remove('cur'));vd.textContent=M.size()?'Not balanced':'Balanced';vd.style.color='var(--ok)';x.cap('The stack is empty at the end','Every bracket found its partner: balanced','ok');SFX.good();return true};
+   await check('{([])}');await x.wait(1900);await check('([)]');await x.wait(2100)}}
+ ],{color:'var(--st)',setup:()=>{M.clear()},onChapter:()=>M.clear()});
+ return {enter(){ENG.mount(el);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+CTRL.queueuses=(el)=>{const ill=$('.ill',el),M=Mini($('.mini',el),true),mh=$('.mh',el);
+ const use=i=>$$('.uselist li',el).forEach(li=>li.classList.toggle('on',+li.dataset.u===i));
+ const R=Runner(el,[
+  {k:'Printer',run:async x=>{use(0);mh.textContent='Print queue: front on the left';ill.innerHTML='<div class="printer"><div class="paper"></div><div class="pr-body"><div class="pr-screen">Ready</div><div class="pr-prog"><i></i></div></div><div class="pr-slot"></div></div>';
+   const scr=$('.pr-screen',ill),prog=$('.pr-prog i',ill),paper=$('.paper',ill);
+   for(const f of ['Report.pdf','Photo.jpg','Slides.pptx']){M.add(f);x.cap(`You print ${f}`,'The job is enqueued at the rear');await x.wait(1000)}
+   const printOne=async(next)=>{const f=M.take();scr.textContent='Printing '+f;x.cap(`dequeue() → printing ${f}`,'The oldest job prints first','gold');prog.style.transition='none';prog.style.width='0';void prog.offsetWidth;prog.style.transition='width 1.6s linear';prog.style.width='100%';
+    if(next){await x.wait(600);M.add(next);x.cap(`Meanwhile someone prints ${next}`,'It waits at the rear')}await x.wait(next?1100:1700);paper.textContent=f;paper.classList.remove('out');void paper.offsetWidth;paper.classList.add('out');SFX.good();await x.wait(900)};
+   await printOne('Notes.docx');await printOne();await printOne();scr.textContent='Ready';x.cap('Jobs printed in the order they were sent','First in, first out','ok');await x.wait(1700)}},
+  {k:'CPU',run:async x=>{use(1);mh.textContent='Ready queue: front on the left';ill.innerHTML='<div class="cpu"><div class="chipc"><div><b>CPU</b><span class="pn">idle</span></div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/><circle class="ring" cx="50" cy="50" r="47" fill="none" stroke="#3BE8B0" stroke-width="3" stroke-linecap="round" stroke-dasharray="295" stroke-dashoffset="295" transform="rotate(-90 50 50)"/></svg></div><small>Each program runs for one short time slice</small></div>';
+   const pn=$('.pn',ill),ring=$('.ring',ill);for(const p of ['Chrome','Spotify','Word']){M.add(p);await x.wait(500)}x.cap('Three programs want the CPU','They wait in the ready queue');await x.wait(1300);
+   const left={Chrome:2,Spotify:1,Word:2};
+   for(let k=0;k<5;k++){const p=M.take();if(!p)break;pn.textContent=p;x.cap(`dequeue() → ${p} runs`,'For one time slice','gold');ring.style.transition='none';ring.style.strokeDashoffset=295;void ring.getBoundingClientRect();ring.style.transition='stroke-dashoffset 1.3s linear';ring.style.strokeDashoffset=0;await x.wait(1450);
+    left[p]--;if(left[p]>0){M.add(p);x.cap(`${p} is not finished`,'enqueue() → back to the rear of the line');await x.wait(1000)}else{x.cap(`${p} is finished`,'It leaves the queue','ok');await x.wait(900)}}
+   pn.textContent='idle';x.cap('Everyone gets a fair turn','This is called round robin scheduling','ok');await x.wait(1800)}},
+  {k:'Network',run:async x=>{use(2);mh.textContent='Router buffer: front on the left';ill.innerHTML='<div class="net"><div class="dev">Server</div><div class="wire w1"></div><div class="router"><i></i><i></i><i></i><br>Router</div><div class="wire w2"></div><div class="dev">Laptop</div></div>';
+   const w1=$('.w1',ill),w2=$('.w2',ill);const fly=(w,lab)=>{const p=document.createElement('div');p.className='pkt';p.textContent=lab;p.style.left='0';w.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.left='calc(100% - 26px)'}));setTimeout(()=>{p.style.opacity=0;setTimeout(()=>p.remove(),300)},950)};
+   for(let i=1;i<=4;i++){fly(w1,i);await x.wait(950);M.add('packet '+i);x.cap(`Packet ${i} arrives`,'enqueue() into the router buffer');await x.wait(400)}
+   for(let i=0;i<4;i++){const p=M.take();fly(w2,p.split(' ')[1]);x.cap(`dequeue() → ${p} is sent`,'Packets leave in the order they came','gold');await x.wait(1100)}
+   x.cap('Order is kept, so messages arrive complete','First in, first out','ok');await x.wait(1600)}},
+  {k:'Tickets',run:async x=>{use(3);mh.textContent='Waiting numbers: front on the left';ill.innerHTML='<div class="board"><small>Now serving</small><b class="num">—</b><span>Counter 1</span></div>';const num=$('.num',ill);
+   for(const n of ['A21','A22','A23','A24']){M.add(n);x.cap(`Customer takes number ${n}`,'enqueue()');await x.wait(900)}
+   for(let i=0;i<4;i++){const n=M.take();num.textContent=n;num.classList.remove('flip');void num.offsetWidth;num.classList.add('flip');SFX.good();x.cap(`Now serving ${n}`,'dequeue() → the earliest number is called','gold');await x.wait(1500)}
+   num.textContent='—';x.cap('Nobody can skip the line','First in, first out','ok');await x.wait(1600)}}
+ ],{color:'var(--qu)',setup:()=>{M.clear()},onChapter:()=>M.clear()});
+ return {enter(){ENG.mount(el);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* versus */
+CTRL.versus=(el)=>{const S=()=>ENG.get('versus'),oS=$('.orow.s .ol',el),oQ=$('.orow.q .ol',el);
+ const put=(box,v)=>{const d=document.createElement('span');d.className='oc';d.textContent=v;box.appendChild(d)};const row=b=>{b.style.display='flex';b.style.gap='6px'};row(oS);row(oQ);
+ const R=Runner(el,[
+  {k:'Put in 1 to 5',run:async x=>{const s=S();s.st.set([]);s.q.set([]);oS.innerHTML='';oQ.innerHTML='';for(let v=1;v<=5;v++){s.st.push(v);s.q.enqueue('#'+v);x.cap(`Add ${v}`,'push onto the stack, enqueue into the queue');await x.wait(1150)}x.cap('Both hold 1, 2, 3, 4, 5','Now we take everything out','gold');await x.wait(1500)}},
+  {k:'Take them out',run:async x=>{const s=S();if(s.st.size<5){s.st.set([1,2,3,4,5]);s.q.set(['#1','#2','#3','#4','#5']);oS.innerHTML='';oQ.innerHTML=''}for(let i=0;i<5;i++){const a=s.st.pop(),b=s.q.dequeue();put(oS,a);put(oQ,String(b).replace('#',''));x.cap(`The stack gives ${a}, the queue gives ${String(b).replace('#','')}`,'pop()  and  dequeue()');await x.wait(1500)}
+   x.cap('The stack reverses the order, the queue keeps it','Stack: 5 4 3 2 1   Queue: 1 2 3 4 5','ok');SFX.good();await x.wait(3200)}}
+ ],{color:'var(--li)'});
+ return {enter(){ENG.mount(el);R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+CTRL.hero=(el)=>({enter(){ENG.mount(el);clearTimeout(el._t);el._t=setTimeout(()=>slideDone(el),+(el.dataset.auto||10)*1000)},leave(){clearTimeout(el._t)}});
+
+/* ---------- speaker notes ---------- */
+const NOTES=[
+ 'Good morning. My name is Bilarab Suwailam Almusallami, ID 32J2324. Today I will explain two of the simplest and most useful data structures: the stack and the queue. Both store items in a line. The only difference is which item leaves first.',
+ 'A stack works like a pile of plates. You can only add or remove at the top. push adds a plate, pop removes the top one, peek just looks at it, and isEmpty checks if anything is left. If the stack is full and we push, that is overflow. If it is empty and we pop, that is underflow. The last plate in is always the first out: LIFO.',
+ 'Inside the computer, a stack is just an array and one number called top. push moves top up and stores the value. pop reads the value and moves top down. The gold line is the line running right now. The same logic is shown in Python and in C++. In real programs you can simply use a Python list, or std::stack in C++. Every operation is O(1).',
+ 'You use stacks every day. Undo reverses your newest action first. The back button returns to the last page you opened. Programs use a call stack to remember where to return after a function. Compilers use a stack to check that brackets match.',
+ 'A queue is a line at a ticket counter. People join at the rear with enqueue and leave from the front with dequeue. peek shows who is first. The first person to arrive is the first to be served: FIFO. Overflow happens when the line is full, underflow when nobody is waiting.',
+ 'With an array, a queue needs two numbers: front, who leaves next, and rear, where the next item joins. Watch the problem: after a dequeue, cell zero is empty, but rear reached the end, so the simple version says overflow. The fix is a circular queue: rear wraps around with the modulo operator, so empty cells are reused. In real programs use deque in Python or std::queue in C++.',
+ 'Queues keep things fair. Printers print jobs in the order they were sent. The operating system gives each program a short turn on the CPU, round robin. Routers forward packets in arrival order. Ticket systems in banks and hospitals call numbers in order.',
+ 'Same input, 1 to 5. The stack gives 5, 4, 3, 2, 1: it reverses the order. The queue gives 1, 2, 3, 4, 5: it keeps the order. Both do their main operations in O(1).',
+ 'To sum up: a stack is last in, first out, a queue is first in, first out, and we meet both every day. Thank you for listening. I am happy to take your questions.'];
+
+/* ---------- deck ---------- */
+const slides=$$('.slide');let cur=-1,auto=false;const ctl=slides.map(el=>{const f=CTRL[el.dataset.key];return f?f(el):{enter(){ENG.mount(el)},leave(){}}});
+const dots=$('#dots');slides.forEach((el,i)=>{const b=document.createElement('button');b.className=el.dataset.tone||'';b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',e=>{e.stopPropagation();go(i)});dots.appendChild(b)});
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const prev=cur;if(prev>=0)ctl[prev].leave();cur=i;
+ slides.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('past',k<i);el.setAttribute('aria-hidden',k===i?'false':'true');if(k===i)el.scrollTop=0});
+ $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));$('#count').textContent=`${i+1} / ${slides.length}`;$('#notes').textContent=NOTES[i]||'';ctl[i].enter();if(prev>=0)SFX.slide();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function slideDone(el){if(auto&&slides[cur]===el){if(cur<slides.length-1)go(cur+1);else setAuto(false)}}
+function setAuto(on){auto=on;$('#bAuto').classList.toggle('on',on);$('#bAuto').setAttribute('aria-pressed',on?'true':'false')}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+$('#bNext').onclick=e=>{e.stopPropagation();auInit();next()};$('#bPrev').onclick=e=>{e.stopPropagation();auInit();prev()};
+$('#bAuto').onclick=e=>{e.stopPropagation();auInit();setAuto(!auto)};$('#bSnd').onclick=e=>{e.stopPropagation();auInit();setSound(!AU.on)};
+$('#bNotes').onclick=e=>{e.stopPropagation();$('#notes').classList.toggle('show')};
+async function full(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
+$('#bFull').onclick=e=>{e.stopPropagation();full()};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;auInit();
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('show');else if(e.key==='f'||e.key==='F')full();else if(e.key==='m'||e.key==='M')setSound(!AU.on);else if(e.key==='a'||e.key==='A')setAuto(!auto);
+ else if(e.key==='p'||e.key==='P'){if(ctl[cur].toggle)ctl[cur].toggle()}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+let sw=null;$('#deck').addEventListener('pointerdown',e=>{auInit();if(e.target.closest('.glc,button,.chips,.code,.tablebox'))return;sw={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?next():prev()}});
+
+/* ---------- loop ---------- */
+ENG.init();sndIcon();let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;ENG.frame(dt,now);requestAnimationFrame(tick)}
+const start=parseInt((location.hash||'').slice(1),10);go(start>=1&&start<=slides.length?start-1:0);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
