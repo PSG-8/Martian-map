@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script>
 /* language before first paint: saved choice, then ?lang=, then Arabic */
 (function(){ var l = 'ar'; try { var q = new URLSearchParams(location.search).get('lang'); var s = localStorage.getItem('ilab_lang'); l = q === 'en' || q === 'ar' ? q : (s === 'en' || s === 'ar' ? s : 'ar'); } catch (e) {}
@@ -70,15 +70,20 @@
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <h1 id="h1"><span class="ar">فحصك في بيتك، ونتيجتك على جوالك.</span><span class="en">Your lab test at home. Your result on your phone.</span></h1>
-      <p class="lead"><span class="ar">آي لاب@هوم حل رقمي يربط الأسرة والممرض المرخّص والمختبر الشريك والطبيب في رحلة واحدة، حتى تصل الفحوصات المخبرية الروتينية إلى من يصعب عليه الوصول إليها.</span><span class="en">iLab@home is a digital service that connects families, licensed nurses, partner labs and doctors in one journey, so routine lab tests reach the people who find it hard to reach them.</span></p>
+      <div class="hs-wrap" id="hs" data-s="0">
+        <div class="hs on" data-i="0"><h1 id="h1"><span class="ar">فحصك في بيتك، ونتيجتك على جوالك.</span><span class="en">Your lab test at home. Your result on your phone.</span></h1><p class="lead"><span class="ar">آي لاب@هوم حل رقمي يربط الأسرة والممرض المرخّص والمختبر الشريك والطبيب في رحلة واحدة، حتى تصل الفحوصات المخبرية الروتينية إلى من يصعب عليه الوصول إليها.</span><span class="en">iLab@home is a digital service that connects families, licensed nurses, partner labs and doctors in one journey, so routine lab tests reach the people who find it hard to reach them.</span></p></div>
+        <div class="hs" data-i="1"><h2 class="h1like"><span class="ar">ممرضة مرخّصة عند بابك، في الوقت اللي يناسبك.</span><span class="en">A licensed nurse at your door, when it suits you.</span></h2><p class="lead"><span class="ar">ممرضة للنساء والأطفال وممرض للرجال، تتابع وصوله على الخريطة، ويسحب العينة ويضع الملصقات أمامك.</span><span class="en">Female nurses for women and children, male nurses for men. Follow them on the map; they take and label the sample in front of you.</span></p></div>
+        <div class="hs" data-i="2"><h2 class="h1like"><span class="ar">نتيجة تفهمها، وطبيب معك إذا احتجت.</span><span class="en">A result you understand, and a doctor if you need one.</span></h2><p class="lead"><span class="ar">شرح مبسّط لكل قيمة وفق النطاقات المرجعية، ومراجعة طبيب أو استشارة عن بُعد بطبيب أو طبيبة.</span><span class="en">Every value explained against reference ranges, with a doctor’s review or an online consultation with a male or female doctor.</span></p></div>
+        <div class="hs-dots" role="tablist" aria-label="Banners"><button type="button" role="tab" aria-selected="true" data-hs="0" aria-label="1"></button><button type="button" role="tab" aria-selected="false" data-hs="1" aria-label="2"></button><button type="button" role="tab" aria-selected="false" data-hs="2" aria-label="3"></button></div>
+      </div>
       <div class="cta">
         <a class="btn pri" href="https://labathome-oman.vercel.app/" target="_blank" rel="noopener"><span class="ar">جرّب المنصة</span><span class="en">Try the platform</span></a>
         <a class="btn ghost" href="#journey"><span class="ar">كيف تعمل الرحلة</span><span class="en">See how it works</span></a>
       </div>
       <p class="who"><svg class="ic"><use href="#i-award"/></svg><span><span class="ar">مشروع ريادي طلابي من محافظة شمال الشرقية، من جامعة التقنية والعلوم التطبيقية بإبراء وكلية عُمان للعلوم الصحية بإبراء.</span><span class="en">A student-led startup from North Al Sharqiyah, by students of the University of Technology and Applied Sciences – Ibra and Oman College of Health Sciences – Ibra.</span></span></p>
     </div>
-    <div class="route-card" aria-hidden="true">
+<div class="hero-art">
+    <div class="route-card ha on" data-i="0" aria-hidden="true">
       <svg id="route" viewBox="0 0 560 460" role="img">
         <defs>
           <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#2b3d6b"/></pattern>
@@ -129,6 +134,68 @@
         </g>
       </svg>
     </div>
+    <div class="route-card ha" data-i="1" aria-hidden="true">
+      <svg viewBox="0 0 560 460">
+        <rect width="560" height="460" rx="28" fill="url(#dots)"/>
+        <path d="M0 380 C 140 360 260 392 400 372 S 520 360 560 366 V460 H0Z" fill="#22356a" opacity=".8"/>
+        <g transform="translate(250 120)">
+          <path d="M0 110 L110 30 L220 110 V250 H0Z" fill="#f3e6c8"/><path d="M-14 116 L110 22 L234 116" fill="none" stroke="#e9d2a6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="80" y="150" width="62" height="100" rx="6" fill="#8a5a2b"/>
+          <rect class="door" x="80" y="150" width="62" height="100" rx="6" fill="#b07a43"/><circle cx="130" cy="202" r="4" fill="#f5b83d"/>
+          <rect x="22" y="140" width="40" height="36" rx="6" fill="#93c5fd"/><rect x="160" y="140" width="40" height="36" rx="6" fill="#93c5fd"/>
+        </g>
+        <g transform="translate(96 92)"><g class="h-pin"><rect width="150" height="66" rx="16" fill="#fff"/><circle cx="32" cy="33" r="16" fill="#e3f7f4"/><path d="M32 23v11l7 5" fill="none" stroke="#0f8f82" stroke-width="3" stroke-linecap="round"/>
+          <text class="tb ar" x="138" y="30" text-anchor="end" style="fill:#0d1628">الموعد</text><text class="tb en" x="56" y="30" style="fill:#0d1628">Visit</text>
+          <text class="t ar" x="138" y="50" text-anchor="end" style="fill:#5b6b86">اليوم 9:00 ص</text><text class="t en" x="56" y="50" style="fill:#5b6b86">Today 9:00</text></g></g>
+        <g class="h-noor" transform="translate(150 196) scale(1.15)"><svg class="ns-svg" width="120" height="172" viewBox="0 0 120 172" aria-hidden="true">
+<defs>
+ <radialGradient id="nhHj" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#5677b6"/><stop offset=".55" stop-color="#2f4d82"/><stop offset="1" stop-color="#1b3260"/></radialGradient>
+ <linearGradient id="nhSc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43d3c0"/><stop offset="1" stop-color="#0a8a7a"/></linearGradient>
+ <radialGradient id="nhSk" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#f7d3b5"/><stop offset="1" stop-color="#dda27b"/></radialGradient>
+ <linearGradient id="nhPt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d3d7a"/><stop offset="1" stop-color="#12285a"/></linearGradient>
+</defs>
+<ellipse class="ns-sh" cx="60" cy="166" rx="30" ry="5" fill="#0b2350" opacity=".18"/>
+<g class="ns-fig">
+ <g class="ns-ll"><rect x="46" y="122" width="12" height="40" rx="6" fill="url(#nhPt)"/><ellipse cx="51" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <g class="ns-lr"><rect x="62" y="122" width="12" height="40" rx="6" fill="url(#nhPt)"/><ellipse cx="69" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <path d="M33 130 Q31 94 44 86 L76 86 Q89 94 87 130 Q60 137 33 130Z" fill="url(#nhSc)"/>
+ <path d="M40 104 h40" stroke="#0a8a7a" stroke-width="1.4" opacity=".35"/>
+ <g class="ns-al"><rect x="27" y="90" width="11" height="34" rx="5.5" fill="url(#nhSc)" transform="rotate(12 32 92)"/><circle cx="26.5" cy="123" r="5.6" fill="url(#nhSk)"/>
+  <g class="ns-box"><rect x="13" y="114" width="25" height="19" rx="4" fill="#fff" stroke="#c9d6ea"/><rect x="13" y="114" width="25" height="5.5" rx="2.5" fill="#1257d6"/><path d="M25.5 122.5v7M22 126h7" stroke="#e2474f" stroke-width="2.2" stroke-linecap="round"/></g></g>
+ <g class="ns-ar"><rect x="82" y="90" width="11" height="34" rx="5.5" fill="url(#nhSc)" transform="rotate(-10 88 92)"/><circle cx="92.5" cy="123" r="5.6" fill="url(#nhSk)"/></g>
+ <g class="ns-head">
+  <path d="M29 94 Q25 50 60 28 Q95 50 91 94 Q77 106 60 107 Q43 106 29 94Z" fill="url(#nhHj)"/>
+  <ellipse cx="60" cy="58" rx="27.5" ry="29.5" fill="url(#nhHj)"/>
+  <ellipse cx="60" cy="63" rx="17.5" ry="20" fill="url(#nhSk)"/>
+  <path d="M41.5 58 Q60 35 78.5 58" stroke="#1b3260" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <g class="ns-eyes"><ellipse cx="53" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><ellipse cx="67" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><circle cx="54" cy="61.8" r=".95" fill="#fff"/><circle cx="68" cy="61.8" r=".95" fill="#fff"/></g>
+  <circle cx="48" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/><circle cx="72" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/>
+  <path class="ns-mouth" d="M55 72 Q60 76.5 65 72" stroke="#8a3f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="46" cy="42" rx="9" ry="4" fill="#fff" opacity=".16" transform="rotate(-28 46 42)"/>
+ </g>
+ <path d="M49 100 Q47 113 56.5 117 Q66 113 64 100" stroke="#1f2633" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="56.5" cy="118.5" r="3.2" fill="#d9e0ea" stroke="#1f2633" stroke-width="1.4"/>
+ <rect x="68" y="106" width="11" height="8" rx="1.6" fill="#fff"/><path d="M73.5 107.6v4.8M71.1 110h4.8" stroke="#0fae9b" stroke-width="1.5"/>
+</g></svg></g>
+      </svg>
+    </div>
+    <div class="route-card ha" data-i="2" aria-hidden="true">
+      <svg viewBox="0 0 560 460">
+        <rect width="560" height="460" rx="28" fill="url(#dots)"/>
+        <g transform="translate(180 40)">
+          <rect width="200" height="380" rx="34" fill="#0d1628" stroke="#2b3d6b" stroke-width="4"/><rect x="12" y="14" width="176" height="352" rx="26" fill="#f4f7fc"/>
+          <rect x="28" y="36" width="144" height="40" rx="12" fill="#1d4ed8"/><text class="tb ar" x="160" y="61" text-anchor="end">تقرير مخبري</text><text class="tb en" x="40" y="61">Lab report</text>
+          <g class="r-row" style="--d:.2s"><text class="t ar" x="164" y="104" text-anchor="end" style="fill:#33415c">فيتامين د</text><text class="t en" x="36" y="104" style="fill:#33415c">Vitamin D</text><rect x="36" y="112" width="128" height="10" rx="5" fill="#e6ebf5"/><rect class="bar" x="36" y="112" width="74" height="10" rx="5" fill="#f5b83d"/></g>
+          <g class="r-row" style="--d:.5s"><text class="t ar" x="164" y="148" text-anchor="end" style="fill:#33415c">الهيموجلوبين</text><text class="t en" x="36" y="148" style="fill:#33415c">Haemoglobin</text><rect x="36" y="156" width="128" height="10" rx="5" fill="#e6ebf5"/><rect class="bar" x="36" y="156" width="104" height="10" rx="5" fill="#14b8a6"/></g>
+          <g class="r-row" style="--d:.8s"><text class="t ar" x="164" y="192" text-anchor="end" style="fill:#33415c">السكر الصائم</text><text class="t en" x="36" y="192" style="fill:#33415c">Fasting sugar</text><rect x="36" y="200" width="128" height="10" rx="5" fill="#e6ebf5"/><rect class="bar" x="36" y="200" width="92" height="10" rx="5" fill="#14b8a6"/></g>
+          <rect x="28" y="236" width="144" height="70" rx="14" fill="#fff" stroke="#dbe3f0"/><circle cx="56" cy="271" r="16" fill="#fff4e8"/><path d="M50 271h12M56 265v12" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+          <text class="t ar" x="160" y="266" text-anchor="end" style="fill:#0d1628">راجعها طبيب</text><text class="t en" x="80" y="266" style="fill:#0d1628">Doctor reviewed</text>
+          <text class="t ar" x="160" y="286" text-anchor="end" style="fill:#5b6b86">مع خطة متابعة</text><text class="t en" x="80" y="286" style="fill:#5b6b86">With a plan</text>
+        </g>
+        <g transform="translate(52 300)"><g class="h-chip"><rect width="140" height="54" rx="27" fill="#fff"/><circle cx="27" cy="27" r="14" fill="#e3f7f4"/><path d="M21 27l5 5 9-10" fill="none" stroke="#0f8f82" stroke-width="3" stroke-linecap="round"/><text class="tb ar" x="126" y="33" text-anchor="end" style="fill:#0d1628">طبيعي</text><text class="tb en" x="50" y="33" style="fill:#0d1628">Normal</text></g></g>
+        <g transform="translate(392 110)"><g class="h-chip b"><rect width="128" height="54" rx="27" fill="#fff"/><circle cx="27" cy="27" r="14" fill="#eef2ff"/><path d="M20 27h14M27 20v14" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><text class="tb ar" x="114" y="33" text-anchor="end" style="fill:#0d1628">استشارة</text><text class="tb en" x="50" y="33" style="fill:#0d1628">Consult</text></g></g>
+      </svg>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -148,11 +215,12 @@
   <div class="wrap">
     <div class="nb" id="nb" data-s="0">
       <div class="nb-scene" aria-hidden="true">
-        <svg class="nb-ic s0" viewBox="0 0 24 24"><use href="#i-home"/></svg><svg class="nb-ic s0 b" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
-        <svg class="nb-ic s1" viewBox="0 0 24 24"><use href="#i-target"/></svg><svg class="nb-ic s1 b" viewBox="0 0 24 24"><use href="#i-spark"/></svg>
-        <svg class="nb-ic s2" viewBox="0 0 24 24"><use href="#i-users"/></svg><svg class="nb-ic s2 b" viewBox="0 0 24 24"><use href="#i-shield"/></svg>
-        <svg class="nb-ic s3" viewBox="0 0 24 24"><use href="#i-thermo"/></svg><svg class="nb-ic s3 b" viewBox="0 0 24 24"><use href="#i-truck"/></svg>
-        <svg class="nb-ic s4" viewBox="0 0 24 24"><use href="#i-file"/></svg><svg class="nb-ic s4 b" viewBox="0 0 24 24"><use href="#i-steth"/></svg>
+        <svg class="nb-ic s1" viewBox="0 0 24 24"><use href="#i-home"/></svg><svg class="nb-ic s1 b" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+        <svg class="nb-ic s2" viewBox="0 0 24 24"><use href="#i-target"/></svg><svg class="nb-ic s2 b" viewBox="0 0 24 24"><use href="#i-spark"/></svg>
+        <svg class="nb-ic s3" viewBox="0 0 24 24"><use href="#i-users"/></svg><svg class="nb-ic s3 b" viewBox="0 0 24 24"><use href="#i-shield"/></svg>
+        <svg class="nb-ic s4" viewBox="0 0 24 24"><use href="#i-thermo"/></svg><svg class="nb-ic s4 b" viewBox="0 0 24 24"><use href="#i-truck"/></svg>
+        <svg class="nb-ic s5" viewBox="0 0 24 24"><use href="#i-file"/></svg><svg class="nb-ic s5 b" viewBox="0 0 24 24"><use href="#i-steth"/></svg>
+        <svg class="nb-ic s0" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="nb-ic s6" viewBox="0 0 24 24"><use href="#i-users"/></svg><svg class="nb-ic s7" viewBox="0 0 24 24"><use href="#i-phone"/></svg><svg class="nb-ic s8" viewBox="0 0 24 24"><use href="#i-hands"/></svg>
       </div>
       <div class="nb-noor" aria-hidden="true"><svg class="ns-svg" viewBox="0 0 120 172" aria-hidden="true">
 <defs>
@@ -184,20 +252,28 @@
  <rect x="68" y="106" width="11" height="8" rx="1.6" fill="#fff"/><path d="M73.5 107.6v4.8M71.1 110h4.8" stroke="#0fae9b" stroke-width="1.5"/>
 </g></svg></div>
       <div class="nb-body">
-        <div class="nb-slide on" data-i="0"><h2><span class="ar">رعاية صحية أقرب إلى كل بيت في عُمان</span><span class="en">Healthcare closer to every home in Oman</span></h2>
+        <div class="nb-slide on" data-i="0"><h2><span class="ar">السلام عليكم، وحيّاكم الله في آي لاب@هوم 🌸</span><span class="en">Assalamu alaikum, and welcome to iLab@home 🌸</span></h2>
+          <p class="nb-say"><span class="ar">أنا نور، ممرضة آي لاب@هوم. خلّني أعرّفك علينا في دقيقة 🤍</span><span class="en">I’m Noor, the iLab@home nurse. Let me introduce us in a minute 🤍</span></p></div>
+        <div class="nb-slide" data-i="1"><h2><span class="ar">رعاية صحية أقرب إلى كل بيت في عُمان</span><span class="en">Healthcare closer to every home in Oman</span></h2>
           <p class="nb-say"><span class="ar">هلا! أنا نور، ممرضة آي لاب@هوم 👋 نوصّل الفحص لين بيتك، وأنت مرتاح.</span><span class="en">Hi! I’m Noor, the iLab@home nurse 👋 We bring the test to your home, so you can relax.</span></p></div>
-        <div class="nb-slide" data-i="1"><h2><span class="ar">رؤيتنا: شركة تقنية صحية موثوقة في عُمان والمنطقة</span><span class="en">Our vision: a trusted health-tech company in Oman and the region</span></h2>
+        <div class="nb-slide" data-i="2"><h2><span class="ar">رؤيتنا: شركة تقنية صحية موثوقة في عُمان والمنطقة</span><span class="en">Our vision: a trusted health-tech company in Oman and the region</span></h2>
           <p class="nb-say"><span class="ar">حلمنا كبير، ونبدأ من شمال الشرقية 🌴</span><span class="en">We dream big, and we’re starting in North Al Sharqiyah 🌴</span></p></div>
-        <div class="nb-slide" data-i="2"><h2><span class="ar">ممرضة للنساء والأطفال، وممرض للرجال</span><span class="en">Female nurses for women and children, male nurses for men</span></h2>
+        <div class="nb-slide" data-i="3"><h2><span class="ar">ممرضة للنساء والأطفال، وممرض للرجال</span><span class="en">Female nurses for women and children, male nurses for men</span></h2>
           <p class="nb-say"><span class="ar">خصوصيتك وراحتك أولاً 🤍</span><span class="en">Your privacy and comfort come first 🤍</span></p></div>
-        <div class="nb-slide" data-i="3"><h2><span class="ar">عيّنتك في أمان من بيتك إلى المختبر</span><span class="en">Your sample stays safe from your home to the lab</span></h2>
+        <div class="nb-slide" data-i="4"><h2><span class="ar">عيّنتك في أمان من بيتك إلى المختبر</span><span class="en">Your sample stays safe from your home to the lab</span></h2>
           <p class="nb-say"><span class="ar">صندوق مبرّد من 2 إلى 8 درجات، وكل تسليم مسجّل ❄️</span><span class="en">A cold box at 2–8 °C, with every handover recorded ❄️</span></p></div>
-        <div class="nb-slide" data-i="4"><h2><span class="ar">نتيجتك على جوالك، بشرح تفهمه</span><span class="en">Your result on your phone, explained clearly</span></h2>
+        <div class="nb-slide" data-i="5"><h2><span class="ar">نتيجتك على جوالك، بشرح تفهمه</span><span class="en">Your result on your phone, explained clearly</span></h2>
           <p class="nb-say"><span class="ar">وإذا احتجت، طبيب يراجعها معك 🩺</span><span class="en">And if you need it, a doctor reviews it with you 🩺</span></p></div>
+        <div class="nb-slide" data-i="6"><h2><span class="ar">فريق طلابي من إبراء، بأحلام بحجم عُمان</span><span class="en">A student team from Ibra, with dreams as big as Oman</span></h2>
+          <p class="nb-say"><span class="ar">تقنية وتمريض وإدارة… كلنا نشتغل عشان صحتك 💙</span><span class="en">Tech, nursing and management, all working for your health 💙</span></p></div>
+        <div class="nb-slide" data-i="7"><h2><span class="ar">جرّب المنصة الآن بحساب العرض</span><span class="en">Try the platform now with the demo account</span></h2>
+          <p class="nb-say"><span class="ar">احجز فحص تجريبي، وشوف كيف أتابعك خطوة بخطوة 😊</span><span class="en">Book a demo test and see how I follow you step by step 😊</span></p></div>
+        <div class="nb-slide" data-i="8"><h2><span class="ar">مختبرات ومستشفيات وشركات: نرحب بشراكتكم</span><span class="en">Labs, hospitals and companies: let’s partner</span></h2>
+          <p class="nb-say"><span class="ar">معاً نجعل الرعاية الصحية أقرب، تواصلوا معنا 🤝</span><span class="en">Together we bring care closer. Get in touch 🤝</span></p></div>
         <div class="nb-ctl">
           <button type="button" class="nb-arrow" data-nb="-1" aria-label="Previous"><svg class="ic"><use href="#i-arrow"/></svg></button>
-          <div class="nb-dots" role="tablist" aria-label="Banners"><button type="button" role="tab" aria-selected="true" data-to="0" aria-label="1"></button><button type="button" role="tab" aria-selected="false" data-to="1" aria-label="2"></button><button type="button" role="tab" aria-selected="false" data-to="2" aria-label="3"></button><button type="button" role="tab" aria-selected="false" data-to="3" aria-label="4"></button><button type="button" role="tab" aria-selected="false" data-to="4" aria-label="5"></button></div>
-          <span class="nb-count" aria-live="polite">1 / 5</span>
+          <div class="nb-dots" role="tablist" aria-label="Banners"><button type="button" role="tab" aria-selected="true" data-to="0" aria-label="1"></button><button type="button" role="tab" aria-selected="false" data-to="1" aria-label="2"></button><button type="button" role="tab" aria-selected="false" data-to="2" aria-label="3"></button><button type="button" role="tab" aria-selected="false" data-to="3" aria-label="4"></button><button type="button" role="tab" aria-selected="false" data-to="4" aria-label="5"></button><button type="button" role="tab" aria-selected="false" data-to="5" aria-label="6"></button><button type="button" role="tab" aria-selected="false" data-to="6" aria-label="7"></button><button type="button" role="tab" aria-selected="false" data-to="7" aria-label="8"></button><button type="button" role="tab" aria-selected="false" data-to="8" aria-label="9"></button></div>
+          <span class="nb-count" aria-live="polite">1 / 9</span>
           <button type="button" class="nb-arrow next" data-nb="1" aria-label="Next"><svg class="ic"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
@@ -570,6 +646,6 @@
     <p class="copy"><span class="ar">© <span data-year>2026</span> آي لاب@هوم. مشروع ريادي طلابي، سلطنة عُمان. ابتكار في الرعاية الصحية، يقرّب الناس، ويصنع أثراً.</span><span class="en">© <span data-year>2026</span> iLab@home. A student-led startup, Sultanate of Oman. Innovating healthcare, connecting people, creating impact.</span></p>
   </div>
 </footer>
-<script src="assets/site.js?v=2" defer></script>
+<script src="assets/site.js?v=3" defer></script>
 </body>
 </html>

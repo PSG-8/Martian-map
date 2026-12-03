@@ -150,6 +150,22 @@
     show(0); tick();
   }
 
+  /* ---------- hero banners ---------- */
+  function bindHero() {
+    var hs = $('#hs'); if (!hs) return; var art = $$('.hero-art .ha'), txt = $$('.hs', hs), dots = $$('[data-hs]', hs), i = 0, t = null, hold = false, seen = true, N = txt.length;
+    var show = function (k) { i = (k + N) % N; txt.forEach(function (x, j) { x.classList.toggle('on', j === i); }); art.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+      dots.forEach(function (d, j) { d.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      var a = art[i]; if (a) $$('.bar', a).forEach(function (b) { b.style.animation = 'none'; void b.getBoundingClientRect(); b.style.animation = ''; }); };
+    var tick = function () { clearTimeout(t); if (RM || hold || !seen || document.hidden) return; t = setTimeout(function () { show(i + 1); tick(); }, i === 0 ? 9000 : 7000); };
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-hs')); tick(); }); });
+    var hero = $('.hero'); if (hero) { hero.addEventListener('mouseenter', function () { hold = true; clearTimeout(t); }); hero.addEventListener('mouseleave', function () { hold = false; tick(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; tick(); }).observe(hero); }
+    document.addEventListener('visibilitychange', tick);
+    var x0 = null, ha = $('.hero-art'); if (ha) { ha.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      ha.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { var fwd = L() === 'ar' ? dx > 0 : dx < 0; show(i + (fwd ? 1 : -1)); tick(); } }, { passive: true }); }
+    show(0); tick();
+  }
+
   setLang(L(), false);
-  bindBanners(); buildHub(); bindBA(); bindJourney(); bindChrome();
+  bindHero(); bindBanners(); buildHub(); bindBA(); bindJourney(); bindChrome();
 })();
