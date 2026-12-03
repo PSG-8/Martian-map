@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0d1628;font-family:'Readex Pro',sans-serif;color:#fff}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200px 700px at 80% 0%,#1e3a8a 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0f5257 0%,transparent 55%),#0d1628}
+#dots{position:absolute;inset:0}
+#dots i{position:absolute;width:8px;height:8px;border-radius:50%;background:#93c5fd;opacity:.35;filter:blur(1px)}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.a{will-change:transform,opacity}
+.kick{display:inline-flex;align-items:center;gap:12px;background:rgba(96,165,250,.16);border:1px solid rgba(147,197,253,.35);color:#bfdbfe;border-radius:999px;padding:10px 24px;font-size:26px;font-weight:600;letter-spacing:.02em}
+.kick b{background:#ef6f8e;color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:22px}
+h1{font-size:92px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:68px;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.chips{display:grid;gap:18px;justify-items:start}
+.chip{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#0d1628;border-radius:22px;padding:18px 30px;font-size:32px;font-weight:600;box-shadow:0 24px 50px -26px rgba(0,0,0,.7)}
+.chip .ic{width:42px;height:42px;color:#2563eb;flex:none}
+.ic{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c3d{position:absolute;perspective:1600px}
+.card3d{width:100%;height:100%;border-radius:44px;overflow:hidden;transform-style:preserve-3d;box-shadow:0 60px 120px -40px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.12);background:#e9eefc}
+.card3d img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%}
+.glow{position:absolute;inset:auto 8% -46px 8%;height:60px;border-radius:50%;background:rgba(96,165,250,.45);filter:blur(30px)}
+.phone{position:absolute;width:392px;border-radius:62px;padding:16px;background:#050a18;box-shadow:0 60px 110px -40px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.14)}
+.phone img{width:100%;border-radius:48px;display:block}
+.temp{position:absolute;background:#fff;color:#0d1628;border-radius:30px;padding:26px 36px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);text-align:center}
+.temp .v{font-size:76px;font-weight:700;line-height:1}
+.temp .l{font-size:24px;color:#475569;margin-top:8px}
+.noor svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+#sub{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);max-width:1720px;width:max-content;background:rgba(5,10,24,.8);border-radius:20px;padding:14px 36px;font-size:38px;font-weight:500;line-height:1.5;text-align:center;direction:rtl;opacity:0}
+#brand{position:absolute;top:44px;left:60px;display:flex;align-items:center;font-weight:700;font-size:34px;opacity:.92;z-index:5}
+#brand .mk{width:44px;height:44px;margin:0 2px;display:inline-block}
+.wm{display:flex;align-items:center;font-weight:700;font-size:150px;letter-spacing:-.03em}
+.wm .mk{width:150px;height:150px;margin:0 6px;display:inline-block}
+.url{display:inline-block;background:#fff;color:#1d4ed8;border-radius:999px;padding:14px 34px;font-size:34px;font-weight:600}
+</style></head><body>
+<div id="sprite"></div>
+<div id="stage">
+  <div id="dots"></div>
+  <div id="brand"><span>iLab</span><span class="mk" id="bmk"></span><span>home</span></div>
+  <div id="scenes"></div>
+  <div id="sub"></div>
+</div>
+<script>
+const TL = __TIMELINE__; const ICONS = __ICONS__; const NOOR = `__NOOR__`; const LOGO = `__LOGO__`;
+const CLIPS = '__CLIPS__'; const SHOTS = '__SHOTS__'; const NF = 210;
+document.getElementById('sprite').innerHTML = '<svg width="0" height="0" style="position:absolute">' + Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('') + '</svg>';
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const logo = id => LOGO.replace(/hg1/g, 'lg' + id).replace('<svg ', '<svg width="100%" height="100%" ');
+document.getElementById('bmk').innerHTML = logo('b');
+// floating light dots for depth
+let dh = ''; for (let i = 0; i < 26; i++) dh += `<i data-i="${i}"></i>`; document.getElementById('dots').innerHTML = dh;
+const dots = [...document.querySelectorAll('#dots i')];
+const chipsHtml = (l, d0) => (l.chips || []).map((c, i) => `<div class="chip a" data-in="right" data-d="${(d0 + i * 0.55).toFixed(2)}">${ic(c[0])}${c[1]}</div>`).join('');
+const head = l => `${l.kicker || l.step ? `<div class="a" data-in="up"><span class="kick">${l.step ? `<b>${l.step}</b>` : ''}${l.kicker || ('Step ' + l.step)}</span></div>` : ''}<h2 class="a" data-in="up" data-d=".15" style="margin:26px 0 40px">${l.h || ''}</h2>`;
+let html = '';
+TL.forEach((l, k) => {
+  let inner = '';
+  if (l.layout === 'clip') inner = `<div style="position:absolute;left:140px;top:250px;width:900px">${head(l)}<div class="chips">${chipsHtml(l, .5)}</div></div>
+    <div class="c3d a" data-in="pop" data-d=".1" style="left:1180px;top:96px;width:530px;height:816px"><div class="glow"></div><div class="card3d"><img data-clip="${l.clip}"></div></div>
+    ${l.temp ? `<div class="temp a" data-in="pop" data-d="1" style="left:940px;top:600px"><div class="v" data-temp>4.2°C</div><div class="l">Cold box · logged</div></div>` : ''}`;
+  else if (l.layout === 'phone') inner = `<div style="position:absolute;left:140px;top:250px;width:760px">${head(l)}<div class="chips">${chipsHtml(l, .6)}</div></div>
+    <div class="c3d a" data-in="pop" data-d=".05" style="left:980px;top:180px;width:420px;height:646px;opacity:.95"><div class="card3d" data-back><img data-clip="${l.clip}"></div></div>
+    <div class="phone a" data-in="up" data-d=".25" style="left:1350px;top:92px"><img src="${SHOTS}/${l.shot}.png"></div>`;
+  else if (l.layout === 'title3d') inner = `<div style="position:absolute;left:140px;top:330px;width:920px">${l.kicker ? `<div class="a" data-in="up"><span class="kick">${l.kicker}</span></div>` : ''}<h1 class="a" data-in="up" data-d=".2" style="margin-top:28px">${l.h}</h1></div>
+    <div class="c3d a" data-in="pop" data-d=".1" style="left:1180px;top:96px;width:530px;height:816px"><div class="glow"></div><div class="card3d"><img data-clip="${l.clip}"></div></div>`;
+  else inner = `<div class="noor a" data-in="up" style="position:absolute;left:180px;top:200px;width:430px"></div>
+    <div style="position:absolute;left:700px;top:270px;width:1100px"><div class="wm a" data-in="pop" data-d=".2"><span>iLab</span><span class="mk" data-logo></span><span>home</span></div>
+    <p class="a" data-in="up" data-d=".7" style="font-size:44px;color:#c9d6ee;margin:24px 0 34px">Healthcare, closer to every home.</p>
+    <div class="a" data-in="up" data-d="1.1" style="display:flex;gap:18px;flex-wrap:wrap"><span class="url">labathome-oman.vercel.app</span><span class="url" style="background:rgba(255,255,255,.12);color:#fff">@ilabathome</span></div></div>`;
+  html += `<section class="sc" data-k="${k}">${inner}</section>`;
+});
+document.getElementById('scenes').innerHTML = html;
+document.querySelectorAll('[data-logo]').forEach((e, i) => e.innerHTML = logo('c' + i));
+document.querySelectorAll('.noor').forEach((e, i) => e.innerHTML = NOOR.replace(/id="ns/g, 'id="n' + i + 's').replace(/url\(#ns/g, 'url(#n' + i + 's'));
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const scenes = [...document.querySelectorAll('.sc')]; const sub = document.getElementById('sub');
+window.setTime = async t => {
+  let cur = null; for (const s of TL) if (t >= s.start && t < s.end) cur = s;
+  const waits = [];
+  scenes.forEach(el => { const s = TL[+el.dataset.k];
+    const o = Math.min(ease((t - s.start + 0.35) / 0.5), 1 - ease((t - s.end + 0.35) / 0.45));
+    el.style.opacity = o > 0 ? o : 0; el.style.visibility = o > 0.001 ? 'visible' : 'hidden'; if (o <= 0) return;
+    const lt = t - s.start, L = s.end - s.start;
+    el.querySelectorAll('.a').forEach(a => { const d = parseFloat(a.dataset.d || 0); const p = ease((lt - d) / 0.7); const k = a.dataset.in;
+      const tr = k === 'up' ? `translateY(${(1 - p) * 50}px)` : k === 'right' ? `translateX(${(1 - p) * -70}px)` : k === 'pop' ? `scale(${0.7 + 0.3 * p})` : '';
+      a.style.opacity = p; a.style.transform = tr; });
+    // 3D: the clip card turns slowly in space, its picture drifts closer, and the clip plays (ping-pong, so no jump)
+    el.querySelectorAll('.card3d').forEach(c => { const back = c.hasAttribute('data-back'); const ry = back ? 14 - 6 * Math.sin(lt * 0.5) : -10 + 14 * (lt / L) + 2 * Math.sin(lt * 0.8); const rx = 4 * Math.sin(lt * 0.6 + 1);
+      c.style.transform = `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) translateZ(${(back ? -40 : 0)}px)`; });
+    el.querySelectorAll('img[data-clip]').forEach(img => { const f = Math.floor(lt * 30) % (2 * NF - 2); const idx = f < NF ? f : 2 * NF - 2 - f;
+      img.style.transform = `scale(${(1.02 + 0.06 * (lt / L)).toFixed(4)})`;
+      const src = `${CLIPS}/c${img.dataset.clip}/${String(idx + 1).padStart(3, '0')}.jpg`; if (img.getAttribute('src') !== src) { img.src = src; waits.push(img.decode().catch(() => {})); } });
+    el.querySelectorAll('.phone').forEach(p => { const y = Math.sin(lt * 1.1) * 8; p.style.translate = `0 ${y.toFixed(1)}px`; p.style.rotate = `${(Math.sin(lt * 0.7) * 1.2).toFixed(2)}deg`; });
+    el.querySelectorAll('.chip').forEach((c, i) => c.style.translate = `0 ${(Math.sin(lt * 1.6 + i) * 4).toFixed(1)}px`);
+    const tp = el.querySelector('[data-temp]'); if (tp) tp.textContent = (3.8 + 0.7 * Math.abs(Math.sin(lt * 0.8))).toFixed(1) + '°C';
+  });
+  dots.forEach((d, i) => { const x = (i * 263 % 1920 + t * (14 + i % 5 * 6)) % 1960 - 20, y = (i * 389 % 1080) + Math.sin(t * 0.6 + i) * 30; d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${0.6 + (i % 4) * 0.35})`; });
+  const bob = Math.sin(t * 2.2) * 6; document.querySelectorAll('.noor svg').forEach(s => s.style.transform = `translateY(${bob}px)`);
+  if (cur && cur.ar) { sub.textContent = cur.ar; sub.style.opacity = Math.max(0, Math.min(ease((t - cur.start + 0.2) / 0.3), 1 - ease((t - cur.end + 0.25) / 0.25))); } else sub.style.opacity = 0;
+  await Promise.all(waits);
+};
+window.READY = true;
+</script>
+</body></html>

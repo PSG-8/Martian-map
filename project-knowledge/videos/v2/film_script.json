@@ -1,0 +1,237 @@
+{
+ "title": "A day with iLab@home (film v2, 3D)",
+ "voice": "af_heart",
+ "lines": [
+  {
+   "scene": "f1",
+   "layout": "title3d",
+   "clip": 0,
+   "kicker": "North Al Sharqiyah · Oman",
+   "h": "A day with iLab@home",
+   "en": "In North Al Sharqiyah, the day starts early. And so does iLab at home.",
+   "ar": "في شمال الشرقية، اليوم يبدأ بدري. ومعه يبدأ آي لاب@هوم."
+  },
+  {
+   "scene": "f2",
+   "layout": "phone",
+   "shot": "family",
+   "clip": 2,
+   "kicker": "7:00 · Booking",
+   "h": "One family account",
+   "chips": [
+    [
+     "users",
+     "Father · Hamad"
+    ],
+    [
+     "users",
+     "Son · Yousef"
+    ],
+    [
+     "user",
+     "Maryam"
+    ]
+   ],
+   "en": "Maryam opens the app. In two minutes, she books for her father, her son Yousef, and herself, from one family account.",
+   "ar": "مريم تفتح التطبيق. في دقيقتين تحجز لأبوها، ولولدها يوسف، ولنفسها، من حساب عائلة واحد."
+  },
+  {
+   "scene": "f3",
+   "layout": "clip",
+   "clip": 3,
+   "kicker": "Same-gender care",
+   "h": "The right nurse for each person",
+   "chips": [
+    [
+     "steth",
+     "Male nurse for her father"
+    ],
+    [
+     "steth",
+     "Female nurse for Maryam and Yousef"
+    ]
+   ],
+   "en": "A male nurse for her father. A female nurse for Maryam and little Yousef.",
+   "ar": "ممرض لأبوها، وممرضة لمريم ويوسف الصغير."
+  },
+  {
+   "scene": "f4",
+   "layout": "clip",
+   "clip": 1,
+   "kicker": "7:30 · Preparing",
+   "h": "A sealed, ready kit",
+   "chips": [
+    [
+     "check",
+     "Sealed tubes"
+    ],
+    [
+     "check",
+     "Labels"
+    ],
+    [
+     "box",
+     "Cold box"
+    ]
+   ],
+   "en": "Noor, the nurse, prepares her kit: sealed tubes, labels, and a cold box.",
+   "ar": "الممرضة نور تجهّز حقيبتها: أنابيب مغلّفة، وملصقات، وصندوق تبريد."
+  },
+  {
+   "scene": "f5",
+   "layout": "clip",
+   "clip": 0,
+   "kicker": "On the road",
+   "h": "2 to 8 °C, all the way",
+   "temp": true,
+   "en": "The van leaves Ibra. Every sample will stay between two and eight degrees, and every handover is logged.",
+   "ar": "السيارة تطلع من إبراء. كل عيّنة تبقى بين درجتين وثماني درجات، وكل تسليم مسجّل."
+  },
+  {
+   "scene": "f6",
+   "layout": "clip",
+   "clip": 3,
+   "kicker": "8:00 · At the door",
+   "h": "Care at home",
+   "chips": [
+    [
+     "home",
+     "Quick check"
+    ],
+    [
+     "drop",
+     "Gentle draw"
+    ],
+    [
+     "star",
+     "A star sticker for Yousef"
+    ]
+   ],
+   "en": "At eight, Noor is at the door. A quick check, a gentle draw, and a star sticker for Yousef.",
+   "ar": "الساعة ثمان، نور عند الباب. فحص سريع، وسحب لطيف، وملصق نجمة ليوسف."
+  },
+  {
+   "scene": "f7",
+   "layout": "clip",
+   "clip": 5,
+   "kicker": "In private",
+   "h": "Self-collection kits",
+   "chips": [
+    [
+     "box",
+     "No nurse needed"
+    ],
+    [
+     "check",
+     "Collected in private"
+    ]
+   ],
+   "en": "For a urine test, Maryam uses a self-collection kit, in private. A courier picks it up.",
+   "ar": "لفحص البول، مريم تستخدم عُدّة ذاتية بخصوصية، والمندوب يستلمها."
+  },
+  {
+   "scene": "f8",
+   "layout": "clip",
+   "clip": 4,
+   "kicker": "Partner lab",
+   "h": "Checked before release",
+   "chips": [
+    [
+     "flask",
+     "Accredited partner lab"
+    ],
+    [
+     "shield",
+     "Reviewed by a specialist"
+    ]
+   ],
+   "en": "At the partner lab, every result is checked by a specialist before it is released.",
+   "ar": "في المختبر الشريك، كل نتيجة يراجعها مختص قبل ما تنرسل."
+  },
+  {
+   "scene": "f9",
+   "layout": "phone",
+   "shot": "report",
+   "clip": 2,
+   "kicker": "Afternoon · Results",
+   "h": "Clear results, in plain words",
+   "chips": [
+    [
+     "check",
+     "Most results normal"
+    ],
+    [
+     "eye",
+     "Vitamin D a little low"
+    ]
+   ],
+   "en": "In the afternoon, the reports arrive. Most results are normal. Grandfather's vitamin D is a little low.",
+   "ar": "العصر توصل التقارير. أغلب النتائج طبيعية، وفيتامين د عند الجد ناقص شوي."
+  },
+  {
+   "scene": "f10",
+   "layout": "clip",
+   "clip": 7,
+   "kicker": "One tap",
+   "h": "Talk to a doctor",
+   "chips": [
+    [
+     "phone",
+     "Video or voice"
+    ],
+    [
+     "steth",
+     "Next steps explained"
+    ]
+   ],
+   "en": "With one tap, a doctor explains the report by video or voice, and suggests the next step.",
+   "ar": "بضغطة وحدة، طبيب يشرح التقرير بالفيديو أو الصوت، ويقترح الخطوة الجاية."
+  },
+  {
+   "scene": "f11",
+   "layout": "clip",
+   "clip": 6,
+   "kicker": "Loyalty",
+   "h": "Every visit counts",
+   "chips": [
+    [
+     "star",
+     "A stamp for every visit"
+    ],
+    [
+     "award",
+     "6th home visit free"
+    ]
+   ],
+   "en": "Every visit earns a stamp, and the sixth home visit is free.",
+   "ar": "كل زيارة تكسبك ختم، والزيارة السادسة للبيت مجانية."
+  },
+  {
+   "scene": "f12",
+   "layout": "clip",
+   "clip": 8,
+   "kicker": "For employers",
+   "h": "Health days at work",
+   "chips": [
+    [
+     "building",
+     "Site health day"
+    ],
+    [
+     "users",
+     "Whole teams, one visit"
+    ]
+   ],
+   "en": "Employers can bring the same service to their workers, with a health day on site.",
+   "ar": "والشركات تقدر توصل نفس الخدمة لموظفيها، بيوم صحي في موقع العمل."
+  },
+  {
+   "scene": "f13",
+   "layout": "close",
+   "clip": 0,
+   "en": "Less travel, less waiting, more time for what matters. iLab at home: a student pilot from Ibra, built for Oman.",
+   "ar": "تنقل أقل، وانتظار أقل، ووقت أكثر لما يهم. آي لاب@هوم: مشروع تجريبي طلابي من إبراء، مصمّم لعُمان."
+  }
+ ],
+ "tts_note": "Spoken audio uses phonetic spellings: Noo-r, Yoosef, Oh-mahn."
+}

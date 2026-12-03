@@ -1,0 +1,203 @@
+{
+ "title": "How to sign up and book (guide v2, 3D)",
+ "voice": "af_heart",
+ "lines": [
+  {
+   "scene": "g1",
+   "layout": "title3d",
+   "clip": 1,
+   "kicker": "Quick guide",
+   "h": "Start in two minutes",
+   "en": "Here is how to start with iLab at home. It takes about two minutes.",
+   "ar": "هذي طريقة البدء مع آي لاب@هوم. تاخذ تقريباً دقيقتين."
+  },
+  {
+   "scene": "g2",
+   "layout": "phone",
+   "shot": "home",
+   "clip": 0,
+   "step": "1",
+   "h": "Open the app",
+   "chips": [
+    [
+     "home",
+     "labathome-oman.vercel.app"
+    ],
+    [
+     "plus",
+     "Add to home screen"
+    ]
+   ],
+   "en": "Open labathome-oman dot vercel dot app, and add it to your home screen.",
+   "ar": "افتح labathome-oman.vercel.app، وأضفه للشاشة الرئيسية."
+  },
+  {
+   "scene": "g3",
+   "layout": "phone",
+   "shot": "register",
+   "clip": 3,
+   "step": "2",
+   "h": "Create your account",
+   "chips": [
+    [
+     "user",
+     "Name and gender"
+    ],
+    [
+     "shield",
+     "Phone and password"
+    ]
+   ],
+   "en": "Tap Sign up, and enter your name, gender, phone number and a password. It takes less than a minute.",
+   "ar": "اضغط تسجيل، واكتب اسمك وجنسك ورقم جوالك وكلمة مرور. ما تاخذ دقيقة."
+  },
+  {
+   "scene": "g4",
+   "layout": "phone",
+   "shot": "family",
+   "clip": 6,
+   "step": "3",
+   "h": "Add your family",
+   "chips": [
+    [
+     "users",
+     "Children, spouse, parents"
+    ],
+    [
+     "check",
+     "One tap to switch"
+    ]
+   ],
+   "en": "Add your family: your children, your spouse, your mother or your father. Each one gets their own account, and you switch with one tap.",
+   "ar": "أضف عائلتك: أبناءك، وزوجتك، وأمك أو أبوك. لكل واحد حساب خاص، وتتنقل بينهم بضغطة."
+  },
+  {
+   "scene": "g5",
+   "layout": "phone",
+   "shot": "tests",
+   "clip": 5,
+   "step": "4",
+   "h": "Choose your tests",
+   "chips": [
+    [
+     "flask",
+     "Tests and packages"
+    ],
+    [
+     "box",
+     "Self-collection kits"
+    ]
+   ],
+   "en": "Choose a single test, a package, or a self-collection kit.",
+   "ar": "اختر فحص واحد، أو باقة، أو عُدّة ذاتية."
+  },
+  {
+   "scene": "g6",
+   "layout": "phone",
+   "shot": "book",
+   "clip": 0,
+   "step": "5",
+   "h": "Book the visit",
+   "chips": [
+    [
+     "users",
+     "Who is it for"
+    ],
+    [
+     "clock",
+     "Time and location"
+    ]
+   ],
+   "en": "Choose who the test is for, pick a time, and set your location on the map.",
+   "ar": "حدد لمن الفحص، واختر الوقت، وحط موقعك على الخريطة."
+  },
+  {
+   "scene": "g7",
+   "layout": "phone",
+   "shot": "cart",
+   "clip": 6,
+   "step": "6",
+   "h": "Pay securely",
+   "chips": [
+    [
+     "lock",
+     "Card or Apple Pay"
+    ],
+    [
+     "check",
+     "Clear total"
+    ]
+   ],
+   "en": "Check the total, and pay securely by card or Apple Pay.",
+   "ar": "شيّك على المجموع، وادفع بأمان بالبطاقة أو Apple Pay."
+  },
+  {
+   "scene": "g8",
+   "layout": "phone",
+   "shot": "order",
+   "clip": 1,
+   "step": "7",
+   "h": "Follow your request",
+   "chips": [
+    [
+     "van",
+     "Nurse on the way"
+    ],
+    [
+     "steth",
+     "Same-gender nurse"
+    ]
+   ],
+   "en": "Follow your request live. A female nurse for women and children, and a male nurse for men.",
+   "ar": "تابع طلبك مباشرة. ممرضة للنساء والأطفال، وممرض للرجال."
+  },
+  {
+   "scene": "g9",
+   "layout": "phone",
+   "shot": "report",
+   "clip": 2,
+   "step": "8",
+   "h": "Get your report",
+   "chips": [
+    [
+     "spark",
+     "Notification"
+    ],
+    [
+     "file",
+     "PDF report"
+    ]
+   ],
+   "en": "When your report is ready, you get a notification, with clear results and a PDF.",
+   "ar": "لما يجهز تقريرك يوصلك إشعار، والنتائج واضحة مع ملف PDF."
+  },
+  {
+   "scene": "g10",
+   "layout": "phone",
+   "shot": "consult",
+   "clip": 7,
+   "step": "9",
+   "h": "Talk to a doctor",
+   "chips": [
+    [
+     "phone",
+     "Video or voice"
+    ],
+    [
+     "steth",
+     "Male or female doctor"
+    ]
+   ],
+   "en": "Have a question? Talk to a doctor by video or voice.",
+   "ar": "عندك سؤال؟ كلّم طبيب بالفيديو أو الصوت."
+  },
+  {
+   "scene": "g11",
+   "layout": "close",
+   "clip": 0,
+   "en": "That's it. iLab at home: your lab tests, at your doorstep.",
+   "ar": "وبس! آي لاب@هوم: فحوصاتك المخبرية عند باب بيتك."
+  }
+ ],
+ "tts_note": "Line 2 is spoken as: lab at home, oh-mahn, dot ver-sell dot app."
+}
