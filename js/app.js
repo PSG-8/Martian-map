@@ -347,7 +347,7 @@ const ownerU = u => !!(u && u.role === 'admin' && !u.is_demo);
 const canUse = u => !!(u && (u.role === 'patient' || ownerU(u)));
 function navFor(role){
   const m = {
-    patient: [['app','home','m_home'],['app/tests','flask','m_tests'],['app/cart','cart','m_cart'],['app/orders','list','m_orders'],['app/loyalty','star','m_loyalty'],['app/consult','steth','m_consult'],['dental','tooth','m_dental'],['app/profile','user','m_profile']],
+    patient: [['app','home','m_home'],['app/tests','flask','m_tests'],['app/cart','cart','m_cart'],['app/orders','list','m_orders'],['app/loyalty','star','m_loyalty'],['app/family','users','m_family'],['app/consult','steth','m_consult'],['dental','tooth','m_dental'],['app/profile','user','m_profile']],
     nurse: [['app','home','m_home'],['app/orders','syringe','m_jobs'],['app/kit','box','m_kit'],['app/notifs','bell','m_notifs'],['app/profile','user','m_profile']],
     doctor: [['app','steth','m_review'],['app/consult','video','m_consults'],['app/notifs','bell','m_notifs'],['app/profile','user','m_profile']],
     courier: [['app','home','m_home'],['app/orders','van','m_pickups'],['app/notifs','bell','m_notifs'],['app/profile','user','m_profile']],
@@ -363,7 +363,8 @@ function shell(title, body, opts){
   const items = navFor(u.role);
   const isOn = h => route === h || (h !== 'app' && route.startsWith(h));
   const n = cartCount();
-  return `${u.is_demo ? `<div class="demo-banner">${ic('play',14)} ${S.lang === 'ar' ? 'حساب تجريبي' : 'Demo account'} · ${t('r_'+u.role)} · ${esc(u.full_name)}</div>` : ''}
+  const kid = u.meta && u.meta.guardian_id;
+  return `${kid ? `<div class="demo-banner fam-banner">${ic('users',14)} ${t('fam_in', { n: esc(u.full_name) })} <button class="fam-back" type="button" data-famback="${esc(u.meta.guardian_id)}">${t('fam_back')}</button></div>` : ''}${u.is_demo ? `<div class="demo-banner">${ic('play',14)} ${S.lang === 'ar' ? 'حساب تجريبي' : 'Demo account'} · ${t('r_'+u.role)} · ${esc(u.full_name)}</div>` : ''}
   <div class="shell"><aside class="side-nav"><a href="#/" class="brand">${brandMk(t('r_'+u.role))}</a>
     ${items.map(([h, i, k]) => `<a href="#/${h}" class="${isOn(h) ? 'on' : ''}">${ic(i)} <span class="grow">${t(k)}</span>${h === 'app/cart' && n ? `<span class="chip red">${n}</span>` : ''}</a>`).join('')}
     <a href="#/app/notifs" class="${isOn('app/notifs') ? 'on' : ''}" style="${['patient','admin','staff'].includes(u.role) ? '' : 'display:none'}">${ic('bell')} <span class="grow">${t('m_notifs')}</span>${S.unread ? `<span class="chip red">${S.unread}</span>` : ''}</a>
@@ -1797,6 +1798,7 @@ function bindGlobal(){
   $$('[data-lang]').forEach(b => b.onclick = () => { setLang(S.lang === 'ar' ? 'en' : 'ar'); render(); if (S.user && localStorage.getItem('lah_push') === '1') pushEnable(true).catch(() => {}); });
   $$('[data-logout]').forEach(b => b.onclick = doLogout);
   $$('[data-logoutall]').forEach(b => b.onclick = logoutAllAsk);
+  $$('[data-famback]').forEach(b => b.onclick = () => famSwitch(b.dataset.famback, b));
   $$('[data-goback]').forEach(b => b.onclick = appBack);
   $$('[data-menu]').forEach(b => b.onclick = e => { e.preventDefault(); openMenu(b); });
   if ($('.van-strip.v32')) bindVan();
@@ -1867,6 +1869,7 @@ async function renderNow(){
       else if (sub === 'notifs') await viewNotifs();
       else if (sub === 'programs') await viewCompanyHome();
       else if (sub === 'loyalty' && canUse(S.user)) await viewLoyalty();
+      else if (sub === 'family' && S.user.role === 'patient') await viewFamily();
       else if (sub === 'privacy') await viewPrivacy();
       else if (sub === 'camps' && r === 'company') await viewCamps();
       else if (sub === 'admin' && (r === 'admin' || r === 'staff')) await ((r === 'admin' ? { users: viewAdminUsers, catalog: viewAdminCatalog, tickets: viewAdminTickets, payments: viewAdminPayments, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, coupons: viewAdminCoupons, camps: viewAdminCamps } : { users: viewAdminUsers, tickets: viewAdminTickets, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, camps: viewAdminCamps })[seg[2]] || viewAdminHome)();
@@ -1959,7 +1962,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 62;
+const APP_V = 63;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -3039,6 +3042,36 @@ function loyStrip(L){ const per = L.per || 5; return `<a class="loy-strip" href=
   <span class="ls-dots">${Array.from({ length: per }, (_, i) => `<i class="${i < L.stamps ? 'on' : ''}"></i>`).join('')}</span></a>`; }
 
 /* ---------- loyalty card + invite a friend ---------- */
+/* v63: family accounts. A parent adds children (under 18) and opens their accounts with one tap. */
+async function famSwitch(id, btn){
+  try { const r = await busy(btn, () => API.familySwitch(id)); API.setToken(r.token); S.user = r.user; S.bk = null; toast(t('fam_now', { n: r.user.full_name })); if (location.hash.split('?')[0] === '#/app') render(); else go('app'); } catch(e) {}
+}
+function famAge(dob){ if (!dob) return ''; const d = new Date(dob), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; }
+async function viewFamily(){
+  loading(t('m_family'));
+  const F = await API.familyList(); const kid = F.dependent;
+  const card = c => `<div class="card row fam-card"><span class="avatar" style="background:${c.gender === 'female' ? '#e8466f' : '#2563eb'}">${esc(initials(c.name))}</span>
+    <div class="grow"><b>${esc(c.name)}</b><div class="xs muted">${t(c.gender === 'female' ? 'female' : 'male')} · ${t('fam_age', { n: famAge(c.dob) })}${c.active ? ' · ' + t('fam_active', { n: c.active }) : ''}${c.results ? ' · ' + t('fam_results', { n: c.results }) : ''}</div></div>
+    ${c.id === F.me ? `<span class="chip teal">${t('fam_here')}</span>` : `<button class="btn sm" data-fam="${c.id}">${t('fam_open')}</button>`}</div>`;
+  app.innerHTML = shell(t('m_family'), `<div class="stack-lg" style="max-width:760px">
+    <div class="card"><h3>${ic('users',20)} ${t('fam_t')}</h3><p class="muted small" style="margin:0">${t('fam_p')}</p></div>
+    ${kid ? `<div class="card row fam-card"><span class="avatar">${esc(initials(F.guardian.name))}</span><div class="grow"><b>${esc(F.guardian.name)}</b><div class="xs muted">${t('fam_parent')}</div></div><button class="btn sm" data-fam="${F.guardian.id}">${t('fam_back')}</button></div>` : ''}
+    ${F.children.length ? F.children.map(card).join('') : emptyBox(t('fam_none'))}
+    ${kid ? '' : `<form class="card stack" id="famf"><h3>${ic('plus',20)} ${t('fam_add')}</h3>
+      <label class="field"><span>${t('full_name')}</span><input class="input" name="full_name" maxlength="80" required autocomplete="off"></label>
+      <div class="field"><span>${t('gender')}</span><div class="row" style="gap:8px"><button type="button" class="btn ghost sm" data-g="male" aria-pressed="false">${t('male')}</button><button type="button" class="btn ghost sm" data-g="female" aria-pressed="false">${t('female')}</button></div></div>
+      <label class="field"><span>${t('dob')}</span><input class="input" type="date" name="dob" required></label>
+      <p class="hint" style="margin:0">${ic('shield',13)} ${t('fam_consent')}</p>
+      <div class="err" id="fame"></div><button class="btn">${t('fam_add_btn')}</button></form>`}
+  </div>`);
+  $$('[data-fam]').forEach(b => b.onclick = () => famSwitch(b.dataset.fam, b));
+  const f = $('#famf'); if (!f) return; let g = null;
+  $$('[data-g]', f).forEach(b => b.onclick = () => { g = b.dataset.g; $$('[data-g]', f).forEach(x => { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.classList.toggle('ghost', x !== b); }); });
+  const dob = f.dob; const today = new Date(); dob.max = today.toISOString().slice(0, 10); const min = new Date(today); min.setFullYear(today.getFullYear() - 18); min.setDate(min.getDate() + 1); dob.min = min.toISOString().slice(0, 10);
+  f.onsubmit = async e => { e.preventDefault(); $('#fame').textContent = '';
+    if (!g) { $('#fame').textContent = t('e_NEED_GENDER'); return; }
+    try { await busy($('button.btn:not([data-g])', f), () => API.familyAdd({ full_name: f.full_name.value, gender: g, dob: f.dob.value })); toast(t('fam_added')); viewFamily(); } catch(err) { $('#fame').textContent = errMsg(err); } };
+}
 async function viewLoyalty(){
   loading(t('m_loyalty'));
   let L; try { L = await API.loyalty(); S.loy = L; } catch(e) { app.innerHTML = shell(t('m_loyalty'), emptyBox(errMsg(e))); return; }

@@ -40,16 +40,18 @@ begin
        from public.app_users c where c.meta->>'guardian_id' = gid::text and c.status = 'active'), '[]'::jsonb));
 end $$;
 
+-- v59b: the first version let any account through (NULL in an OR made "not (...)" NULL, so the check never raised).
+-- Found by the rolled-back test before any child account existed; fixed with coalesce + "is not true".
 create or replace function public.family_switch(p_token text, p_to uuid) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
-declare v public.app_users := public._uid(p_token); t public.app_users;
+declare v public.app_users := public._uid(p_token); t public.app_users; ok boolean;
 begin
   select * into t from public.app_users where id = p_to and status = 'active';
   if not found then raise exception 'NOT_FOUND'; end if;
-  -- parent -> own child, child -> own parent, child -> brother/sister (same parent)
-  if not ((t.meta->>'guardian_id') = v.id::text
-       or (v.meta->>'guardian_id') = t.id::text
-       or ((v.meta ? 'guardian_id') and (t.meta->>'guardian_id') = (v.meta->>'guardian_id'))) then raise exception 'FORBIDDEN'; end if;
+  ok := coalesce(t.meta->>'guardian_id' = v.id::text, false)
+     or coalesce(v.meta->>'guardian_id' = t.id::text, false)
+     or (coalesce(v.meta->>'guardian_id', '') <> '' and coalesce(t.meta->>'guardian_id' = v.meta->>'guardian_id', false));
+  if ok is not true then raise exception 'FORBIDDEN'; end if;
   insert into public.security_audit(actor, action, target, detail) values (v.id, 'family_switch', t.id, '{}'::jsonb);
   delete from public.sessions where token = p_token;
   return jsonb_build_object('token', public._session(t.id), 'user', public._pub(t));

@@ -491,3 +491,18 @@ Object.assign(window.I18N.ar, {
   e_BAD_PRICE:'أدخل سعراً صحيحاً (صفر أو أكثر).', e_NEED_CONSENT:'يرجى الموافقة على الشروط وسياسة الخصوصية للمتابعة.',
   lg_privacy:'سياسة الخصوصية', lg_terms:'شروط الاستخدام', lg_cookies:'ملفات الارتباط والتخزين'
 });
+/* v63 family accounts */
+Object.assign(window.I18N.en, {
+  m_family:'Children’s accounts', fam_t:'Your children’s accounts', fam_p:'Add your children (under 18). Each child gets their own account for bookings, results and consultations, and you open it with one tap. Notifications for your children also reach you.',
+  fam_add:'Add a child', fam_add_btn:'Add', fam_added:'Added.', fam_open:'Open account', fam_here:'Open now', fam_back:'Back to my account', fam_parent:'Parent account',
+  fam_in:'You are in {n}’s account', fam_now:'Now in {n}’s account', fam_none:'No children added yet.', fam_age:'{n} years', fam_active:'{n} active', fam_results:'{n} results',
+  fam_consent:'As the parent or guardian, you agree to manage this child’s health data under our privacy policy.',
+  e_DEP_ADULT:'Children’s accounts are for under 18. Older family members can create their own account.', e_FAMILY_FULL:'You can add up to 10 children.', e_FAMILY_NESTED:'Switch back to your own account to add children.', e_BAD_DOB:'Enter a valid date of birth.'
+});
+Object.assign(window.I18N.ar, {
+  m_family:'حسابات الأبناء', fam_t:'حسابات أبنائك', fam_p:'أضف أبناءك (تحت 18 سنة). لكل ابن حساب خاص بحجوزاته ونتائجه واستشاراته، وتدخله أنت بضغطة واحدة. وإشعارات أبنائك توصلك أنت بعد.',
+  fam_add:'إضافة ابن أو ابنة', fam_add_btn:'إضافة', fam_added:'تمت الإضافة.', fam_open:'فتح الحساب', fam_here:'مفتوح الآن', fam_back:'رجوع لحسابي', fam_parent:'حساب ولي الأمر',
+  fam_in:'أنت في حساب {n}', fam_now:'الآن في حساب {n}', fam_none:'ما أضفت أبناء بعد.', fam_age:'{n} سنة', fam_active:'{n} طلب جارٍ', fam_results:'{n} نتيجة',
+  fam_consent:'بصفتك ولي الأمر، توافق على إدارة البيانات الصحية لهذا الابن وفق سياسة الخصوصية.',
+  e_DEP_ADULT:'حسابات الأبناء لمن هم تحت 18 سنة. أفراد العائلة الأكبر يقدرون يسوّون حساب خاص فيهم.', e_FAMILY_FULL:'تقدر تضيف حتى 10 أبناء.', e_FAMILY_NESTED:'ارجع لحسابك أول عشان تضيف أبناء.', e_BAD_DOB:'أدخل تاريخ ميلاد صحيح.'
+});
