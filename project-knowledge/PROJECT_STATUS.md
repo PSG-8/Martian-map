@@ -1,4 +1,16 @@
-# Project status — last updated 2026-11-29
+# Project status — last updated 2026-12-03
+
+## v64 + DB v60 (LIVE 2026-12-03, dpl_FTSESd9gHNUVewJ7FCYZPXLbnqwn): `sql/v60_family_all.sql`
+- Family accounts for everyone ("حسابات العائلة"): any account (patient, nurse, doctor, courier, lab, company, staff, owner) adds a child, spouse, mother or father (adults too, up to 120 years, max 10), with consent recorded. Mother/father set gender automatically.
+- Non-patient accounts get "احجز فحص لنفسك": a linked patient "booking profile" (meta.relation = 'self', created once by `family_self`), opened with one tap; back with one tap. Order rules unchanged (only patient accounts order).
+- Every add and switch is in `security_audit`. Dry run (rolled back) proved: nested blocked, bad relation blocked, one self profile only, patients get ALREADY_PATIENT, strangers FORBIDDEN.
+- Live check: demo nurse + demo owner open the booking profile and return, 0 JS errors. Local: family.js, backtest 23, menutest 374, v57prices, v56sec all pass.
+
+## v63 + DB v59 (LIVE 2026-12-03, dpl_H83maFB4ibUbWXDxPgYzjZLpwugV): `sql/v59_family.sql`
+- Children's accounts for patients (superseded by v64). v62: logo replaces "@" in top bar/menus; shorter storage note.
+
+## Videos v2 (for owner's review, NOT in the app): `videos/v2/`
+- Idea explainer v2 (English voice af_heart, Arabic subtitles), 74 s. Owner liked it; asked for moving 3D drawings in the new film and sign-up guide. Old videos in the app stay unchanged until the owner decides.
 
 ## Company site (LIVE 2026-12-03): https://ilabathome.vercel.app
 - v2 (dpl_8peV2BZNLsmjtQWgmjM9NBBokPzj): the logo replaces the "@" in the wordmark; Noor's banners (5 slides, auto-play, pause on hover/focus/off-screen, swipe, counter on phones); About us: vision, mission, 5 goals, 6 values; جُوخه; lead card same size and calm colour as the others. App v61 (dpl_6MykjKfHLwtjV9RhW9yefoJigJpp) links to it from About and the footer. Redirect for `/company-site/` (trailing slash) added in vercel.json, applies at the next app deploy.
