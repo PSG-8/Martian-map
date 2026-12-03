@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0d1628;font-family:'Readex Pro',sans-serif;color:#fff}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200px 700px at 80% 0%,#1e3a8a 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0f5257 0%,transparent 55%),#0d1628}
+.sc{position:absolute;inset:0;opacity:0}
+.a{will-change:transform,opacity}
+h1{font-size:84px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:64px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.lead{font-size:34px;color:#c9d6ee;line-height:1.45}
+.card{background:#fff;color:#0d1628;border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ic{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#0d1628;border-radius:999px;padding:16px 28px;font-size:32px;font-weight:600}
+.chip .ic{width:40px;height:40px}
+#sub{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:1720px;width:max-content;background:rgba(5,10,24,.78);border-radius:20px;padding:14px 36px;font-size:38px;font-weight:500;line-height:1.5;text-align:center;direction:rtl;opacity:0}
+#brand{position:absolute;top:44px;left:60px;display:flex;align-items:center;font-weight:700;font-size:34px;opacity:.9}
+#brand .mk{width:44px;height:44px;margin:0 2px}#brand i{font-style:normal;color:#60a5fa}
+.noor svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.step{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 26px;font-size:32px}
+.step b{width:52px;height:52px;border-radius:50%;background:#ef6f8e;display:grid;place-items:center;font-size:26px;flex:none}
+.node{position:absolute;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;background:#fff;color:#0d1628;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:24px;font-weight:600;padding:16px;border:6px solid var(--c)}
+.node .ic{width:56px;height:56px;color:var(--c)}
+.phone{width:400px;border-radius:56px;padding:16px;background:#050a18;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.phone img{width:100%;border-radius:42px;display:block}
+.big3{display:flex;gap:40px}
+.big3 .card{width:440px;padding:40px;font-size:32px;font-weight:600;line-height:1.35}
+.big3 .card .ic{width:64px;height:64px;color:var(--c);display:block;margin-bottom:18px}
+</style></head><body>
+<div id="sprite"></div>
+<div id="stage">
+  <div id="brand"><span>iLab</span><span class="mk" id="bmk"></span><span>home</span></div>
+
+  <!-- hello -->
+  <section class="sc" data-scene="hello">
+    <div class="noor a" data-in="up" style="position:absolute;left:300px;top:150px;width:470px"></div>
+    <div class="a" data-in="right" data-d=".3" style="position:absolute;left:880px;top:330px;width:900px"><h1>Hi, I’m Noor.</h1><p class="lead" style="margin-top:20px">The nurse of iLab@home, a student-led health-tech startup from Ibra, Oman.</p></div>
+  </section>
+
+  <!-- problem -->
+  <section class="sc" data-scene="problem">
+    <div class="a" data-in="up" style="position:absolute;left:120px;top:110px;width:820px"><h2>A simple blood test… a long day.</h2><p class="lead" style="margin-top:18px">Distance, waiting, and a second trip for the result.</p></div>
+    <div style="position:absolute;left:120px;top:370px;width:760px;display:grid;gap:12px" class="steps">
+      <div class="step a" data-in="right" data-d=".2"><b>1</b>Time off work</div><div class="step a" data-in="right" data-d=".7"><b>2</b>A long drive to the lab</div>
+      <div class="step a" data-in="right" data-d="1.2"><b>3</b>Parking and queues</div><div class="step a" data-in="right" data-d="1.7"><b>4</b>Waiting with sick patients</div>
+      <div class="step a" data-in="right" data-d="2.2"><b>5</b>Another trip for the result</div>
+    </div>
+    <svg style="position:absolute;left:1000px;top:200px" width="820" height="640" viewBox="0 0 820 640">
+      <path id="longroad" d="M60 560 C 200 560 160 420 300 400 S 520 470 560 330 S 420 150 600 110 S 760 80 770 60" fill="none" stroke="#2a3b66" stroke-width="22" stroke-linecap="round"/>
+      <path d="M60 560 C 200 560 160 420 300 400 S 520 470 560 330 S 420 150 600 110 S 760 80 770 60" fill="none" stroke="#ef6f8e" stroke-width="3" stroke-dasharray="3 14"/>
+      <g transform="translate(20 540)"><path d="M0 40V18L22 2l22 16v22H30V28H14v12z" fill="#f3e6c8"/></g>
+      <g transform="translate(730 20)"><rect width="70" height="58" rx="12" fill="#0d1628" stroke="#60a5fa" stroke-width="3"/><path d="M28 14v12l-8 14h28l-8-14V14M25 14h18" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/></g>
+      <g id="car"><rect x="-26" y="-14" width="52" height="28" rx="9" fill="#ef6f8e"/><rect x="-10" y="-10" width="22" height="10" rx="3" fill="#ffd6df"/></g>
+    </svg>
+  </section>
+
+  <!-- who -->
+  <section class="sc" data-scene="who">
+    <div class="a" data-in="up" style="position:absolute;left:0;right:0;top:170px;text-align:center"><h2>Hardest for those who need it most</h2></div>
+    <div class="big3" style="position:absolute;left:150px;top:400px">
+      <div class="card a" data-in="up" data-d=".2" style="--c:#f97316"><svg class="ic"><use href="#i-heart"/></svg>Older people and limited mobility</div>
+      <div class="card a" data-in="up" data-d=".6" style="--c:#ef6f8e"><svg class="ic"><use href="#i-kid"/></svg>Mothers with young children</div>
+      <div class="card a" data-in="up" data-d="1" style="--c:#8b7cf6"><svg class="ic"><use href="#i-drop"/></svg>Chronic conditions that need regular tests</div>
+    </div>
+  </section>
+
+  <!-- flip -->
+  <section class="sc" data-scene="flip">
+    <div class="a" data-in="up" style="position:absolute;left:120px;top:300px;width:780px"><h1>Instead of the patient travelling…</h1><h1 class="a" data-in="up" data-d="1.4" style="color:#5eead4;margin-top:16px">the service travels.</h1></div>
+    <svg style="position:absolute;left:980px;top:180px" width="860" height="700" viewBox="0 0 560 460">
+      <path id="rd2" d="M110 128 C 210 128 190 250 290 262 S 420 300 430 344" fill="none" stroke="#2a3b66" stroke-width="16" stroke-linecap="round"/>
+      <path d="M110 128 C 210 128 190 250 290 262 S 420 300 430 344" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="2 12"/>
+      <g transform="translate(46 84)"><rect width="72" height="62" rx="12" fill="#0d1628" stroke="#60a5fa" stroke-width="2"/><path d="M30 18v12l-8 14h28l-8-14V18M27 18h18" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/></g>
+      <g transform="translate(404 340)"><circle cx="28" cy="20" r="24" fill="#2dd4bf" opacity=".25"/><path d="M6 40V20L28 4l22 16v20H34V28H22v12z" fill="#f3e6c8" stroke="#2dd4bf" stroke-width="2.5"/></g>
+      <g id="van2"><g transform="translate(-22 -15)"><rect x="0" y="4" width="44" height="22" rx="6" fill="#2563eb"/><path d="M30 4h6l8 9v13H30z" fill="#1d4ed8"/><rect x="33" y="8" width="7" height="6" rx="1.5" fill="#bfdbfe"/><rect x="0" y="16" width="44" height="3" fill="#fff"/><circle cx="10" cy="27" r="4.5" fill="#0d1628" stroke="#94a3b8" stroke-width="2"/><circle cx="34" cy="27" r="4.5" fill="#0d1628" stroke="#94a3b8" stroke-width="2"/></g></g>
+    </svg>
+  </section>
+
+  <!-- network -->
+  <section class="sc" data-scene="network">
+    <div class="a" data-in="up" style="position:absolute;left:100px;top:200px;width:640px"><h2>One platform. Every party.</h2><p class="lead" style="margin-top:20px">No new lab to build: the network moves toward you.</p></div>
+    <div style="position:absolute;left:1360px;top:460px">
+      <svg width="1" height="1" style="overflow:visible;position:absolute"><g stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-dasharray="6 12" id="spk"></g></svg>
+      <div class="a" data-in="pop" style="position:absolute;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:#0d1628;border:6px solid #2563eb;display:grid;place-items:center"><div id="hubmk" style="width:120px;height:120px"></div></div>
+      <div id="nodes"></div>
+    </div>
+  </section>
+
+  <!-- book -->
+  <section class="sc" data-scene="book">
+    <div class="a" data-in="up" style="position:absolute;left:140px;top:300px;width:860px"><h2>Book in minutes</h2><p class="lead" style="margin-top:18px">Pick a test or a package, the time and the place.</p>
+      <div class="chip a" data-in="up" data-d=".8" style="margin-top:36px"><svg class="ic" style="color:#2563eb"><use href="#i-users"/></svg>For you, or for your children</div></div>
+    <div class="phone a" data-in="left" data-d=".2" style="position:absolute;left:1240px;top:110px"><img src="../../../company-site/assets/img/app-tests-en.webp"></div>
+  </section>
+
+  <!-- nurse -->
+  <section class="sc" data-scene="nurse">
+    <svg style="position:absolute;left:150px;top:200px" width="760" height="660" viewBox="0 0 560 460"><g transform="translate(250 120)">
+      <path d="M0 110 L110 30 L220 110 V250 H0Z" fill="#f3e6c8"/><path d="M-14 116 L110 22 L234 116" fill="none" stroke="#e9d2a6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="80" y="150" width="62" height="100" rx="6" fill="#8a5a2b"/><rect id="door" x="80" y="150" width="62" height="100" rx="6" fill="#b07a43"/>
+      <rect x="22" y="140" width="40" height="36" rx="6" fill="#93c5fd"/><rect x="160" y="140" width="40" height="36" rx="6" fill="#93c5fd"/></g></svg>
+    <div class="noor a" data-in="right" data-d=".2" style="position:absolute;left:250px;top:440px;width:250px"></div>
+    <div class="a" data-in="up" style="position:absolute;left:1000px;top:300px;width:820px"><h2>A licensed nurse, at your door</h2>
+      <div style="display:grid;gap:18px;margin-top:34px"><div class="chip a" data-in="up" data-d=".7"><svg class="ic" style="color:#ef6f8e"><use href="#i-users"/></svg>Female nurses for women and children</div>
+      <div class="chip a" data-in="up" data-d="1.2"><svg class="ic" style="color:#2563eb"><use href="#i-male"/></svg>Male nurses for men</div>
+      <div class="chip a" data-in="up" data-d="1.7"><svg class="ic" style="color:#14b8a6"><use href="#i-route"/></svg>Follow the visit live on the map</div></div></div>
+  </section>
+
+  <!-- cold -->
+  <section class="sc" data-scene="cold">
+    <div class="a" data-in="up" style="position:absolute;left:120px;top:220px;width:900px"><h2>A recorded cold chain</h2><p class="lead" style="margin-top:18px">2–8 °C from your home to an accredited lab. Every handover logged.</p></div>
+    <div style="position:absolute;left:120px;top:560px;display:flex;align-items:center;gap:30px" id="chain">
+      <div class="chip a" data-in="up" data-d=".3"><svg class="ic" style="color:#ef6f8e"><use href="#i-home"/></svg>Home</div><div class="a" data-in="pop" data-d=".8" style="width:80px;height:6px;background:#2dd4bf;border-radius:3px"></div>
+      <div class="chip a" data-in="up" data-d="1.1"><svg class="ic" style="color:#14b8a6"><use href="#i-truck"/></svg>Courier</div><div class="a" data-in="pop" data-d="1.6" style="width:80px;height:6px;background:#2dd4bf;border-radius:3px"></div>
+      <div class="chip a" data-in="up" data-d="1.9"><svg class="ic" style="color:#8b7cf6"><use href="#i-flask"/></svg>Lab</div>
+    </div>
+    <div class="card a" data-in="left" data-d=".2" style="position:absolute;left:1260px;top:250px;width:460px;padding:40px;text-align:center"><svg class="ic" style="width:90px;height:90px;color:#14b8a6"><use href="#i-thermo"/></svg><div id="temp" style="font-size:96px;font-weight:700;margin-top:10px">4.2°C</div><div style="font-size:28px;color:#5b6b86">Cold box, logged at 09:42</div></div>
+  </section>
+
+  <!-- result -->
+  <section class="sc" data-scene="result">
+    <div class="a" data-in="up" style="position:absolute;left:140px;top:300px;width:860px"><h2>A result you understand</h2><p class="lead" style="margin-top:18px">Every value explained. A doctor reviews it, or you consult online.</p>
+      <div class="chip a" data-in="up" data-d=".9" style="margin-top:36px"><svg class="ic" style="color:#f97316"><use href="#i-steth"/></svg>Male and female doctors, and dentists</div></div>
+    <div class="phone a" data-in="left" data-d=".2" style="position:absolute;left:1240px;top:110px"><img src="../../../company-site/assets/img/app-report-en.webp"></div>
+  </section>
+
+  <!-- impact -->
+  <section class="sc" data-scene="impact">
+    <div class="a" data-in="up" style="position:absolute;left:0;right:0;top:140px;text-align:center"><h2>What changes</h2></div>
+    <div style="position:absolute;left:170px;right:170px;top:310px;display:grid;grid-template-columns:repeat(2,1fr);gap:30px">
+      <div class="card a" data-in="up" data-d=".2" style="padding:34px;font-size:36px;font-weight:600;display:flex;gap:24px;align-items:center"><svg class="ic" style="color:#2563eb"><use href="#i-route"/></svg>Less travel</div>
+      <div class="card a" data-in="up" data-d=".6" style="padding:34px;font-size:36px;font-weight:600;display:flex;gap:24px;align-items:center"><svg class="ic" style="color:#14b8a6"><use href="#i-clock"/></svg>Less waiting</div>
+      <div class="card a" data-in="up" data-d="1" style="padding:34px;font-size:36px;font-weight:600;display:flex;gap:24px;align-items:center"><svg class="ic" style="color:#f97316"><use href="#i-heart"/></svg>Better follow-up</div>
+      <div class="card a" data-in="up" data-d="1.4" style="padding:34px;font-size:36px;font-weight:600;display:flex;gap:24px;align-items:center"><svg class="ic" style="color:#8b7cf6"><use href="#i-hands"/></svg>Flexible work for nurses</div>
+    </div>
+    <div class="a" data-in="up" data-d="2.2" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:34px;color:#c9d6ee">A student-led idea from Ibra, built for Oman</div>
+  </section>
+
+  <!-- close -->
+  <section class="sc" data-scene="close">
+    <div class="noor a" data-in="up" style="position:absolute;left:260px;top:170px;width:400px"></div>
+    <div class="a" data-in="right" data-d=".3" style="position:absolute;left:820px;top:290px;width:1000px">
+      <div style="display:flex;align-items:center;font-weight:700;font-size:110px;letter-spacing:-.02em"><span><i style="font-style:normal;color:#60a5fa">i</i>Lab</span><span id="cmk" style="width:130px;height:130px;margin:0 4px"></span><span>home</span></div>
+      <p class="lead" style="margin-top:20px;font-size:44px;color:#fff">Healthcare, closer to every home.</p>
+      <p class="lead" style="margin-top:30px">ilabathome.vercel.app</p>
+    </div>
+  </section>
+
+  <div id="sub"></div>
+</div>
+<script>
+const TL = __TIMELINE__;            // [{scene, start, end, ar}]
+const ICONS = __ICONS__; const NOOR = `__NOOR__`; const LOGO = `__LOGO__`;
+document.getElementById('sprite').innerHTML = '<svg width="0" height="0" style="position:absolute">' + Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('') + '</svg>';
+document.querySelectorAll('.noor').forEach((e, i) => e.innerHTML = NOOR.replace(/id="ns/g, 'id="n' + i + 's').replace(/url\(#ns/g, 'url(#n' + i + 's'));
+['bmk', 'hubmk', 'cmk'].forEach((id, i) => document.getElementById(id).innerHTML = LOGO.replace(/hg1/g, 'lgv' + i).replace('<svg ', '<svg width="100%" height="100%" '));
+const P = [['Families', 'home', '#2563eb'], ['Nurses', 'steth', '#ef6f8e'], ['Couriers', 'truck', '#14b8a6'], ['Partner labs', 'flask', '#8b7cf6'], ['Doctors', 'hosp', '#f97316'], ['Employers', 'building', '#f5b83d'], ['Our team', 'shield', '#60a5fa']];
+let nh = '', sp = '';
+P.forEach(([n, ic, c], i) => { const a = (-90 + i * 360 / 7) * Math.PI / 180, x = 300 * Math.cos(a), y = 300 * Math.sin(a);
+  nh += `<div class="node a" data-in="pop" data-d="${(0.5 + i * 0.75).toFixed(2)}" style="left:${x}px;top:${y}px;--c:${c}"><svg class="ic"><use href="#i-${ic}"/></svg>${n}</div>`; sp += `<line x1="0" y1="0" x2="${x}" y2="${y}"/>`; });
+document.getElementById('nodes').innerHTML = nh; document.getElementById('spk').innerHTML = sp;
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const scenes = [...document.querySelectorAll('.sc')];
+const sub = document.getElementById('sub');
+const roadPt = (id, f) => { const p = document.getElementById(id); const L = p.getTotalLength(); return p.getPointAtLength(L * Math.max(0, Math.min(1, f))); };
+window.setTime = t => {
+  let cur = null;
+  for (const s of TL) if (t >= s.start && t < s.end) cur = s;
+  scenes.forEach(el => { const s = TL.find(x => x.scene === el.dataset.scene); if (!s) return;
+    const fadeIn = ease((t - s.start + 0.35) / 0.5), fadeOut = 1 - ease((t - s.end + 0.35) / 0.45); const o = Math.min(fadeIn, fadeOut);
+    el.style.opacity = o > 0 ? o : 0; el.style.visibility = o > 0.001 ? 'visible' : 'hidden';
+    if (o <= 0) return; const lt = t - s.start;
+    el.querySelectorAll('.a').forEach(a => { const d = parseFloat(a.dataset.d || 0); const p = ease((lt - d) / 0.7); const k = a.dataset.in;
+      const tr = k === 'up' ? `translateY(${(1 - p) * 50}px)` : k === 'right' ? `translateX(${(1 - p) * -60}px)` : k === 'left' ? `translateX(${(1 - p) * 80}px)` : k === 'pop' ? `scale(${0.6 + 0.4 * p})` : '';
+      a.style.opacity = p; a.style.transform = tr; });
+    if (el.dataset.scene === 'problem') { const pt = roadPt('longroad', ease(lt / (s.end - s.start)) * 0.95); document.getElementById('car').setAttribute('transform', `translate(${pt.x} ${pt.y})`); }
+    if (el.dataset.scene === 'flip') { const pt = roadPt('rd2', ease((lt - 0.8) / 3.2)); document.getElementById('van2').setAttribute('transform', `translate(${pt.x} ${pt.y})`); }
+    if (el.dataset.scene === 'nurse') { const p = Math.min(1, Math.max(0, (lt - 1) / 1)); document.getElementById('door').setAttribute('transform', `translate(80 0) scale(${1 - 0.8 * p} 1) translate(-80 0)`); }
+    if (el.dataset.scene === 'cold') { document.getElementById('temp').textContent = (3.6 + 0.6 * Math.abs(Math.sin(lt * 0.9))).toFixed(1) + '°C'; }
+  });
+  const noorBob = Math.sin(t * 2.2) * 6; document.querySelectorAll('.noor svg').forEach(s => s.style.transform = `translateY(${noorBob}px)`);
+  if (cur && cur.ar) { sub.textContent = cur.ar; const so = Math.min(ease((t - cur.start + 0.2) / 0.3), 1 - ease((t - cur.end + 0.25) / 0.25)); sub.style.opacity = Math.max(0, so); } else sub.style.opacity = 0;
+};
+window.READY = true;
+</script>
+</body></html>

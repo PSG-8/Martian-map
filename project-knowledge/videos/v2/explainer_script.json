@@ -1,0 +1,17 @@
+{
+  "title": "iLab@home: the innovative solution (v2 explainer)",
+  "voice": "af_heart",
+  "lines": [
+    {"scene": "hello",    "en": "Hi, I'm Noor, the nurse of iLab at home.", "ar": "أهلاً، أنا نور، ممرضة آي لاب@هوم."},
+    {"scene": "problem",  "en": "In many villages of North Al Sharqiyah, a simple blood test means a long drive, a long wait, and a second trip for the result.", "ar": "في قرى كثيرة بشمال الشرقية، فحص دم بسيط يعني مشواراً طويلاً، وانتظاراً طويلاً، ومشواراً ثانياً للنتيجة."},
+    {"scene": "who",      "en": "It is hardest for older people, for mothers with young children, and for anyone with a chronic condition.", "ar": "والأصعب على كبار السن، والأمهات مع أطفالهن، وكل من لديه مرض مزمن."},
+    {"scene": "flip",     "en": "So we turned it around. Instead of the patient travelling, the service travels.", "ar": "لذلك قلبنا المعادلة: بدل أن يتنقل المريض، تتنقل الخدمة."},
+    {"scene": "network",  "en": "One platform connects families, licensed nurses, couriers with cold boxes, partner labs, consulting doctors and employers.", "ar": "منصة واحدة تربط الأسرة، والممرضين المرخّصين، والمندوبين بصناديق التبريد، والمختبرات الشريكة، والأطباء الاستشاريين، والشركات."},
+    {"scene": "book",     "en": "You book in minutes, for yourself or for your children.", "ar": "تحجز في دقائق، لنفسك أو لأبنائك."},
+    {"scene": "nurse",    "en": "A female nurse for women and children, and a male nurse for men, comes to your door at your chosen time.", "ar": "ممرضة للنساء والأطفال، وممرض للرجال، يصل إلى بابك في الوقت الذي تختاره."},
+    {"scene": "cold",     "en": "Your sample travels at two to eight degrees, and every handover is recorded, all the way to an accredited lab.", "ar": "تنتقل عيّنتك بين درجتين وثماني درجات، وكل تسليم مسجّل، حتى تصل إلى مختبر معتمد."},
+    {"scene": "result",   "en": "Your result arrives on your phone, explained in plain words, with a doctor if you need one.", "ar": "وتصلك النتيجة على جوالك بشرح واضح، ومع طبيب إذا احتجت."},
+    {"scene": "impact",   "en": "Less travel, less waiting, better follow-up, and flexible work for nurses. A student-led idea from Ibra, built for Oman.", "ar": "تنقل أقل، وانتظار أقل، ومتابعة أفضل، وعمل مرن للممرضين. فكرة طلابية من إبراء، مصمّمة لعُمان."},
+    {"scene": "close",    "en": "iLab at home. Healthcare, closer to every home.", "ar": "آي لاب@هوم. رعاية صحية أقرب إلى كل بيت."}
+  ]
+}
