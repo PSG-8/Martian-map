@@ -1,5 +1,12 @@
 # Project status — last updated 2026-11-29
 
+## Company site (LIVE 2026-12-03): https://ilabathome.vercel.app
+- Separate Vercel project `ilabathome` (prj_OzgeWVSpRTmOCz4xkdHfjJCTQ9Fr), root directory `company-site/`, deployment dpl_5ndWnsMbrUB9GiqSkPUhBo3TzGEt. Protection: standard (public production URL), same as the app.
+- Focus: the community problem, then the innovative solution and how it runs through every party (family, nurse, courier/cold chain, partner lab, doctor, employers, team), a visit in six steps with real app screens, what's new, comparison, impact (Vision 2040), partnership business model, roadmap (phase 2 = we are here), compliance (PDPL 6/2022, no diagnosis), platforms (room for future projects), team (Bilarab first: platform developer), contact (app's phone and email), FAQ. Arabic default + English.
+- Checker: `tools/qa/company.js` (7 devices × Arabic/English: sideways scroll, images, links, before/after, 7-party hub, journey van, language switch, menu, smooth scroll, JS/CSP errors). Passed locally and with the live security headers.
+- The app's `vercel.json` now redirects `/company-site` to the company site (takes effect at the next app deploy). Not linked from the app yet: waiting for the owner's OK on the design.
+- Next (owner's plan): link it from the app's About/footer, family accounts (parent manages children's profiles), then videos.
+
 ## v60 (LIVE 2026-11-29, dpl_Gfd5ZBWFFL8sC1ChXhSjwRypPAjK; live: Noor in and visible on iPhone 13 + Galaxy S24)
 - Noor: v58's "step aside when text is under her" (a check every second + a watcher on every page change) made her vanish right after walking in and made pages lag. Removed. Kept the simple part: she stands above the tab bar / cart bar (re-measured on scroll and when the cart changes) and only writes her position when it changes. New check `tools/qa/noorstay.js`: arrives, stays visible, above the bar, 61 fps while scrolling.
 

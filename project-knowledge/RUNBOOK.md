@@ -40,3 +40,10 @@ No internet from the shell (only GitHub), so rendering was done through GitHub A
 - Demo isolation: any new screen that lists people's data must filter with `public._demo_ok(viewer, owner_user_id)` (a demo viewer sees demo owners only). New internal helpers: `revoke all on function … from public, anon, authenticated`.
 - Headers: `vercel.json` has the Content-Security-Policy. A new outside service (script, font, image, API) must be added there, then run `cspsweep.js` (scratch harness: every screen with the production CSP, reports violations).
 - Partners are approved by the owner (Admin → Users → approve). `settings.auto_approve_minutes` is JSON null on purpose.
+
+## Company site (`company-site/`, https://ilabathome.vercel.app)
+- Local: `npx serve -l 5056 company-site`, then `node tools/qa/company.js` (set `COMPANY_BASE` to test another server).
+- Deploy: push, then Vercel `create_deployment` with `project: prj_OzgeWVSpRTmOCz4xkdHfjJCTQ9Fr`, `target: production`, gitSource (PSG-8/Martian-map, ref lab-at-home, full sha). The project's root directory is `company-site`.
+- Do NOT add `company-site` to the root `.vercelignore` (Vercel applies it to this project too and the deployment comes out empty).
+- If the inline `<script>` in `company-site/index.html` changes, update its sha256 in `company-site/vercel.json` (CSP). Bump `?v=` on site.css/site.js when they change.
+
