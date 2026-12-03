@@ -81,6 +81,11 @@
   ],
   "redirects": [
     {
+      "source": "/company-site/",
+      "destination": "https://ilabathome.vercel.app/",
+      "permanent": false
+    },
+    {
       "source": "/company-site/:path*",
       "destination": "https://ilabathome.vercel.app/",
       "permanent": false

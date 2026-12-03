@@ -1,6 +1,7 @@
 # Project status — last updated 2026-11-29
 
 ## Company site (LIVE 2026-12-03): https://ilabathome.vercel.app
+- v2 (dpl_8peV2BZNLsmjtQWgmjM9NBBokPzj): the logo replaces the "@" in the wordmark; Noor's banners (5 slides, auto-play, pause on hover/focus/off-screen, swipe, counter on phones); About us: vision, mission, 5 goals, 6 values; جُوخه; lead card same size and calm colour as the others. App v61 (dpl_6MykjKfHLwtjV9RhW9yefoJigJpp) links to it from About and the footer. Redirect for `/company-site/` (trailing slash) added in vercel.json, applies at the next app deploy.
 - Separate Vercel project `ilabathome` (prj_OzgeWVSpRTmOCz4xkdHfjJCTQ9Fr), root directory `company-site/`, deployment dpl_5ndWnsMbrUB9GiqSkPUhBo3TzGEt. Protection: standard (public production URL), same as the app.
 - Focus: the community problem, then the innovative solution and how it runs through every party (family, nurse, courier/cold chain, partner lab, doctor, employers, team), a visit in six steps with real app screens, what's new, comparison, impact (Vision 2040), partnership business model, roadmap (phase 2 = we are here), compliance (PDPL 6/2022, no diagnosis), platforms (room for future projects), team (Bilarab first: platform developer), contact (app's phone and email), FAQ. Arabic default + English.
 - Checker: `tools/qa/company.js` (7 devices × Arabic/English: sideways scroll, images, links, before/after, 7-party hub, journey van, language switch, menu, smooth scroll, JS/CSP errors). Passed locally and with the live security headers.
