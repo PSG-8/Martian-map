@@ -117,7 +117,7 @@ function toggleCart(type, id){ const k = type === 'package' ? 'packages' : 'test
 function topbar(){
   const n = cartCount();
   return `<header class="topbar"><div class="wrap-w in">
-    <a href="#/" class="brand">${brandInner(t('brand_sub'))}</a>
+    <a href="#/" class="brand">${brandMk(t('brand_sub'))}</a>
     <div class="grow"></div>
     <button class="menu-btn" data-menu aria-haspopup="true" aria-label="${t('menu')}">${ic('menu',20)}<span class="hide-sm">${t('menu')}</span><svg class="chev hide-sm" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <button class="lang hide-sm" data-lang>${t('lang')}</button>
@@ -364,7 +364,7 @@ function shell(title, body, opts){
   const isOn = h => route === h || (h !== 'app' && route.startsWith(h));
   const n = cartCount();
   return `${u.is_demo ? `<div class="demo-banner">${ic('play',14)} ${S.lang === 'ar' ? 'حساب تجريبي' : 'Demo account'} · ${t('r_'+u.role)} · ${esc(u.full_name)}</div>` : ''}
-  <div class="shell"><aside class="side-nav"><a href="#/" class="brand">${brandInner(t('r_'+u.role))}</a>
+  <div class="shell"><aside class="side-nav"><a href="#/" class="brand">${brandMk(t('r_'+u.role))}</a>
     ${items.map(([h, i, k]) => `<a href="#/${h}" class="${isOn(h) ? 'on' : ''}">${ic(i)} <span class="grow">${t(k)}</span>${h === 'app/cart' && n ? `<span class="chip red">${n}</span>` : ''}</a>`).join('')}
     <a href="#/app/notifs" class="${isOn('app/notifs') ? 'on' : ''}" style="${['patient','admin','staff'].includes(u.role) ? '' : 'display:none'}">${ic('bell')} <span class="grow">${t('m_notifs')}</span>${S.unread ? `<span class="chip red">${S.unread}</span>` : ''}</a>
     <a href="#" data-menu>${ic('menu')} <span class="grow">${t('m_more')}</span></a>
@@ -383,6 +383,8 @@ function orderItem(o, extra){
     <div class="xs muted">${ic('cal',13)} ${fmtDate(o.slot_date)} · ${esc(o.slot_time)} · ${ic('pin',13)} ${esc(wN(o.wilayat))}${o.person ? ' · ' + esc(o.person) : ''}</div>${o.updated_at ? `<div class="xs upd">${ic('clock',12)} ${t('updated_x',{x:ago(o.updated_at)})}</div>` : ''}${extra || ''}</div></a>`;
 }
 function brandInner(sub){ return `${A.logo}<span class="bw">${A.wordmark}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`; }
+/* v62: the logo takes the place of "@" (home screen top bar, menus) */
+function brandMk(sub){ return `<span class="bw"><span class="wm wm-lg" dir="ltr" role="img" aria-label="iLab@home"><i>i</i>Lab<span class="wm-mk">${A.markSvg({ still: true })}</span>home</span>${sub ? `<small>${esc(sub)}</small>` : ''}</span>`; }
 function emptyBox(msg, cta){ return `<div class="card empty">${A.emptyArt}<p>${msg}</p>${cta || ''}</div>`; }
 
 /* ---------- patient ---------- */
@@ -1338,7 +1340,7 @@ function openMenu(from){
   const bg = document.createElement('div'); bg.className = 'dd-bg';
   const u = S.user;
   bg.innerHTML = `<div class="dd" role="dialog" aria-modal="true" aria-label="${t('menu')}"><span class="dd-grab"></span>
-    <div class="row between dd-head"><a href="#/" class="brand">${brandInner()}</a><button class="icon-btn" data-x aria-label="${t('close')}">${ic('x')}</button></div>
+    <div class="row between dd-head"><a href="#/" class="brand">${brandMk()}</a><button class="icon-btn" data-x aria-label="${t('close')}">${ic('x')}</button></div>
     ${u ? `<div class="me-card"><span class="avatar">${esc(initials(u.full_name))}</span><div class="grow"><b>${esc(u.full_name)}</b><div class="xs muted">${t('r_'+u.role)}</div></div></div>` : `<div class="me-card dd-cta"><div class="grow"><b>${t('hero_t1')}</b><div class="small muted">${t('hero_t2')}</div></div><div class="row"><a class="btn sm" href="#/register">${t('signup')}</a><a class="btn sm ghost" href="#/login">${t('login')}</a></div></div>`}
     <nav class="menu dd-grid">${menuItems()}</nav></div>`;
   root.appendChild(bg);
@@ -1957,7 +1959,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 61;
+const APP_V = 62;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;

@@ -1397,3 +1397,10 @@ body:has(#app .auth) #bot{display:none}
 .loyal.turnedping .lc-in{animation:lcFlip .42s ease-in-out}
 @keyframes lcFlip{0%{transform:scaleX(1)}45%{transform:scaleX(.04)}100%{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){.loyal.turnedping .lc-in{animation:none}.lc-front,.lc-back{transition:none}}
+/* v62: wordmark with the logo in place of @ */
+.wm-lg{display:inline-flex;align-items:center}
+.wm-mk{display:inline-flex;width:1.3em;height:1.3em;margin:0 .03em;transform:translateY(.05em)}
+.wm-mk svg{width:100%;height:100%}
+.brand .wm.wm-lg{height:auto;line-height:1;display:inline-flex;align-items:center}
+.brand .wm-mk .mark,.brand .wm-mk svg{width:100%;height:100%;flex:none}
+.side-nav .brand .wm.wm-lg{height:auto}

@@ -40,7 +40,7 @@ window.LEGAL = {
       ['Others', ['Google sets its own cookies only if you use “Continue with Google”. Map pictures come from map providers, who see your internet address when a map is shown. Fonts load from Google Fonts.']],
       ['Your choice', ['These items are needed for the site to work, so they do not need consent. You can remove them any time by clearing this site’s data in your browser; you will be signed out and your cart emptied.']]
     ],
-    ck_bar: 'We only use essential storage to keep you signed in and remember your language and cart. No ads, no tracking.', ck_more: 'Cookies & privacy', ck_ok: 'OK',
+    ck_bar: 'We only use essential storage to keep you signed in.', ck_more: 'Cookies & privacy', ck_ok: 'OK',
     agree: 'I agree to the <a href="#/legal/terms" target="_blank" rel="noopener">Terms of use</a> and the <a href="#/legal/privacy" target="_blank" rel="noopener">Privacy policy</a>, and that my personal and medical data is used to provide this service and shared only with the nurse, courier, laboratory and doctor handling my request.',
     gnote: 'By continuing with Google you agree to the <a href="#/legal/terms">Terms</a> and the <a href="#/legal/privacy">Privacy policy</a>.'
   },
@@ -83,7 +83,7 @@ window.LEGAL = {
       ['جهات أخرى', ['تضع Google ملفاتها فقط إذا استخدمت "المتابعة عبر Google". وصور الخرائط تأتي من مزوّدي الخرائط الذين يرون عنوان الإنترنت عند عرض الخريطة. والخطوط تُحمّل من Google Fonts.']],
       ['اختيارك', ['هذه العناصر ضرورية لعمل الموقع، لذلك لا تحتاج موافقة. وتقدر تحذفها في أي وقت بمسح بيانات الموقع من متصفحك، وسيتم تسجيل خروجك وتفريغ السلة.']]
     ],
-    ck_bar: 'نستخدم فقط التخزين الضروري لإبقائك مسجّلاً وتذكّر لغتك وسلتك. لا إعلانات ولا تتبّع.', ck_more: 'الخصوصية وملفات الارتباط', ck_ok: 'تمام',
+    ck_bar: 'نستخدم فقط التخزين الضروري لإبقائك مسجّلاً.', ck_more: 'الخصوصية وملفات الارتباط', ck_ok: 'تمام',
     agree: 'أوافق على <a href="#/legal/terms" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="#/legal/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>، وعلى استخدام بياناتي الشخصية والطبية لتقديم الخدمة ومشاركتها فقط مع الممرض والمندوب والمختبر والطبيب المعنيين بطلبي.',
     gnote: 'بالمتابعة عبر Google فأنت توافق على <a href="#/legal/terms">الشروط</a> و<a href="#/legal/privacy">سياسة الخصوصية</a>.'
   }
