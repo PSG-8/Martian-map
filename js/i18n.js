@@ -523,3 +523,6 @@ Object.assign(window.I18N.ar, {
   fam_self_t:'احجز فحص لنفسك', fam_self_p:'يفتح ملف الحجز الخاص فيك. حساب عملك يبقى مثل ما هو، وترجع له بضغطة.', fam_self_btn:'فتح',
   e_BAD_RELATION:'اختر صلة القرابة.', e_ALREADY_PATIENT:'تقدر تحجز مباشرة من حسابك.'
 });
+/* v65 */
+Object.assign(window.I18N.en, { fam_book_hint:'Booking for a family member often? Add them in Family accounts: their own account, results and reminders.' });
+Object.assign(window.I18N.ar, { fam_book_hint:'تحجز لأحد من عائلتك دايم؟ أضفه في «حسابات العائلة»: له حساب خاص ونتائجه وتذكيراته.' });

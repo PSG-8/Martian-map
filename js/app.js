@@ -466,7 +466,8 @@ async function viewBook(){
   let body = '';
   if (b.step === 1) {
     body = `<div class="card stack"><h3>${t('who_t')}</h3><div class="seg"><button data-who="me" class="${b.who === 'me' ? 'on' : ''}">${t('me')}</button><button data-who="family" class="${b.who === 'family' ? 'on' : ''}">${t('family')}</button></div>
-      ${b.who === 'family' ? `<label class="field"><span>${t('full_name')}</span><input class="input" id="pn" value="${esc(b.person.name)}"></label>
+      ${b.who === 'family' ? `<a class="fam-hint" href="#/app/family">${ic('users',18)}<span class="grow">${t('fam_book_hint')}</span><span class="flip">${ic('arrow',16)}</span></a>
+      <label class="field"><span>${t('full_name')}</span><input class="input" id="pn" value="${esc(b.person.name)}"></label>
       <div class="field"><span>${t('gender_q')}</span><div class="gpick"><button type="button" data-pg="female" class="${b.person.gender === 'female' ? 'on' : ''}">${ic('user',22)} ${t('female')}</button><button type="button" data-pg="male" class="${b.person.gender === 'male' ? 'on' : ''}">${ic('user',22)} ${t('male')}</button></div><div class="hint">${t('gender_hint')}</div></div>
       <div class="grid g2"><label class="field"><span>${t('relation')}</span><select class="input" id="pr">${['parent','child','spouse','other'].map(x => `<option value="${x}" ${b.person.relation === x ? 'selected' : ''}>${t('rel_'+x)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('dob')}</span><input class="input" type="date" id="pd" value="${esc(b.person.dob)}"></label></div>
@@ -1310,6 +1311,7 @@ function menuItems(){
     sv += it(u ? 'app' : '', 'home', t('m_home'));
     sv += it(u ? 'app/tests' : 'tests', 'flask', t('q_book'));
     sv += it(u ? 'app/tests?c=selfkit' : 'tests?c=selfkit', 'box', t('m_selfkit'), '<span class="chip teal">NEW</span>');
+    if (u) sv += it('app/family', 'users', t('m_family'), '<span class="chip teal">NEW</span>');
     sv += it(u ? 'app/consult' : 'consult', 'steth', t('m_consult'));
     sv += it('dental', 'tooth', t('m_dental'));
     sv += it('expat', 'building', t('m_expat'), '<span class="chip teal">NEW</span>');
@@ -1962,7 +1964,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 64;
+const APP_V = 65;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;

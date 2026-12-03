@@ -1409,3 +1409,5 @@ body:has(#app .auth) #bot{display:none}
 .fam-back{border:0;background:#0f8f82;color:#fff;font:inherit;font-weight:700;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
 .fam-card{align-items:center;gap:14px}
 .fam-card .avatar{flex:none}
+/* v65 family hint in booking */
+.fam-hint{display:flex;align-items:center;gap:10px;background:#e6f6f3;color:#0f5f56;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;margin:4px 0}
