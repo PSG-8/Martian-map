@@ -15,7 +15,21 @@ const fail = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
     const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(w <= 1, tag + ': no sideways scroll (' + w + ')');
     await p.locator('[data-famback]').first().click(); await p.waitForTimeout(1500);
     ok(await p.locator('[data-famback]').count() === 0, tag + ': back in the parent account');
+    await p.goto(B + '#/app/family'); await p.waitForTimeout(1200);
+    await p.selectOption('#famf select[name=relation]', 'mother'); ok(await p.locator('#famg').isHidden(), tag + ': gender hidden for mother');
+    await p.fill('#famf input[name=full_name]', 'Aisha'); await p.fill('#famf input[name=dob]', '1962-01-09');
+    await p.locator('#famf button.btn:not([data-g])').click(); await p.waitForTimeout(1200);
+    ok((await p.textContent('.content')).includes('Aisha'), tag + ': adult mother added');
     const menu = await p.evaluate(() => !!document.querySelector('a[href="#/app/family"]')); ok(menu || dn !== 'laptop', tag + ': menu has children’s accounts');
+    ok(errors.length === 0, tag + ': no JS errors ' + errors.join(' / ').slice(0, 150)); await b.close(); }
+  for (const role of ['admin', 'nurse']) for (const o of [{ ctxOpts: devices['Galaxy S24'] }, { desktop: true }]) {
+    const tag = role + (o.desktop ? ' desktop' : ' phone'); const { b, p, errors } = await H.open(Object.assign({ role, lang: 'ar' }, o));
+    await p.goto(B + '#/app/family'); await p.waitForTimeout(1500);
+    ok(await p.locator('[data-fam="self"]').count() === 1, tag + ': book-for-myself card');
+    ok(await p.locator('#famf').count() === 1, tag + ': can add family');
+    await p.locator('[data-fam="self"]').click(); await p.waitForTimeout(1500);
+    ok(await p.locator('[data-famback]').count() === 1, tag + ': inside booking profile with back strip');
+    await p.locator('[data-famback]').first().click(); await p.waitForTimeout(1200);
     ok(errors.length === 0, tag + ': no JS errors ' + errors.join(' / ').slice(0, 150)); await b.close(); }
   console.log(fail.length ? '\n' + fail.length + ' FAILED' : '\nALL PASSED'); process.exit(fail.length ? 1 : 0);
 })();

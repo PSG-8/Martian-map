@@ -55,6 +55,7 @@ window.API = {
   logoutAll: () => rpc('auth_logout_all', { p_token: tok() }),
   familyList: () => rpc('family_list', { p_token: tok() }),
   familyAdd: (p) => rpc('family_add', { p_token: tok(), p }),
+  familySelf: () => rpc('family_self', { p_token: tok() }),
   familySwitch: (id) => rpc('family_switch', { p_token: tok(), p_to: id }),
   profile: (p) => rpc('profile_update', { p_token: tok(), p }),
   password: (o, n) => rpc('password_change', { p_token: tok(), p_old:o, p_new:n }),

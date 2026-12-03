@@ -506,3 +506,20 @@ Object.assign(window.I18N.ar, {
   fam_consent:'بصفتك ولي الأمر، توافق على إدارة البيانات الصحية لهذا الابن وفق سياسة الخصوصية.',
   e_DEP_ADULT:'حسابات الأبناء لمن هم تحت 18 سنة. أفراد العائلة الأكبر يقدرون يسوّون حساب خاص فيهم.', e_FAMILY_FULL:'تقدر تضيف حتى 10 أبناء.', e_FAMILY_NESTED:'ارجع لحسابك أول عشان تضيف أبناء.', e_BAD_DOB:'أدخل تاريخ ميلاد صحيح.'
 });
+/* v64 family accounts for everyone */
+Object.assign(window.I18N.en, {
+  m_family:'Family accounts', fam_t:'Your family’s accounts', fam_p:'Add your children, spouse, mother or father. Each one gets their own account for bookings, results and consultations, and you open it with one tap. Their notifications also reach you.',
+  fam_add:'Add a family member', fam_rel:'Relation', rel_child:'Son or daughter', rel_spouse:'Husband or wife', rel_mother:'Mother', rel_father:'Father', rel_self:'My booking profile',
+  fam_parent:'Main account', fam_none:'No family members added yet.',
+  fam_consent:'You confirm you are their guardian, or that they agreed to you booking tests and seeing results for them, under our privacy policy.',
+  fam_self_t:'Book a test for yourself', fam_self_p:'Opens your personal booking profile. Your work account stays as it is, and you can come back with one tap.', fam_self_btn:'Open',
+  e_BAD_RELATION:'Choose the relation.', e_ALREADY_PATIENT:'You can book directly from your account.'
+});
+Object.assign(window.I18N.ar, {
+  m_family:'حسابات العائلة', fam_t:'حسابات عائلتك', fam_p:'أضف أبناءك أو زوجتك أو أمك أو أبوك. لكل واحد حساب خاص بحجوزاته ونتائجه واستشاراته، وتدخله أنت بضغطة واحدة. وإشعاراتهم توصلك أنت بعد.',
+  fam_add:'إضافة فرد من العائلة', fam_rel:'صلة القرابة', rel_child:'ابن أو ابنة', rel_spouse:'زوج أو زوجة', rel_mother:'الأم', rel_father:'الأب', rel_self:'ملف الحجز الخاص بي',
+  fam_parent:'الحساب الرئيسي', fam_none:'ما أضفت أحد من العائلة بعد.',
+  fam_consent:'تؤكد أنك ولي أمره، أو أنه موافق إنك تحجز له وتشوف نتائجه، وفق سياسة الخصوصية.',
+  fam_self_t:'احجز فحص لنفسك', fam_self_p:'يفتح ملف الحجز الخاص فيك. حساب عملك يبقى مثل ما هو، وترجع له بضغطة.', fam_self_btn:'فتح',
+  e_BAD_RELATION:'اختر صلة القرابة.', e_ALREADY_PATIENT:'تقدر تحجز مباشرة من حسابك.'
+});
