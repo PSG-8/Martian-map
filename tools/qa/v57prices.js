@@ -39,7 +39,7 @@ const wide = p => p.evaluate(() => document.documentElement.scrollWidth - innerW
       for (const k of ['privacy', 'terms', 'cookies']) { await p.goto(B + '#/legal/' + k); await p.waitForTimeout(900);
         const n = await p.locator('.legal .card').count(); ok(n >= 4, tag + ' legal/' + k + ' has ' + n + ' sections'); ok(await wide(p) <= 1, tag + ' legal/' + k + ': no sideways scroll'); }
       await p.screenshot({ path: OUT + '/legal-' + tag + '.png' });
-      ok(await p.locator('footer .foot-legal a').count() === 3, tag + ' footer has the 3 legal links');
+      ok(await p.locator('footer .foot-legal a[href^="#/legal"]').count() === 3, tag + ' footer has the 3 legal links');
       await p.goto(B + '#/register'); await p.waitForTimeout(1200);
       const role = p.locator('a.role[href="#/register/patient"], [data-role="patient"]').first(); if (await role.count()) { await role.click(); await p.waitForTimeout(800); }
       const cons = await p.locator('input[name=consent]').count();

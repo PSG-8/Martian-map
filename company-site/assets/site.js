@@ -131,6 +131,25 @@
     var svg = $('#route'); if (svg && RM && svg.pauseAnimations) { try { svg.setCurrentTime(9); svg.pauseAnimations(); } catch (e) {} }
   }
 
+  /* ---------- Noor's banners ---------- */
+  function bindBanners() {
+    var nb = $('#nb'); if (!nb) return;
+    var slides = $$('.nb-slide', nb), dots = $$('.nb-dots [data-to]', nb), i = 0, t = null, hold = false, seen = true, N = slides.length;
+    var show = function (k) { i = (k + N) % N; nb.setAttribute('data-s', i);
+      slides.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+      dots.forEach(function (d, j) { d.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); var cn = $('.nb-count', nb); if (cn) cn.textContent = (i + 1) + ' / ' + N; };
+    var tick = function () { clearTimeout(t); if (RM || hold || !seen || document.hidden) return; t = setTimeout(function () { show(i + 1); tick(); }, 6500); };
+    $$('[data-nb]', nb).forEach(function (b) { b.addEventListener('click', function () { show(i + +b.getAttribute('data-nb')); tick(); }); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-to')); tick(); }); });
+    nb.addEventListener('mouseenter', function () { hold = true; clearTimeout(t); }); nb.addEventListener('mouseleave', function () { hold = false; tick(); });
+    nb.addEventListener('focusin', function () { hold = true; clearTimeout(t); }); nb.addEventListener('focusout', function () { hold = false; tick(); });
+    document.addEventListener('visibilitychange', tick);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; tick(); }).observe(nb);
+    var x0 = null; nb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    nb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { var fwd = L() === 'ar' ? dx > 0 : dx < 0; show(i + (fwd ? 1 : -1)); tick(); } }, { passive: true });
+    show(0); tick();
+  }
+
   setLang(L(), false);
-  buildHub(); bindBA(); bindJourney(); bindChrome();
+  bindBanners(); buildHub(); bindBA(); bindJourney(); bindChrome();
 })();

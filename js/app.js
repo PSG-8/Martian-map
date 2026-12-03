@@ -211,7 +211,7 @@ function footer(){
   return `<footer class="site"><div class="wrap-w"><div class="row wrap between" style="gap:20px;align-items:flex-start">
     <div style="max-width:520px"><div class="brand">${brandInner()}</div><p class="small" style="margin-top:12px">${t('foot_note')}</p><p class="xs" style="opacity:.75">${t('foot_team')}</p></div>
     <div class="stack small"><a href="#/tests">${t('nav_tests')}</a><a href="#/consult">${t('m_consult')}</a><a href="#/dental">${t('m_dental')}</a><a href="#/support">${t('m_support')}</a><a href="#/about">${t('m_about')}</a><a href="#/expat">${t('m_expat')}</a><a href="#/guarantee">${t('m_guarantee')}</a><a href="#/sources">${t('m_sources')}</a></div><div class="stack small ft-ct"><b>${t('m_contact')}</b><a href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener" class="ltr">WhatsApp ${CONTACT.phone}</a><a href="tel:${CONTACT.tel}" class="ltr">${CONTACT.phone}</a><a href="mailto:${CONTACT.email}" class="ltr">${CONTACT.email}</a><a href="${CONTACT.ig}" target="_blank" rel="noopener" class="ltr">Instagram ${CONTACT.igh}</a></div><div class="stack small"><a href="#/install">${t('m_install')}</a><a href="#/register/nurse">${t('r_nurse')}</a><a href="#/register/doctor">${t('r_doctor')}</a><a href="#/register/lab">${t('r_lab')}</a><a href="#/register/company">${t('r_company')}</a></div></div>
-    <p class="xs foot-legal" style="opacity:.75;margin-top:24px"><a href="#/legal/privacy">${t('lg_privacy')}</a> · <a href="#/legal/terms">${t('lg_terms')}</a> · <a href="#/legal/cookies">${t('lg_cookies')}</a></p>
+    <p class="xs foot-legal" style="opacity:.75;margin-top:24px"><a href="#/legal/privacy">${t('lg_privacy')}</a> · <a href="#/legal/terms">${t('lg_terms')}</a> · <a href="#/legal/cookies">${t('lg_cookies')}</a> · <a href="https://ilabathome.vercel.app/?lang=${S.lang}" target="_blank" rel="noopener">${t('co_site')}</a></p>
     <p class="xs" style="opacity:.6;margin-top:6px">© 2026 iLab@home · Oman</p></div></footer>`;
 }
 /* map library: loaded only when a screen shows a map (it used to load on every page) */
@@ -1494,7 +1494,7 @@ async function viewAbout(){
   const values = [['heart','v_care'],['shield','v_trust'],['pin','v_access'],['award','v_quality'],['eye','v_transp'],['spark','v_innov']];
   const goals = [['timer','g1'],['users','g2'],['thermo','g3'],['globe','g4']];
   const body = `<div class="stack-lg">
-    <div class="about-hero"><div><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">${t('m_about')}</span><h1>${t('about_t')}</h1><p>${t('about_p')}</p></div><div class="ah-art">${A.hero}</div></div>
+    <div class="about-hero"><div><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">${t('m_about')}</span><h1>${t('about_t')}</h1><p>${t('about_p')}</p><a class="btn soft sm" style="margin-top:14px" href="https://ilabathome.vercel.app/?lang=${S.lang}" target="_blank" rel="noopener">${ic('globe',16)} ${t('co_site')}</a></div><div class="ah-art">${A.hero}</div></div>
     <div class="grid g2 collapse"><div class="card pad-lg vm dark"><div class="ic-round">${ic('eye',26)}</div><span class="eyebrow">${t('vision')}</span><p class="big">${t('vision_p')}</p></div><div class="card pad-lg vm"><div class="ic-round">${ic('target',26)}</div><span class="eyebrow">${t('mission')}</span><p class="big">${t('mission_p')}</p></div></div>
     <div class="card pad-lg story"><div class="story-l"><span class="eyebrow">${t('story_eyebrow')}</span><h2>${t('story_t')}</h2><p class="muted">${t('about_story_p')}</p><p class="muted">${t('about_sol_p')}</p></div>
       <div class="story-r">${[1,2,3,4].map(i => `<div class="ps"><div class="ps-p"><span class="xs b">${t('problem')}</span>${t('pb'+i)}</div><span class="ps-arrow">${ic('arrow',18)}</span><div class="ps-s"><span class="xs b">${t('our_answer')}</span>${t('sl'+i)}</div></div>`).join('')}</div></div>
@@ -1957,7 +1957,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 60;
+const APP_V = 61;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -3013,7 +3013,7 @@ const VAN_SVG = `<ellipse cx="120" cy="196" rx="104" ry="6" fill="#0d1628" opaci
 /* team: a small animated icon for each person's job (like emoji reactions) */
 const TEAM = [
   ['Bilarab bin Suwailam Al Musallami','بلعرب بن سويلم المسلمي','dev','👨🏻‍💻','⚙️','r_devfull'],
-  ['Jokha Al Rawahi','جوخة الرواحي','cyber','🧕🏻','🛡️','r_cyber'],
+  ['Jokha Al Rawahi','جُوخه الرواحي','cyber','🧕🏻','🛡️','r_cyber'],
   ['Ansam Al Noumani','أنسام النعماني','hr','🧕🏻','📋','r_hr'],
   ['Tasnim Al Hasani','تسنيم الحسني','hr','🧕🏻','🤝','r_hr'],
   ['Rahaf Al Wardi','رهف الوردي','nurse','🧕🏻','🩺','r_nurse_t'],

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script>
 /* language before first paint: saved choice, then ?lang=, then Arabic */
 (function(){ var l = 'ar'; try { var q = new URLSearchParams(location.search).get('lang'); var s = localStorage.getItem('ilab_lang'); l = q === 'en' || q === 'ar' ? q : (s === 'en' || s === 'ar' ? s : 'ar'); } catch (e) {}
@@ -30,18 +30,19 @@
 
 <header class="hd" id="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="iLab@home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <a class="brand" href="#top" aria-label="iLab@home"><span class="wm" dir="ltr"><span class="i">i</span>Lab<span class="mk"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect"><stop offset="0" stop-color="#3b82f6"/><stop offset=".35" stop-color="#22d3ee"/><stop offset=".55" stop-color="#60a5fa"/><stop offset=".75" stop-color="#a78bfa"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
   <path d="M51.5 15.2 32 4 7.5 18.1v27.8L32 60l19.5-11.2" stroke="url(#lg1)" stroke-width="3.2"/>
   <path d="M47.6 18.6 32 9.6 12.2 21v22L32 54.4l15.6-9" stroke="url(#lg1)" stroke-width="1.6" opacity=".9"/>
   <g transform="rotate(-32 32 34)" stroke="url(#lg1)" stroke-width="2.2"><path d="M28.6 20.5v8.1a9.6 9.6 0 1 0 6.8 0v-8.1"/><path d="M27 20.5h10"/><path d="M23.4 36.5c3-1.6 5.6 1.4 8.6 0s5.6-1.3 8.6.2" stroke-width="1.8"/><circle cx="29.6" cy="40.4" r="1.6" stroke="url(#lg1)" stroke-width="1.4"/><circle cx="34.6" cy="39.4" r="1" stroke="url(#lg1)" stroke-width="1.4"/></g>
   <circle cx="20.6" cy="20.2" r="1.3" stroke="url(#lg1)" stroke-width="1.4"/><circle cx="17.6" cy="15.6" r=".9" stroke="url(#lg1)" stroke-width="1.2"/>
-  <path d="M41.5 13.2v3.4M39.8 14.9h3.4M38.9 12.3l1 1M44.1 12.3l-1 1" stroke="url(#lg1)" stroke-width="1.3"></path></svg><span><span class="i">i</span>Lab<span class="at">@</span>home</span></a>
+  <path d="M41.5 13.2v3.4M39.8 14.9h3.4M38.9 12.3l1 1M44.1 12.3l-1 1" stroke="url(#lg1)" stroke-width="1.3"></path></svg></span>home</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#problem"><span class="ar">المشكلة</span><span class="en">The problem</span></a>
       <a href="#solution"><span class="ar">الحل</span><span class="en">The solution</span></a>
       <a href="#journey"><span class="ar">رحلة الفحص</span><span class="en">How it works</span></a>
       <a href="#impact"><span class="ar">الأثر</span><span class="en">Impact</span></a>
+      <a href="#about"><span class="ar">من نحن</span><span class="en">About</span></a>
       <a href="#team"><span class="ar">الفريق</span><span class="en">Team</span></a>
       <a href="#contact"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a>
     </nav>
@@ -57,6 +58,7 @@
     <a href="#journey"><span class="ar">رحلة الفحص</span><span class="en">How it works</span></a>
     <a href="#impact"><span class="ar">الأثر</span><span class="en">Impact</span></a>
     <a href="#roadmap"><span class="ar">خارطة الطريق</span><span class="en">Roadmap</span></a>
+    <a href="#about"><span class="ar">من نحن</span><span class="en">About us</span></a>
     <a href="#team"><span class="ar">الفريق</span><span class="en">Team</span></a>
     <a href="#contact"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a>
     <a class="btn pri" href="https://labathome-oman.vercel.app/" target="_blank" rel="noopener"><span class="ar">جرّب المنصة</span><span class="en">Try the platform</span></a>
@@ -139,6 +141,69 @@
     <div class="tube" style="--cap:var(--cap-orange)"><b>48h</b><span class="ar">هدفنا لوصول نتائج الفحوصات المؤهلة</span><span class="en">our target for eligible test results</span></div>
   </div>
 </div>
+
+
+<!-- BANNERS: Noor introduces iLab@home (auto-plays, pauses on hover/focus/off-screen) -->
+<section class="nb-sec" aria-label="iLab@home">
+  <div class="wrap">
+    <div class="nb" id="nb" data-s="0">
+      <div class="nb-scene" aria-hidden="true">
+        <svg class="nb-ic s0" viewBox="0 0 24 24"><use href="#i-home"/></svg><svg class="nb-ic s0 b" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+        <svg class="nb-ic s1" viewBox="0 0 24 24"><use href="#i-target"/></svg><svg class="nb-ic s1 b" viewBox="0 0 24 24"><use href="#i-spark"/></svg>
+        <svg class="nb-ic s2" viewBox="0 0 24 24"><use href="#i-users"/></svg><svg class="nb-ic s2 b" viewBox="0 0 24 24"><use href="#i-shield"/></svg>
+        <svg class="nb-ic s3" viewBox="0 0 24 24"><use href="#i-thermo"/></svg><svg class="nb-ic s3 b" viewBox="0 0 24 24"><use href="#i-truck"/></svg>
+        <svg class="nb-ic s4" viewBox="0 0 24 24"><use href="#i-file"/></svg><svg class="nb-ic s4 b" viewBox="0 0 24 24"><use href="#i-steth"/></svg>
+      </div>
+      <div class="nb-noor" aria-hidden="true"><svg class="ns-svg" viewBox="0 0 120 172" aria-hidden="true">
+<defs>
+ <radialGradient id="nsHj" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#5677b6"/><stop offset=".55" stop-color="#2f4d82"/><stop offset="1" stop-color="#1b3260"/></radialGradient>
+ <linearGradient id="nsSc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43d3c0"/><stop offset="1" stop-color="#0a8a7a"/></linearGradient>
+ <radialGradient id="nsSk" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#f7d3b5"/><stop offset="1" stop-color="#dda27b"/></radialGradient>
+ <linearGradient id="nsPt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d3d7a"/><stop offset="1" stop-color="#12285a"/></linearGradient>
+</defs>
+<ellipse class="ns-sh" cx="60" cy="166" rx="30" ry="5" fill="#0b2350" opacity=".18"/>
+<g class="ns-fig">
+ <g class="ns-ll"><rect x="46" y="122" width="12" height="40" rx="6" fill="url(#nsPt)"/><ellipse cx="51" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <g class="ns-lr"><rect x="62" y="122" width="12" height="40" rx="6" fill="url(#nsPt)"/><ellipse cx="69" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <path d="M33 130 Q31 94 44 86 L76 86 Q89 94 87 130 Q60 137 33 130Z" fill="url(#nsSc)"/>
+ <path d="M40 104 h40" stroke="#0a8a7a" stroke-width="1.4" opacity=".35"/>
+ <g class="ns-al"><rect x="27" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(12 32 92)"/><circle cx="26.5" cy="123" r="5.6" fill="url(#nsSk)"/>
+  <g class="ns-box"><rect x="13" y="114" width="25" height="19" rx="4" fill="#fff" stroke="#c9d6ea"/><rect x="13" y="114" width="25" height="5.5" rx="2.5" fill="#1257d6"/><path d="M25.5 122.5v7M22 126h7" stroke="#e2474f" stroke-width="2.2" stroke-linecap="round"/></g></g>
+ <g class="ns-ar"><rect x="82" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(-10 88 92)"/><circle cx="92.5" cy="123" r="5.6" fill="url(#nsSk)"/></g>
+ <g class="ns-head">
+  <path d="M29 94 Q25 50 60 28 Q95 50 91 94 Q77 106 60 107 Q43 106 29 94Z" fill="url(#nsHj)"/>
+  <ellipse cx="60" cy="58" rx="27.5" ry="29.5" fill="url(#nsHj)"/>
+  <ellipse cx="60" cy="63" rx="17.5" ry="20" fill="url(#nsSk)"/>
+  <path d="M41.5 58 Q60 35 78.5 58" stroke="#1b3260" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <g class="ns-eyes"><ellipse cx="53" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><ellipse cx="67" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><circle cx="54" cy="61.8" r=".95" fill="#fff"/><circle cx="68" cy="61.8" r=".95" fill="#fff"/></g>
+  <circle cx="48" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/><circle cx="72" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/>
+  <path class="ns-mouth" d="M55 72 Q60 76.5 65 72" stroke="#8a3f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="46" cy="42" rx="9" ry="4" fill="#fff" opacity=".16" transform="rotate(-28 46 42)"/>
+ </g>
+ <path d="M49 100 Q47 113 56.5 117 Q66 113 64 100" stroke="#1f2633" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="56.5" cy="118.5" r="3.2" fill="#d9e0ea" stroke="#1f2633" stroke-width="1.4"/>
+ <rect x="68" y="106" width="11" height="8" rx="1.6" fill="#fff"/><path d="M73.5 107.6v4.8M71.1 110h4.8" stroke="#0fae9b" stroke-width="1.5"/>
+</g></svg></div>
+      <div class="nb-body">
+        <div class="nb-slide on" data-i="0"><h2><span class="ar">رعاية صحية أقرب إلى كل بيت في عُمان</span><span class="en">Healthcare closer to every home in Oman</span></h2>
+          <p class="nb-say"><span class="ar">هلا! أنا نور، ممرضة آي لاب@هوم 👋 نوصّل الفحص لين بيتك، وأنت مرتاح.</span><span class="en">Hi! I’m Noor, the iLab@home nurse 👋 We bring the test to your home, so you can relax.</span></p></div>
+        <div class="nb-slide" data-i="1"><h2><span class="ar">رؤيتنا: شركة تقنية صحية موثوقة في عُمان والمنطقة</span><span class="en">Our vision: a trusted health-tech company in Oman and the region</span></h2>
+          <p class="nb-say"><span class="ar">حلمنا كبير، ونبدأ من شمال الشرقية 🌴</span><span class="en">We dream big, and we’re starting in North Al Sharqiyah 🌴</span></p></div>
+        <div class="nb-slide" data-i="2"><h2><span class="ar">ممرضة للنساء والأطفال، وممرض للرجال</span><span class="en">Female nurses for women and children, male nurses for men</span></h2>
+          <p class="nb-say"><span class="ar">خصوصيتك وراحتك أولاً 🤍</span><span class="en">Your privacy and comfort come first 🤍</span></p></div>
+        <div class="nb-slide" data-i="3"><h2><span class="ar">عيّنتك في أمان من بيتك إلى المختبر</span><span class="en">Your sample stays safe from your home to the lab</span></h2>
+          <p class="nb-say"><span class="ar">صندوق مبرّد من 2 إلى 8 درجات، وكل تسليم مسجّل ❄️</span><span class="en">A cold box at 2–8 °C, with every handover recorded ❄️</span></p></div>
+        <div class="nb-slide" data-i="4"><h2><span class="ar">نتيجتك على جوالك، بشرح تفهمه</span><span class="en">Your result on your phone, explained clearly</span></h2>
+          <p class="nb-say"><span class="ar">وإذا احتجت، طبيب يراجعها معك 🩺</span><span class="en">And if you need it, a doctor reviews it with you 🩺</span></p></div>
+        <div class="nb-ctl">
+          <button type="button" class="nb-arrow" data-nb="-1" aria-label="Previous"><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <div class="nb-dots" role="tablist" aria-label="Banners"><button type="button" role="tab" aria-selected="true" data-to="0" aria-label="1"></button><button type="button" role="tab" aria-selected="false" data-to="1" aria-label="2"></button><button type="button" role="tab" aria-selected="false" data-to="2" aria-label="3"></button><button type="button" role="tab" aria-selected="false" data-to="3" aria-label="4"></button><button type="button" role="tab" aria-selected="false" data-to="4" aria-label="5"></button></div>
+          <span class="nb-count" aria-live="polite">1 / 5</span>
+          <button type="button" class="nb-arrow next" data-nb="1" aria-label="Next"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- THE PROBLEM -->
 <section class="sec" id="problem" aria-labelledby="h-problem">
@@ -391,6 +456,42 @@
   </div>
 </section>
 
+<!-- ABOUT: vision, mission, values, goals -->
+<section class="sec" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="kicker" style="--cap:var(--cap-royal)"><i></i><span class="ar">من نحن</span><span class="en">About us</span></div>
+      <h2 id="h-about"><span class="ar">شركة ناشئة طلابية تبني حلاً لمشكلة حقيقية</span><span class="en">A student startup building a fix for a real problem</span></h2>
+      <p><span class="ar">بدأ آي لاب@هوم من مبادرة لريادة الأعمال والابتكار، بفريق يؤمن أن الريادة تبدأ من حاجة غير ملبّاة وحل عملي يصنع قيمة للمجتمع.</span><span class="en">iLab@home began in a student entrepreneurship and innovation initiative, with a team that believes entrepreneurship starts from an unmet need and a practical solution that creates value for society.</span></p>
+    </div>
+    <div class="vm">
+      <div class="vm-c"><svg class="ic"><use href="#i-eye"/></svg><h3><span class="ar">الرؤية</span><span class="en">Vision</span></h3><p><span class="ar">أن نكون شركة تقنية صحية موثوقة ومبتكرة في عُمان والمنطقة، تجعل الخدمات الصحية الأساسية أسهل وأقرب للجميع.</span><span class="en">To become a trusted, innovative health-tech company in Oman and the region, making essential healthcare easier and closer for everyone.</span></p></div>
+      <div class="vm-c"><svg class="ic"><use href="#i-compass"/></svg><h3><span class="ar">الرسالة</span><span class="en">Mission</span></h3><p><span class="ar">تطوير حلول صحية رقمية مبتكرة تربط العملاء بمختصين صحيين مؤهلين ومقدمي خدمات موثوقين، لتحسين الوصول والكفاءة وتجربة العميل.</span><span class="en">To develop innovative digital health solutions that connect customers with qualified professionals and trusted providers, improving access, efficiency and the customer experience.</span></p></div>
+    </div>
+    <div class="goals">
+      <h3><span class="ar">أهدافنا</span><span class="en">Our goals</span></h3>
+      <ol>
+        <li><span class="ar">تسهيل الوصول إلى الفحوصات المخبرية الروتينية، خاصة في القرى والمناطق البعيدة.</span><span class="en">Make routine lab tests easier to reach, especially in villages and remote areas.</span></li>
+        <li><span class="ar">تقليل التنقل والانتظار على الأسر وكبار السن.</span><span class="en">Cut travel and waiting for families and older people.</span></li>
+        <li><span class="ar">وصول النتائج خلال 48 ساعة للفحوصات المؤهلة.</span><span class="en">Deliver results within 48 hours for eligible tests.</span></li>
+        <li><span class="ar">بناء شراكات مع مختبرات ومقدمي خدمات صحية مرخّصين.</span><span class="en">Build partnerships with licensed labs and healthcare providers.</span></li>
+        <li><span class="ar">التوسع من شمال الشرقية إلى محافظات السلطنة، ثم الخليج.</span><span class="en">Grow from North Al Sharqiyah to all governorates, then the GCC.</span></li>
+      </ol>
+    </div>
+    <div class="vals">
+      <h3><span class="ar">قيمنا</span><span class="en">Our values</span></h3>
+      <div class="vals-g">
+        <div><svg class="ic"><use href="#i-spark"/></svg><b><span class="ar">الابتكار</span><span class="en">Innovation</span></b><span><span class="ar">حلول مبتكرة لتحديات صحية حقيقية.</span><span class="en">Creative answers to real health challenges.</span></span></div>
+        <div><svg class="ic"><use href="#i-route"/></svg><b><span class="ar">سهولة الوصول</span><span class="en">Accessibility</span></b><span><span class="ar">خدمات أقرب وأشمل للجميع.</span><span class="en">Services that are closer and more inclusive.</span></span></div>
+        <div><svg class="ic"><use href="#i-lock"/></svg><b><span class="ar">الثقة</span><span class="en">Trust</span></b><span><span class="ar">مهنية وسرية وشفافية.</span><span class="en">Professionalism, confidentiality, transparency.</span></span></div>
+        <div><svg class="ic"><use href="#i-award"/></svg><b><span class="ar">الجودة</span><span class="en">Quality</span></b><span><span class="ar">جودة الخدمة ورضا العميل أولاً.</span><span class="en">Service quality and customer satisfaction first.</span></span></div>
+        <div><svg class="ic"><use href="#i-hands"/></svg><b><span class="ar">التعاون</span><span class="en">Collaboration</span></b><span><span class="ar">شراكات قوية مع مقدمي الخدمات الصحية.</span><span class="en">Strong ties with healthcare providers.</span></span></div>
+        <div><svg class="ic"><use href="#i-heart"/></svg><b><span class="ar">الأثر المجتمعي</span><span class="en">Social impact</span></b><span><span class="ar">مجتمعات أصح وأكثر استدامة.</span><span class="en">Healthier, more sustainable communities.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TEAM (Bilarab first) -->
 <section class="sec" id="team" aria-labelledby="h-team">
   <div class="wrap">
@@ -399,8 +500,8 @@
       <h2 id="h-team"><span class="ar">فريق طلابي من التقنية والصحة والإدارة</span><span class="en">A student team from technology, health and management</span></h2>
     </div>
     <div class="team">
-      <div class="mem lead"><span class="av">BA</span><div><b><span class="ar">بلعرب بن سويلم المسلّمي</span><span class="en">Bilarab bin Suwailam Al Musallami</span></b><span class="role"><span class="ar">مطوّر المنصة، مهندس حاسوب</span><span class="en">Platform developer, computer engineer</span></span><span class="inst"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">University of Technology and Applied Sciences – Ibra</span></span><p><span class="ar">صمّم وبنى منصة آي لاب@هوم: الحجز، والتتبع، والنتائج، والاستشارات، ولوحات التشغيل، وحماية البيانات.</span><span class="en">Designed and built the iLab@home platform: booking, tracking, results, consultations, operations dashboards and data protection.</span></p></div></div>
-      <div class="mem" style="--c:#e8466f"><span class="av">JR</span><div><b><span class="ar">جوخة الرواحي</span><span class="en">Jokha Al Rawahi</span></b><span class="role"><span class="ar">الأمن السيبراني</span><span class="en">Cybersecurity</span></span><span class="inst"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">UTAS – Ibra</span></span></div></div>
+      <div class="mem lead"><span class="av">BA</span><div><b><span class="ar">بلعرب بن سويلم المسلّمي</span><span class="en">Bilarab bin Suwailam Al Musallami</span></b><span class="role"><span class="ar">مطوّر المنصة، مهندس حاسوب</span><span class="en">Platform developer, computer engineer</span></span><span class="inst"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">University of Technology and Applied Sciences – Ibra</span></span></div></div>
+      <div class="mem" style="--c:#e8466f"><span class="av">JR</span><div><b><span class="ar">جُوخه الرواحي</span><span class="en">Jokha Al Rawahi</span></b><span class="role"><span class="ar">الأمن السيبراني</span><span class="en">Cybersecurity</span></span><span class="inst"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">UTAS – Ibra</span></span></div></div>
       <div class="mem" style="--c:#7a5af8"><span class="av">AN</span><div><b><span class="ar">أنسام النعماني</span><span class="en">Ansam Al Noumani</span></b><span class="role"><span class="ar">الموارد البشرية</span><span class="en">Human resources</span></span><span class="inst"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">UTAS – Ibra</span></span></div></div>
       <div class="mem" style="--c:#7a5af8"><span class="av">TH</span><div><b><span class="ar">تسنيم الحسني</span><span class="en">Tasnim Al Hasani</span></b><span class="role"><span class="ar">الموارد البشرية</span><span class="en">Human resources</span></span><span class="inst"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">UTAS – Ibra</span></span></div></div>
       <div class="mem" style="--c:#0f8f82"><span class="av">RW</span><div><b><span class="ar">رهف الوردي</span><span class="en">Rahaf Al Wardi</span></b><span class="role"><span class="ar">التمريض</span><span class="en">Nursing</span></span><span class="inst"><span class="ar">كلية عُمان للعلوم الصحية – إبراء</span><span class="en">Oman College of Health Sciences – Ibra</span></span></div></div>
@@ -452,13 +553,13 @@
 
 <footer class="ft">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="iLab@home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <a class="brand" href="#top" aria-label="iLab@home"><span class="wm" dir="ltr"><span class="i">i</span>Lab<span class="mk"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect"><stop offset="0" stop-color="#3b82f6"/><stop offset=".35" stop-color="#22d3ee"/><stop offset=".55" stop-color="#60a5fa"/><stop offset=".75" stop-color="#a78bfa"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
   <path d="M51.5 15.2 32 4 7.5 18.1v27.8L32 60l19.5-11.2" stroke="url(#lg3)" stroke-width="3.2"/>
   <path d="M47.6 18.6 32 9.6 12.2 21v22L32 54.4l15.6-9" stroke="url(#lg3)" stroke-width="1.6" opacity=".9"/>
   <g transform="rotate(-32 32 34)" stroke="url(#lg3)" stroke-width="2.2"><path d="M28.6 20.5v8.1a9.6 9.6 0 1 0 6.8 0v-8.1"/><path d="M27 20.5h10"/><path d="M23.4 36.5c3-1.6 5.6 1.4 8.6 0s5.6-1.3 8.6.2" stroke-width="1.8"/><circle cx="29.6" cy="40.4" r="1.6" stroke="url(#lg3)" stroke-width="1.4"/><circle cx="34.6" cy="39.4" r="1" stroke="url(#lg3)" stroke-width="1.4"/></g>
   <circle cx="20.6" cy="20.2" r="1.3" stroke="url(#lg3)" stroke-width="1.4"/><circle cx="17.6" cy="15.6" r=".9" stroke="url(#lg3)" stroke-width="1.2"/>
-  <path d="M41.5 13.2v3.4M39.8 14.9h3.4M38.9 12.3l1 1M44.1 12.3l-1 1" stroke="url(#lg3)" stroke-width="1.3"></path></svg><span><span class="i">i</span>Lab<span class="at">@</span>home</span></a>
+  <path d="M41.5 13.2v3.4M39.8 14.9h3.4M38.9 12.3l1 1M44.1 12.3l-1 1" stroke="url(#lg3)" stroke-width="1.3"></path></svg></span>home</span></a>
     <nav aria-label="Footer">
       <a href="https://labathome-oman.vercel.app/" target="_blank" rel="noopener"><span class="ar">المنصة</span><span class="en">Platform</span></a>
       <a href="#solution"><span class="ar">الحل</span><span class="en">Solution</span></a>
@@ -469,6 +570,6 @@
     <p class="copy"><span class="ar">© <span data-year>2026</span> آي لاب@هوم. مشروع ريادي طلابي، سلطنة عُمان. ابتكار في الرعاية الصحية، يقرّب الناس، ويصنع أثراً.</span><span class="en">© <span data-year>2026</span> iLab@home. A student-led startup, Sultanate of Oman. Innovating healthcare, connecting people, creating impact.</span></p>
   </div>
 </footer>
-<script src="assets/site.js?v=1" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </body>
 </html>

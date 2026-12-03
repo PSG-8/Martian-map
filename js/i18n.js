@@ -152,7 +152,7 @@ ar: {
   q5:'هل بياناتي محمية؟', a5:'بياناتك الطبية لا تظهر إلا لك ولمن يتولى طلبك. ولا يرى الممرض عنوانك إلا بعد قبول الزيارة.',
   q6:'هل يمكن لشركتي أن تدفع؟', a6:'نعم. تنشئ الشركة برنامجاً صحياً وتشارك رمزاً مع الموظفين، ولا تطّلع الشركة أبداً على النتائج الفردية.',
   foot_note:'آي لاب@هوم فكرة مشروع طلابي من عُمان. الأسعار والشركاء والحسابات التجريبية للتوضيح. تنسق المنصة سحب العينات منزلياً ولا تقدم تشخيصاً طبياً.',
-  foot_team:'فكرة: أنسام النعماني، جوخة الرواحي، بلعرب المسلمي · بإشراف د. سالم الراشدي',
+  foot_team:'فكرة: أنسام النعماني، جُوخه الرواحي، بلعرب المسلمي · بإشراف د. سالم الراشدي',
   welcome_back:'مرحباً بعودتك', login_sub:'سجّل الدخول بالبريد الإلكتروني أو رقم الهاتف.', email_or_phone:'البريد أو رقم الهاتف', password:'كلمة المرور', show:'إظهار', hide:'إخفاء',
   no_account:'جديد في آي لاب@هوم؟', have_account:'لديك حساب؟', try_demo:'جرّب حساباً تجريبياً (كلمة المرور Demo@2026)', or:'أو',
   reg_t:'أنشئ حسابك', reg_role:'كيف ستستخدم آي لاب@هوم؟', next:'متابعة', back:'رجوع', finish:'إنشاء الحساب',
@@ -285,7 +285,7 @@ Object.assign(window.I18N.ar, {
   e_NEED_GENDER:'يرجى اختيار الجنس.', e_BAD_NURSE:'هذا الممرض غير متاح لهذا الحجز. اختر ممرضاً آخر.', e_GENDER_MISMATCH:'يجب أن يكون الممرض والمستخدم من نفس الجنس.', e_NEED_MESSAGE:'يرجى كتابة رسالتك.'
 });
 I18N.en.foot_team = 'Team: Bilarab bin Suwailam Al Musallami ★, Jokha Al Rawahi, Ansam Al Noumani, Tasnim Al Hasani, Rahaf Al Wardi and Alzahraa Al Busaidi · Supervised by Dr. Salim Al Rashdi';
-I18N.ar.foot_team = 'الفريق: بلعرب بن سويلم المسلمي ★، جوخة الرواحي، أنسام النعماني، تسنيم الحسني، رهف الوردي، الزهراء البوسعيدي · بإشراف د. سالم الراشدي';
+I18N.ar.foot_team = 'الفريق: بلعرب بن سويلم المسلمي ★، جُوخه الرواحي، أنسام النعماني، تسنيم الحسني، رهف الوردي، الزهراء البوسعيدي · بإشراف د. سالم الراشدي';
 I18N.en.dev_star = 'Platform developer'; I18N.ar.dev_star = 'مطوّر المنصة';
 I18N.en.try_demo = 'Try a demo account (password Demo@2026)';
 /* v3 strings */
@@ -419,7 +419,7 @@ Object.assign(window.I18N.ar, {
   m_payments:'المدفوعات', m_contracts:'عقود الشركات', m_settings:'الإعدادات', pay_gross:'المحصّل (الصافي)', pay_sponsored:'قيمة رعاية الشركات', pay_refunded:'المسترد', pay_nurses:'مستحقات الممرضين',
   pay_by_method:'حسب طريقة الدفع', pay_list:'العمليات', pm_card:'بطاقة', pm_applepay:'Apple Pay', pm_cash:'نقدي (قديم)', pm_sponsored:'برنامج شركة', time:'الوقت', unpaid:'غير مدفوع', refunded:'مسترد', refund:'استرداد', refund_q:'استرداد هذا المبلغ للمستخدم؟ سيتم إلغاء الطلب إذا كان نشطاً.',
   contracts_p:'عقود العافية للشركات: الموظفون يحجزون مجاناً برمز الراعي.', new_contract:'عقد جديد', contract_name:'اسم العقد', package:'الباقة', seats_used:'الموظفون الذين حجزوا', contract_value:'قيمة العقد', period:'المدة', starts:'يبدأ', ends:'ينتهي', pause:'إيقاف مؤقت', activate:'تفعيل', inactive:'موقوف', contract_ok:'تم إنشاء العقد · الرمز {c}',
-  auto_t:'التشغيل التلقائي', auto_p:'طلبات الممرضين غير اليدويين (غير جوخة وأنسام) تتقدم لوحدها: القبول، الطريق، الوصول، السحب، النقل والمختبر.', auto_on:'التشغيل التلقائي مفعّل', auto_step:'الدقائق بين كل خطوة', auto_accept:'دقائق انتظار الممرضين اليدويين قبل التعيين التلقائي', auto_manual_note:'لتخلي ممرضة تتابع طلباتها بنفسها: المستخدمين ← تعديل ← «يدوي».',
+  auto_t:'التشغيل التلقائي', auto_p:'طلبات الممرضين غير اليدويين (غير جُوخه وأنسام) تتقدم لوحدها: القبول، الطريق، الوصول، السحب، النقل والمختبر.', auto_on:'التشغيل التلقائي مفعّل', auto_step:'الدقائق بين كل خطوة', auto_accept:'دقائق انتظار الممرضين اليدويين قبل التعيين التلقائي', auto_manual_note:'لتخلي ممرضة تتابع طلباتها بنفسها: المستخدمين ← تعديل ← «يدوي».',
   fees_t:'الرسوم والقواعد', nurse_fee:'أجر الممرض لكل زيارة', fast_last:'آخر موعد صباحي لفحوصات الصيام',
   owner_t:'أهلاً {n}', owner_p:'أنت قائد الفريق: تحكم كامل في الحسابات والممرضين والعقود والمدفوعات والإعدادات.', staff_t:'هلا {n} 👋', staff_p:'عرض الفريق: تتابع كل الطلبات وترد على العملاء، والتعديلات عند قائد الفريق.', demo_admin_t:'عرض العمليات التجريبي'
 });
@@ -479,14 +479,14 @@ Object.assign(window.I18N.ar, {
 /* v57 prices + legal */
 Object.assign(window.I18N.en, {
   pk_prices:'Package prices', pk_prices_p:'Type a price or a discount %; the other updates. A package can never be charged more than its tests (checked at checkout).',
-  sa_price_change:'Price changed', pk_full:'Tests separately', pk_pct:'Discount %', pk_warn:'No saving: price is not below the tests', test_prices:'Test prices', prices_link:'Test and package prices',
+  co_site:'About iLab@home (company site)', sa_price_change:'Price changed', pk_full:'Tests separately', pk_pct:'Discount %', pk_warn:'No saving: price is not below the tests', test_prices:'Test prices', prices_link:'Test and package prices',
   fee_self:'Self-kit fee', fee_consult:'Consultation fee', fee_consult_post:'Result consultation fee', fee_dental:'Dental home visit fee', fee_ref:'Invite reward',
   e_BAD_PRICE:'Enter a valid price (0 or more).', e_NEED_CONSENT:'Please agree to the terms and privacy policy to continue.',
   lg_privacy:'Privacy policy', lg_terms:'Terms of use', lg_cookies:'Cookies & storage'
 });
 Object.assign(window.I18N.ar, {
   pk_prices:'أسعار الباقات', pk_prices_p:'اكتب السعر أو نسبة الخصم والثاني يتحدّث تلقائياً. ولا تُحسب الباقة أبداً بأغلى من مجموع فحوصاتها (يُفحص عند الدفع).',
-  sa_price_change:'تغيير سعر', pk_full:'الفحوصات منفصلة', pk_pct:'الخصم %', pk_warn:'بدون توفير: السعر ليس أقل من الفحوصات', test_prices:'أسعار الفحوصات', prices_link:'أسعار الفحوصات والباقات',
+  co_site:'عن آي لاب@هوم (موقع الشركة)', sa_price_change:'تغيير سعر', pk_full:'الفحوصات منفصلة', pk_pct:'الخصم %', pk_warn:'بدون توفير: السعر ليس أقل من الفحوصات', test_prices:'أسعار الفحوصات', prices_link:'أسعار الفحوصات والباقات',
   fee_self:'رسوم عدة الفحص الذاتي', fee_consult:'رسوم الاستشارة', fee_consult_post:'رسوم استشارة النتائج', fee_dental:'رسوم زيارة الأسنان المنزلية', fee_ref:'مكافأة الدعوة',
   e_BAD_PRICE:'أدخل سعراً صحيحاً (صفر أو أكثر).', e_NEED_CONSENT:'يرجى الموافقة على الشروط وسياسة الخصوصية للمتابعة.',
   lg_privacy:'سياسة الخصوصية', lg_terms:'شروط الاستخدام', lg_cookies:'ملفات الارتباط والتخزين'
