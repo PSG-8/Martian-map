@@ -353,7 +353,7 @@ function navFor(role){
     courier: [['app','home','m_home'],['app/orders','van','m_pickups'],['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     lab: [['app','home','m_home'],['app/orders','flask','m_samples'],['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     company: [['app','home','m_programs'],['app/camps','building','m_camps'],['app/notifs','bell','m_notifs'],['support','chat','m_support'],['app/family','users','m_family'],['app/profile','user','m_profile']],
-    admin: [['app','chart','overview'],['business','coin','m_business'],['app/orders','list','m_all_orders'],['app/admin/users','users','m_users'],['app/admin/tickets','chat','m_tickets'],['app/admin/payments','card','m_payments'],['app/admin/contracts','building','m_contracts'],['app/admin/catalog','flask','m_catalog'],['app/admin/kit','box','m_kits'],['app/admin/safety','shield','m_safety'],['app/admin/coupons','coin','m_coupons'],['app/admin/camps','building','m_camps'],['app/admin/settings','gear','m_settings'],['app/family','users','m_family'],['app/profile','user','m_profile']],
+    admin: [['app','chart','overview'],['business','coin','m_business'],['app/orders','list','m_all_orders'],['app/admin/users','users','m_users'],['app/admin/tickets','chat','m_tickets'],['app/admin/payments','card','m_payments'],['app/admin/contracts','building','m_contracts'],['app/admin/catalog','flask','m_catalog'],['app/admin/kit','box','m_kits'],['app/admin/registry','idcard','m_registry'],['app/admin/safety','shield','m_safety'],['app/admin/coupons','coin','m_coupons'],['app/admin/camps','building','m_camps'],['app/admin/settings','gear','m_settings'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     staff: [['app','chart','overview'],['app/admin/tickets','chat','m_tickets'],['app/orders','list','m_all_orders'],['app/admin/users','users','m_users'],['app/admin/contracts','building','m_contracts'],['app/admin/kit','box','m_kits'],['app/admin/safety','shield','m_safety'],['app/admin/camps','building','m_camps'],['app/admin/settings','gear','m_settings'],['app/family','users','m_family'],['app/profile','user','m_profile']]
   };
   return m[role] || m.patient;
@@ -1205,11 +1205,49 @@ async function viewAdminCatalog(){
 }
 
 /* ---------- profile & notifications ---------- */
+/* v68: personal health code (IL-10001…) with a QR, and the owner's registry */
+let QRP = null;
+function qrLib(){ if (window.qrcode) return Promise.resolve(); if (!QRP) QRP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'js/vendor/qrcode.js?v=' + APP_V; sc.async = true; sc.onload = res; sc.onerror = () => { QRP = null; rej(); }; document.head.appendChild(sc); }); return QRP; }
+function qrSvg(txt, size){ const q = window.qrcode(0, 'M'); q.addData(txt); q.make(); const n = q.getModuleCount(), m = 2, W = n + m * 2; let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${size}" height="${size}" shape-rendering="crispEdges" role="img" aria-label="QR ${esc(txt)}"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#0d1628"/></svg>`; }
+function pcodeCard(u){ if (!u.pcode) return '';
+  return `<div class="card pcode-card"><div class="pc-txt"><span class="xs muted">${t('pc_title')}</span><b class="pc-code ltr" dir="ltr">${esc(u.pcode)}</b><p class="small muted">${t('pc_hint')}</p>
+    <button class="btn sm soft" type="button" data-pccopy="${esc(u.pcode)}">${ic('copy',15)} ${t('pc_copy')}</button></div><div class="pc-qr" data-pcqr="${esc(u.pcode)}" aria-hidden="true"></div></div>`; }
+function bindPcode(root){ $$('[data-pccopy]', root).forEach(b => b.onclick = () => copyText(b.dataset.pccopy));
+  const box = $('[data-pcqr]', root); if (box) qrLib().then(() => { box.innerHTML = qrSvg(box.dataset.pcqr, 112); }).catch(() => box.remove()); }
+function regRow(r){ return `<button class="reg-row" type="button" data-reg="${esc(r.id)}"><span class="pc-mini ltr" dir="ltr">${esc(r.pcode || '—')}</span><span class="grow"><b>${esc(r.name || '')}</b><span class="xs muted">${t('r_' + r.role)}${r.wilayat ? ' · ' + esc(wN(r.wilayat)) : ''}${r.relation ? ' · ' + t('rel_' + r.relation) : ''}${r.orders ? ' · ' + t('reg_orders', { n: r.orders }) : ''}</span></span><span class="xs muted reg-at">${fmtDT(r.created_at)}</span></button>`; }
+async function viewAdminRegistry(){
+  loading(t('m_registry')); const own = isOwner();
+  let N; try { N = await API.registryNew(7); } catch(e) { app.innerHTML = shell(t('m_registry'), emptyBox(errMsg(e))); return; }
+  app.innerHTML = shell(t('m_registry'), `<div class="stack-lg">
+    ${own ? '' : `<div class="banner blue small">${ic('eye',18)}<span>${t('reg_demo')}</span></div>`}
+    <div class="grid g3"><div class="kpi blue"><span>${t('reg_today')}</span><b>${N.today}</b></div><div class="kpi"><span>${t('reg_week')}</span><b>${N.rows.length}</b></div>
+      <div class="kpi"><span>${t('reg_backup')}</span>${own ? `<button class="btn sm" id="regbk" type="button" style="margin-top:6px">${ic('download',15)} ${t('reg_backup_btn')}</button>` : `<b class="small muted">${t('reg_owner_only')}</b>`}</div></div>
+    <form class="card stack" id="regf" novalidate><h3>${t('reg_search')}</h3><div class="row" style="gap:8px"><input class="input grow" id="regq" maxlength="60" placeholder="${t('reg_ph')}" autocomplete="off" style="min-width:0"><button class="btn">${t('search')}</button></div><div class="hint">${t('reg_hint')}</div><div id="regres" class="reg-list"></div></form>
+    <div class="card"><h3>${t('reg_new')}</h3><p class="xs muted">${t('reg_tz')}</p><div class="reg-list">${N.rows.map(regRow).join('') || `<p class="muted">${t('none_yet')}</p>`}</div></div></div>`);
+  const open = async id => { let r; try { r = await API.registryGet(id); } catch(e) { toast(errMsg(e), true); return; }
+    const line = (k, v, l) => v == null || v === '' ? '' : `<div class="vline"><span class="muted">${t(k)}</span><b class="${l ? 'ltr' : ''}">${esc(String(v))}</b></div>`;
+    modal(`<div class="row between"><h3 style="margin:0">${esc(r.name || '')}</h3><button class="btn ghost sm" type="button" data-close>${t('close')}</button></div>
+      <div class="stack" style="margin-top:12px">${line('reg_code', r.pcode, 1)}${line('reg_role', t('r_' + r.role))}${line('phone', r.phone, 1)}${line('email', r.email, 1)}${line('civil_id', r.civil_id, 1)}${line('dob', r.dob, 1)}${line('wilayat', r.wilayat ? wN(r.wilayat) : '')}${line('address', r.address)}${line('reg_guardian', r.guardian)}${line('reg_joined', fmtDT(r.created_at))}
+      ${r.family && r.family.length ? `<h4>${t('m_family')}</h4><div class="reg-list">${r.family.map(regRow).join('')}</div>` : ''}
+      <h4>${t('reg_orders_t')}</h4>${(r.orders || []).map(o => `<div class="vline"><span><b class="ltr">${esc(o.code)}</b> <span class="xs muted">${esc(((S.lang === 'ar' ? o.tests_ar : o.tests) || []).filter(Boolean).join(S.lang === 'ar' ? '، ' : ', '))}</span></span>${stChip(o.status)}</div>`).join('') || `<p class="muted small">${t('none_yet')}</p>`}
+      ${r.views ? `<h4>${t('reg_views')}</h4><p class="xs muted">${t('reg_views_p')}</p>${r.views.map(v => `<div class="vline xs"><span>${esc(v.by || '—')} · ${esc(t('aud_' + v.action) === 'aud_' + v.action ? v.action : t('aud_' + v.action))}</span><span class="muted">${fmtDT(v.at)}</span></div>`).join('') || `<p class="muted small">${t('none_yet')}</p>`}` : ''}</div>`,
+      el => $$('[data-reg]', el).forEach(b => b.onclick = () => { el._close(); open(b.dataset.reg); })); };
+  const bindRows = root => $$('[data-reg]', root).forEach(b => b.onclick = () => open(b.dataset.reg));
+  bindRows(app);
+  $('#regf').onsubmit = async e => { e.preventDefault(); const q = $('#regq').value.trim(); const out = $('#regres');
+    if (q.length < 2) { out.innerHTML = `<p class="small" style="color:#c2410c">${t('reg_short')}</p>`; return; }
+    try { const L = await busy($('#regf button'), () => API.registrySearch(q)); out.innerHTML = L.map(regRow).join('') || `<p class="muted small">${t('reg_none')}</p>`; bindRows(out); } catch(err) {} };
+  if ($('#regbk')) $('#regbk').onclick = async () => { try { const b = await busy($('#regbk'), () => API.ownerBackup());
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' })); a.download = 'ilabathome-backup-' + muscatNow().date + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast(t('reg_backup_ok')); } catch(err) {} };
+}
 async function viewProfile(){
   const u = S.user; const m = u.meta || {}; await loadCatalog().catch(() => {});
   const W = S.catalog ? S.catalog.wilayats : Object.keys(WILAYAT_AR);
   app.innerHTML = shell(t('profile_t'), `<div class="grid g2 collapse" style="align-items:start"><div class="stack">
     <div class="card row">${A.roleIcon(u.role, 60)}<div><h3 style="margin:0">${esc(u.full_name)}</h3><div class="small muted">${t('r_'+u.role)} · <span class="ltr">${esc(u.phone || u.email || '')}</span></div>${u.status === 'active' && u.role !== 'patient' ? `<span class="chip teal" style="margin-top:6px">${ic('shield',14)} ${t('active')}</span>` : ''}</div></div>
+    ${pcodeCard(u)}
     <form class="card stack" id="pf"><h3>${t('details')}</h3><label class="field"><span>${t('full_name')}</span><input class="input" name="full_name" value="${esc(u.full_name)}"></label>
       <label class="field"><span>${t('phone')}</span><input class="input" name="phone" value="${esc(u.phone || '')}" inputmode="tel"></label>
       ${['patient','nurse','courier'].includes(u.role) ? `<label class="field"><span>${ic('idcard',15)} ${t('civil_id')}</span><input class="input ltr" name="civil_id" inputmode="numeric" maxlength="10" value="${esc(u.civil_id || '')}" placeholder="${t('civil_ph')}" ${u.is_demo ? 'readonly' : ''}><div class="hint">${t(u.is_demo ? 'civil_demo' : 'civil_hint')}</div></label>` : ''}
@@ -1223,7 +1261,7 @@ async function viewProfile(){
       ${mailCard()}${pushCard()}<div class="card"><h3>${t('install_t')}</h3><p class="muted small">${t('install_p')}</p><a class="btn" href="#/install">${ic('download',18)} ${t('ins_cta')}</a></div>
       <div class="card row between"><span class="b">${S.lang === 'ar' ? 'اللغة' : 'Language'}</span><button class="lang" data-lang>${t('lang')}</button></div>
       <button class="btn ghost block" data-logout>${ic('logout',18)} ${t('logout')}</button><button class="link small" style="align-self:center" data-logoutall>${t('logout_all')}</button></div></div>`);
-  bindPw(app); $$('[data-logoutall]').forEach(b => b.onclick = logoutAllAsk);
+  bindPw(app); bindPcode(app); $$('[data-logoutall]').forEach(b => b.onclick = logoutAllAsk);
   $('#pf').onsubmit = async e => { e.preventDefault(); const f = e.target; const meta = {}; ['blood','gender','dob','allergies','chronic'].forEach(k => { if (f[k]) meta[k] = f[k].value; });
     const ll = WILAYAT_LL[f.wilayat.value] || [];
     try { S.user = await busy($('button', f), () => API.profile({ full_name: f.full_name.value, phone: f.phone.value, wilayat: f.wilayat.value, address: f.address ? f.address.value : undefined, lat: u.lat || ll[0], lng: u.lng || ll[1], meta, civil_id: f.civil_id && !u.is_demo && f.civil_id.value.trim() ? f.civil_id.value.replace(/\D/g, '') : undefined })); toast(t('saved')); } catch(err) {} };
@@ -1879,7 +1917,7 @@ async function renderNow(){
       else if (sub === 'family') await viewFamily();
       else if (sub === 'privacy') await viewPrivacy();
       else if (sub === 'camps' && r === 'company') await viewCamps();
-      else if (sub === 'admin' && (r === 'admin' || r === 'staff')) await ((r === 'admin' ? { users: viewAdminUsers, catalog: viewAdminCatalog, tickets: viewAdminTickets, payments: viewAdminPayments, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, coupons: viewAdminCoupons, camps: viewAdminCamps } : { users: viewAdminUsers, tickets: viewAdminTickets, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, camps: viewAdminCamps })[seg[2]] || viewAdminHome)();
+      else if (sub === 'admin' && (r === 'admin' || r === 'staff')) await ((r === 'admin' ? { users: viewAdminUsers, catalog: viewAdminCatalog, tickets: viewAdminTickets, payments: viewAdminPayments, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, coupons: viewAdminCoupons, camps: viewAdminCamps, registry: viewAdminRegistry } : { users: viewAdminUsers, tickets: viewAdminTickets, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, camps: viewAdminCamps })[seg[2]] || viewAdminHome)();
       else return redir('app');
     }
   } catch(e) {
@@ -1969,7 +2007,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 67;
+const APP_V = 68;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;

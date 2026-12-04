@@ -530,3 +530,17 @@ Object.assign(window.I18N.ar, { fam_book_hint:'تحجز لأحد من عائلت
 /* v66 */
 Object.assign(window.I18N.en, { civil_fam_hint:'Civil ID is required for every family member. It keeps each health record unique and stops duplicate or fake profiles.', e_CIVIL_FAMILY:'This civil ID is already on another iLab@home profile. If it is this person, they already have an account.' });
 Object.assign(window.I18N.ar, { civil_fam_hint:'الرقم المدني إلزامي لكل فرد من العائلة. يخلي ملف كل شخص فريد ويمنع تكرار الحسابات أو التحايل.', e_CIVIL_FAMILY:'هذا الرقم المدني مسجّل في ملف ثاني في آي لاب@هوم. إذا كان لنفس الشخص فعنده حساب من قبل.' });
+
+/* v68: health code + owner registry */
+Object.assign(window.I18N.en, { pc_title:'Your health code', pc_hint:'Show this code (or the QR) to the nurse, the lab or the doctor. It finds your record without sharing your civil ID.', pc_copy:'Copy code',
+  m_registry:'Registry', reg_today:'New sign-ups today', reg_week:'Last 7 days', reg_backup:'Backup', reg_backup_btn:'Download backup', reg_backup_ok:'Backup downloaded. Keep it private.', reg_owner_only:'Owner only',
+  reg_search:'Find a person', reg_ph:'IL-10023, name, phone or civil ID', reg_hint:'Every search and every opened record is saved in the security log.', reg_short:'Type at least 2 characters.', reg_none:'No match.',
+  reg_new:'Newest sign-ups', reg_tz:'Times in Muscat time.', reg_orders:'{n} orders', reg_code:'Health code', reg_role:'Account', reg_guardian:'Managed by', reg_joined:'Joined', reg_orders_t:'Bookings',
+  reg_views:'Who opened this record', reg_views_p:'Last 15 entries from the security log.', reg_demo:'Demo view: only demo accounts, names shortened and numbers hidden.',
+  aud_registry_view:'opened the record' });
+Object.assign(window.I18N.ar, { pc_title:'رمزك الصحي', pc_hint:'اعرض هذا الرمز (أو الـQR) للممرضة أو المختبر أو الطبيب. يلقون ملفك بدون ما تعطي رقمك المدني.', pc_copy:'نسخ الرمز',
+  m_registry:'سجل المستخدمين', reg_today:'تسجيلات اليوم', reg_week:'آخر ٧ أيام', reg_backup:'نسخة احتياطية', reg_backup_btn:'نزّل النسخة', reg_backup_ok:'نزلت النسخة. احفظها في مكان خاص.', reg_owner_only:'للمالك فقط',
+  reg_search:'ابحث عن شخص', reg_ph:'IL-10023 أو الاسم أو الهاتف أو الرقم المدني', reg_hint:'كل بحث وكل ملف تفتحه ينحفظ في سجل الأمان.', reg_short:'اكتب حرفين على الأقل.', reg_none:'ما في نتيجة.',
+  reg_new:'أحدث التسجيلات', reg_tz:'الأوقات بتوقيت مسقط.', reg_orders:'{n} طلبات', reg_code:'الرمز الصحي', reg_role:'نوع الحساب', reg_guardian:'يديره', reg_joined:'تاريخ التسجيل', reg_orders_t:'الحجوزات',
+  reg_views:'منو فتح هذا الملف', reg_views_p:'آخر ١٥ عملية من سجل الأمان.', reg_demo:'عرض تجريبي: حسابات تجريبية فقط، الأسماء مختصرة والأرقام مخفية.',
+  aud_registry_view:'فتح الملف' });

@@ -62,6 +62,10 @@ const X = {
   admin_coupons: () => coupons, admin_coupon_save: b => { coupons.unshift(Object.assign({ used: 0 }, b.p)); return coupons; },
   camps_mine: () => [{ id: 'c1', code: 'CMP-1001', package_id: 'expat_pre', site: 'Camp 4, Ibra industrial area', wilayat: 'Ibra', visit_date: day(5), status: 'scheduled', workers: [{ n: 'Ram Kumar', id: '4567', r: 'fit' }, { n: 'Ali Khan', id: '4321', r: null }, { n: 'Joseph D.', id: '8810', r: 'retest' }], created_at: iso(2000) }],
   camp_create: () => ({ id: 'c2', code: 'CMP-1002' }),
+  registry_new: () => ({ days: 7, today: 1, rows: [{ id: 'u1', pcode: 'IL-10001', role: 'patient', status: 'active', name: 'Salim Al Rashdi', wilayat: 'Ibra', created_at: iso(30), orders: 2 }] }),
+  registry_search: () => [{ id: 'u1', pcode: 'IL-10001', role: 'patient', status: 'active', name: 'Salim Al Rashdi', wilayat: 'Ibra', created_at: iso(30), orders: 2 }],
+  registry_get: () => ({ id: 'u1', pcode: 'IL-10001', role: 'patient', status: 'active', name: 'Salim Al Rashdi', wilayat: 'Ibra', created_at: iso(30), family: [], orders: [], views: [] }),
+  owner_backup: () => ({ made_at: iso(0), app_users: [] }),
   admin_camps: () => [{ id: 'c1', code: 'CMP-1001', company: 'Sharqiyah Energy Co.', package_id: 'expat_pre', site: 'Camp 4, Ibra industrial area', wilayat: 'Ibra', visit_date: day(5), status: 'scheduled', workers_n: 3, workers: [{ n: 'Ram Kumar', id: 'P1234567', nat: 'IN' }, { n: 'Ali Khan', id: 'P7654321', nat: 'PK' }, { n: 'Joseph D.', id: 'P9918810', nat: 'PH' }], results: { 0: 'fit', 2: 'retest' } }],
   camp_update: () => X.admin_camps()
 };

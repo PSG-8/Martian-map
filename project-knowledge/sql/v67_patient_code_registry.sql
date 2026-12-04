@@ -1,4 +1,4 @@
--- v67 (owner's request 2026-12-04): one short code per person + owner registry.
+-- v67 (APPLIED 2026-12-04; owner's request): one short code per person + owner registry.
 -- 1) Every account gets a short, easy code: IL-10001, IL-10002 ... (family members too). Shown in "My health record" with a QR.
 -- 2) registry_search / registry_get: the owner finds any person by code, name, phone, civil ID or email and sees everything.
 --    Every search and every opened record is written to security_audit.
