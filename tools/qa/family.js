@@ -8,6 +8,10 @@ const fail = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
     await p.goto(B + '#/app/family'); await p.waitForTimeout(1500);
     ok(await p.locator('#famf').count() === 1, tag + ': family page with add form');
     await p.fill('#famf input[name=full_name]', 'Mariam'); await p.locator('#famf [data-g="female"]').click(); await p.fill('#famf input[name=dob]', '2017-03-04');
+    const dw = await p.evaluate(() => { const d = document.querySelector('#famf input[name=dob]'), f = d.closest('form'); return d.getBoundingClientRect().right - f.getBoundingClientRect().right; }); ok(dw <= 1, tag + ': date field inside the form (' + Math.round(dw) + ')');
+    await p.locator('#famf button.btn:not([data-g])').click(); await p.waitForTimeout(800);
+    ok((await p.textContent('#fame')).length > 3, tag + ': civil ID required message');
+    await p.fill('#famf input[name=civil_id]', '1' + String(Date.now()).slice(-7));
     await p.locator('#famf button.btn:not([data-g])').click(); await p.waitForTimeout(1200);
     ok(await p.locator('[data-fam]').count() >= 1, tag + ': child appears with an open button');
     await p.locator('[data-fam]').first().click(); await p.waitForTimeout(1500);
@@ -17,7 +21,7 @@ const fail = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
     ok(await p.locator('[data-famback]').count() === 0, tag + ': back in the parent account');
     await p.goto(B + '#/app/family'); await p.waitForTimeout(1200);
     await p.selectOption('#famf select[name=relation]', 'mother'); ok(await p.locator('#famg').isHidden(), tag + ': gender hidden for mother');
-    await p.fill('#famf input[name=full_name]', 'Aisha'); await p.fill('#famf input[name=dob]', '1962-01-09');
+    await p.fill('#famf input[name=full_name]', 'Aisha'); await p.fill('#famf input[name=dob]', '1962-01-09'); await p.fill('#famf input[name=civil_id]', '2' + String(Date.now()).slice(-7));
     await p.locator('#famf button.btn:not([data-g])').click(); await p.waitForTimeout(1200);
     ok((await p.textContent('.content')).includes('Aisha'), tag + ': adult mother added');
     const menu = await p.evaluate(() => !!document.querySelector('a[href="#/app/family"]')); ok(menu || dn !== 'laptop', tag + ': menu has children’s accounts');

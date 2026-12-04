@@ -1094,12 +1094,13 @@ html.offline .app-top::after{content:"";position:absolute;inset:auto 0 0 0;heigh
 #nurse.walk .ns-lr{animation:nsStep .34s ease-in-out infinite alternate-reverse}
 #nurse.walk .ns-fig{animation:nsBob .34s ease-in-out infinite alternate}
 #nurse.walk .ns-al{animation:nsSwing .34s ease-in-out infinite alternate}
-#nurse.wave .ns-ar{animation:nsWave 1.6s ease-in-out}
+#nurse.wave .ns-ar{animation:nsWave 2.2s cubic-bezier(.4,.1,.3,1)}
+#nurse .ns-palm{opacity:0;transition:opacity .2s}#nurse.wave .ns-palm,#nurse.point .ns-palm{opacity:1}
 #nurse.jump .ns-svg{animation:nsJump .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes nsStep{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 @keyframes nsSwing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 @keyframes nsBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-@keyframes nsWave{0%{transform:rotate(0)}18%{transform:rotate(-160deg)}32%{transform:rotate(-128deg)}46%{transform:rotate(-162deg)}60%{transform:rotate(-128deg)}76%{transform:rotate(-155deg)}100%{transform:rotate(0)}}
+@keyframes nsWave{0%{transform:rotate(0)}16%{transform:rotate(-168deg)}28%{transform:rotate(-150deg)}40%{transform:rotate(-170deg)}52%{transform:rotate(-150deg)}64%{transform:rotate(-170deg)}78%{transform:rotate(-165deg)}100%{transform:rotate(0)}}
 @keyframes nsJump{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(0) scale(1.06,.92)}55%{transform:translateY(-18px) scale(.96,1.05)}100%{transform:translateY(0) scale(1,1)}}
 #nurse .ns-bub{position:absolute;bottom:calc(100% + 6px);inset-inline-start:0;width:min(272px,calc(100vw - 28px));background:#fff;color:var(--ink,#0d1628);border-radius:18px;padding:12px 14px 12px;box-shadow:0 18px 50px rgba(11,35,80,.22);font-size:.9rem;line-height:1.55;opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.3)}
 #nurse .ns-bub::after{content:'';position:absolute;top:100%;inset-inline-start:34px;border:8px solid transparent;border-top-color:#fff}
@@ -1411,3 +1412,14 @@ body:has(#app .auth) #bot{display:none}
 .fam-card .avatar{flex:none}
 /* v65 family hint in booking */
 .fam-hint{display:flex;align-items:center;gap:10px;background:#e6f6f3;color:#0f5f56;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;text-decoration:none;margin:4px 0}
+/* v66: native date field, kept native but tidy: never wider than its column, calendar icon, placeholder when empty */
+.field,.g2>*,.g3>*{min-width:0}
+input.input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;height:48px;overflow:hidden;position:relative;text-align:start;line-height:1.35;font:inherit;color:#13233f;
+  padding-inline-end:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231257d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 9.5h18M8 2.8v3.4M16 2.8v3.4'/%3E%3C/svg%3E") no-repeat right 13px center}
+html[dir=rtl] input.input[type=date]{background-position:left 13px center}
+input.input[type=date]::-webkit-date-and-time-value{text-align:start;margin:0;min-height:1.35em}
+input.input[type=date]::-webkit-datetime-edit{padding:0}
+input.input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0;cursor:pointer}
+input.input[type=date].empty:not(:focus)::-webkit-datetime-edit{color:transparent}
+input.input[type=date].empty:not(:focus)::before{content:attr(data-ph);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:#94a3b8;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 62px)}
+.req{color:#e2474f;font-weight:800}

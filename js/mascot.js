@@ -58,7 +58,7 @@ function spot(kind){
 function hearts(n){ if (RM || !el) return; for (let i = 0; i < (n || 8); i++) { const h = document.createElement('span'); h.className = 'ns-heart'; h.textContent = pick(['🤍', '💙', '💚', '💜', '❤️', '✨', '🩷']); h.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0) + 'px'); h.style.animationDelay = (i * 90) + 'ms'; h.style.fontSize = (14 + Math.random() * 10).toFixed(0) + 'px'; el.appendChild(h); later(() => h.remove(), 1700); } }
 let funI = -1;
 function funny(){ const l = XL(); funI = (funI + 1) % l.fun.length; const [line, move] = l.fun[funI];
-  const ms = { somer: 1100, fall: 2200, dizzy: 1800, dance: 2200, wiggle: 900, peek: 1400, jump: 650, wave: 1700 }[move] || 1000;
+  const ms = { somer: 1100, fall: 2200, dizzy: 1800, dance: 2200, wiggle: 900, peek: 1400, jump: 650, wave: 2300 }[move] || 1000;
   cls(move, ms); hearts(move === 'dance' || move === 'somer' ? 10 : 6);
   bub.innerHTML = bubHtml(line, guideChips()); bub.classList.add('on'); }
 function askBye(){ if (!bub) return; const l = XL(); st.asked = true;
@@ -82,7 +82,7 @@ const SVG = `<svg class="ns-svg" viewBox="0 0 120 172" aria-hidden="true">
  <path d="M40 104 h40" stroke="#0a8a7a" stroke-width="1.4" opacity=".35"/>
  <g class="ns-al"><rect x="27" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(12 32 92)"/><circle cx="26.5" cy="123" r="5.6" fill="url(#nsSk)"/>
   <g class="ns-box"><rect x="13" y="114" width="25" height="19" rx="4" fill="#fff" stroke="#c9d6ea"/><rect x="13" y="114" width="25" height="5.5" rx="2.5" fill="#1257d6"/><path d="M25.5 122.5v7M22 126h7" stroke="#e2474f" stroke-width="2.2" stroke-linecap="round"/></g></g>
- <g class="ns-ar"><rect x="82" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(-10 88 92)"/><circle cx="92.5" cy="123" r="5.6" fill="url(#nsSk)"/></g>
+ <g class="ns-ar"><rect x="82" y="90" width="11" height="34" rx="5.5" fill="url(#nsSc)" transform="rotate(-10 88 92)"/><g class="ns-palm" fill="url(#nsSk)"><rect x="88.4" y="124" width="2.6" height="7.2" rx="1.3"/><rect x="91.2" y="124.6" width="2.6" height="8" rx="1.3"/><rect x="94" y="124.4" width="2.6" height="7.6" rx="1.3"/><rect x="96.6" y="123.4" width="2.4" height="6.2" rx="1.2"/><rect x="85.6" y="119" width="2.6" height="6.4" rx="1.3" transform="rotate(-38 87 120)"/></g><circle cx="92.5" cy="123" r="5.6" fill="url(#nsSk)"/></g>
  <g class="ns-head">
   <path d="M29 94 Q25 50 60 28 Q95 50 91 94 Q77 106 60 107 Q43 106 29 94Z" fill="url(#nsHj)"/>
   <ellipse cx="60" cy="58" rx="27.5" ry="29.5" fill="url(#nsHj)"/>
@@ -124,12 +124,12 @@ function look(e){ if (!el || !el.classList.contains('in') || RM) return; aimX = 
     el.style.setProperty('--hx', hx.toFixed(3)); el.style.setProperty('--hy', hy.toFixed(3));
     if (d < 150 && !el._waved) { el._waved = true; wave(); later(() => { el._waved = false; }, 6000); } }); }
 function cls(c, ms){ if (!el || RM) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); later(() => el && el.classList.remove(c), ms); }
-const wave = () => cls('wave', 1700), jump = () => cls('jump', 650), blink = () => { cls('blink', 160); later(blink, 3200 + Math.random() * 3000); };
+const wave = () => cls('wave', 2300), jump = () => cls('jump', 650), blink = () => { cls('blink', 160); later(blink, 3200 + Math.random() * 3000); };
 function bubHtml(inner, chips){ return `<button class="ns-x" data-nsx aria-label="${L().close}">×</button><div class="ns-t">${inner}</div>${chips ? `<div class="ns-chips">${chips}</div>` : ''}`; }
 function say(full){ st.asked = false;
   const l = L(), k = st.links; const name = st.user && st.user.full_name ? esc(st.user.full_name.split(' ')[0]) : '';
   const wel = pick(XL().wel).replace('{n}', name ? (st.lang === 'ar' ? 'يا ' + name + ' ' : name + ' ') : '');
-  const head = `<b>${greetWord()}${name ? (st.lang === 'ar' ? ' يا ' : ', ') + name : ''}!</b> ${wel}<br>${l.me} ${l.ask}`;
+  const head = `<b>${st.lang === 'ar' ? 'السلام عليكم 👋 ' : 'Peace be upon you 👋 '}${greetWord()}${name ? (st.lang === 'ar' ? ' يا ' : ', ') + name : ''}!</b> ${wel}<br>${l.me} ${l.ask}`;
   const small = !FINE || innerWidth < 900;
   const chips = `<a href="#/${k.book}">${l.book}</a><a href="#/${k.kit}">${l.kit}</a><a href="#/${k.doc}">${l.doc}</a>${small ? '' : `<a href="#/new">${l.news}</a>`}<button data-nsm>${l.more}</button><button data-nsg="where">${XL().g.where} 👀</button>`;
   bub.innerHTML = bubHtml(head, full ? chips : ''); hearts(); bub.classList.add('on'); wave();

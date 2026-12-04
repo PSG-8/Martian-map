@@ -305,7 +305,7 @@ function viewRegister(role){
       <form id="rf" class="stack" style="margin-top:16px" novalidate>
         <label class="field"><span>${r === 'company' || r === 'lab' ? t('contact_person') : t('full_name')}</span><input class="input" name="full_name" autocomplete="name" required></label>
         ${r === 'patient' || r === 'nurse' || r === 'doctor' ? genderPick : ''}
-        ${['patient','nurse','courier'].includes(r) ? `<label class="field"><span>${t('civil_id')}</span><input class="input" name="civil_id" inputmode="numeric" maxlength="10" required placeholder="${t('civil_ph')}"><div class="hint">${ic('shield',13)} ${t('civil_hint')}</div></label>` : ''}
+        ${['patient','nurse','courier','doctor'].includes(r) ? `<label class="field"><span>${t('civil_id')}</span><input class="input" name="civil_id" inputmode="numeric" maxlength="10" required placeholder="${t('civil_ph')}"><div class="hint">${ic('shield',13)} ${t('civil_hint')}</div></label>` : ''}
         <label class="field"><span>${t('phone')}</span><input class="input" name="phone" inputmode="tel" autocomplete="tel" placeholder="9XXX XXXX"></label>
         <label class="field"><span>${t('email_opt')}</span><input class="input" type="email" name="email" autocomplete="email"></label>
         ${pwField('newpass', t('password'), t('pass_rule'))}
@@ -324,7 +324,7 @@ function viewRegister(role){
       if ((r === 'patient' || r === 'nurse' || r === 'doctor') && !st.gender) { $('#re').textContent = t('e_NEED_GENDER'); return; }
       if (!f.consent.checked) { $('#re').textContent = t('e_NEED_CONSENT'); return; }
       const civ = val('civil_id').replace(/\D/g,'');
-      if (['patient','nurse','courier'].includes(r) && !/^\d{6,10}$/.test(civ)) { $('#re').textContent = t(civ ? 'e_BAD_CIVIL' : 'e_NEED_CIVIL'); return; }
+      if (['patient','nurse','courier','doctor'].includes(r) && !/^\d{6,10}$/.test(civ)) { $('#re').textContent = t(civ ? 'e_BAD_CIVIL' : 'e_NEED_CIVIL'); return; }
       const meta = {}; if (st.gender) meta.gender = st.gender;
       ['license','years','lab_name','accreditation','company_name','cr','employees','vehicle','company','plate'].forEach(k => { if (f[k] && f[k].value) meta[k] = f[k].value.trim(); });
       if (r === 'nurse' || r === 'courier') meta.coverage = $$('input[name=coverage]:checked', f).map(x => x.value);
@@ -471,7 +471,7 @@ async function viewBook(){
       <div class="field"><span>${t('gender_q')}</span><div class="gpick"><button type="button" data-pg="female" class="${b.person.gender === 'female' ? 'on' : ''}">${ic('user',22)} ${t('female')}</button><button type="button" data-pg="male" class="${b.person.gender === 'male' ? 'on' : ''}">${ic('user',22)} ${t('male')}</button></div><div class="hint">${t('gender_hint')}</div></div>
       <div class="grid g2"><label class="field"><span>${t('relation')}</span><select class="input" id="pr">${['parent','child','spouse','other'].map(x => `<option value="${x}" ${b.person.relation === x ? 'selected' : ''}>${t('rel_'+x)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('dob')}</span><input class="input" type="date" id="pd" value="${esc(b.person.dob)}"></label></div>
-      <label class="field"><span>${t('civil_id')} <span class="muted">(${t('optional')})</span></span><input class="input" id="pc" inputmode="numeric" maxlength="10" value="${esc(b.person.civil_id || '')}" placeholder="${t('civil_ph')}"></label>` : `<div class="row"><span class="avatar">${esc(initials(S.user.full_name))}</span><div><b>${esc(S.user.full_name)}</b><div class="small muted">${t(g)} · ${esc(S.user.phone || S.user.email || '')}</div>${S.user.civil_id ? `<span class="chip gray" style="margin-top:6px">${ic('idcard',13)} •••• ${esc(String(S.user.civil_id).slice(-4))}</span>` : ''}</div></div><div class="hint">${t('gender_hint')}</div>`}</div>`;
+      <label class="field"><span>${t('civil_id')} <b class="req">*</b></span><input class="input ltr" id="pc" inputmode="numeric" maxlength="10" required value="${esc(b.person.civil_id || '')}" placeholder="${t('civil_ph')}"><div class="hint">${ic('shield',13)} ${t('civil_fam_hint')}</div></label>` : `<div class="row"><span class="avatar">${esc(initials(S.user.full_name))}</span><div><b>${esc(S.user.full_name)}</b><div class="small muted">${t(g)} · ${esc(S.user.phone || S.user.email || '')}</div>${S.user.civil_id ? `<span class="chip gray" style="margin-top:6px">${ic('idcard',13)} •••• ${esc(String(S.user.civil_id).slice(-4))}</span>` : ''}</div></div><div class="hint">${t('gender_hint')}</div>`}</div>`;
   } else if (b.step === 2) {
     body = `<div class="card stack"><h3>${t('loc_t')}</h3>
       <div class="banner ${b.gps === 'ok' ? 'teal' : b.gps === 'denied' ? 'amber' : 'blue'}" id="gpsb">${ic('pin',22)}<div class="grow"><b>${b.gps === 'ok' ? t('gps_ok') : t('gps_ask_t')}</b><div class="small">${b.gps === 'denied' ? t('gps_denied') : b.gps === 'far' ? t('gps_far',{w:wN(b.wilayat)}) : t('gps_ask_p')}</div></div><button class="btn sm" id="gps">${t('use_gps')}</button></div>
@@ -535,7 +535,8 @@ async function viewBook(){
     try { const r = await busy($('#cpa'), () => API.couponCheck(code, subNow)); b.coupon = r; if (window.FX) FX.celebrate('small'); viewBook(); } catch(e) { b.coupon = null; err(errMsg(e)); } };
   if ($('#nx')) $('#nx').onclick = () => { keep();
     if (b.step === 1 && b.who === 'family' && !b.person.name) return err(t('e_NEED_NAME'));
-    if (b.step === 1 && b.who === 'family' && b.person.civil_id && !/^\d{6,10}$/.test(b.person.civil_id)) return err(t('e_BAD_CIVIL'));
+    if (b.step === 1 && b.who === 'family' && !/^\d{6,10}$/.test(b.person.civil_id || '')) return err(t(b.person.civil_id ? 'e_BAD_CIVIL' : 'e_NEED_CIVIL'));
+    if (b.step === 1 && b.who === 'family' && !b.person.dob) return err(t('e_BAD_DOB'));
     if (b.step === 2 && !b.address) return err(t('e_NEED_ADDRESS'));
     if (b.step === 4 && !b.time) return err(t('e_BAD_SLOT'));
     b.step++; viewBook(); window.scrollTo(0, 0); };
@@ -1796,7 +1797,11 @@ async function doLogout(){ try { if ('serviceWorker' in navigator) { const reg =
 function logoutAllAsk(){ modal(`<h3>${t('logout_all')}</h3><p class="muted">${t('logout_all_p')}</p><div class="row" style="gap:8px;margin-top:14px"><button class="btn red grow" id="lao">${t('logout_all_ok')}</button><button class="btn ghost grow" data-close>${t('cancel')}</button></div>`, (el, close) => {
   $('#lao', el).onclick = async () => { try { await busy($('#lao', el), () => API.logoutAll()); } catch(e) { return; } close(); API.setToken(null); S.user = null; S.bk = null; toast(t('logout_all_done')); go(''); }; }); }
 function bindGo(){ $$('[data-go]').forEach(b => b.onclick = () => { const g = b.dataset.go; if (g === 'register' && !S.user) sessionStorage.setItem('lah_after', 'app/book'); go(g); }); }
+function dateMark(){ $$('input.input[type=date]').forEach(d => { if (!d.dataset.ph) d.dataset.ph = S.lang === 'ar' ? 'يوم / شهر / سنة' : 'dd / mm / yyyy';
+  const f = () => d.classList.toggle('empty', !d.value); f(); if (!d._dm) { d._dm = 1; d.addEventListener('input', f); d.addEventListener('change', f); d.addEventListener('blur', f); } }); }
+let dmQ = 0; try { new MutationObserver(() => { if (!dmQ) dmQ = requestAnimationFrame(() => { dmQ = 0; dateMark(); }); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 function bindGlobal(){
+  dateMark();
   $$('[data-lang]').forEach(b => b.onclick = () => { setLang(S.lang === 'ar' ? 'en' : 'ar'); render(); if (S.user && localStorage.getItem('lah_push') === '1') pushEnable(true).catch(() => {}); });
   $$('[data-logout]').forEach(b => b.onclick = doLogout);
   $$('[data-logoutall]').forEach(b => b.onclick = logoutAllAsk);
@@ -1964,7 +1969,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 65;
+const APP_V = 66;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -2307,8 +2312,6 @@ function bindHero(){
   const arm = () => { clearInterval(timer); if (reduce) return; timer = setInterval(() => { if (!paused && !document.hidden) go3(i + 1); }, DUR); S.timers.push(timer); };
   $$('.h3-dots button', root).forEach(d => d.onclick = () => { go3(+d.dataset.d); arm(); });
   $('[data-pv]', root).onclick = () => { go3(i - 1); arm(); }; $('[data-nx]', root).onclick = () => { go3(i + 1); arm(); };
-  root.addEventListener('mouseenter', () => { paused = true; $$('.h3-dots button.run', root).forEach(d => d.classList.add('hold')); });
-  root.addEventListener('mouseleave', () => { paused = false; $$('.h3-dots button', root).forEach(d => d.classList.remove('hold')); });
   let x0 = null, y0 = null; root.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
   root.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { const fwd = S.lang === 'ar' ? dx > 0 : dx < 0; go3(i + (fwd ? 1 : -1)); arm(); } x0 = null; }, { passive:true });
   go3(0);
@@ -3061,11 +3064,13 @@ async function viewFamily(){
     ${kid ? `<div class="card row fam-card"><span class="avatar">${esc(initials(F.guardian.name))}</span><div class="grow"><b>${esc(F.guardian.name)}</b><div class="xs muted">${t('fam_parent')}</div></div><button class="btn sm" data-fam="${F.guardian.id}">${t('fam_back')}</button></div>` : ''}
     ${!kid && S.user.role !== 'patient' ? `<div class="card row fam-card fam-self"><span class="avatar" style="background:#0f8f82">${ic('flask',18)}</span><div class="grow"><b>${t('fam_self_t')}</b><div class="xs muted">${t('fam_self_p')}</div></div><button class="btn sm" data-fam="self">${t('fam_self_btn')}</button></div>` : ''}
     ${F.children.filter(c => c.relation !== 'self').length ? F.children.filter(c => c.relation !== 'self' || c.id === F.me).map(card).join('') : emptyBox(t('fam_none'))}
-    ${kid ? '' : `<form class="card stack" id="famf"><h3>${ic('plus',20)} ${t('fam_add')}</h3>
+    ${kid ? '' : `<form class="card stack" id="famf" novalidate><h3>${ic('plus',20)} ${t('fam_add')}</h3>
       <label class="field"><span>${t('fam_rel')}</span><select class="input" name="relation">${['child','spouse','mother','father'].map(r => `<option value="${r}">${t('rel_' + r)}</option>`).join('')}</select></label>
       <label class="field"><span>${t('full_name')}</span><input class="input" name="full_name" maxlength="80" required autocomplete="off"></label>
       <div class="field" id="famg"><span>${t('gender')}</span><div class="row" style="gap:8px"><button type="button" class="btn ghost sm" data-g="male" aria-pressed="false">${t('male')}</button><button type="button" class="btn ghost sm" data-g="female" aria-pressed="false">${t('female')}</button></div></div>
-      <label class="field"><span>${t('dob')}</span><input class="input" type="date" name="dob" required></label>
+      <label class="field"><span>${t('dob')} <b class="req">*</b></span><input class="input" type="date" name="dob" required></label>
+      <label class="field"><span>${t('civil_id')} <b class="req">*</b></span><input class="input ltr" name="civil_id" inputmode="numeric" maxlength="10" required autocomplete="off" placeholder="${t('civil_ph')}"></label>
+      <p class="hint" style="margin:0">${ic('shield',13)} ${t('civil_fam_hint')}</p>
       <p class="hint" style="margin:0">${ic('shield',13)} ${t('fam_consent')}</p>
       <div class="err" id="fame"></div><button class="btn">${t('fam_add_btn')}</button></form>`}
   </div>`);
@@ -3076,8 +3081,11 @@ async function viewFamily(){
   const relG = () => { const r = f.relation.value; $('#famg').style.display = r === 'mother' || r === 'father' ? 'none' : ''; }; f.relation.onchange = relG; relG();
   f.onsubmit = async e => { e.preventDefault(); $('#fame').textContent = '';
     const rel = f.relation.value; const gg = rel === 'mother' ? 'female' : rel === 'father' ? 'male' : g;
+    if (!f.full_name.value.trim()) { $('#fame').textContent = t('e_NEED_NAME'); return; }
     if (!gg) { $('#fame').textContent = t('e_NEED_GENDER'); return; }
-    try { await busy($('button.btn:not([data-g])', f), () => API.familyAdd({ relation: rel, full_name: f.full_name.value, gender: gg, dob: f.dob.value })); toast(t('fam_added')); viewFamily(); } catch(err) { $('#fame').textContent = errMsg(err); } };
+    if (!f.dob.value) { $('#fame').textContent = t('e_BAD_DOB'); return; }
+    const civ = f.civil_id.value.replace(/\D/g, ''); if (!/^\d{6,10}$/.test(civ)) { $('#fame').textContent = t(civ ? 'e_BAD_CIVIL' : 'e_NEED_CIVIL'); return; }
+    try { await busy($('button.btn:not([data-g])', f), () => API.familyAdd({ relation: rel, full_name: f.full_name.value, gender: gg, dob: f.dob.value, civil_id: civ })); toast(t('fam_added')); viewFamily(); } catch(err) { $('#fame').textContent = errMsg(err); } };
 }
 async function viewLoyalty(){
   loading(t('m_loyalty'));

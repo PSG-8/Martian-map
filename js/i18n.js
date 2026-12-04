@@ -526,3 +526,7 @@ Object.assign(window.I18N.ar, {
 /* v65 */
 Object.assign(window.I18N.en, { fam_book_hint:'Booking for a family member often? Add them in Family accounts: their own account, results and reminders.' });
 Object.assign(window.I18N.ar, { fam_book_hint:'تحجز لأحد من عائلتك دايم؟ أضفه في «حسابات العائلة»: له حساب خاص ونتائجه وتذكيراته.' });
+
+/* v66 */
+Object.assign(window.I18N.en, { civil_fam_hint:'Civil ID is required for every family member. It keeps each health record unique and stops duplicate or fake profiles.', e_CIVIL_FAMILY:'This civil ID is already on another iLab@home profile. If it is this person, they already have an account.' });
+Object.assign(window.I18N.ar, { civil_fam_hint:'الرقم المدني إلزامي لكل فرد من العائلة. يخلي ملف كل شخص فريد ويمنع تكرار الحسابات أو التحايل.', e_CIVIL_FAMILY:'هذا الرقم المدني مسجّل في ملف ثاني في آي لاب@هوم. إذا كان لنفس الشخص فعنده حساب من قبل.' });
