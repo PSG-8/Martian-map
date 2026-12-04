@@ -1,11 +1,18 @@
 # Project status — last updated 2026-12-04
 
+## v68 + DB v67/v68 (LIVE 2026-12-04, dpl_6QZ1zEJu4JBR7kvXZkmjCQCggZ2u, cache `lah-v68`)
+- Health code for every account: `IL-10001`, `IL-10002`… (family members too, new accounts get one automatically). Shown on the profile with a QR and a copy button (`js/vendor/qrcode.js`, MIT, loaded only on that screen).
+- Owner menu → "سجل المستخدمين" (`#/app/admin/registry`): search by code, name, phone or civil ID; open a full record (family, bookings, who opened it); sign-ups today and last 7 days in Muscat time; backup download (owner only, no passwords). Every search and opened record goes to `security_audit`.
+- Demo admin sees demo accounts only, names shortened, numbers hidden (enforced in the database).
+- Checks: `tools/qa/registry.js` passed locally and live (iPhone 13 + desktop, AR/EN); menutest 380/0, backtest 23/0, family.js passed.
+- Not yet: the code on each card in the family page (needs `family_list` to return it).
+
 ## v67 (LIVE 2026-12-04, cache `lah-v67`): ownership, legal, error reports
 - Footer copyright: "© 2026 آي لاب@هوم · بلعرب المسلمي" / "© 2026 iLab@home · Bilarab Al Musallami", with links to the company site and its legal page.
 - Company site: new `legal.html` (privacy under PDPL 6/2022, terms, copyright RD 65/2008 in the owner's name, cookies, medical disclaimer), stricter headers, `/.well-known/security.txt`.
 - Invisible ownership mark in every own file of the app and the company site (code, pages, PNG icons). Check with `tools/watermark/` (see its README). Verified on the live app.
 - Error reports: `js/errs.js` sends errors to Sentry project `ilabathome-app` (org `utas-4r`, Germany region) from the live site only, max 5 per visit, no names, emails, phones or IDs (scrubbed). CSP allows the Sentry ingest host.
-- **Waiting for the owner's OK in Supabase:** `sql/v67_patient_code_registry.sql` (patient code `IL-10001…`, owner registry search/view, new sign-ups today, owner backup). Written and committed, NOT applied: the approval prompt timed out while the owner slept. The UI for it comes after the SQL is applied.
+- `sql/v67_patient_code_registry.sql` applied on 2026-12-04 (see v68).
 
 ## v66 + DB v66 (LIVE 2026-12-04): `sql/v66_civil_required.sql`
 - Civil ID required for everyone: sign-up (patients and doctors), adding a family member, and booking for a family member. Same civil ID cannot be used twice.
