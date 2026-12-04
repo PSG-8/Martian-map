@@ -1,4 +1,17 @@
-# Project status — last updated 2026-12-03
+# Project status — last updated 2026-12-04
+
+## v67 (LIVE 2026-12-04, cache `lah-v67`): ownership, legal, error reports
+- Footer copyright: "© 2026 آي لاب@هوم · بلعرب المسلمي" / "© 2026 iLab@home · Bilarab Al Musallami", with links to the company site and its legal page.
+- Company site: new `legal.html` (privacy under PDPL 6/2022, terms, copyright RD 65/2008 in the owner's name, cookies, medical disclaimer), stricter headers, `/.well-known/security.txt`.
+- Invisible ownership mark in every own file of the app and the company site (code, pages, PNG icons). Check with `tools/watermark/` (see its README). Verified on the live app.
+- Error reports: `js/errs.js` sends errors to Sentry project `ilabathome-app` (org `utas-4r`, Germany region) from the live site only, max 5 per visit, no names, emails, phones or IDs (scrubbed). CSP allows the Sentry ingest host.
+- **Waiting for the owner's OK in Supabase:** `sql/v67_patient_code_registry.sql` (patient code `IL-10001…`, owner registry search/view, new sign-ups today, owner backup). Written and committed, NOT applied: the approval prompt timed out while the owner slept. The UI for it comes after the SQL is applied.
+
+## v66 + DB v66 (LIVE 2026-12-04): `sql/v66_civil_required.sql`
+- Civil ID required for everyone: sign-up (patients and doctors), adding a family member, and booking for a family member. Same civil ID cannot be used twice.
+- Date of birth keeps the phone's own date picker, styled to match the other fields (calendar icon, placeholder, same height).
+- Desktop banners keep auto-rotating; the 3D banner is lighter (30 fps cap, pauses while scrolling). Noor raises her hand and says "السلام عليكم" on her first greeting.
+- Checks: live-accounts 158 screens 0 issues, menutest 376, backtest 23, family.js passed.
 
 ## v64 + DB v60 (LIVE 2026-12-03, dpl_FTSESd9gHNUVewJ7FCYZPXLbnqwn): `sql/v60_family_all.sql`
 - Family accounts for everyone ("حسابات العائلة"): any account (patient, nurse, doctor, courier, lab, company, staff, owner) adds a child, spouse, mother or father (adults too, up to 120 years, max 10), with consent recorded. Mother/father set gender automatically.

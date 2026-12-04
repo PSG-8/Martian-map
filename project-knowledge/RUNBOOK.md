@@ -47,3 +47,8 @@ No internet from the shell (only GitHub), so rendering was done through GitHub A
 - Do NOT add `company-site` to the root `.vercelignore` (Vercel applies it to this project too and the deployment comes out empty).
 - If the inline `<script>` in `company-site/index.html` changes, update its sha256 in `company-site/vercel.json` (CSP). Bump `?v=` on site.css/site.js when they change.
 
+
+## Ownership mark and error reports (v67)
+- Re-mark files after big edits: the command is in `tools/watermark/README.md`. Check a live file: `node tools/watermark/wm.js detect https://labathome-oman.vercel.app/js/app.js`.
+- Errors from the live app appear in Sentry, project `ilabathome-app`. Only the production host reports; local runs never send anything.
+- When `js/errs.js` changes, keep it before `store.js` in `index.html` and in the `CORE` list of `sw.js`.
