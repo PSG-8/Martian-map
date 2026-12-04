@@ -26,6 +26,10 @@ const kitOrder = () => { const o = base.handle('order_get', { p_id: 'o2' }); con
 const decorate = (o, b) => o && Object.assign({}, o, { mode: o.mode || 'nurse', nurse_id: o.nurse_id || (o.nurse && o.nurse.id) || null, courier_id: o.courier_id || (o.courier && o.courier.id) || null, scans: o.scans || scansFor(o) });
 let coupons = [{ code: 'WELCOME10', kind: 'pct', value: 10, max_uses: 5000, used: 41, min_sub: 0, first_order: true, expires_on: null, active: true }, { code: 'ILAB2', kind: 'fixed', value: 2, max_uses: 2000, used: 12, min_sub: 10, first_order: false, expires_on: '2027-06-30', active: true }];
 const KIDS = { list: [], me: null };
+const MEDR = [
+  { id: 's_dm_a1c', kind: 'suggest', cond: 'diabetes', tests: ['hba1c'], every_days: 90, msg_en: 'People with diabetes usually check HbA1c every 3 months.', msg_ar: 'مرضى السكري عادةً يفحصون السكر التراكمي كل ٣ شهور.', nurse_alert: false, status: 'approved' },
+  { id: 'w_fast_insulin', kind: 'warn', cond: 'insulin', tests: ['fbs', 'lipid'], every_days: null, msg_en: 'This booking needs fasting. With insulin, fasting can drop your sugar.', msg_ar: 'هذا الحجز يحتاج صيام. مع الإنسولين، الصيام ممكن ينزّل السكر.', nurse_alert: true, status: 'approved' },
+  { id: 'w_biotin', kind: 'warn', cond: 'biotin', tests: ['tsh'], every_days: null, msg_en: 'Biotin can change thyroid results.', msg_ar: 'البيوتين ممكن يغيّر نتيجة الغدة.', nurse_alert: false, status: 'draft' }];
 const X = {
   catalog: () => { const c = base.handle('catalog'); return Object.assign({}, c, { tests: c.tests.map(x => Object.assign({ collection: 'nurse' }, x)).concat(newTests), packages: c.packages.concat(newPk), self_fee: '2.000', stamps_per_free: 5, ramadan: { from: day(-1), to: day(20), slots: ['20:30', '21:30', '22:30'] } }); },
   orders_list: b => { const l = (base.handle('orders_list', b) || []).map(o => Object.assign({ mode: 'nurse' }, o)); if (['patient', 'courier'].includes(role(b))) l.unshift({ id: 'k1', code: 'LAH-10261', status: kitStatus, mode: 'self', slot_date: day(0), slot_time: '17:00', wilayat: 'Ibra', total: '13.000', items: [], tests_count: 3, person: 'Salim Al Rashdi', created_at: iso(300), updated_at: iso(30) }); return l; },
@@ -66,6 +70,13 @@ const X = {
   registry_search: () => [{ id: 'u1', pcode: 'IL-10001', role: 'patient', status: 'active', name: 'Salim Al Rashdi', wilayat: 'Ibra', created_at: iso(30), orders: 2 }],
   registry_get: () => ({ id: 'u1', pcode: 'IL-10001', role: 'patient', status: 'active', name: 'Salim Al Rashdi', wilayat: 'Ibra', created_at: iso(30), family: [], orders: [], views: [] }),
   owner_backup: () => ({ made_at: iso(0), app_users: [] }),
+  med_rules_public: () => MEDR.filter(r => r.status === 'approved'),
+  med_profile_save: b => ({ id: 'me', role: 'patient', full_name: 'Demo patient', pcode: 'IL-10002', meta: { gender: 'male', med: Object.assign({}, b.p, { updated_at: iso(0) }) } }),
+  med_ack: () => true,
+  order_med: () => ({ self: true, conditions: ['diabetes'], meds: ['insulin'], warnings: MEDR.filter(r => r.kind === 'warn'), emergency: { name: 'Ahmed', phone: '+96890000000', relation: 'brother' }, acks: [{ rules: ['w_fast_insulin'], at: iso(60) }] }),
+  med_rules_admin: () => ({ can_edit: false, is_owner: false, rules: MEDR, doctors: null }),
+  med_rule_review: () => X.med_rules_admin(),
+  med_reviewer_set: () => X.med_rules_admin(),
   admin_camps: () => [{ id: 'c1', code: 'CMP-1001', company: 'Sharqiyah Energy Co.', package_id: 'expat_pre', site: 'Camp 4, Ibra industrial area', wilayat: 'Ibra', visit_date: day(5), status: 'scheduled', workers_n: 3, workers: [{ n: 'Ram Kumar', id: 'P1234567', nat: 'IN' }, { n: 'Ali Khan', id: 'P7654321', nat: 'PK' }, { n: 'Joseph D.', id: 'P9918810', nat: 'PH' }], results: { 0: 'fit', 2: 'retest' } }],
   camp_update: () => X.admin_camps()
 };

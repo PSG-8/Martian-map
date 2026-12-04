@@ -1,5 +1,29 @@
 # Project status — last updated 2026-12-04
 
+## v69 + DB v69 (2026-12-04, cache `lah-v69`): medical profile, reminders, booking warnings, rules review
+- SQL: `sql/v69_medical_profile.sql`, applied as migrations v69a/v69b/v69c after a dry run.
+  - Tables `med_rules` and `med_acks`. RLS is on and anon/authenticated have no table rights, so everything goes through RPCs.
+  - RPCs: `med_profile_save`, `med_rules_public` (approved rules only), `order_med`, `med_ack`, `med_rules_admin`, `med_rule_review`, `med_reviewer_set`.
+- Profile → "ملفي الطبي".
+  - Condition and medicine chips plus an emergency contact, stored in `app_users.meta.med`.
+  - Keys are checked against fixed lists on the server. `profile_update` cannot write `med`.
+- Patient home:
+  - With a profile: a follow-up tests card, due or next date worked out from completed orders, with an add-to-cart button for due tests.
+  - Without a profile: a prompt card.
+- Booking (own bookings only):
+  - Matching approved warnings show in a modal. Pay stays locked until the patient ticks "I have read this".
+  - The tick is logged in `med_acks`.
+- Order page: a "Patient medical notes" card for whoever may see the order (`_can_see`).
+  - Shows the warnings, conditions, medicines, allergies and emergency phone (staff only), plus when the patient read the warnings.
+  - Family orders show no profile.
+- `#/app/rules`:
+  - Visible to the owner and to doctors marked `meta.rules_reviewer` by the owner.
+  - Reviewers can approve, send back to draft or turn off a rule, with a note. Every change goes to `security_audit`.
+  - The demo admin can look but not edit.
+- **All 16 seed rules are DRAFTS.** Patients see no reminders or warnings until the owner or an assigned doctor approves them on `#/app/rules`.
+- Tests: `tools/qa/med.js` (mock, phone + desktop, AR/EN) and `tools/qa/med_live.js` (real DB with demo accounts; saves, then clears the demo patient's profile).
+- Bug fixed during testing: the profile is now saved to the cached user, so the ticks survive a reload.
+
 ## v68 + DB v67/v68 (LIVE 2026-12-04, dpl_6QZ1zEJu4JBR7kvXZkmjCQCggZ2u, cache `lah-v68`)
 - Health code for every account: `IL-10001`, `IL-10002`… (family members too, new accounts get one automatically). Shown on the profile with a QR and a copy button (`js/vendor/qrcode.js`, MIT, loaded only on that screen).
 - Owner menu → "سجل المستخدمين" (`#/app/admin/registry`): search by code, name, phone or civil ID; open a full record (family, bookings, who opened it); sign-ups today and last 7 days in Muscat time; backup download (owner only, no passwords). Every search and opened record goes to `security_audit`.

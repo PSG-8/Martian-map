@@ -349,11 +349,11 @@ function navFor(role){
   const m = {
     patient: [['app','home','m_home'],['app/tests','flask','m_tests'],['app/cart','cart','m_cart'],['app/orders','list','m_orders'],['app/loyalty','star','m_loyalty'],['app/family','users','m_family'],['app/consult','steth','m_consult'],['dental','tooth','m_dental'],['app/profile','user','m_profile']],
     nurse: [['app','home','m_home'],['app/orders','syringe','m_jobs'],['app/kit','box','m_kit'],['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
-    doctor: [['app','steth','m_review'],['app/consult','video','m_consults'],['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
+    doctor: [['app','steth','m_review'],['app/consult','video','m_consults'],...(S.user && S.user.meta && S.user.meta.rules_reviewer ? [['app/rules','shield','m_rules']] : []),['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     courier: [['app','home','m_home'],['app/orders','van','m_pickups'],['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     lab: [['app','home','m_home'],['app/orders','flask','m_samples'],['app/notifs','bell','m_notifs'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     company: [['app','home','m_programs'],['app/camps','building','m_camps'],['app/notifs','bell','m_notifs'],['support','chat','m_support'],['app/family','users','m_family'],['app/profile','user','m_profile']],
-    admin: [['app','chart','overview'],['business','coin','m_business'],['app/orders','list','m_all_orders'],['app/admin/users','users','m_users'],['app/admin/tickets','chat','m_tickets'],['app/admin/payments','card','m_payments'],['app/admin/contracts','building','m_contracts'],['app/admin/catalog','flask','m_catalog'],['app/admin/kit','box','m_kits'],['app/admin/registry','idcard','m_registry'],['app/admin/safety','shield','m_safety'],['app/admin/coupons','coin','m_coupons'],['app/admin/camps','building','m_camps'],['app/admin/settings','gear','m_settings'],['app/family','users','m_family'],['app/profile','user','m_profile']],
+    admin: [['app','chart','overview'],['business','coin','m_business'],['app/orders','list','m_all_orders'],['app/admin/users','users','m_users'],['app/admin/tickets','chat','m_tickets'],['app/admin/payments','card','m_payments'],['app/admin/contracts','building','m_contracts'],['app/admin/catalog','flask','m_catalog'],['app/admin/kit','box','m_kits'],['app/admin/registry','idcard','m_registry'],['app/rules','shield','m_rules'],['app/admin/safety','shield','m_safety'],['app/admin/coupons','coin','m_coupons'],['app/admin/camps','building','m_camps'],['app/admin/settings','gear','m_settings'],['app/family','users','m_family'],['app/profile','user','m_profile']],
     staff: [['app','chart','overview'],['app/admin/tickets','chat','m_tickets'],['app/orders','list','m_all_orders'],['app/admin/users','users','m_users'],['app/admin/contracts','building','m_contracts'],['app/admin/kit','box','m_kits'],['app/admin/safety','shield','m_safety'],['app/admin/camps','building','m_camps'],['app/admin/settings','gear','m_settings'],['app/family','users','m_family'],['app/profile','user','m_profile']]
   };
   return m[role] || m.patient;
@@ -391,13 +391,14 @@ function emptyBox(msg, cta){ return `<div class="card empty">${A.emptyArt}<p>${m
 /* ---------- patient ---------- */
 async function viewPatientHome(){
   loading(t('m_home'));
-  const [list, loy] = await Promise.all([API.orders(), API.loyalty().catch(() => null), loadCatalog()]);
+  const [list, loy, mr] = await Promise.all([API.orders(), API.loyalty().catch(() => null), medRulesGet(), loadCatalog()]);
+  const medBox = canUse(S.user) ? (medHas(S.user) ? medSuggestCard(medDue(mr || [], S.user, list)) : (medOf(S.user).updated_at ? '' : medPromptCard())) : '';
   const active = list.filter(o => ACTIVE(o.status)); const done = list.filter(o => o.status === 'completed');
   const C = S.catalog; if (loy) S.loy = loy;
   app.innerHTML = shell(t('m_home'), `<div class="stack-lg">
     ${heroHtml(true)}
     <div><h3 class="hm-h">${t('hello',{n:esc(S.user.full_name.split(' ')[0])})} 👋 <span class="muted small" style="font-weight:500">${t('hm_quick')}</span></h3>${quickTiles()}</div>
-    ${ramBanner()}${loy ? loyStrip(loy) : ''}
+    ${ramBanner()}${loy ? loyStrip(loy) : ''}${medBox}
     <div class="grid g2 promos"><a class="promo p-kit" href="#/app/tests?c=selfkit">${A.catIcon('selfkit', 30)}<div class="grow"><b>${t('hm_selfkit_t')}</b><div class="small">${t('hm_selfkit_p',{x:omr(C.self_fee || 2)})}</div></div><span class="flip">${ic('arrow',18)}</span></a>
       <a class="promo p-ex" href="#/expat">${A.catIcon('expat', 30)}<div class="grow"><b>${t('hm_expat_t')}</b><div class="small">${t('hm_expat_p')}</div></div><span class="flip">${ic('arrow',18)}</span></a></div>
     <div><div class="row between"><h3>${t('upcoming')}</h3>${list.length ? `<a href="#/app/orders" class="small b">${t('see_all')}</a>` : ''}</div>
@@ -406,7 +407,7 @@ async function viewPatientHome(){
     <div><div class="row between"><h3>${t('hm_pk')}</h3><a href="#/app/tests?c=packages" class="small b">${t('see_all')}</a></div><div class="hscroll" id="hp">${C.packages.map(p => pkgCard(p, S.cart.packages.includes(p.id))).join('')}</div></div>
     ${newBlock(true)}${contactCard(false)}
   </div>${cartBar()}`);
-  bindHero();
+  bindHero(); bindMedSuggest(app, viewPatientHome);
   $$('#hp [data-add]').forEach(b => b.onclick = () => { const [ty, id] = b.dataset.add.split(':'); toggleCart(ty, id); viewPatientHome(); });
 }
 async function viewAppTests(){
@@ -551,7 +552,9 @@ async function viewBook(){
     const p = { items: c.items.map(i => ({ type:i.type, id:i.id })), slot_date: b.date, slot_time: b.time, wilayat: b.wilayat, governorate: 'North Al Sharqiyah', address: b.address, lat: b.lat, lng: b.lng, notes: b.notes, payment_method: b.pay, nurse_id: b.nurse ? b.nurse.id : null };
     if (b.program) p.program_code = b.code; else if (b.coupon) p.coupon = b.coupon.code;
     p.person = b.who === 'family' ? b.person : { name: S.user.full_name, gender: g, dob: (S.user.meta || {}).dob, relation: 'self' };
-    try { const o = await busy($('#pay'), () => API.orderCreate(p)); S.cart = { packages:[], tests:[] }; saveCart(); S.bk = null; S.loy = undefined; bookedScreen(o); } catch(e) { err(errMsg(e)); }
+    let mw = [];
+    if (b.who !== 'family' && medHas(S.user)) { mw = medWarnings(await medRulesGet(), S.user, c.tests, kit); if (mw.length && !(await medConfirm(mw))) return; }
+    try { const o = await busy($('#pay'), () => API.orderCreate(p)); if (mw.length && o && o.id) API.medAck(o.id, mw.map(r => r.id)).catch(() => {}); S.cart = { packages:[], tests:[] }; saveCart(); S.bk = null; S.loy = undefined; bookedScreen(o); } catch(e) { err(errMsg(e)); }
   };
 }
 function luhn(n){ if (n.length < 13 || n.length > 19) return false; let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; }
@@ -591,7 +594,7 @@ async function viewOrder(id){
   clearTimers();
   let o;
   try { o = await API.order(id); } catch(e) { app.innerHTML = shell('', emptyBox(errMsg(e)), { back: true }); return; }
-  drawOrder(o);
+  drawOrder(o); medOrderLoad(o);
   if (ACTIVE(o.status)) S.timers.push(setInterval(async () => { if (!location.hash.includes('/order/' + id) || document.hidden) return; const ae = document.activeElement; if (ae && ae.matches && ae.matches('input,textarea,select')) return; try { const n = await API.order(id); if (n.updated_at !== o.updated_at && !$('.modal-bg') && !$('#results-form')) { o = n; const y = window.scrollY; drawOrder(o); window.scrollTo(0, y); } } catch(e) {} }, 8000));
 }
 const STEP_IC = { booked:'cal', assigned:'check', on_the_way:'truck', arrived:'pin', collected:'syringe', in_transit:'van', at_lab:'flask', processing:'gear', completed:'file' };
@@ -685,7 +688,8 @@ function safetyRow(o){
   if (!nurseOn && !courierOn) return '';
   return `<div class="card safety"><div class="row" style="gap:12px;align-items:center"><button class="sos" data-sos aria-label="${t('sos_hold')}"><span class="sos-ring"></span>${t('sos_btn')}</button><div class="grow"><div class="small b">${t('sos_hold')}</div><button class="link small" data-act="incident">${ic('file',14)} ${t('inc_btn')}</button></div></div></div>`;
 }
-function drawOrder(o){
+function drawOrder(o){ drawOrder0(o); medOrderInsert(o); }
+function drawOrder0(o){
   const u = S.user, r = u.role;
   const idx = STATUS.indexOf(o.status);
   const ev = {}, by = {}; (o.events || []).forEach(e => { ev[e.status] = e.at; if (e.by) by[e.status] = e.by; });
@@ -1242,6 +1246,85 @@ async function viewAdminRegistry(){
   if ($('#regbk')) $('#regbk').onclick = async () => { try { const b = await busy($('#regbk'), () => API.ownerBackup());
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' })); a.download = 'ilabathome-backup-' + muscatNow().date + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast(t('reg_backup_ok')); } catch(err) {} };
 }
+/* v69: medical profile, suggested follow-up tests (chronic reminders), booking warnings, nurse/doctor alerts, rules reviewed by an assigned doctor + the owner.
+   Rules start as drafts in the database; patients only ever see rules a reviewer approved (med_rules_public returns approved rules only). */
+const MED_C = ['diabetes','hypertension','thyroid','kidney','heart','anemia','asthma','pregnancy'];
+const MED_M = ['insulin','sulfonylurea','metformin','anticoagulant','biotin','iron','thyroxine','steroid'];
+const medOf = u => ((u && u.meta) || {}).med || {};
+const medHas = u => { const m = medOf(u); return (m.conditions || []).length + (m.meds || []).length > 0; };
+async function medRulesGet(){ if (S.medRules && Date.now() - S.medRules.at < 600000) return S.medRules.list; let list = []; try { list = await API.medRules(); } catch(e) {} S.medRules = { at: Date.now(), list }; return list; }
+function medKeys(u){ const m = medOf(u); return new Set([...(m.conditions || []), ...(m.meds || [])]); }
+function medWarnings(rules, u, tests, kit){ const k = medKeys(u); const T = new Set(tests);
+  return rules.filter(r => r.kind === 'warn' && k.has(r.cond) && ((r.tests || []).includes('*') ? !kit : (r.tests || []).some(x => T.has(x)))); }
+function medDone(orders){ const C = S.catalog || { P: {} }; const me = S.user.full_name; const last = {};
+  orders.filter(o => o.status === 'completed' && (!o.person || o.person === me || (o.person && o.person.relation === 'self'))).forEach(o => {
+    const at = o.published_at || o.slot_date; (o.items || []).flatMap(i => i.type === 'package' ? ((C.P[i.id] || {}).test_ids || []) : [i.id]).forEach(id => { if (!last[id] || last[id] < at) last[id] = at; }); });
+  return last; }
+function medDue(rules, u, orders){ const k = medKeys(u); const last = medDone(orders); const T = (S.catalog || { T: {} }).T;
+  return rules.filter(r => r.kind === 'suggest' && k.has(r.cond)).map(r => { const tests = (r.tests || []).filter(id => T[id]).map(id => { const l = last[id]; const next = l ? new Date(new Date(l).getTime() + (r.every_days || 365) * 864e5) : null;
+    return { id, last: l, next, due: !next || next <= new Date(Date.now() + 14 * 864e5) }; }); return { r, tests, due: tests.some(x => x.due) }; }).filter(x => x.tests.length); }
+function medSuggestCard(items){ if (!items.length) return '';
+  const dueIds = [...new Set(items.flatMap(x => x.tests.filter(t => t.due).map(t => t.id)))]; const T = S.catalog.T;
+  return `<div class="card stack med-sug"><div class="row between wrap" style="gap:8px"><h3 style="margin:0">${ic('cal',20)} ${t('med_sug_t')}</h3>${dueIds.length ? `<button class="btn sm" type="button" data-medadd="${esc(dueIds.join(','))}">${ic('cart',15)} ${t('med_add_due', { n: dueIds.length })}</button>` : `<span class="chip teal">${ic('check',13)} ${t('med_all_ok')}</span>`}</div>
+    ${items.map(x => `<div class="med-rule ${x.due ? 'due' : ''}"><p class="small" style="margin:0 0 6px">${esc(LN(x.r, 'msg'))}</p><div class="row wrap" style="gap:6px">${x.tests.map(z => `<span class="chip ${z.due ? 'amber' : 'teal'}">${esc(LN(T[z.id], 'name'))} · ${z.last ? (z.due ? t('med_due_now') : t('med_next', { d: fmtDate(z.next, { day: 'numeric', month: 'short', year: 'numeric' }) })) : t('med_never')}</span>`).join('')}</div></div>`).join('')}
+    <p class="xs muted" style="margin:0">${ic('heart',13)} ${t('med_disclaimer')}</p></div>`; }
+function bindMedSuggest(root, redraw){ $$('[data-medadd]', root).forEach(b => b.onclick = () => { b.dataset.medadd.split(',').forEach(id => { if (!S.cart.tests.includes(id)) S.cart.tests.push(id); }); saveCart(); toast(t('med_added')); if (redraw) redraw(); }); }
+function medPromptCard(){ return `<a class="card row med-prompt" href="#/app/profile?med=1" style="color:inherit;gap:12px">${ic('heart',26)}<div class="grow"><b>${t('med_prompt_t')}</b><div class="small muted">${t('med_prompt_p')}</div></div><span class="flip">${ic('arrow',18)}</span></a>`; }
+function medProfileCard(u){ if (!canUse(u)) return ''; const m = medOf(u); const e = m.emergency || {}; const female = (u.meta || {}).gender === 'female';
+  const chip = (name, key, on) => `<label class="med-chip"><input type="checkbox" name="${name}" value="${key}" ${on ? 'checked' : ''}><span>${t('mc_' + key)}</span></label>`;
+  return `<form class="card stack" id="medf" novalidate><div class="row between"><h3 style="margin:0">${ic('heart',20)} ${t('med_t')}</h3>${m.updated_at ? `<span class="xs muted">${t('med_updated', { d: fmtDate(m.updated_at, { day: 'numeric', month: 'short' }) })}</span>` : ''}</div>
+    <p class="small muted" style="margin:0">${t('med_p')}</p>
+    <div><div class="small b" style="margin-bottom:6px">${t('med_cond')}</div><div class="med-chips">${MED_C.filter(k => k !== 'pregnancy' || female).map(k => chip('c', k, (m.conditions || []).includes(k))).join('')}</div></div>
+    <div><div class="small b" style="margin-bottom:6px">${t('med_meds')}</div><div class="med-chips">${MED_M.map(k => chip('m', k, (m.meds || []).includes(k))).join('')}</div></div>
+    <label class="field"><span>${t('med_other')}</span><input class="input" name="other" maxlength="200" value="${esc(m.other || '')}" placeholder="${t('med_other_ph')}"></label>
+    <div class="small b">${ic('phone',15)} ${t('med_em')}</div><div class="grid g3"><label class="field"><span>${t('full_name')}</span><input class="input" name="en" maxlength="60" value="${esc(e.name || '')}"></label>
+      <label class="field"><span>${t('phone')}</span><input class="input ltr" name="ep" inputmode="tel" maxlength="16" value="${esc(e.phone || '')}"></label><label class="field"><span>${t('med_rel')}</span><input class="input" name="er" maxlength="30" value="${esc(e.relation || '')}"></label></div>
+    <p class="xs muted" style="margin:0">${ic('shield',13)} ${t('med_privacy')}</p><button class="btn">${t('save_changes')}</button></form>`; }
+function bindMedProfile(root){ const f = $('#medf', root); if (!f) return;
+  f.onsubmit = async ev => { ev.preventDefault(); const p = { conditions: $$('input[name=c]:checked', f).map(x => x.value), meds: $$('input[name=m]:checked', f).map(x => x.value), other: f.other.value.trim(), emergency: { name: f.en.value.trim(), phone: f.ep.value.trim(), relation: f.er.value.trim() } };
+    if (p.emergency.phone && p.emergency.phone.replace(/\D/g, '').length < 8) return toast(t('e_BAD_PHONE'), true);
+    try { S.user = await busy($('button', f), () => API.medSave(p)); saveUser(); toast(t('saved')); } catch(err) {} };
+  if (/[?&]med=1/.test(location.hash)) setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
+// booking: show matching warnings, require "I read this" before paying
+function medConfirm(list){ return new Promise(res => modal(`<h3 style="margin-top:0">${ic('shield',20)} ${t('med_warn_t')}</h3><p class="small muted">${t('med_warn_p')}</p>
+    <div class="stack">${list.map(r => `<div class="banner ${r.nurse_alert ? 'amber' : 'blue'} small">${ic(r.nurse_alert ? 'syringe' : 'pill',18)}<span>${esc(LN(r, 'msg'))}</span></div>`).join('')}</div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="mwok"> <span>${t('med_warn_ok')}</span></label>
+    <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost grow" type="button" data-n>${t('cancel')}</button><button class="btn grow" type="button" data-y disabled>${t('med_warn_go')}</button></div>`,
+  (el, close) => { const y = $('[data-y]', el); $('#mwok', el).onchange = e => { y.disabled = !e.target.checked; };
+    y.onclick = () => { close(); res(true); }; $('[data-n]', el).onclick = () => { close(); res(false); }; el.addEventListener('click', e => { if (e.target === el) res(false); }); })); }
+// order page: medical notes for patient / nurse / doctor / admin
+function medOrderCard(m){ if (!m) return ''; const has = (m.conditions || []).length || (m.meds || []).length || m.other || m.allergies || (m.warnings || []).length || (m.emergency && m.emergency.name);
+  if (!has) return ''; const staff = S.user.role !== 'patient';
+  return `<div class="card stack med-ord" id="medord"><h3 style="margin:0">${ic('heart',20)} ${t(staff ? 'med_ord_t' : 'med_ord_me')}</h3>
+    ${(m.warnings || []).map(r => `<div class="banner ${r.nurse_alert ? 'amber' : 'blue'} small">${ic(r.nurse_alert ? 'syringe' : 'pill',18)}<span>${esc(LN(r, 'msg'))}</span></div>`).join('')}
+    ${(m.conditions || []).length || (m.meds || []).length ? `<div class="row wrap" style="gap:6px">${(m.conditions || []).map(k => `<span class="chip">${t('mc_' + k)}</span>`).join('')}${(m.meds || []).map(k => `<span class="chip gray">${ic('pill',12)} ${t('mc_' + k)}</span>`).join('')}</div>` : ''}
+    ${m.allergies ? `<div class="small"><b>${t('allergies')}:</b> ${esc(m.allergies)}</div>` : ''}${m.other ? `<div class="small"><b>${t('med_other')}:</b> ${esc(m.other)}</div>` : ''}
+    ${m.emergency && m.emergency.name ? `<div class="small"><b>${t('med_em')}:</b> ${esc(m.emergency.name)}${m.emergency.relation ? ' (' + esc(m.emergency.relation) + ')' : ''} ${m.emergency.phone ? `<a class="ltr b" href="tel:${esc(m.emergency.phone)}">${esc(m.emergency.phone)}</a>` : ''}</div>` : ''}
+    ${staff && (m.acks || []).length ? `<div class="xs muted">${ic('check',12)} ${t('med_acked', { d: fmtDT(m.acks[0].at) })}</div>` : ''}</div>`; }
+function medOrderInsert(o){ const m = (S.medOrd || {})[o.id]; if (!m || $('#medord')) return; const col = $('#og > *'); if (!col) return; const html = medOrderCard(m); if (html) col.insertAdjacentHTML('afterbegin', html); }
+async function medOrderLoad(o){ try { const m = await API.orderMed(o.id); S.medOrd = S.medOrd || {}; S.medOrd[o.id] = m; medOrderInsert(o); } catch(e) {} }
+// rules review page: owner + doctors the owner assigns; demo admin can look but not change
+// small hook for the browser tests (own data only, nothing secret)
+window.__lahMed = { med: () => medOf(S.user), cart: () => S.cart.tests.slice(), warn: async (tests, kit) => medWarnings(await medRulesGet(), S.user, tests, kit).map(r => r.id), confirm: async tests => medConfirm(medWarnings(await medRulesGet(), S.user, tests, false)) };
+async function viewRules(){
+  loading(t('m_rules')); let R; try { R = await API.medRulesAdmin(); } catch(e) { app.innerHTML = shell(t('m_rules'), emptyBox(t(e && e.code === 'FORBIDDEN' ? 'rl_forbidden' : 'e_GENERIC'))); return; }
+  const T = (S.catalog || { T: {} }).T; await loadCatalog().catch(() => {});
+  const draw = () => { const nApp = R.rules.filter(r => r.status === 'approved').length;
+    const row = r => `<div class="card stack rl-row" data-rule="${esc(r.id)}"><div class="row between wrap" style="gap:8px"><span class="row" style="gap:6px"><span class="chip ${r.kind === 'warn' ? 'amber' : ''}">${t(r.kind === 'warn' ? 'rl_warn' : 'rl_sug')}</span><b>${t('mc_' + r.cond)}</b></span><span class="chip ${r.status === 'approved' ? 'teal' : r.status === 'off' ? 'gray' : 'red'}">${t('rl_' + r.status)}</span></div>
+      <p class="small" style="margin:0">${esc(LN(r, 'msg'))}</p>
+      <div class="xs muted">${(r.tests || []).map(id => id === '*' ? t('rl_any') : esc(LN((S.catalog || { T: {} }).T[id], 'name') || id)).join(' · ')}${r.every_days ? ' · ' + t('rl_every', { n: r.every_days }) : ''}${r.nurse_alert ? ' · ' + t('rl_nurse') : ''}</div>
+      ${r.reviewed_at ? `<div class="xs muted">${t('rl_by', { n: esc(r.reviewed_by || '—'), d: fmtDT(r.reviewed_at) })}${r.review_note ? ' — ' + esc(r.review_note) : ''}</div>` : ''}
+      ${R.can_edit ? `<div class="row wrap" style="gap:6px"><input class="input grow" data-note maxlength="300" placeholder="${t('rl_note')}" value="${esc(r.review_note || '')}" style="min-width:160px;min-height:38px">${['approved','draft','off'].filter(s => s !== r.status).map(s => `<button class="btn sm ${s === 'approved' ? '' : 'ghost'}" type="button" data-st="${s}">${t('rl_do_' + s)}</button>`).join('')}</div>` : ''}</div>`;
+    app.innerHTML = shell(t('m_rules'), `<div class="stack-lg"><div class="banner blue small">${ic('shield',18)}<span>${t('rl_intro')}</span></div>
+      ${R.can_edit ? '' : `<div class="banner amber small">${ic('eye',18)}<span>${t('rl_readonly')}</span></div>`}
+      <div class="grid g3"><div class="kpi teal"><span>${t('rl_approved')}</span><b>${nApp}</b></div><div class="kpi"><span>${t('rl_draft')}</span><b>${R.rules.filter(r => r.status === 'draft').length}</b></div><div class="kpi"><span>${t('rl_off')}</span><b>${R.rules.filter(r => r.status === 'off').length}</b></div></div>
+      ${R.is_owner && R.doctors ? `<div class="card stack"><h3 style="margin:0">${t('rl_doctors')}</h3><p class="small muted" style="margin:0">${t('rl_doctors_p')}</p>${R.doctors.map(d => `<label class="check"><input type="checkbox" data-doc="${esc(d.id)}" ${d.reviewer ? 'checked' : ''}> <span>${esc(d.name)}</span></label>`).join('') || `<p class="muted small">${t('none_yet')}</p>`}</div>` : ''}
+      <h3 style="margin-bottom:0">${t('rl_warns')}</h3>${R.rules.filter(r => r.kind === 'warn').map(row).join('')}
+      <h3 style="margin-bottom:0">${t('rl_sugs')}</h3>${R.rules.filter(r => r.kind === 'suggest').map(row).join('')}</div>`);
+    $$('[data-rule] [data-st]').forEach(b => b.onclick = async () => { const box = b.closest('[data-rule]'); try { R = await busy(b, () => API.medRuleReview(box.dataset.rule, b.dataset.st, $('[data-note]', box).value.trim())); S.medRules = null; toast(t('saved')); draw(); } catch(e) {} });
+    $$('[data-doc]').forEach(c => c.onchange = async () => { try { R = await API.medReviewer(c.dataset.doc, c.checked); toast(t('saved')); draw(); } catch(e) { c.checked = !c.checked; } }); };
+  draw();
+}
 async function viewProfile(){
   const u = S.user; const m = u.meta || {}; await loadCatalog().catch(() => {});
   const W = S.catalog ? S.catalog.wilayats : Object.keys(WILAYAT_AR);
@@ -1256,12 +1339,12 @@ async function viewProfile(){
       <h4 style="margin-top:8px">${t('medical')}</h4><div class="grid g3"><label class="field"><span>${t('blood')}</span><select class="input" name="blood">${['','A+','A-','B+','B-','AB+','AB-','O+','O-'].map(b => `<option ${m.blood === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
       <label class="field"><span>${t('gender')}</span><select class="input" name="gender"><option value="male">${t('male')}</option><option value="female" ${m.gender === 'female' ? 'selected' : ''}>${t('female')}</option></select></label><label class="field"><span>${t('dob')}</span><input class="input" type="date" name="dob" value="${esc(m.dob || '')}"></label></div>
       <label class="field"><span>${t('allergies')}</span><input class="input" name="allergies" value="${esc(m.allergies || '')}"></label><label class="field"><span>${t('chronic')}</span><input class="input" name="chronic" value="${esc(m.chronic || '')}"></label>` : ''}
-      <button class="btn">${t('save_changes')}</button></form></div>
+      <button class="btn">${t('save_changes')}</button></form>${medProfileCard(u)}</div>
     <div class="stack"><form class="card stack" id="pw"><h3>${t('change_pw')}</h3>${pwField('old', t('old_pw'))}${pwField('new1', t('new_pw'), t('pass_rule'))}<button class="btn ghost">${t('change_pw')}</button></form>
       ${mailCard()}${pushCard()}<div class="card"><h3>${t('install_t')}</h3><p class="muted small">${t('install_p')}</p><a class="btn" href="#/install">${ic('download',18)} ${t('ins_cta')}</a></div>
       <div class="card row between"><span class="b">${S.lang === 'ar' ? 'اللغة' : 'Language'}</span><button class="lang" data-lang>${t('lang')}</button></div>
       <button class="btn ghost block" data-logout>${ic('logout',18)} ${t('logout')}</button><button class="link small" style="align-self:center" data-logoutall>${t('logout_all')}</button></div></div>`);
-  bindPw(app); bindPcode(app); $$('[data-logoutall]').forEach(b => b.onclick = logoutAllAsk);
+  bindPw(app); bindPcode(app); bindMedProfile(app); $$('[data-logoutall]').forEach(b => b.onclick = logoutAllAsk);
   $('#pf').onsubmit = async e => { e.preventDefault(); const f = e.target; const meta = {}; ['blood','gender','dob','allergies','chronic'].forEach(k => { if (f[k]) meta[k] = f[k].value; });
     const ll = WILAYAT_LL[f.wilayat.value] || [];
     try { S.user = await busy($('button', f), () => API.profile({ full_name: f.full_name.value, phone: f.phone.value, wilayat: f.wilayat.value, address: f.address ? f.address.value : undefined, lat: u.lat || ll[0], lng: u.lng || ll[1], meta, civil_id: f.civil_id && !u.is_demo && f.civil_id.value.trim() ? f.civil_id.value.replace(/\D/g, '') : undefined })); toast(t('saved')); } catch(err) {} };
@@ -1916,6 +1999,7 @@ async function renderNow(){
       else if (sub === 'loyalty' && canUse(S.user)) await viewLoyalty();
       else if (sub === 'family') await viewFamily();
       else if (sub === 'privacy') await viewPrivacy();
+      else if (sub === 'rules' && (r === 'admin' || r === 'doctor')) await viewRules();
       else if (sub === 'camps' && r === 'company') await viewCamps();
       else if (sub === 'admin' && (r === 'admin' || r === 'staff')) await ((r === 'admin' ? { users: viewAdminUsers, catalog: viewAdminCatalog, tickets: viewAdminTickets, payments: viewAdminPayments, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, coupons: viewAdminCoupons, camps: viewAdminCamps, registry: viewAdminRegistry } : { users: viewAdminUsers, tickets: viewAdminTickets, contracts: viewAdminContracts, settings: viewAdminSettings, kit: viewAdminKit, safety: viewAdminSafety, camps: viewAdminCamps })[seg[2]] || viewAdminHome)();
       else return redir('app');
@@ -2007,7 +2091,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 68;
+const APP_V = 69;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;

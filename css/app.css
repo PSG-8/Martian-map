@@ -1438,3 +1438,15 @@ input.input[type=date].empty:not(:focus)::before{content:attr(data-ph);position:
 .pc-mini{font:700 13px Inter,system-ui,sans-serif;background:#eef3fd;color:#1257d6;border-radius:8px;padding:4px 8px;flex:0 0 auto}
 .reg-at{flex:0 0 auto}
 @media (max-width:520px){.pcode-card{align-items:flex-start}.pc-qr{width:92px;height:92px}.pc-code{font-size:24px}.reg-at{display:none}}
+/* v69 medical profile */
+.med-chips{display:flex;flex-wrap:wrap;gap:8px}
+.med-chip{position:relative;display:inline-flex;cursor:pointer}
+.med-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.med-chip span{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#eef1f6;color:#33415c;font-size:.9rem;font-weight:600;transition:background .15s,color .15s,box-shadow .15s}
+.med-chip input:checked+span{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.med-chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.med-rule{padding:12px;border-radius:14px;background:#f6f8fc}
+.med-rule.due{background:var(--amber-bg)}
+.med-prompt{border:1.5px dashed rgba(37,99,235,.35)}
+.med-ord .banner{margin:0}
+.rl-row{gap:8px}

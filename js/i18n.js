@@ -544,3 +544,37 @@ Object.assign(window.I18N.ar, { pc_title:'رمزك الصحي', pc_hint:'اعر�
   reg_new:'أحدث التسجيلات', reg_tz:'الأوقات بتوقيت مسقط.', reg_orders:'{n} طلبات', reg_code:'الرمز الصحي', reg_role:'نوع الحساب', reg_guardian:'يديره', reg_joined:'تاريخ التسجيل', reg_orders_t:'الحجوزات',
   reg_views:'منو فتح هذا الملف', reg_views_p:'آخر ١٥ عملية من سجل الأمان.', reg_demo:'عرض تجريبي: حسابات تجريبية فقط، الأسماء مختصرة والأرقام مخفية.',
   aud_registry_view:'فتح الملف' });
+
+/* v69: medical profile, suggested follow-up tests, booking warnings, rules review */
+Object.assign(window.I18N.en, {
+  med_t:'My medical profile', med_p:'Tick what applies to you. We use it to remind you of routine follow-up tests and to warn you before a booking. It is not a diagnosis.',
+  med_cond:'Conditions', med_meds:'Medicines I take', med_other:'Other notes', med_other_ph:'e.g. other medicines or conditions', med_em:'Emergency contact', med_rel:'Relation',
+  med_privacy:'Only you, your nurse, the reviewing doctor and the team can see this. Every view is logged.', med_updated:'Updated {d}',
+  mc_diabetes:'Diabetes', mc_hypertension:'High blood pressure', mc_thyroid:'Thyroid problem', mc_kidney:'Kidney disease', mc_heart:'Heart disease', mc_anemia:'Anaemia', mc_asthma:'Asthma', mc_pregnancy:'Pregnant',
+  mc_insulin:'Insulin', mc_sulfonylurea:'Sugar tablets (gliclazide / glimepiride)', mc_metformin:'Metformin', mc_anticoagulant:'Blood thinner', mc_biotin:'Biotin (hair / nail supplement)', mc_iron:'Iron tablets', mc_thyroxine:'Thyroxine', mc_steroid:'Steroid tablets',
+  med_sug_t:'Your follow-up tests', med_add_due:'Add {n} due to cart', med_all_ok:'All up to date', med_due_now:'due now', med_next:'next {d}', med_never:'no record yet', med_added:'Added to your cart',
+  med_disclaimer:'General reminders reviewed by our doctor. Your own doctor’s advice comes first.',
+  med_prompt_t:'Add your medical profile', med_prompt_p:'Get reminders for routine tests and safety tips before you book.',
+  med_warn_t:'Before you book', med_warn_p:'Based on your medical profile, please read this:', med_warn_ok:'I have read this', med_warn_go:'Continue to payment',
+  med_ord_t:'Patient medical notes', med_ord_me:'My medical notes for this visit', med_acked:'Patient read the warnings on {d}',
+  m_rules:'Medical rules', rl_forbidden:'Only the owner and the doctors the owner assigns can open this page.', rl_intro:'These rules make the reminders and booking warnings. Patients see a rule only after a reviewer approves it. All changes are logged.',
+  rl_readonly:'Demo view: you can look, but only the owner or an assigned doctor can change rules.', rl_approved:'Approved', rl_draft:'Draft', rl_off:'Turned off', rl_warn:'Warning', rl_sug:'Reminder',
+  rl_any:'any nurse visit', rl_every:'every {n} days', rl_nurse:'alerts the nurse', rl_by:'Reviewed by {n} · {d}', rl_note:'Review note (optional)', rl_do_approved:'Approve', rl_do_draft:'Back to draft', rl_do_off:'Turn off',
+  rl_doctors:'Reviewing doctors', rl_doctors_p:'Tick the doctors who may review and approve rules.', rl_warns:'Booking warnings', rl_sugs:'Follow-up reminders'
+});
+Object.assign(window.I18N.ar, {
+  med_t:'ملفي الطبي', med_p:'اختر اللي ينطبق عليك. نستخدمه عشان نذكّرك بفحوصات المتابعة وننبهك قبل الحجز. هذا مو تشخيص.',
+  med_cond:'الأمراض', med_meds:'الأدوية اللي آخذها', med_other:'ملاحظات ثانية', med_other_ph:'مثلاً أدوية أو أمراض ثانية', med_em:'رقم للطوارئ', med_rel:'صلة القرابة',
+  med_privacy:'يشوفه أنت والممرضة والطبيب المراجع والفريق بس. وكل فتح ينحفظ في السجل.', med_updated:'آخر تحديث {d}',
+  mc_diabetes:'السكري', mc_hypertension:'ضغط الدم المرتفع', mc_thyroid:'الغدة الدرقية', mc_kidney:'أمراض الكلى', mc_heart:'أمراض القلب', mc_anemia:'فقر الدم', mc_asthma:'الربو', mc_pregnancy:'حامل',
+  mc_insulin:'الإنسولين', mc_sulfonylurea:'حبوب السكر (جليكلازايد / جليميبرايد)', mc_metformin:'ميتفورمين', mc_anticoagulant:'دواء مميّع للدم', mc_biotin:'بيوتين (مكمل الشعر والأظافر)', mc_iron:'حبوب الحديد', mc_thyroxine:'ثايروكسين', mc_steroid:'حبوب الكورتيزون',
+  med_sug_t:'فحوصات المتابعة', med_add_due:'أضف {n} للسلة', med_all_ok:'كل شي محدّث', med_due_now:'حان وقته', med_next:'الجاي {d}', med_never:'ما في سجل', med_added:'انضاف للسلة',
+  med_disclaimer:'تذكيرات عامة راجعها طبيبنا. كلام طبيبك الخاص أولاً.',
+  med_prompt_t:'أضف ملفك الطبي', med_prompt_p:'نذكّرك بفحوصاتك الدورية ونعطيك تنبيهات قبل الحجز.',
+  med_warn_t:'قبل لا تحجز', med_warn_p:'حسب ملفك الطبي، اقرأ هذا لو سمحت:', med_warn_ok:'قريت التنبيه', med_warn_go:'كمّل للدفع',
+  med_ord_t:'ملاحظات المريض الطبية', med_ord_me:'ملاحظاتي الطبية لهذي الزيارة', med_acked:'المريض قرأ التنبيهات {d}',
+  m_rules:'القواعد الطبية', rl_forbidden:'هذي الصفحة للمالك والأطباء اللي يعيّنهم بس.', rl_intro:'هذي القواعد تطلع منها التذكيرات وتنبيهات الحجز. المريض ما يشوف أي قاعدة إلا بعد موافقة المراجع. وكل تعديل ينحفظ في السجل.',
+  rl_readonly:'عرض تجريبي: تقدر تشوف بس، والتعديل للمالك أو الطبيب المعيّن.', rl_approved:'معتمدة', rl_draft:'مسودة', rl_off:'موقّفة', rl_warn:'تنبيه', rl_sug:'تذكير',
+  rl_any:'أي زيارة ممرضة', rl_every:'كل {n} يوم', rl_nurse:'تنبّه الممرضة', rl_by:'راجعها {n} · {d}', rl_note:'ملاحظة المراجعة (اختياري)', rl_do_approved:'اعتمد', rl_do_draft:'رجّعها مسودة', rl_do_off:'وقّفها',
+  rl_doctors:'الأطباء المراجعون', rl_doctors_p:'اختر الأطباء اللي يقدرون يراجعون ويعتمدون القواعد.', rl_warns:'تنبيهات الحجز', rl_sugs:'تذكيرات المتابعة'
+});
