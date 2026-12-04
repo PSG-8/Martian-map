@@ -1452,3 +1452,40 @@ input.input[type=date].empty:not(:focus)::before{content:attr(data-ph);position:
 .rl-row{gap:8px}
 /* v69: package description keeps a 2-line box so the cards don't jump when the Arabic web font arrives (CLS on the tests page) */
 .pkg>p.muted.small{min-height:2.9em}
+/* v70: test profile sheet + plain names + result explanation */
+.acode{display:inline-block;font-size:.72em;font-weight:600;color:var(--muted,#6b7a90);background:#f1f4f9;border-radius:6px;padding:1px 6px;margin-inline-start:4px;vertical-align:middle;letter-spacing:.2px}
+.tinfo{display:inline-flex;align-items:center;gap:5px;margin-top:8px;border:0;background:#eef4ff;color:#1257d6;font:inherit;font-size:.85rem;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .2s,transform .2s}
+.tinfo:hover{background:#dfeaff}.tinfo:active{transform:scale(.96)}
+.linfo{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-align:start;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+.linfo svg{color:#1257d6;flex:none}
+.modal:has(.iprof){max-width:640px;padding:0}
+.iprof{font-size:1.02rem;line-height:1.75}
+.iprof .ip-h{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:flex-start;padding:20px 22px 14px;background:linear-gradient(180deg,#fff 80%,rgba(255,255,255,.92));border-bottom:1px solid var(--line)}
+.iprof .ip-h h3{margin:2px 0 8px;font-size:1.35rem;line-height:1.35}
+.iprof .ip-eb{font-size:.78rem;font-weight:800;letter-spacing:.4px;color:#1257d6;text-transform:uppercase}
+.iprof .meta{display:flex;flex-wrap:wrap;gap:6px}
+.ip-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#f1f4f9;display:grid;place-items:center;cursor:pointer;color:#334}
+.ip-s{--c:#1257d6;--bg:#eef4ff;margin:14px 18px 0;padding:14px 16px;border-radius:16px;background:var(--bg);border-inline-start:5px solid var(--c);animation:ipIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
+.ip-s h4{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:1.06rem;color:var(--c)}
+.ip-i{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:1.1rem;box-shadow:0 2px 6px rgba(10,24,52,.08)}
+.ip-s p{margin:0}.ip-s ul{margin:0;padding-inline-start:20px}.ip-s li{margin:3px 0}.ip-s li::marker{color:var(--c)}
+.ip-s.what{--c:#1257d6;--bg:#eef4ff}
+.ip-s.sym{--c:#c42b33;--bg:#fdeeee}
+.ip-s.who{--c:#0d8a7a;--bg:#e8f7f4}
+.ip-s.cause{--c:#a86400;--bg:#fff5e3}
+.ip-s.prep{--c:#6b3fd4;--bg:#f3eeff}
+.ip-s.src{--c:#8a94a6;--bg:#f5f7fa;font-size:.88rem;color:#4a5568}.ip-s.src a{color:#1257d6;font-weight:600}
+.ip-f{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 22px calc(14px + var(--safe-b,0px));background:#fff;border-top:1px solid var(--line)}
+.ip-f .btn{min-width:150px}
+@keyframes ipIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gexp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.gsec p{margin:0;line-height:1.7}
+.gsec.mean{background:#f3eeff}.gsec.mean b{color:#6b3fd4}
+.gsec.why{background:#fff8e1}.gsec.why b{color:#8a6a00}
+.gsec{border-inline-start:4px solid transparent}
+.gsec.eat{border-color:#13804a}.gsec.avoid{border-color:#e07a2e}.gsec.do{border-color:#1257d6}.gsec.see{border-color:#c42b33}.gsec.mean{border-color:#6b3fd4}.gsec.why{border-color:#d4a10a}
+.gcard[open] .gsec{animation:ipIn .45s cubic-bezier(.2,.8,.2,1) both}
+.gcard[open] .gexp .gsec:nth-child(2),.gcard[open] .ggrid .gsec:nth-child(1){animation-delay:.08s}
+.gcard[open] .ggrid .gsec:nth-child(2){animation-delay:.14s}.gcard[open] .ggrid .gsec:nth-child(3){animation-delay:.2s}.gcard[open] .ggrid .gsec:nth-child(4){animation-delay:.26s}
+@media(max-width:600px){.iprof{font-size:1rem}.iprof .ip-h{padding:18px 16px 12px}.ip-s{margin:12px 12px 0;padding:13px 14px}.ip-f{padding-inline:16px}}
+@media (prefers-reduced-motion: reduce){.ip-s,.gcard[open] .gsec{animation:none}}

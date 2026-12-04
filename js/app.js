@@ -125,9 +125,28 @@ function topbar(){
     ${S.user ? `<a class="btn sm" href="#/app">${ic('home',18)} <span class="hide-sm">${esc(t('m_home'))}</span></a>` : `<a class="btn sm" href="#/login">${t('login')}</a>`}
   </div></header>`;
 }
+/* v70: plain analyte names + test profile sheet (content in js/info.js) */
+function hasInfo(id){ return !!(window.LAHINFO && LAHINFO.has(id)); }
+function aPlain(a){ const p = window.LAHINFO && LAHINFO.plain(a.c, S.lang); return { p, base: p || (S.lang === 'ar' ? a.na : a.n), code: p && !p.includes(LAHINFO.sci(a.c)) ? LAHINFO.sci(a.c) : '' }; }
+function aName(a){ const x = aPlain(a); return esc(x.base) + (x.code ? ` <span class="acode" dir="ltr">${esc(x.code)}</span>` : ''); }
+function aNameTxt(a){ const x = aPlain(a); return x.base + (x.code ? ` (${x.code})` : ''); }
+function infoSheet(id){
+  const P = window.LAHINFO && LAHINFO.profile(id, S.lang); if (!P) return; const x = S.catalog && S.catalog.T[id]; let i = 0;
+  const ul = a => `<ul>${a.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`;
+  const sec = (cls, emo, k, body) => `<section class="ip-s ${cls}" style="--i:${i++}"><h4><span class="ip-i" aria-hidden="true">${emo}</span>${t(k)}</h4>${body}</section>`;
+  const inC = x && S.cart.tests.includes(x.id);
+  modal(`<div class="iprof"><div class="ip-h"><div class="grow"><span class="ip-eb">${t('p_eyebrow')}</span><h3>${esc(x ? LN(x,'name') : id)}</h3>
+    ${x ? `<div class="meta">${x.fasting_hours ? `<span class="chip amber">${t('fasting',{h:x.fasting_hours})}</span>` : `<span class="chip teal">${t('no_fasting')}</span>`}<span class="chip gray">${t('results_in',{h:x.tat_hours})}</span></div>` : ''}</div>
+    <button type="button" class="ip-x" data-close aria-label="${esc(t('close'))}">${ic('x',20,2.4)}</button></div>
+    ${sec('what','🔬','p_what',`<p>${esc(P.what)}</p>`)}${sec('sym','🤒','p_sym',ul(P.sym))}${sec('who','👥','p_who',ul(P.who))}${sec('cause','🔎','p_cause',ul(P.cause))}${sec('prep','📋','p_prep',`<p>${esc(P.prep)}</p>`)}
+    <section class="ip-s src" style="--i:${i++}"><p>${t('p_disc')}</p><div class="xs">${t('p_src')}: ${P.src.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</div></section>
+    ${x ? `<div class="ip-f"><div class="price">${omr(x.price)} <small>${t('omr')}</small></div><button type="button" class="btn ${inC ? 'teal' : ''}" data-ipadd>${inC ? ic('check',18,2.6) + ' ' + t('in_cart') : ic('plus',18,2.6) + ' ' + t('add_cart')}</button></div>` : ''}</div>`,
+  (el, close) => { const b = $('[data-ipadd]', el); if (b) b.onclick = () => { const pageBtn = $(`#app [data-add="test:${x.id}"]`); if (pageBtn) pageBtn.click(); else { toggleCart('test', x.id); refreshCartBadges(); } close(); }; });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-info]'); if (!b) return; e.preventDefault(); e.stopPropagation(); infoSheet(b.dataset.info); });
 function testCard(x, inCart){
   return `<div class="tcard">${A.catIcon(x.cat)}
-    <div class="grow"><h4>${esc(LN(x,'name'))}</h4><div class="muted small">${esc(LN(x,'desc'))}</div>
+    <div class="grow"><h4>${esc(LN(x,'name'))}</h4><div class="muted small">${esc(LN(x,'desc'))}</div>${hasInfo(x.id) ? `<button type="button" class="tinfo" data-info="${esc(x.id)}">${ic('info',15,2.4)} ${t('p_more')}</button>` : ''}
     <div class="meta">${colChip(x)}<span class="chip ${x.fasting_hours ? 'amber' : 'teal'}">${x.fasting_hours ? t('fasting',{h:x.fasting_hours}) : t('no_fasting')}</span><span class="chip gray">${t('results_in',{h:x.tat_hours})}</span></div></div>
     <div style="text-align:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div class="price">${omr(x.price)} <small>${t('omr')}</small></div>
     <button class="btn sm ${inCart ? 'teal' : 'soft'}" data-add="test:${x.id}">${inCart ? ic('check',16,2.6) + ' ' + t('in_cart') : ic('plus',16,2.6) + ' ' + t('add_cart')}</button></div></div>`;
@@ -137,7 +156,7 @@ function pkgCard(p, inCart){
   return `<div class="pkg ${inCart ? 'on' : ''}">
     ${p.badge ? `<span class="chip ${p.badge === 'best' ? 'purple' : p.badge === 'kids' || p.badge === 'seniors' || p.badge === 'new' ? 'teal' : 'amber'} tag">${t(p.badge === 'best' ? 'best' : p.badge === 'kids' ? 'badge_kids' : p.badge === 'seniors' ? 'badge_seniors' : p.badge === 'new' ? 'badge_new' : 'popular')}</span>` : ''}
     ${A.catIcon('packages')}<h3>${esc(LN(p,'name'))}</h3><p class="muted small" style="margin:0">${esc(LN(p,'desc'))}</p>
-    <ul>${p.test_ids.filter(id => S.catalog.T[id]).map(id => `<li>${esc(LN(S.catalog.T[id],'name'))}</li>`).join('')}</ul>
+    <ul>${p.test_ids.filter(id => S.catalog.T[id]).map(id => hasInfo(id) ? `<li><button type="button" class="linfo" data-info="${esc(id)}">${esc(LN(S.catalog.T[id],'name'))} ${ic('info',13,2.4)}</button></li>` : `<li>${esc(LN(S.catalog.T[id],'name'))}</li>`).join('')}</ul>
     <div class="foot"><div><div class="price" style="font-size:1.3rem">${omr(p.price)} <small>${t('omr')}</small>${full > Number(p.price) + 0.0005 ? `<span class="strike">${omr(full)}</span>` : ''}</div>${full > Number(p.price) + 0.0005 ? `<span class="chip teal" style="margin-top:4px">${t('save',{x:omr(full - p.price)})}</span>` : ''}</div>
     <button class="btn ${inCart ? 'teal' : ''} sm" data-add="package:${p.id}">${inCart ? ic('check',18,2.4) + ' ' + t('in_cart') : ic('plus',18,2.4) + ' ' + t('add_cart')}</button></div></div>`;
 }
@@ -793,8 +812,8 @@ function actionPanel(o){
 function resultsForm(o){
   const res = o.results || {};
   return `<div class="card" id="results-form"><h3>${t('enter_results')}</h3><div class="scroll-x"><table class="rtable"><thead><tr><th>${t('analyte')}</th><th>${t('result')}</th><th>${t('ref_range')}</th><th></th></tr></thead><tbody>
-    ${(o.tests || []).map(x => `<tr class="grp"><td colspan="4">${esc(LN(x,'name'))}</td></tr>` + x.analytes.map(a => `<tr><td>${esc(S.lang === 'ar' ? a.na : a.n)}</td>
-      <td><div class="row" style="gap:6px"><input class="input num" style="width:110px;min-height:40px;padding:8px 10px" inputmode="decimal" data-an="${a.c}" data-a='${esc(JSON.stringify(prA(a, o.patient)))}' value="${res[a.c] ? res[a.c].v : ''}"><span class="xs muted">${esc(a.u)}</span></div></td>
+    ${(o.tests || []).map(x => `<tr class="grp"><td colspan="4">${esc(LN(x,'name'))}</td></tr>` + x.analytes.map(a => `<tr><td>${aName(a)}</td>
+      <td><div class="row" style="gap:6px"><input class="input num" style="width:110px;min-height:40px;padding:8px 10px" inputmode="decimal" data-an="${a.c}" data-a='${esc(JSON.stringify(prA(a, o.patient)))}' value="${res[a.c] ? res[a.c].v : ''}"><span class="xs muted" dir="ltr">${esc(a.u)}</span></div></td>
       <td class="small muted num">${rangeTxt(prA(a, o.patient))}</td><td><span class="flag" data-fl="${a.c}"></span></td></tr>`).join('')).join('')}</tbody></table></div>
     <label class="field" style="margin-top:12px"><span>${t('verifier')}</span><input class="input" id="vf" value="${esc(S.user.meta && S.user.meta.director || '')}" placeholder="Dr. … , Lab Director"></label>
     <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="save">${t('save_draft')}</button><button class="btn teal grow" data-act="publish">${ic('shield',18)} ${t('publish')}</button></div></div>`;
@@ -871,10 +890,10 @@ async function viewReport(id){
   if (o.status !== 'completed') return go('app/order/' + id);
   const res = o.results || {}; const p = o.patient || {};
   let flags = 0; const notes = []; const r0 = a => prA(a, p);
-  const rows = (o.tests || []).map(x => `<tr class="grp"><td colspan="5">${esc(LN(x,'name'))}</td></tr>` + x.analytes.map(a0 => { const a = r0(a0); const r = res[a.c] || {}; const fx = resFlag(a, r); if (r.f && r.f !== 'N') { flags++; const n = INSIGHT[a.c] && INSIGHT[a.c][r.f]; if (n) notes.push(`<li><b>${esc(S.lang === 'ar' ? a.na : a.n)}:</b> ${esc(n[S.lang === 'ar' ? 1 : 0])}</li>`); }
+  const rows = (o.tests || []).map(x => `<tr class="grp"><td colspan="5">${esc(LN(x,'name'))}</td></tr>` + x.analytes.map(a0 => { const a = r0(a0); const r = res[a.c] || {}; const fx = resFlag(a, r); if (r.f && r.f !== 'N') { flags++; const n = INSIGHT[a.c] && INSIGHT[a.c][r.f]; if (n) notes.push(`<li><b>${aName(a)}:</b> ${esc(n[S.lang === 'ar' ? 1 : 0])}</li>`); }
       const lo = a.lo != null ? a.lo : (a.hi != null ? 0 : null), hi = a.hi != null ? a.hi : (a.lo != null ? a.lo * 2.5 : null); let pos = 50;
       if (lo != null && hi != null && r.v != null) { const span = hi - lo; pos = Math.max(3, Math.min(97, 20 + (r.v - lo) / span * 60)); }
-      return `<tr><td>${esc(S.lang === 'ar' ? a.na : a.n)}</td><td class="num b" style="color:${!r.f || r.f === 'N' ? 'inherit' : fx.m ? '#9a6400' : 'var(--red)'}">${r.v ?? '—'} <span class="xs muted" style="font-weight:500">${esc(a.u)}</span></td><td class="small muted num">${rangeTxt(a)}</td><td class="rb-col" style="width:120px"><div class="rangebar"><i style="left:${pos}%"></i></div></td><td>${r.f ? `<span class="flag ${r.f}${fx.m ? ' mild' : ''}${fx.c ? ' crit' : ''}">${fx.c ? t('g_crit') : flagLbl(fx)}</span>` : ''}</td></tr>`; }).join('')).join('');
+      return `<tr><td>${aName(a)}</td><td class="num b" style="color:${!r.f || r.f === 'N' ? 'inherit' : fx.m ? '#9a6400' : 'var(--red)'}">${r.v ?? '—'} <span class="xs muted" dir="ltr" style="font-weight:500">${esc(a.u)}</span></td><td class="small muted num">${rangeTxt(a)}</td><td class="rb-col" style="width:120px"><div class="rangebar"><i style="left:${pos}%"></i></div></td><td>${r.f ? `<span class="flag ${r.f}${fx.m ? ' mild' : ''}${fx.c ? ' crit' : ''}">${fx.c ? t('g_crit') : flagLbl(fx)}</span>` : ''}</td></tr>`; }).join('')).join('');
   const ce = (o.events || []).find(e => e.status === 'collected'); const LVL = orderLevel(o).level;
   app.innerHTML = shell(t('report_t'), `<div class="pilot strong">${ic('shield',18)} ${t('pilot_res')}</div><div class="row no-print rep-actions"><button class="btn grow" id="pr">${ic('download',18)} ${t('download_pdf')}</button>${navigator.share ? `<button class="btn ghost grow" id="sh">${ic('share',18)} ${t('share_pdf')}</button>` : ''}${S.user.role === 'patient' ? `<button class="btn soft grow" id="shd">${ic('steth',18)} ${t('share_doc')}</button>` : ''}<button class="btn ghost hide-sm" id="pp" aria-label="${t('print')}">${ic('file',18)} ${t('print')}</button></div>
   <div class="report"><div class="rh"><div class="row">${A.logo.replace('<svg','<svg width="46" height="46"')}<div><div class="wm-inline">${A.wordmark}</div><div class="small" style="opacity:.8">${t('report_t')}</div></div></div>
@@ -902,8 +921,8 @@ async function viewReport(id){
     title: `iLab@home ${o.code}`,
     t: { title: t('report_t'), analyte: t('analyte'), result: t('result'), range: t('ref_range'), flag: t('flag'), insight: t('insight_t'), disclaimer: t('pilot_res') + ' ' + t('report_disclaimer'), summary: t('lv_'+LVL+'_t') + ' · ' + (flags ? t('some_flags',{n:flags}) : t('all_normal')) },
     info: [[t('patient'), p.name || '—'], [t('age') + ' / ' + t('sex'), `${p.dob ? age(p.dob) : '—'} / ${p.gender ? t(p.gender) : '—'}`], [t('request'), o.code], [t('collected_at'), ce ? fmtDT(ce.at) : '—'], [t('reported_at'), fmtDT(o.published_at)], [t('verified_by'), o.verified_by || '—']],
-    groups: (o.tests || []).map(x => ({ name: LN(x,'name'), rows: x.analytes.map(a0 => { const a = prA(a0, p); const r = res[a.c] || {}; const fx = resFlag(a, r); return { name: ar ? a.na : a.n, v: r.v ?? '—', u: a.u || '', range: rangeTxt(a), f: r.f ? (fx.m ? 'L' : r.f) : '', fl: r.f ? (fx.c ? t('g_crit') : flagLbl(fx)) : '' }; }) })),
-    notes: (o.doctor_note ? [t('doc_note_t') + ' (' + (o.doctor_note.name || '') + '): ' + o.doctor_note.note] : []).concat(LVL === 'urgent' ? [t('lv_urgent_p')] : []).concat((o.tests || []).flatMap(x => x.analytes.map(a => { const r = res[a.c] || {}; const n = r.f && r.f !== 'N' && INSIGHT[a.c] && INSIGHT[a.c][r.f]; return n ? `${ar ? a.na : a.n}: ${n[ar ? 1 : 0]}` : null; })).filter(Boolean)) };
+    groups: (o.tests || []).map(x => ({ name: LN(x,'name'), rows: x.analytes.map(a0 => { const a = prA(a0, p); const r = res[a.c] || {}; const fx = resFlag(a, r); return { name: aNameTxt(a), v: r.v ?? '—', u: a.u || '', range: rangeTxt(a), f: r.f ? (fx.m ? 'L' : r.f) : '', fl: r.f ? (fx.c ? t('g_crit') : flagLbl(fx)) : '' }; }) })),
+    notes: (o.doctor_note ? [t('doc_note_t') + ' (' + (o.doctor_note.name || '') + '): ' + o.doctor_note.note] : []).concat(LVL === 'urgent' ? [t('lv_urgent_p')] : []).concat((o.tests || []).flatMap(x => x.analytes.map(a => { const r = res[a.c] || {}; if (!r.f || r.f === 'N') return null; const ex = window.LAHINFO && LAHINFO.explain(a.c, r.f === 'L' ? 'L' : 'H', S.lang); const n = INSIGHT[a.c] && INSIGHT[a.c][r.f]; return ex ? `${aNameTxt(a)}: ${ex.mean}` : n ? `${aNameTxt(a)}: ${n[ar ? 1 : 0]}` : null; })).filter(Boolean)) };
   const fname = `LabAtHome-${o.code}.pdf`; let pdfP = null, pdfBlob = null;
   const make = () => { if (!window.LAHPDF) return Promise.reject(new Error('pdf module missing'));
     return pdfP || (pdfP = Promise.race([window.LAHPDF.build(pdfData), new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), 25000))]).then(b => (pdfBlob = b)).catch(e => { pdfP = null; throw e; })); };
@@ -937,7 +956,7 @@ function trendsHtml(tr, tests, person){
     const band = a.lo != null && a.hi != null ? `<rect x="0" y="${H - 8 - (a.hi - lo) / span * (H - 16)}" width="${W}" height="${Math.max(2, (a.hi - a.lo) / span * (H - 16))}" fill="#e3f7f4"/>` : '';
     return `<svg viewBox="0 0 ${W} ${H}" class="spark" data-draw>${band}<polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="#1257d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${xy.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${pts[i].f && pts[i].f !== 'N' ? '#e2474f' : '#0fae9b'}"/>`).join('')}</svg>`; };
   return `<div class="card trend"><h3 style="margin-bottom:2px">${ic('chart',20)} ${t('trends_t')}</h3><div class="xs muted" style="margin-bottom:12px">${t('trends_p')}</div><div class="grid g2" style="gap:12px">${keys.map(k => { const a = names[k]; const pts = tr[k]; const last = pts[pts.length - 1];
-    return `<div class="tr-c"><div class="row between"><b class="small">${esc(S.lang === 'ar' ? a.na : a.n)}</b><span class="num b">${esc(last.v)} <span class="xs muted">${esc(a.u || '')}</span></span></div>${spark(pts, a)}<div class="row between xs muted"><span>${fmtDate(pts[0].at, { month:'short', year:'2-digit' })}</span><span>${fmtDate(last.at, { month:'short', year:'2-digit' })}</span></div></div>`; }).join('')}</div></div>`;
+    return `<div class="tr-c"><div class="row between"><b class="small">${aName(a)}</b><span class="num b">${esc(last.v)} <span class="xs muted" dir="ltr">${esc(a.u || '')}</span></span></div>${spark(pts, a)}<div class="row between xs muted"><span>${fmtDate(pts[0].at, { month:'short', year:'2-digit' })}</span><span>${fmtDate(last.at, { month:'short', year:'2-digit' })}</span></div></div>`; }).join('')}</div></div>`;
 }
 function shareModal(o){
   modal(`<h3>${ic('steth',20)} ${t('share_t')}</h3><p class="small muted">${t('share_p')}</p>
@@ -953,7 +972,7 @@ async function viewShared(token){
   let d; try { d = await API.shareGet(token); } catch(e) { app.innerHTML = `${topbar()}<section class="section"><div class="wrap-w" style="max-width:640px">${emptyBox(errMsg(e), `<a class="btn" href="#/">${t('m_home')}</a>`)}</div></section>${footer()}`; return; }
   const person = { gender: d.sex, dob: d.age != null ? (new Date().getFullYear() - d.age) + '-06-30' : null }; const res = d.results || {};
   const rows = (d.tests || []).map(x => `<tr class="grp"><td colspan="4">${esc(LN(x,'name'))}</td></tr>` + x.analytes.map(a0 => { const a = prA(a0, person); const r = res[a.c] || {}; const fx = resFlag(a, r);
-      return `<tr><td>${esc(S.lang === 'ar' ? a.na : a.n)}</td><td class="num b" style="color:${!r.f || r.f === 'N' ? 'inherit' : fx.m ? '#9a6400' : 'var(--red)'}">${r.v ?? '—'} <span class="xs muted">${esc(a.u)}</span></td><td class="small muted num">${rangeTxt(a)}</td><td>${r.f ? `<span class="flag ${r.f}${fx.m ? ' mild' : ''}${fx.c ? ' crit' : ''}">${fx.c ? t('g_crit') : flagLbl(fx)}</span>` : ''}</td></tr>`; }).join('')).join('');
+      return `<tr><td>${aName(a)}</td><td class="num b" style="color:${!r.f || r.f === 'N' ? 'inherit' : fx.m ? '#9a6400' : 'var(--red)'}">${r.v ?? '—'} <span class="xs muted" dir="ltr">${esc(a.u)}</span></td><td class="small muted num">${rangeTxt(a)}</td><td>${r.f ? `<span class="flag ${r.f}${fx.m ? ' mild' : ''}${fx.c ? ' crit' : ''}">${fx.c ? t('g_crit') : flagLbl(fx)}</span>` : ''}</td></tr>`; }).join('')).join('');
   app.innerHTML = `${topbar()}<section class="section" style="padding-top:28px"><div class="wrap-w" style="max-width:860px">
     <div class="banner blue small" style="margin-bottom:14px">${ic('lock',18)}<span>${t('share_until',{d:fmtDT(d.expires_at)})}</span></div>
     <div class="report"><div class="rh"><div class="row">${A.logo.replace('<svg','<svg width="46" height="46"')}<div><div class="wm-inline">${A.wordmark}</div><div class="small" style="opacity:.8">${t('report_t')}</div></div></div><div class="small" style="text-align:end"><b>${esc(d.lab || '')}</b><br>${d.licence ? t('licence') + ': ' + esc(d.licence) : ''}</div></div>
@@ -2094,7 +2113,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 69;
+const APP_V = 70;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -2122,7 +2141,7 @@ Object.assign(I18N.en, {
   lv_normal_t:'All results are in the normal range', lv_normal_p:'Keep up your healthy habits. A yearly check-up is a good routine.',
   lv_review_t:'Some results need a doctor’s review soon', lv_review_p:'This is not an emergency. Please see a doctor within 1–2 weeks. Until then, follow the advice below.',
   lv_urgent_t:'One result needs urgent medical care today', lv_urgent_p:'Please contact a doctor today. If you feel very unwell (chest pain, fainting, trouble breathing, confusion), call 9999 or go to the nearest emergency now.',
-  call_999:'Call 9999', g_eat:'Eat more', g_avoid:'Avoid', g_do:'What to do now', g_see:'Get help at once if', g_crit:'Critical', g_until:'Until your doctor’s advice', g_general:'Drink water, sleep well, stay active and keep your follow-up appointment.',
+  call_999:'Call 9999', p_more:'About this test', p_eyebrow:'Test profile', p_what:'What does it measure?', p_sym:'Symptoms that may need this test', p_who:'Who is it for?', p_cause:'Common causes of an abnormal result', p_prep:'Before the test', p_src:'Sources', p_disc:'General health information. It is not a diagnosis and does not replace your doctor.', g_mean:'What does this result mean?', g_why:'Possible reasons', g_eat:'Eat more', g_avoid:'Avoid', g_do:'What to do now', g_see:'Get help at once if', g_crit:'Critical', g_until:'Until your doctor’s advice', g_general:'Drink water, sleep well, stay active and keep your follow-up appointment.',
   g_note:'General guidance only. It is not a diagnosis and does not replace your doctor.',
   doc_wait_t:'A doctor is reviewing your results', doc_wait_p:'You usually get a reply from {n} within 24 hours, with a notification.',
   doc_note_t:'Doctor’s advice', doc_plan_t:'My commitments', doc_plan_p:'Tick each one when done. Saved on this phone.', doc_retest:'Add retest reminder',
@@ -2146,7 +2165,7 @@ Object.assign(I18N.ar, {
   lv_normal_t:'كل النتائج ضمن المعدل الطبيعي', lv_normal_p:'استمر على عاداتك الصحية. الفحص السنوي روتين ممتاز.',
   lv_review_t:'بعض النتائج تحتاج مراجعة الطبيب قريباً', lv_review_p:'هذي ليست حالة طارئة. راجع الطبيب خلال أسبوع إلى أسبوعين، وإلى ذلك الحين اتبع النصائح التالية.',
   lv_urgent_t:'نتيجة تحتاج رعاية طبية عاجلة اليوم', lv_urgent_p:'تواصل مع طبيب اليوم. إذا تشعر بتعب شديد (ألم في الصدر، إغماء، ضيق تنفس، تشوّش) اتصل بـ 9999 أو توجّه لأقرب طوارئ فوراً.',
-  call_999:'اتصل 9999', g_eat:'كُل أكثر', g_avoid:'تجنّب', g_do:'ماذا تفعل الآن', g_see:'اطلب المساعدة فوراً إذا', g_crit:'حرجة', g_until:'إلى أن تصلك توصية الطبيب', g_general:'اشرب ماء، نم جيداً، تحرّك، والتزم بموعد المتابعة.',
+  call_999:'اتصل 9999', p_more:'تعرّف على الفحص', p_eyebrow:'ملف الفحص', p_what:'ماذا يقيس؟', p_sym:'أعراض قد تحتاج هذا الفحص', p_who:'لمن هذا الفحص؟', p_cause:'أسباب شائعة للنتيجة غير الطبيعية', p_prep:'قبل الفحص', p_src:'المصادر', p_disc:'معلومات صحية عامة، ليست تشخيصاً ولا تغني عن الطبيب.', g_mean:'ماذا تعني النتيجة؟', g_why:'أسباب محتملة', g_eat:'كُل أكثر', g_avoid:'تجنّب', g_do:'ماذا تفعل الآن', g_see:'اطلب المساعدة فوراً إذا', g_crit:'حرجة', g_until:'إلى أن تصلك توصية الطبيب', g_general:'اشرب ماء، نم جيداً، تحرّك، والتزم بموعد المتابعة.',
   g_note:'إرشادات عامة فقط، وليست تشخيصاً ولا تغني عن الطبيب.',
   doc_wait_t:'طبيب يراجع نتائجك الآن', doc_wait_p:'عادةً يوصلك رد من {n} خلال 24 ساعة، وبيجيك إشعار.',
   doc_note_t:'توصية الطبيب', doc_plan_t:'التزاماتي', doc_plan_p:'علّم على كل التزام بعد ما تنجزه. يُحفظ على هذا الجهاز.', doc_retest:'أضف تذكير إعادة الفحص',
@@ -2213,8 +2232,10 @@ function guideHtml(flagged){
   return flagged.slice().sort((x, y) => (y.crit ? 1 : 0) - (x.crit ? 1 : 0)).map(({ a, r, crit }) => { const code = a.c === 'GLUR' ? 'GLU' : a.c; const dir = r.f === 'L' ? 'L' : 'H'; if (seen.has(code + dir)) return ''; seen.add(code + dir);
     const g = LAHGUIDE.forAnalyte(code, dir, S.lang);
     const sec = (k, arr, cls) => arr && arr.length ? `<div class="gsec ${cls}"><b>${t(k)}</b><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    return `<details class="gcard ${crit ? 'crit' : ''}" ${crit || flagged.length < 3 ? 'open' : ''}><summary><span class="flag ${r.f || 'H'}">${t('f_' + (r.f || 'H'))}</span><b class="grow">${esc(ar ? a.na : a.n)}</b><span class="num b">${esc(r.v)} <small class="muted">${esc(a.u || '')}</small></span>${crit ? `<span class="chip red">${t('g_crit')}</span>` : ''}</summary>
-      ${g ? `<div class="ggrid">${sec('g_eat', g.eat, 'eat')}${sec('g_avoid', g.avoid, 'avoid')}${sec('g_do', g.do, 'do')}${sec('g_see', g.see, 'see')}</div>` : `<p class="small muted" style="margin:8px 0 0">${t('g_general')}</p>`}</details>`; }).join('');
+    const ex = window.LAHINFO && LAHINFO.explain(code, dir, S.lang);
+    const exh = ex ? `<div class="gexp"><div class="gsec mean"><b>${t('g_mean')}</b><p>${esc(ex.mean)}</p></div>${sec('g_why', ex.why, 'why')}</div>` : '';
+    return `<details class="gcard ${crit ? 'crit' : ''}" ${crit || flagged.length < 3 ? 'open' : ''}><summary><span class="flag ${r.f || 'H'}">${t('f_' + (r.f || 'H'))}</span><b class="grow">${aName(a)}</b><span class="num b">${esc(r.v)} <small class="muted" dir="ltr">${esc(a.u || '')}</small></span>${crit ? `<span class="chip red">${t('g_crit')}</span>` : ''}</summary>
+      ${exh}${g ? `<div class="ggrid">${sec('g_eat', g.eat, 'eat')}${sec('g_avoid', g.avoid, 'avoid')}${sec('g_do', g.do, 'do')}${sec('g_see', g.see, 'see')}</div>` : `<p class="small muted" style="margin:8px 0 0">${t('g_general')}</p>`}</details>`; }).join('');
 }
 function planStore(id){ try { return JSON.parse(localStorage.getItem('lah_plan_' + id) || '{}'); } catch(e) { return {}; } }
 function retestIcs(o, days){
