@@ -667,7 +667,10 @@ function rideSvg(pct){
     <g class="fx-pins"><circle cx="24" cy="60" r="9" fill="#fff" stroke="#1257d6" stroke-width="3"/><path d="M612 26c-6 0-10 4-10 10 0 7 10 16 10 16s10-9 10-16c0-6-4-10-10-10z" fill="#0fae9b"/><circle cx="612" cy="36" r="3.5" fill="#fff"/></g>
     <g class="fx-van"><g transform="translate(-22,-26)"><rect x="2" y="6" width="30" height="18" rx="4" fill="#1257d6"/><path d="M32 11h7l5 6v7H32z" fill="#2f7bff"/><rect x="6" y="10" width="9" height="6" rx="1.5" fill="#cfe0ff"/><path d="M19 11h6M22 8v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="25" r="4" fill="#0f1b33"/><circle cx="35" cy="25" r="4" fill="#0f1b33"/><circle cx="11" cy="25" r="1.6" fill="#fff"/><circle cx="35" cy="25" r="1.6" fill="#fff"/></g></g></svg>`;
 }
-function placeVan(svg, pct){ try { const path = $('.fx-road', svg), van = $('.fx-van', svg); const L = path.getTotalLength(); const pt = path.getPointAtLength(L * Math.max(0, Math.min(1, pct))); van.setAttribute('transform', `translate(${pt.x},${pt.y})`); } catch(e) {} }
+// v69: sample the road once (measuring it every frame forced a page layout per frame = jank while scrolling)
+function roadPts(svg){ if (svg._pts) return svg._pts; const path = $('.fx-road', svg); const L = path.getTotalLength(); const n = 120, pts = []; for (let i = 0; i <= n; i++) { const q = path.getPointAtLength(L * i / n); pts.push([q.x, q.y]); } return (svg._pts = pts); }
+function placeVan(svg, pct){ try { const van = $('.fx-van', svg); const P = roadPts(svg), n = P.length - 1; const f = Math.max(0, Math.min(1, pct)) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i;
+  const x = P[i][0] + (P[i + 1][0] - P[i][0]) * k, y = P[i][1] + (P[i + 1][1] - P[i][1]) * k; van.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); } catch(e) {} }
 const STEP_ICON2 = { collected:'syringe', pickup:'van', check:'thermo', handover:'flask', lab_received:'check' };
 function chainCard(o){
   const sc = o.scans || []; const r = S.user.role;
@@ -2525,16 +2528,18 @@ function ctaBlock(){
 /* everything here is visible from the start; the drawings only move once, when they reach the screen */
 function bindHomeFx(root){
   const els = $$('.hx-io', root || app); if (!els.length) return;
-  const jr = $('.jr', root || app); if (jr) rideJourney(jr, false, true);
+  // v69: measuring the road SVG forces a full layout (~0.5 s on slow phones), so place the pins only when the section is near the screen
+  const jr = $('.jr', root || app);
+  if (jr) { if ('IntersectionObserver' in window) { const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); if (!jr._ran) rideJourney(jr, false, true); } }, { rootMargin: '600px 0px' }); pre.observe(jr); } else rideJourney(jr, false, true); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const run = el => { el.classList.add('in'); if (el.classList.contains('jr')) rideJourney(el, reduce); };
+  const run = el => { el.classList.add('in'); if (el.classList.contains('jr')) { el._ran = true; rideJourney(el, reduce); } };
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(run); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: .3 });
   els.forEach(el => io.observe(el));
 }
 function rideJourney(sec, reduce, still){
-  const svg = $('.jr-svg', sec); if (!svg) return; const path = $('.fx-road', svg); let L = 0; try { L = path.getTotalLength(); } catch(e) { return; }
-  $$('.jr-pin', svg).forEach(g => { const pt = path.getPointAtLength(L * +g.dataset.f); g.setAttribute('transform', `translate(${pt.x},${pt.y})`); });
+  const svg = $('.jr-svg', sec); if (!svg) return; const path = $('.fx-road', svg); try { roadPts(svg); } catch(e) { return; }
+  const P = roadPts(svg); $$('.jr-pin', svg).forEach(g => { const q = P[Math.round(+g.dataset.f * (P.length - 1))]; g.setAttribute('transform', `translate(${q[0]},${q[1]})`); });
   const steps = $$('.jr-st', sec), pins = $$('.jr-pin', svg); sec._set = null;
   const set = p => { placeVan(svg, p); path.style.strokeDasharray = `${(p * 100).toFixed(1)} 100`; const n = Math.floor(p * 4 + .02); steps.forEach((s, i) => s.classList.toggle('on', i <= n)); pins.forEach((g, i) => g.classList.toggle('on', i <= n)); };
   if (still) { set(0); return; }

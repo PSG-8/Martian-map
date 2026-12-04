@@ -108,7 +108,10 @@ function build(){
   el.innerHTML = `<div class="ns-bub" role="status" aria-live="polite"></div><div class="ns-body">${SVG}</div>`;
   document.body.appendChild(el); bub = el.querySelector('.ns-bub');
   /* v42: at the bottom of the page Noor steps aside, so she never stands on the footer links (tablets, open Fold, laptops) */
-  let ft = 0; addEventListener('scroll', () => { if (ft) return; ft = requestAnimationFrame(() => { ft = 0; if (!el) return; place(); const f = document.querySelector('footer.site'); const away = !!(f && f.getBoundingClientRect().top < innerHeight - 30); el.classList.toggle('away', away); if (away && bub) bub.classList.remove('on'); }); }, { passive: true });
+  let ft = 0; addEventListener('scroll', () => { if (ft) return; ft = requestAnimationFrame(() => { ft = 0; if (!el) return;
+    /* v69: the bubble no longer stays over the page while reading: it closes after ~1/3 screen of scrolling */
+    if (bub && bub.classList.contains('on')) { if (bub._y == null) bub._y = scrollY; else if (Math.abs(scrollY - bub._y) > innerHeight / 3) { bub.classList.remove('on'); bub._y = null; } } else if (bub) bub._y = null;
+    const f = document.querySelector('footer.site'); const away = !!(f && f.getBoundingClientRect().top < innerHeight - 30); place(); el.classList.toggle('away', away); if (away && bub) bub.classList.remove('on'); }); }, { passive: true });
   const tap = e => { if (e.target.closest('.ns-bub')) return; e.preventDefault(); if (bub.classList.contains('on')) funny(); else { jump(); say(true); } };
   el.querySelector('.ns-body').addEventListener('click', tap);
   el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); jump(); say(true); } });
@@ -123,7 +126,8 @@ function look(e){ if (!el || !el.classList.contains('in') || RM) return; aimX = 
     const k = Math.min(1, 520 / d); const hx = Math.max(-1, Math.min(1, dx / 260)) * k, hy = Math.max(-1, Math.min(1, dy / 260)) * k;
     el.style.setProperty('--hx', hx.toFixed(3)); el.style.setProperty('--hy', hy.toFixed(3));
     if (d < 150 && !el._waved) { el._waved = true; wave(); later(() => { el._waved = false; }, 6000); } }); }
-function cls(c, ms){ if (!el || RM) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); later(() => el && el.classList.remove(c), ms); }
+/* v69: restart the CSS animation on the next frames instead of reading offsetWidth (that forced a full page layout on every blink) */
+function cls(c, ms){ if (!el || RM) return; el.classList.remove(c); requestAnimationFrame(() => requestAnimationFrame(() => { if (!el) return; el.classList.add(c); later(() => el && el.classList.remove(c), ms); })); }
 const wave = () => cls('wave', 2300), jump = () => cls('jump', 650), blink = () => { cls('blink', 160); later(blink, 3200 + Math.random() * 3000); };
 function bubHtml(inner, chips){ return `<button class="ns-x" data-nsx aria-label="${L().close}">×</button><div class="ns-t">${inner}</div>${chips ? `<div class="ns-chips">${chips}</div>` : ''}`; }
 function say(full){ st.asked = false;

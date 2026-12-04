@@ -1450,3 +1450,5 @@ input.input[type=date].empty:not(:focus)::before{content:attr(data-ph);position:
 .med-prompt{border:1.5px dashed rgba(37,99,235,.35)}
 .med-ord .banner{margin:0}
 .rl-row{gap:8px}
+/* v69: package description keeps a 2-line box so the cards don't jump when the Arabic web font arrives (CLS on the tests page) */
+.pkg>p.muted.small{min-height:2.9em}
