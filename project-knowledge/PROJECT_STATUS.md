@@ -1,6 +1,6 @@
 # Project status — last updated 2026-12-04
 
-## v69 + DB v69 (2026-12-04, cache `lah-v69`): medical profile, reminders, booking warnings, rules review
+## v69 + DB v69 (LIVE 2026-12-04, dpl_9h7qZzx1QNV3dxtifj4VYHDf44MY, cache `lah-v69`): medical profile, reminders, booking warnings, rules review
 - SQL: `sql/v69_medical_profile.sql`, applied as migrations v69a/v69b/v69c after a dry run.
   - Tables `med_rules` and `med_acks`. RLS is on and anon/authenticated have no table rights, so everything goes through RPCs.
   - RPCs: `med_profile_save`, `med_rules_public` (approved rules only), `order_med`, `med_ack`, `med_rules_admin`, `med_rule_review`, `med_reviewer_set`.
@@ -23,6 +23,13 @@
 - **All 16 seed rules are DRAFTS.** Patients see no reminders or warnings until the owner or an assigned doctor approves them on `#/app/rules`.
 - Tests: `tools/qa/med.js` (mock, phone + desktop, AR/EN) and `tools/qa/med_live.js` (real DB with demo accounts; saves, then clears the demo patient's profile).
 - Bug fixed during testing: the profile is now saved to the cached user, so the ticks survive a reload.
+- Smoothness pass (`tools/qa/smooth.js`, phone at 4x slow CPU and desktop):
+  - Road van and pins: the road SVG is sampled once instead of measured every frame (that was a forced layout per frame while scrolling).
+  - Noor: blinking no longer forces a layout. The greeting bubble closes after about 1/3 screen of scrolling, so it no longer covers the home page.
+  - Tests page: package descriptions keep a 2-line box, so the cards don't jump when the Arabic font loads (CLS 0.148 → 0.015).
+  - Live result: no JS errors, no sideways scroll, CLS ≤ 0.034.
+  - Still open: a ~0.4–0.5 s one-time first layout on slow phones, mostly Arabic text shaping. content-visibility was not brought back because it blanked sections in v32.
+- Live checks passed: med_live, registry. Local: menutest 384/0, backtest 23/0, family, med.
 
 ## v68 + DB v67/v68 (LIVE 2026-12-04, dpl_6QZ1zEJu4JBR7kvXZkmjCQCggZ2u, cache `lah-v68`)
 - Health code for every account: `IL-10001`, `IL-10002`… (family members too, new accounts get one automatically). Shown on the profile with a QR and a copy button (`js/vendor/qrcode.js`, MIT, loaded only on that screen).
