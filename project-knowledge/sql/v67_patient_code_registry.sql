@@ -51,7 +51,7 @@ create or replace function public.registry_search(p_token text, q text) returns 
 language plpgsql security definer set search_path = public as $$
 declare v public.app_users := public._uid(p_token); fl boolean; s text := btrim(coalesce(q, '')); dg text; res jsonb;
 begin
-  if v.role <> 'admin' then raise exception 'FORBIDDEN'; end if;
+  if v.id is null or v.role is distinct from 'admin' then raise exception 'FORBIDDEN'; end if;
   fl := public._is_owner(v);
   if length(s) < 2 or length(s) > 60 then raise exception 'BAD_INPUT'; end if;
   dg := regexp_replace(s, '\D', '', 'g');
@@ -71,7 +71,7 @@ create or replace function public.registry_get(p_token text, p_id uuid) returns 
 language plpgsql security definer set search_path = public as $$
 declare v public.app_users := public._uid(p_token); fl boolean; u public.app_users; gid uuid;
 begin
-  if v.role <> 'admin' then raise exception 'FORBIDDEN'; end if;
+  if v.id is null or v.role is distinct from 'admin' then raise exception 'FORBIDDEN'; end if;
   fl := public._is_owner(v);
   if not (v.is_demo or fl) then raise exception 'FORBIDDEN'; end if;
   select * into u from public.app_users where id = p_id and status <> 'deleted';
@@ -95,7 +95,7 @@ create or replace function public.registry_new(p_token text, p_days int default 
 language plpgsql security definer set search_path = public as $$
 declare v public.app_users := public._uid(p_token); fl boolean; d int := least(greatest(coalesce(p_days, 7), 1), 90);
 begin
-  if v.role <> 'admin' then raise exception 'FORBIDDEN'; end if;
+  if v.id is null or v.role is distinct from 'admin' then raise exception 'FORBIDDEN'; end if;
   fl := public._is_owner(v);
   if not (v.is_demo or fl) then raise exception 'FORBIDDEN'; end if;
   return jsonb_build_object('days', d,
