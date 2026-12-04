@@ -322,10 +322,11 @@ p{margin:0}
 .nb-noor{grid-column:2;grid-row:1;position:relative;z-index:2;justify-self:center;width:170px}
 .nb-noor svg{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.35))}
 .nb-noor .ns-fig{animation:nBob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-.nb-noor .ns-ar{animation:nWave 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 8%}
+.nb-noor .ns-ar{animation:nWave 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 8%}
 .nb-noor .ns-eyes{animation:nBlink 4.5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes nBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes nWave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-24deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-18deg)}}
+/* v4: a real hello - the hand rises beside the head, waves twice, then rests */
+@keyframes nWave{0%,10%{transform:rotate(0)}24%{transform:rotate(-150deg)}33%{transform:rotate(-170deg)}42%{transform:rotate(-140deg)}51%{transform:rotate(-170deg)}60%{transform:rotate(-150deg)}76%,100%{transform:rotate(0)}}
 @keyframes nBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .nb-scene{position:absolute;inset:0;z-index:1;pointer-events:none}
 .nb-ic{position:absolute;width:120px;height:120px;color:rgba(255,255,255,.12);opacity:0;transition:opacity .8s}
@@ -380,7 +381,7 @@ p{margin:0}
 @keyframes door{0%,20%{transform:scaleX(1)}45%,75%{transform:scaleX(.18)}100%{transform:scaleX(1)}}
 .ha .h-pin{animation:floaty 4s ease-in-out infinite}
 .ha .h-noor svg{overflow:visible}
-.ha .h-noor .ns-ar{animation:nWave 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 8%}
+.ha .h-noor .ns-ar{animation:nWave 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 8%}
 .ha .h-noor .ns-fig{animation:nBob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .ha .bar{transform-box:fill-box;transform-origin:0 50%;animation:barIn 1.2s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--d,0s)}
 .ha .r-row .bar{animation-delay:inherit}
