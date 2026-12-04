@@ -1,0 +1,120 @@
+{
+ "title": "One sample, many hands",
+ "scenes": [
+  {
+   "id": "open",
+   "media": "clip:intro",
+   "who": null,
+   "g": "f",
+   "ar": "عيّنة دم واحدة، وأيادٍ كثيرة تحرسها، من بيتك لين نتيجتك.",
+   "en": "One blood sample, and many hands that look after it, from your home to your result."
+  },
+  {
+   "id": "pov",
+   "media": "pov.png",
+   "who": [
+    "Ahmed · father",
+    "أحمد · أب"
+   ],
+   "g": "m",
+   "ar": "أنا أحمد. ولدي يوسف يحتاج فحص دم، وما عندي وقت للزحمة. حجزت من جوالي في دقيقة.",
+   "en": "I'm Ahmed. My son Yousef needs a blood test, and I have no time for queues. I booked it on my phone in one minute."
+  },
+  {
+   "id": "nurse",
+   "media": "home.png",
+   "who": [
+    "Noor · licensed nurse",
+    "نور · ممرضة مرخّصة"
+   ],
+   "g": "f",
+   "ar": "أنا نور، ممرضة مرخّصة. أتأكد من الرقم المدني، وأسحب العيّنة بلطف، في البيت.",
+   "en": "I'm Noor, a licensed nurse. I check the civil ID, and I take the sample gently, at home."
+  },
+  {
+   "id": "courier",
+   "media": "courier.png",
+   "who": [
+    "Saeed · courier",
+    "سعيد · مندوب"
+   ],
+   "g": "m",
+   "ar": "أنا سعيد، المندوب. العيّنة في صندوق مبرّد بين درجتين وثماني درجات، وكل تسليم مسجّل.",
+   "en": "I'm Saeed, the courier. The sample rides in a cold box between two and eight degrees, and every hand-over is logged."
+  },
+  {
+   "id": "logistics",
+   "media": "logistics.png",
+   "who": [
+    "Logistics partner",
+    "شركة النقل"
+   ],
+   "g": "m",
+   "ar": "وإحنا شركة النقل. نتابع كل مركبة وكل صندوق على الخريطة، لحظة بلحظة.",
+   "en": "We are the logistics partner. We watch every van and every cold box on the map, minute by minute."
+  },
+  {
+   "id": "lab",
+   "media": "lab.png",
+   "who": [
+    "Rahma · lab scientist",
+    "رحمة · أخصائية مختبر"
+   ],
+   "g": "f",
+   "ar": "أنا رحمة، أخصائية مختبر. أفحص العيّنة بأجهزة معتمدة، وأراجع كل نتيجة قبل ما تنرسل.",
+   "en": "I'm Rahma, a lab scientist. I run the sample on accredited machines, and I check every result before it goes out."
+  },
+  {
+   "id": "doctor",
+   "media": "clinic.png",
+   "who": [
+    "Dr. Aisha · doctor",
+    "د. عائشة · طبيبة"
+   ],
+   "g": "f",
+   "ar": "أنا الدكتورة عائشة. إذا النتيجة تحتاج انتباه، أتواصل مع العائلة في نفس اليوم.",
+   "en": "I'm Dr. Aisha. If a result needs attention, I reach the family the same day."
+  },
+  {
+   "id": "employer",
+   "media": "employer.png",
+   "who": [
+    "Employer · HR",
+    "جهة العمل · الموارد البشرية"
+   ],
+   "g": "m",
+   "ar": "وأنا مدير موارد بشرية. بدال ما يتوقف الشغل، الفحوصات توصل لموقع عمّالنا.",
+   "en": "And I run HR for a building company. Instead of stopping work, the check-ups come to our site."
+  },
+  {
+   "id": "sponsor",
+   "media": "sponsor.png",
+   "who": [
+    "Sponsor",
+    "الشركة الراعية"
+   ],
+   "g": "f",
+   "ar": "وإحنا الشركة الراعية. نرعى فحوصات كبار السن في القرى، لأن صحتهم أمانة.",
+   "en": "We are a sponsor. We cover check-ups for elders in the villages, because their health is a trust."
+  },
+  {
+   "id": "elder",
+   "media": "clip:village",
+   "who": [
+    "Hamad · grandfather",
+    "حمد · جد"
+   ],
+   "g": "m",
+   "ar": "وأنا حمد. ما عاد أحتاج أسافر من قريتي عشان فحص.",
+   "en": "And I'm Hamad. I no longer travel from my village for a test."
+  },
+  {
+   "id": "end",
+   "media": "finale.png",
+   "who": null,
+   "g": "f",
+   "ar": "آي لاب@هوم. مشروع طلابي من شمال الشرقية. صحتك، عند باب بيتك.",
+   "en": "iLab at home. A student project from North Al Sharqiyah. Your health, at your door."
+  }
+ ]
+}

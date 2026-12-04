@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One sample, many hands</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}
+#cv{position:absolute;inset:0}
+#ui{position:absolute;inset:0;font-family:Inter,Plex,sans-serif;color:#fff}
+#ui>*{position:absolute;opacity:0;will-change:opacity,transform}
+.bar{left:0;right:0;height:132px;background:#000;opacity:1!important}
+#barT{top:0}#barB{bottom:0}
+#chip{left:120px;bottom:188px;display:flex;gap:22px;align-items:center}
+#chip .ln{width:4px;height:86px;background:linear-gradient(#f6c177,#e07a3f);border-radius:2px}
+#chip .en{font:600 40px/1.1 Inter;letter-spacing:.2px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#chip .ar{font:600 34px/1.3 Plex;direction:rtl;margin-top:6px;color:#f3e6d0;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#chip .ix{font:500 18px Inter;letter-spacing:4px;color:#f6c177;margin-bottom:8px}
+#sub{left:50%;bottom:30px;transform:translateX(-50%);width:1500px;text-align:center;font:500 38px/1.35 Inter;color:#f2f2f2}
+#sub.ar{font:500 40px/1.45 Plex;direction:rtl}
+#title{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+#title .k{font:500 20px Inter;letter-spacing:10px;color:#f6c177;text-transform:uppercase}
+#title .t{white-space:nowrap;font:700 96px/1.05 Inter;letter-spacing:-2px;margin-top:22px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+#title .a{font:700 64px/1.3 Plex;direction:rtl;margin-top:14px;color:#f3e6d0;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+#end{left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;width:1400px}
+.wm{font:800 120px Inter;letter-spacing:-3px}.wm b{color:#5eead4;font-weight:800}.wm i{font-style:normal;color:#f6c177}
+#end .a{font:700 54px Plex;direction:rtl;margin-top:6px;color:#f3e6d0}
+#end .tl{font:500 34px Inter;margin-top:26px;color:#e8e8e8}
+#end .ft{font:500 22px Inter;letter-spacing:2px;margin-top:46px;color:#bcbcbc}
+#end .ft span{display:inline-block;margin:0 14px}
+#end .a2{font:600 36px Plex;direction:rtl;margin-top:8px;color:#f3e6d0}#end .note.ar{direction:rtl;margin-top:6px}#end .note{font:500 22px Plex;margin-top:14px;color:#9a9a9a}
+#scrim{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(6,10,20,.55),rgba(3,5,10,.92))}
+#fade{inset:0;background:#000}
+</style></head><body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<div id="ui"></div>
+<script>
+const P = new URLSearchParams(location.search), LANG = P.get('lang') || 'ar', SUBL = LANG === 'ar' ? 'en' : 'ar';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eo = x => 1 - Math.pow(1 - x, 3), lerp = (a, b, k) => a + (b - a) * k;
+const load = s => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = s; });
+const LEAD = .55, TAIL = 1.0, XF = .9;
+// camera moves per scene: zoom from→to, pan (fraction of frame) from→to, focus point, light-leak hue
+const CAM = {
+  pov: { z: [1.16, 1.04], x: [.02, -.01], y: [.03, 0], f: [.32, .55], hue: 32 },
+  nurse: { z: [1.02, 1.14], x: [-.02, .015], y: [0, -.015], f: [.55, .45], hue: 28 },
+  courier: { z: [1.12, 1.03], x: [-.03, .01], y: [-.01, .01], f: [.55, .5], hue: 36 },
+  logistics: { z: [1.03, 1.15], x: [.025, -.01], y: [0, -.01], f: [.35, .4], hue: 22 },
+  lab: { z: [1.15, 1.04], x: [.02, -.015], y: [.01, 0], f: [.45, .45], hue: 30 },
+  doctor: { z: [1.03, 1.13], x: [.02, -.02], y: [0, -.01], f: [.3, .4], hue: 200 },
+  employer: { z: [1.14, 1.03], x: [-.02, .02], y: [0, .01], f: [.5, .5], hue: 34 },
+  sponsor: { z: [1.03, 1.13], x: [-.015, .015], y: [.01, -.01], f: [.5, .5], hue: 26 },
+  end: { z: [1.10, 1.0], x: [0, 0], y: [-.01, 0], f: [.5, .5], hue: 30 }
+};
+let SC = [], TOTAL = 0; const IMG = {}, FR = {};
+const cv = document.getElementById('cv'), g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+const ui = document.getElementById('ui'), el = h => { const d = document.createElement('div'); d.innerHTML = h.trim(); const n = d.firstChild; ui.appendChild(n); return n; };
+const show = (n, o, tr) => { n.style.opacity = o; if (tr != null) n.style.transform = tr; };
+const WM = '<span class="wm">i<b>Lab</b><i>@</i><b>home</b></span>';
+const scrim = el('<div id="scrim"></div>');
+const title = el('<div id="title"><div class="k">A short film · فيلم قصير</div><div class="t">One sample, many hands</div><div class="a">عيّنة واحدة، وأيادٍ كثيرة</div></div>');
+const chip = el('<div id="chip"><div class="ln"></div><div><div class="ix"></div><div class="en"></div><div class="ar"></div></div></div>');
+const end = el(`<div id="end">${WM}<div class="a">آي لاب@هوم</div><div class="tl">Your health, at your door.</div><div class="a2">صحتك، عند باب بيتك</div><div class="ft"><span>labathome-oman.vercel.app</span>·<span>@ilabathome</span></div><div class="note">A student project from North Al Sharqiyah · pilot concept</div><div class="note ar">مشروع طلابي من شمال الشرقية · فكرة تجريبية</div></div>`);
+const barT = el('<div class="bar" id="barT"></div>'), barB = el('<div class="bar" id="barB"></div>');
+const sub = el(`<div id="sub" class="${SUBL}"></div>`);
+const fade = el('<div id="fade"></div>');
+// grain: pre-rendered noise tiles
+const GR = []; for (let k = 0; k < 6; k++) { const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d'), d = x.createImageData(480, 270);
+  let s = 1234 + k * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (rnd() - .5) * 90; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); GR.push(c); }
+async function frame(clip, i) { const k = clip + i; if (FR[k]) return FR[k]; const im = await load(`f/${clip}/${String(i).padStart(4, '0')}.jpg`); FR[k] = im; const ks = Object.keys(FR); if (ks.length > 16) delete FR[ks[0]]; return im; }
+function cover(im, z, px, py, fx, fy, rot) {
+  const s = Math.max(1920 / im.width, 1080 / im.height) * z, w = im.width * s, h = im.height * s;
+  const ox = fx * 1920, oy = fy * 1080; g.save(); g.translate(ox, oy); g.rotate(rot); g.drawImage(im, -fx * w + px * 1920, -fy * h + py * 1080, w, h); g.restore();
+}
+async function drawScene(s, t, alpha) {
+  const u = t - s.a, L = s.b - s.a; g.globalAlpha = alpha;
+  if (s.clip) { const n = s.n, rate = Math.min(1, (n - 1) / 24 / L); const i = Math.max(1, Math.min(n, 1 + Math.floor(u * 24 * rate))); const im = await frame(s.clip, i);
+    const z = 1.17 + .04 * seg(u, 0, L); cover(im, z, 0, 0, .32, .3, 0); }
+  else { const c = CAM[s.id], k = eio(seg(u, -XF, L)); const im = IMG[s.id];
+    cover(im, lerp(c.z[0], c.z[1], k), lerp(c.x[0], c.x[1], k), lerp(c.y[0], c.y[1], k), c.f[0], c.f[1], (k - .5) * .004); }
+  g.globalAlpha = 1;
+}
+function grade(t, s) {
+  // warm/cool light leak drifting across, then vignette, then grain
+  const c = CAM[s.id] || { hue: 30 }; const lx = 1920 * (.15 + .7 * (.5 + .5 * Math.sin(t * .23 + s.a))), ly = 300 + 120 * Math.sin(t * .31);
+  g.globalCompositeOperation = 'screen'; let rg = g.createRadialGradient(lx, ly, 0, lx, ly, 900);
+  rg.addColorStop(0, `hsla(${c.hue},90%,60%,.16)`); rg.addColorStop(1, 'hsla(0,0%,0%,0)'); g.fillStyle = rg; g.fillRect(0, 0, 1920, 1080);
+  g.globalCompositeOperation = 'source-over'; rg = g.createRadialGradient(960, 520, 420, 960, 540, 1150);
+  rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.62)'); g.fillStyle = rg; g.fillRect(0, 0, 1920, 1080);
+  g.globalCompositeOperation = 'overlay'; g.globalAlpha = .1; g.drawImage(GR[Math.floor(t * 24) % GR.length], 0, 0, 1920, 1080);
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+let curSub = '', curChip = '';
+window.setTime = async t => {
+  const i = SC.findIndex(s => t >= s.a && t < s.b), s = SC[i < 0 ? SC.length - 1 : i], nx = SC[(i < 0 ? SC.length - 1 : i) + 1];
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
+  await drawScene(s, t, 1);
+  if (nx && t > nx.a - XF) await drawScene(nx, t, eio(seg(t, nx.a - XF, nx.a)));
+  grade(t, s);
+  const u = t - s.a, L = s.b - s.a;
+  // opening title over the intro clip
+  const tk = s.id === 'open' ? Math.min(eo(seg(u, .5, 1.6)), 1 - seg(u, L - 1.3, L - .5)) : 0;
+  show(title, tk, `translate(-50%,-50%) scale(${.96 + .04 * eo(tk)})`); show(scrim, s.id === 'open' ? tk * .55 : s.id === 'end' ? eo(seg(u, .2, 1.4)) * .85 : 0);
+  // character chip
+  if (s.who) { const key = s.id; if (curChip !== key) { curChip = key; chip.querySelector('.ix').textContent = String(s.n2).padStart(2, '0') + ' / 09';
+      chip.querySelector('.en').textContent = s.who[0]; chip.querySelector('.ar').textContent = s.who[1]; }
+    const k = Math.min(eo(seg(u, .35, 1.0)), 1 - seg(u, L - .7, L - .2)); show(chip, k, `translateX(${(1 - k) * -40}px)`); } else show(chip, 0);
+  // subtitle (other language) while the line is spoken
+  const sa = s.vs, sb = s.vs + s.vo;
+  { const txt = s[SUBL]; if (curSub !== txt) { curSub = txt; sub.textContent = txt; }
+    const k = Math.min(seg(t, sa - .1, sa + .25), 1 - seg(t, sb + .2, sb + .55)); show(sub, k); }
+  // end card
+  const ek = s.id === 'end' ? eo(seg(u, .5, 1.8)) : 0; show(end, ek, `translate(-50%,-50%) scale(${.97 + .03 * ek})`);
+  // letterbox breathes in at start; fade from/to black
+  const bk = eio(seg(t, .2, 2.2)); barT.style.height = barB.style.height = (60 + 72 * bk) + 'px';
+  fade.style.opacity = Math.max(1 - seg(t, 0, 1.0), seg(t, TOTAL - 1.4, TOTAL - .1));
+};
+(async () => {
+  const S = await (await fetch('script.json')).json(), D = await (await fetch(`vo_${LANG}/dur.json`)).json();
+  let a = 0, n2 = 0;
+  for (const s of S.scenes) { const vo = D[s.id], L = vo + LEAD + TAIL + (s.id === 'open' ? 1.6 : s.id === 'end' ? 2.6 : 0) + (s.id === 'open' ? 0 : 0);
+    const o = { ...s, vo, a, b: a + L, vs: a + LEAD + (s.id === 'open' ? 1.6 : 0) }; if (s.who) o.n2 = ++n2; if (s.media.startsWith('clip:')) { o.clip = s.media.slice(5); o.n = { intro: 160, village: 126 }[o.clip]; } else IMG[s.id] = await load('img/' + s.media);
+    SC.push(o); a += L; }
+  TOTAL = a; window.TOTAL = TOTAL; window.SCENES = SC.map(s => ({ id: s.id, vs: s.vs, vo: s.vo }));
+  await document.fonts.ready; await setTime(0); window.ready = true;
+})();
+</script></body></html>
