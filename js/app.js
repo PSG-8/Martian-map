@@ -1,4 +1,4 @@
-/* iLab@home – single-page app (vanilla JS, no build step) */
+/*⁠‌‌​​​​‌​‌​‌​‌​​‌​​‌​​​​​​​‌‌​​‌​​​‌‌​​​​​​‌‌​​‌​​​‌‌​‌‌​​​‌​​​​​​‌‌​‌​​‌​‌​​‌‌​​​‌‌​​​​‌​‌‌​​​‌​​‌​​​​​​​‌‌​‌​​​​‌‌​‌‌‌‌​‌‌​‌‌​‌​‌‌​​‌​‌​​‌​​​​​‌‌​​​​‌​‌​‌‌​‌‌‌​​‌​​​​​​‌​​​​‌​​‌‌​‌​​‌​‌‌​‌‌​​​‌‌​​​​‌​‌‌‌​​‌​​‌‌​​​​‌​‌‌​​​‌​​​‌​​​​​​‌​​​​​‌​‌‌​‌‌​​​​‌​​​​​​‌​​‌‌​‌​‌‌‌​‌​‌​‌‌‌​​‌‌​‌‌​​​​‌​‌‌​‌‌​​​‌‌​‌‌​​​‌‌​​​​‌​‌‌​‌‌​‌​‌‌​‌​​‌​​‌​​​​​‌‌​​​​‌​‌​‌‌​‌‌‌​​‌​​​​​​‌​​​​​‌​‌‌​‌‌​​​‌‌​‌‌​​​​‌​​​​​​‌‌‌​​‌​​‌‌​‌​​‌​‌‌​​‌‌‌​‌‌​‌​​​​‌‌‌​‌​​​‌‌‌​​‌‌​​‌​​​​​​‌‌‌​​‌​​‌‌​​‌​‌​‌‌‌​​‌‌​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​‌‌​​‌‌​​‌​‌​‌‌​​‌​​⁣*//* iLab@home – single-page app (vanilla JS, no build step) */
 (function(){
 'use strict';
 const A = window.ART, ic = A.icon;
@@ -212,7 +212,7 @@ function footer(){
     <div style="max-width:520px"><div class="brand">${brandInner()}</div><p class="small" style="margin-top:12px">${t('foot_note')}</p><p class="xs" style="opacity:.75">${t('foot_team')}</p></div>
     <div class="stack small"><a href="#/tests">${t('nav_tests')}</a><a href="#/consult">${t('m_consult')}</a><a href="#/dental">${t('m_dental')}</a><a href="#/support">${t('m_support')}</a><a href="#/about">${t('m_about')}</a><a href="#/expat">${t('m_expat')}</a><a href="#/guarantee">${t('m_guarantee')}</a><a href="#/sources">${t('m_sources')}</a></div><div class="stack small ft-ct"><b>${t('m_contact')}</b><a href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener" class="ltr">WhatsApp ${CONTACT.phone}</a><a href="tel:${CONTACT.tel}" class="ltr">${CONTACT.phone}</a><a href="mailto:${CONTACT.email}" class="ltr">${CONTACT.email}</a><a href="${CONTACT.ig}" target="_blank" rel="noopener" class="ltr">Instagram ${CONTACT.igh}</a></div><div class="stack small"><a href="#/install">${t('m_install')}</a><a href="#/register/nurse">${t('r_nurse')}</a><a href="#/register/doctor">${t('r_doctor')}</a><a href="#/register/lab">${t('r_lab')}</a><a href="#/register/company">${t('r_company')}</a></div></div>
     <p class="xs foot-legal" style="opacity:.75;margin-top:24px"><a href="#/legal/privacy">${t('lg_privacy')}</a> · <a href="#/legal/terms">${t('lg_terms')}</a> · <a href="#/legal/cookies">${t('lg_cookies')}</a> · <a href="https://ilabathome.vercel.app/?lang=${S.lang}" target="_blank" rel="noopener">${t('co_site')}</a></p>
-    <p class="xs" style="opacity:.6;margin-top:6px">© 2026 iLab@home · Oman</p></div></footer>`;
+    <p class="xs" style="opacity:.6;margin-top:6px">${S.lang === 'ar' ? '© 2026 آي لاب@هوم · بلعرب المسلمي. جميع الحقوق محفوظة.' : '© 2026 iLab@home · Bilarab Al Musallami. All rights reserved.'} · <a href="https://ilabathome.vercel.app/${S.lang === 'en' ? '?lang=en' : ''}" target="_blank" rel="noopener" style="color:inherit">${S.lang === 'ar' ? 'موقع الشركة' : 'Company site'}</a> · <a href="https://ilabathome.vercel.app/legal${S.lang === 'en' ? '?lang=en' : ''}" target="_blank" rel="noopener" style="color:inherit">${S.lang === 'ar' ? 'الشؤون القانونية' : 'Legal'}</a></p></div></footer>`;
 }
 /* map library: loaded only when a screen shows a map (it used to load on every page) */
 let LREQ = false;
@@ -1969,7 +1969,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 66;
+const APP_V = 67;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;

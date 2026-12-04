@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ownership Mark Detector</title>
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--ink:#13233f;--mute:#5b6b86;--line:#dbe4f2;--ok:#0f8a5f;--no:#b42318;--blue:#1257d6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1324;--card:#121d33;--ink:#e8eefb;--mute:#9fb2d4;--line:#24324d;--ok:#3ccf91;--no:#ff7a70;--blue:#6aa1ff}}
+:root[data-theme="dark"]{--bg:#0b1324;--card:#121d33;--ink:#e8eefb;--mute:#9fb2d4;--line:#24324d;--ok:#3ccf91;--no:#ff7a70;--blue:#6aa1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px}
+h1{margin:0 0 4px;font-size:26px}p{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;background:transparent;color:inherit;font:13px/1.5 ui-monospace,monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+button,label.f{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+label.f{background:transparent;border:1px solid var(--line);color:var(--ink)}
+#out{margin-top:16px;font-weight:600;word-break:break-word}.ok{color:var(--ok)}.no{color:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ownership mark detector</h1>
+<p>Paste the source of a page, script or style sheet (View source → copy), or open a file. The tool looks for the invisible zero-width signature and shows who owns the work.</p>
+<div class="card">
+  <textarea id="src" placeholder="Paste source here…"></textarea>
+  <div class="row"><button id="go" type="button">Check</button><label class="f">Open file<input id="file" type="file" hidden></label></div>
+  <div id="out" aria-live="polite"></div>
+</div>
+</main>
+<script>
+const Z0 = '​', Z1 = '‌', ZS = '⁠', ZE = '⁣';
+function decodeAll(t){ const out = []; const re = new RegExp(ZS + '([' + Z0 + Z1 + ']+)' + ZE, 'g'); let m;
+  while ((m = re.exec(t))) { const bits = m[1].split('').map(c => c === Z1 ? '1' : '0').join(''); const bytes = [];
+    for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
+    out.push(new TextDecoder().decode(new Uint8Array(bytes))); } return [...new Set(out)]; }
+function check(t){ const o = document.getElementById('out'); const m = decodeAll(t);
+  o.className = m.length ? 'ok' : 'no'; o.textContent = m.length ? 'Owner mark found: ' + m.join(' | ') : 'No ownership mark found in this text.'; }
+document.getElementById('go').onclick = () => check(document.getElementById('src').value);
+document.getElementById('file').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { document.getElementById('src').value = t.slice(0, 20000); check(t); }); };
+</script>
+</body>
+</html>
