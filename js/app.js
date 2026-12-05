@@ -126,6 +126,7 @@ function topbar(){
   </div></header>`;
 }
 /* v70: plain analyte names + test profile sheet (content in js/info.js) */
+function tName(x, cls){ const c = window.LAHINFO && LAHINFO.tcode(x.id); return (cls ? `<span class="${cls}">${esc(LN(x,'name'))}</span>` : esc(LN(x,'name'))) + (c ? ` <span class="acode" dir="ltr">${esc(c)}</span>` : ''); }
 function hasInfo(id){ return !!(window.LAHINFO && LAHINFO.has(id)); }
 function aPlain(a){ const p = window.LAHINFO && LAHINFO.plain(a.c, S.lang); return { p, base: p || (S.lang === 'ar' ? a.na : a.n), code: p && !p.includes(LAHINFO.sci(a.c)) ? LAHINFO.sci(a.c) : '' }; }
 function aName(a){ const x = aPlain(a); return esc(x.base) + (x.code ? ` <span class="acode" dir="ltr">${esc(x.code)}</span>` : ''); }
@@ -135,7 +136,7 @@ function infoSheet(id){
   const ul = a => `<ul>${a.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`;
   const sec = (cls, emo, k, body) => `<section class="ip-s ${cls}" style="--i:${i++}"><h4><span class="ip-i" aria-hidden="true">${emo}</span>${t(k)}</h4>${body}</section>`;
   const inC = x && S.cart.tests.includes(x.id);
-  modal(`<div class="iprof"><div class="ip-h"><div class="grow"><span class="ip-eb">${t('p_eyebrow')}</span><h3>${esc(x ? LN(x,'name') : id)}</h3>
+  modal(`<div class="iprof"><div class="ip-h"><div class="grow"><span class="ip-eb">${t('p_eyebrow')}</span><h3>${x ? tName(x) : esc(id)}</h3>
     ${x ? `<div class="meta">${x.fasting_hours ? `<span class="chip amber">${t('fasting',{h:x.fasting_hours})}</span>` : `<span class="chip teal">${t('no_fasting')}</span>`}<span class="chip gray">${t('results_in',{h:x.tat_hours})}</span></div>` : ''}</div>
     <button type="button" class="ip-x" data-close aria-label="${esc(t('close'))}">${ic('x',20,2.4)}</button></div>
     ${sec('what','🔬','p_what',`<p>${esc(P.what)}</p>`)}${sec('sym','🤒','p_sym',ul(P.sym))}${sec('who','👥','p_who',ul(P.who))}${sec('cause','🔎','p_cause',ul(P.cause))}${sec('prep','📋','p_prep',`<p>${esc(P.prep)}</p>`)}
@@ -146,7 +147,7 @@ function infoSheet(id){
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-info]'); if (!b) return; e.preventDefault(); e.stopPropagation(); infoSheet(b.dataset.info); });
 function testCard(x, inCart){
   return `<div class="tcard">${A.catIcon(x.cat)}
-    <div class="grow"><h4>${esc(LN(x,'name'))}</h4><div class="muted small">${esc(LN(x,'desc'))}</div>${hasInfo(x.id) ? `<button type="button" class="tinfo" data-info="${esc(x.id)}">${ic('info',15,2.4)} ${t('p_more')}</button>` : ''}
+    <div class="grow"><h4>${tName(x)}</h4><div class="muted small">${esc(LN(x,'desc'))}</div>${hasInfo(x.id) ? `<button type="button" class="tinfo" data-info="${esc(x.id)}">${ic('info',15,2.4)} ${t('p_more')}</button>` : ''}
     <div class="meta">${colChip(x)}<span class="chip ${x.fasting_hours ? 'amber' : 'teal'}">${x.fasting_hours ? t('fasting',{h:x.fasting_hours}) : t('no_fasting')}</span><span class="chip gray">${t('results_in',{h:x.tat_hours})}</span></div></div>
     <div style="text-align:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div class="price">${omr(x.price)} <small>${t('omr')}</small></div>
     <button class="btn sm ${inCart ? 'teal' : 'soft'}" data-add="test:${x.id}">${inCart ? ic('check',16,2.6) + ' ' + t('in_cart') : ic('plus',16,2.6) + ' ' + t('add_cart')}</button></div></div>`;
@@ -156,7 +157,7 @@ function pkgCard(p, inCart){
   return `<div class="pkg ${inCart ? 'on' : ''}">
     ${p.badge ? `<span class="chip ${p.badge === 'best' ? 'purple' : p.badge === 'kids' || p.badge === 'seniors' || p.badge === 'new' ? 'teal' : 'amber'} tag">${t(p.badge === 'best' ? 'best' : p.badge === 'kids' ? 'badge_kids' : p.badge === 'seniors' ? 'badge_seniors' : p.badge === 'new' ? 'badge_new' : 'popular')}</span>` : ''}
     ${A.catIcon('packages')}<h3>${esc(LN(p,'name'))}</h3><p class="muted small" style="margin:0">${esc(LN(p,'desc'))}</p>
-    <ul>${p.test_ids.filter(id => S.catalog.T[id]).map(id => hasInfo(id) ? `<li><button type="button" class="linfo" data-info="${esc(id)}">${esc(LN(S.catalog.T[id],'name'))} ${ic('info',13,2.4)}</button></li>` : `<li>${esc(LN(S.catalog.T[id],'name'))}</li>`).join('')}</ul>
+    <ul>${p.test_ids.filter(id => S.catalog.T[id]).map(id => hasInfo(id) ? `<li><button type="button" class="linfo" data-info="${esc(id)}">${tName(S.catalog.T[id], 'lt')} ${ic('info',13,2.4)}</button></li>` : `<li>${tName(S.catalog.T[id])}</li>`).join('')}</ul>
     <div class="foot"><div><div class="price" style="font-size:1.3rem">${omr(p.price)} <small>${t('omr')}</small>${full > Number(p.price) + 0.0005 ? `<span class="strike">${omr(full)}</span>` : ''}</div>${full > Number(p.price) + 0.0005 ? `<span class="chip teal" style="margin-top:4px">${t('save',{x:omr(full - p.price)})}</span>` : ''}</div>
     <button class="btn ${inCart ? 'teal' : ''} sm" data-add="package:${p.id}">${inCart ? ic('check',18,2.4) + ' ' + t('in_cart') : ic('plus',18,2.4) + ' ' + t('add_cart')}</button></div></div>`;
 }
@@ -890,7 +891,7 @@ async function viewReport(id){
   if (o.status !== 'completed') return go('app/order/' + id);
   const res = o.results || {}; const p = o.patient || {};
   let flags = 0; const notes = []; const r0 = a => prA(a, p);
-  const rows = (o.tests || []).map(x => `<tr class="grp"><td colspan="5">${esc(LN(x,'name'))}</td></tr>` + x.analytes.map(a0 => { const a = r0(a0); const r = res[a.c] || {}; const fx = resFlag(a, r); if (r.f && r.f !== 'N') { flags++; const n = INSIGHT[a.c] && INSIGHT[a.c][r.f]; if (n) notes.push(`<li><b>${aName(a)}:</b> ${esc(n[S.lang === 'ar' ? 1 : 0])}</li>`); }
+  const rows = (o.tests || []).map(x => `<tr class="grp"><td colspan="5">${tName(x)}</td></tr>` + x.analytes.map(a0 => { const a = r0(a0); const r = res[a.c] || {}; const fx = resFlag(a, r); if (r.f && r.f !== 'N') { flags++; const n = INSIGHT[a.c] && INSIGHT[a.c][r.f]; if (n) notes.push(`<li><b>${aName(a)}:</b> ${esc(n[S.lang === 'ar' ? 1 : 0])}</li>`); }
       const lo = a.lo != null ? a.lo : (a.hi != null ? 0 : null), hi = a.hi != null ? a.hi : (a.lo != null ? a.lo * 2.5 : null); let pos = 50;
       if (lo != null && hi != null && r.v != null) { const span = hi - lo; pos = Math.max(3, Math.min(97, 20 + (r.v - lo) / span * 60)); }
       return `<tr><td>${aName(a)}</td><td class="num b" style="color:${!r.f || r.f === 'N' ? 'inherit' : fx.m ? '#9a6400' : 'var(--red)'}">${r.v ?? '—'} <span class="xs muted" dir="ltr" style="font-weight:500">${esc(a.u)}</span></td><td class="small muted num">${rangeTxt(a)}</td><td class="rb-col" style="width:120px"><div class="rangebar"><i style="left:${pos}%"></i></div></td><td>${r.f ? `<span class="flag ${r.f}${fx.m ? ' mild' : ''}${fx.c ? ' crit' : ''}">${fx.c ? t('g_crit') : flagLbl(fx)}</span>` : ''}</td></tr>`; }).join('')).join('');
@@ -2113,7 +2114,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 70;
+const APP_V = 71;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
