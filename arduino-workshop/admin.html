@@ -60,6 +60,10 @@ td select{border:1px solid var(--line);border-radius:8px;padding:4px;font:700 13
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 .upd{color:var(--mut);font-size:12px;font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:2px solid var(--line)}.tab{border:0;border-radius:10px 10px 0 0;background:none;color:var(--mut);padding:10px 16px;margin-bottom:-2px;border-bottom:3px solid transparent}.tab.on{color:var(--navy);border-bottom-color:var(--or)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.star{background:#FFD23F;border-color:#FFD23F;color:var(--navy)}
+.note{background:#FFF7EC;border:1px solid #FFD39A;color:#7A4A00;border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px;margin-bottom:12px}
+.rate{color:#E0A100;letter-spacing:1px;white-space:nowrap}
 @media(max-width:700px){table,thead,tbody,tr,td{display:block;min-width:0}thead{display:none}.tbl{background:none;border:0}
  tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:8px 4px}td{border:0;padding:4px 12px}
  td[data-l]:before{content:attr(data-l);display:block;color:var(--mut);font-size:11px;font-weight:800}}
@@ -67,7 +71,7 @@ td select{border:1px solid var(--line);border-radius:8px;padding:4px;font:700 13
 </head>
 <body>
 <header><div class="hw"><span class="wm">P⏻WER <b>ON</b></span><small>لوحة التسجيلات · Registrations</small>
- <div class="sp" id="tools" hidden><button id="refresh" type="button">↻ تحديث</button><button class="pri" id="csv" type="button">⬇ تحميل Excel</button><button id="logout" type="button">خروج</button></div></div></header>
+ <div class="sp" id="tools" hidden><a class="btn star" href="/stars" target="_blank">⭐ لوحة النجوم</a><button id="refresh" type="button">↻ تحديث</button><button class="pri" id="csv" type="button">⬇ تحميل Excel</button><button id="logout" type="button">خروج</button></div></div></header>
 <main>
  <form class="login" id="login">
   <h1>دخول المقدم</h1><p>هذه الصفحة خاصة فيك. اكتب كلمة المرور.</p>
@@ -75,6 +79,8 @@ td select{border:1px solid var(--line);border-radius:8px;padding:4px;font:700 13
   <button class="pri" type="submit">دخول</button><div class="msg" id="lmsg"></div>
  </form>
  <section id="app" hidden>
+  <div class="tabs"><button type="button" class="tab on" data-tab="regs">التسجيلات</button><button type="button" class="tab" data-tab="fb">التقييم والشهادات</button></div>
+  <div id="regsPane">
   <div class="stats">
    <div class="st"><small>إجمالي التسجيلات</small><b id="sTotal">0</b></div>
    <div class="st g"><small>مؤكد</small><b id="sConf">0</b></div>
@@ -90,7 +96,15 @@ td select{border:1px solid var(--line);border-radius:8px;padding:4px;font:700 13
    <span class="upd" id="upd"></span>
   </div>
   <div class="brk" id="brk"></div>
-  <div class="tbl"><table><thead><tr><th>#</th><th>الاسم</th><th>التواصل</th><th>الحالة</th><th>حضر</th><th>سيحضر؟</th><th>أردوينو</th><th>برمجة</th><th>لابتوب</th><th>سمع من</th><th>يتمنى يتعلم</th><th>التاريخ</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>#</th><th>الاسم</th><th>التواصل</th><th>الحالة</th><th>حضر</th><th>سيحضر؟</th><th>أردوينو</th><th>برمجة</th><th>سمع من</th><th>يتمنى يتعلم</th><th>التاريخ</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+  <div id="fbPane" hidden>
+   <div class="ctl"><span class="sw" id="fbSw"></span><a class="btn" href="/feedback" target="_blank">فتح صفحة التقييم ↗</a><button type="button" id="fbCsv">⬇ تحميل التقييمات Excel</button></div>
+   <p class="note">صفحة التقييم مقفلة لين تفتحها أنت. أول ما يرسل المشارك تقييمه تطلع له شهادته باسمه. لا تفتحها قبل موافقة إدارة الجامعة على استخدام الختم.</p>
+   <div class="stats" id="fbStats"></div>
+   <div class="brk" id="fbBrk"></div>
+   <div class="tbl"><table><thead><tr><th>#</th><th>الاسم في الشهادة</th><th>التقييم العام</th><th>المحتوى</th><th>المقدم</th><th>السرعة</th><th>ينصح غيره؟</th><th>أعجبه</th><th>اقتراحات</th><th>التاريخ</th></tr></thead><tbody id="fbRows"></tbody></table></div>
+  </div>
  </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -125,7 +139,7 @@ function render(markNew){
  if(document.activeElement!==$('#seats'))$('#seats').value=data.seats;
  const brk=(k,t)=>{const m={};rows.forEach(r=>{const v=r[k]||'—';m[v]=(m[v]||0)+1});const mx=Math.max(1,...Object.values(m));
   return `<div class="bk"><h3>${t}</h3>${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<div class="bar"><span>${esc(lab(v))}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join('')||'<small>—</small>'}</div>`};
- $('#brk').innerHTML=rows.length?brk('will_attend','هل سيحضر؟')+brk('arduino_exp','خبرة الأردوينو')+brk('heard_from','من وين سمعوا')+brk('laptop','لابتوب'):'';
+ $('#brk').innerHTML=rows.length?brk('will_attend','هل سيحضر؟')+brk('arduino_exp','خبرة الأردوينو')+brk('heard_from','من وين سمعوا'):'';
  const list=rows.filter(r=>(!fs||r.status===fs)&&(!q||[r.name,r.phone,r.email,r.ticket,r.student_id,r.major].join(' ').toLowerCase().includes(q))).slice().reverse();
  $('#rows').innerHTML=list.length?list.map(r=>`<tr class="${markNew&&!seen.has(r.id)?'new':''}">
   <td data-l="التذكرة"><span class="tk">${esc(r.ticket)}</span></td>
@@ -133,10 +147,10 @@ function render(markNew){
   <td data-l="التواصل"><a class="en" href="https://wa.me/${esc(r.phone.replace('+',''))}" target="_blank" rel="noopener">${esc(r.phone)}</a><small><a class="en" href="mailto:${esc(r.email)}">${esc(r.email)}</a></small></td>
   <td data-l="الحالة"><select data-id="${r.id}" data-f="status">${['Confirmed','Waitlist','Cancelled'].map(s=>`<option value="${s}"${s===r.status?' selected':''}>${L[s]}</option>`).join('')}</select></td>
   <td data-l="حضر"><input class="chk" type="checkbox" data-id="${r.id}" data-f="attended"${r.attended?' checked':''} aria-label="حضر"></td>
-  <td data-l="سيحضر؟">${esc(lab(r.will_attend))}</td><td data-l="أردوينو">${esc(lab(r.arduino_exp))}</td><td data-l="برمجة">${esc(lab(r.coding_exp))}</td><td data-l="لابتوب">${esc(lab(r.laptop))}</td><td data-l="سمع من">${esc(lab(r.heard_from))}</td>
+  <td data-l="سيحضر؟">${esc(lab(r.will_attend))}</td><td data-l="أردوينو">${esc(lab(r.arduino_exp))}</td><td data-l="برمجة">${esc(lab(r.coding_exp))}</td><td data-l="سمع من">${esc(lab(r.heard_from))}</td>
   <td data-l="يتمنى يتعلم" style="max-width:240px">${esc(r.expectations||'')}</td>
   <td data-l="التاريخ"><small class="en">${new Date(r.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</small></td>
-  <td><button class="del" type="button" data-id="${r.id}" data-f="delete" title="حذف" aria-label="حذف">🗑</button></td></tr>`).join(''):`<tr><td colspan="13" class="empty">${rows.length?'ما فيه نتائج للبحث':'ما فيه تسجيلات للحين. أول ما يسجل أحد بيظهر هنا.'}</td></tr>`;
+  <td><button class="del" type="button" data-id="${r.id}" data-f="delete" title="حذف" aria-label="حذف">🗑</button></td></tr>`).join(''):`<tr><td colspan="12" class="empty">${rows.length?'ما فيه نتائج للبحث':'ما فيه تسجيلات للحين. أول ما يسجل أحد بيظهر هنا.'}</td></tr>`;
 }
 async function upd(id,field,val){
  if(field==='delete'&&!confirm('حذف هذا التسجيل نهائياً؟'))return;
@@ -149,14 +163,37 @@ $('#saveSeats').onclick=()=>upd(0,'seats',String($('#seats').value));
 $('#refresh').onclick=()=>load();
 $('#logout').onclick=logout;
 $('#csv').onclick=()=>{
- const cols=[['ticket','Ticket'],['status','Status'],['attended','Attended'],['name','Name'],['phone','Phone'],['email','Email'],['student_id','Student ID'],['major','Major'],['will_attend','Will attend'],['arduino_exp','Arduino'],['coding_exp','Coding'],['laptop','Laptop'],['heard_from','Heard from'],['expectations','Expectations'],['created_at','Registered at']];
+ const cols=[['ticket','Ticket'],['status','Status'],['attended','Attended'],['name','Name'],['phone','Phone'],['email','Email'],['student_id','Student ID'],['major','Major'],['will_attend','Will attend'],['arduino_exp','Arduino'],['coding_exp','Coding'],['heard_from','Heard from'],['expectations','Expectations'],['created_at','Registered at']];
  const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
- const csv='﻿'+[cols.map(c=>c[1]).join(',')].concat(data.rows.map(r=>cols.map(([k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString('en-GB'):(['will_attend','arduino_exp','coding_exp','laptop','heard_from','status'].includes(k)?lab(r[k]):r[k]))).join(','))).join('\r\n');
+ const csv='﻿'+[cols.map(c=>c[1]).join(',')].concat(data.rows.map(r=>cols.map(([k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString('en-GB'):(['will_attend','arduino_exp','coding_exp','heard_from','status'].includes(k)?lab(r[k]):r[k]))).join(','))).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='power-on-registrations.csv';a.click();
+};
+const FL={slow:'بطيئة',right:'مناسبة',fast:'سريعة',yes:'نعم',maybe:'ربما',no:'لا'};
+let fb=null;
+async function loadFb(){
+ try{const d=await rpc('workshop_admin_feedback',{pass});if(!d.ok)return;fb=d;renderFb()}catch(e){}
+}
+function renderFb(){
+ const rows=fb.rows,avg=k=>{const v=rows.map(r=>r[k]).filter(x=>x);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'—'};
+ const sw=$('#fbSw');sw.className='sw '+(fb.open?'on':'off');sw.innerHTML=`${fb.open?'● صفحة التقييم مفتوحة':'● صفحة التقييم مقفلة'} <button type="button" id="fbTog" style="padding:3px 10px">${fb.open?'إقفال':'فتح'}</button>`;
+ $('#fbTog').onclick=async()=>{if(!fb.open&&!confirm('فتح صفحة التقييم؟ المشاركين بيقدرون يرسلون التقييم وتطلع لهم الشهادة.'))return;try{const d=await rpc('workshop_admin_update',{pass,reg_id:0,field:'feedback_open',val:String(!fb.open)});if(!d.ok)throw 0;toast('تم الحفظ ✓');loadFb()}catch(e){toast('ما انحفظ')}};
+ $('#fbStats').innerHTML=`<div class="st"><small>عدد التقييمات / الشهادات</small><b>${rows.length}</b></div><div class="st o"><small>التقييم العام من 5</small><b>${avg('overall')}</b></div><div class="st"><small>المحتوى من 5</small><b>${avg('content')}</b></div><div class="st g"><small>المقدم من 5</small><b>${avg('presenter')}</b></div>`;
+ const brk=(k,t)=>{const m={};rows.forEach(r=>{const v=r[k]||'—';m[v]=(m[v]||0)+1});const mx=Math.max(1,...Object.values(m));
+  return `<div class="bk"><h3>${t}</h3>${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<div class="bar"><span>${esc(FL[v]||v)}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join('')}</div>`};
+ $('#fbBrk').innerHTML=rows.length?brk('pace','سرعة الشرح')+brk('recommend','ينصح غيره؟')+brk('next_topic','الورشة الجاية'):'';
+ const st=n=>n?`<span class="rate">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
+ $('#fbRows').innerHTML=rows.length?rows.slice().reverse().map(r=>`<tr><td data-l="التذكرة"><span class="tk">${esc(r.ticket)}</span></td><td data-l="الاسم في الشهادة"><b>${esc(r.cert_name)}</b><small>${esc(r.reg_name)}</small></td><td data-l="التقييم العام">${st(r.overall)}</td><td data-l="المحتوى">${st(r.content)}</td><td data-l="المقدم">${st(r.presenter)}</td><td data-l="السرعة">${esc(FL[r.pace]||r.pace||'')}</td><td data-l="ينصح غيره؟">${esc(FL[r.recommend]||r.recommend||'')}</td><td data-l="أعجبه" style="max-width:220px">${esc(r.liked||'')}</td><td data-l="اقتراحات" style="max-width:220px">${esc(r.suggest||'')}</td><td data-l="التاريخ"><small class="en">${new Date(r.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</small></td></tr>`).join(''):`<tr><td colspan="10" class="empty">ما فيه تقييمات للحين.</td></tr>`;
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.tab==='fb';$('#fbPane').hidden=!f;$('#regsPane').hidden=f;if(f)loadFb()});
+$('#fbCsv').onclick=()=>{if(!fb)return;
+ const cols=[['ticket','Ticket'],['cert_name','Name on certificate'],['reg_name','Registered name'],['phone','Phone'],['overall','Overall /5'],['content','Content /5'],['presenter','Presenter /5'],['pace','Pace'],['recommend','Recommend'],['next_topic','Next workshop'],['liked','Liked'],['suggest','Suggestions'],['created_at','Sent at']];
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const csv='\ufeff'+[cols.map(c=>c[1]).join(',')].concat(fb.rows.map(r=>cols.map(([k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString('en-GB'):(FL[r[k]]||r[k]))).join(','))).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='power-on-feedback.csv';a.click();
 };
 function logout(){pass='';try{sessionStorage.removeItem('po-admin')}catch(e){}clearInterval(timer);$('#app').hidden=true;$('#tools').hidden=true;$('#login').hidden=false}
 async function enter(){
- if(await load(true)){try{sessionStorage.setItem('po-admin',pass)}catch(e){}$('#login').hidden=true;$('#app').hidden=false;$('#tools').hidden=false;clearInterval(timer);timer=setInterval(()=>load(),30000)}
+ if(await load(true)){try{sessionStorage.setItem('po-admin',pass)}catch(e){}$('#login').hidden=true;$('#app').hidden=false;$('#tools').hidden=false;clearInterval(timer);timer=setInterval(()=>{load();if(!$('#fbPane').hidden)loadFb()},30000)}
 }
 $('#login').onsubmit=e=>{e.preventDefault();pass=$('#pw').value;$('#lmsg').textContent='';enter()};
 if(pass)enter();

@@ -128,7 +128,6 @@ textarea{min-height:84px;resize:vertical}
     <div class="f full grp" data-name="attend"><span class="q"><span data-t="attend">هل ستحضر الورشة؟</span> <i>*</i></span><div class="opts" data-opts="attend"></div><span class="err-msg" data-for="attend"></span></div>
     <div class="f full grp" data-name="arduino"><span class="q"><span data-t="arduino">هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟</span> <i>*</i></span><div class="opts" data-opts="arduino"></div><span class="err-msg" data-for="arduino"></span></div>
     <div class="f full grp" data-name="coding"><span class="q" data-t="coding">خبرتك في البرمجة</span><div class="opts" data-opts="coding"></div></div>
-    <div class="f full grp" data-name="laptop"><span class="q" data-t="laptop">هل تقدر تحضر لابتوب؟</span><div class="opts" data-opts="laptop"></div></div>
     <div class="f full grp" data-name="heard"><span class="q"><span data-t="heard">من وين سمعت عن الورشة؟</span> <i>*</i></span><div class="opts" data-opts="heard"></div><span class="err-msg" data-for="heard"></span></div>
     <div class="f full"><label for="expect" data-t="expect">وش تتمنى تتعلم أو تسوي في الورشة؟</label><textarea id="expect" name="expect" maxlength="500"></textarea></div>
     <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -158,25 +157,24 @@ const OPTS = {
  attend: [['yes','نعم، بالتأكيد','Yes, definitely'],['probably','غالباً','Probably'],['unsure','لست متأكداً','Not sure yet']],
  arduino: [['never','أول مرة أسمع عنه','Never heard of it'],['heard','أعرف عنه بس ما جربت','Heard of it, never tried'],['tried','جربت مشروع بسيط','Tried a small project'],['experienced','عندي خبرة','Experienced']],
  coding: [['none','ما عندي','None'],['beginner','مبتدئ','Beginner'],['intermediate','متوسط','Intermediate'],['advanced','متقدم','Advanced']],
- laptop: [['yes','نعم','Yes'],['no','لا','No'],['maybe','ربما','Maybe']],
  heard: [['poster','ملصق','Poster'],['whatsapp','واتساب','WhatsApp'],['instagram','إنستغرام','Instagram'],['friend','صديق','A friend'],['lecturer','محاضر','Lecturer'],['other','أخرى','Other']]
 };
 const T = {
  ar:{badge:'تحدي الفرق',h1:'شغّل مستقبلك مع الأردوينو',lead:'ورشة عملية للمبتدئين: وصّل، برمج، وابنِ رادار مرور حقيقي مع فريقك. ما تحتاج أي خبرة سابقة.',dL:'التاريخ',d:'الثلاثاء 15 ديسمبر 2026',tL:'الوقت',t:'12:00 – 2:00 ظهراً',pL:'المكان',p:'جامعة التقنية والعلوم التطبيقية – إبراء',pS:'جامعة التقنية – إبراء',
   fh:'احجز مقعدك',fs:'يأخذ أقل من دقيقة. الحقول المعلّمة بـ * مطلوبة.',name:'الاسم الكامل',phone:'رقم الهاتف (واتساب)',phoneH:'رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة',email:'البريد الإلكتروني',emailH:'للتواصل معك بخصوص الورشة',sid:'الرقم الجامعي (اختياري)',major:'الكلية / التخصص',
-  attend:'هل ستحضر الورشة؟',arduino:'هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟',coding:'خبرتك في البرمجة',laptop:'هل تقدر تحضر لابتوب؟',heard:'من وين سمعت عن الورشة؟',expect:'وش تتمنى تتعلم أو تسوي في الورشة؟',submit:'سجّلني الآن',sending:'جاري التسجيل…',privacy:'بياناتك تُستخدم فقط لتنظيم الورشة والتواصل معك بخصوصها.',
+  attend:'هل ستحضر الورشة؟',arduino:'هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟',coding:'خبرتك في البرمجة',heard:'من وين سمعت عن الورشة؟',expect:'وش تتمنى تتعلم أو تسوي في الورشة؟',submit:'سجّلني الآن',sending:'جاري التسجيل…',privacy:'بياناتك تُستخدم فقط لتنظيم الورشة والتواصل معك بخصوصها.',
   tn:'الاسم',gcal:'أضف إلى تقويم Google',ics:'ملف التقويم (.ics)',by:'مقدم الورشة',lang:'English',
   soon:'التسجيل يفتح قريباً جداً. احفظ هذه الصفحة وارجع لها.',closed:'التسجيل مغلق حالياً.',
   e_name:'اكتب اسمك الكامل',e_phone:'اكتب رقم هاتف صحيح',e_email:'اكتب بريد إلكتروني صحيح',e_pick:'اختر إجابة',e_net:'صار خطأ في الاتصال. تأكد من الإنترنت وحاول مرة ثانية.',
-  okH:'تم تأكيد مقعدك! 🎉',okP:'احفظ رقم تذكرتك أو خذ لقطة شاشة. نشوفك في الورشة!',waitH:'أنت في قائمة الانتظار',waitP:'اكتملت المقاعد، وبنتواصل معك إذا توفر مقعد.',dupH:'أنت مسجّل من قبل 👍',dupP:'لقينا تسجيلك بنفس البريد أو الرقم. هذه تذكرتك:',
+  okH:'تم تأكيد مقعدك! 🎉',okP:'احفظ رقم تذكرتك أو خذ لقطة شاشة. نشوفك في الورشة!',waitH:'أنت في قائمة الانتظار',waitP:'اكتملت المقاعد، وبنتواصل معك إذا توفر مقعد.',dupH:'أنت مسجّل من قبل 👍',dupP:'لقينا تسجيلك بنفس البريد أو الرقم. هذه تذكرتك:',updH:'تم تحديث بياناتك ✅',updP:'لقينا تسجيلك السابق وعدّلنا المعلومات. تذكرتك نفسها ما تغيّرت:',
   st_ok:'مؤكد',st_wait:'انتظار',left:n=>`باقي ${n} مقعد`,full:'اكتملت المقاعد، التسجيل الآن على قائمة الانتظار'},
  en:{badge:'TEAM CHALLENGE',h1:'Build your future with Arduino',lead:'A hands-on workshop for beginners: wire it, code it, and build a real traffic radar with your team. No experience needed.',dL:'Date',d:'Tuesday 15 December 2026',tL:'Time',t:'12:00 – 2:00 PM',pL:'Place',p:'University of Technology and Applied Sciences – Ibra',pS:'UTAS – Ibra',
   fh:'Save your seat',fs:'Takes less than a minute. Fields marked * are required.',name:'Full name',phone:'Phone (WhatsApp)',phoneH:'8-digit Omani number, or the full number with country code',email:'Email',emailH:'So we can contact you about the workshop',sid:'Student ID (optional)',major:'College / major',
-  attend:'Will you attend?',arduino:'Do you already know anything about Arduino or this workshop?',coding:'Programming experience',laptop:'Can you bring a laptop?',heard:'How did you hear about the workshop?',expect:'What do you hope to learn or build?',submit:'Register me',sending:'Registering…',privacy:'Your details are only used to organise the workshop and contact you about it.',
+  attend:'Will you attend?',arduino:'Do you already know anything about Arduino or this workshop?',coding:'Programming experience',heard:'How did you hear about the workshop?',expect:'What do you hope to learn or build?',submit:'Register me',sending:'Registering…',privacy:'Your details are only used to organise the workshop and contact you about it.',
   tn:'Name',gcal:'Add to Google Calendar',ics:'Calendar file (.ics)',by:'Presenter',lang:'العربية',
   soon:'Registration opens very soon. Save this page and come back.',closed:'Registration is closed.',
   e_name:'Please write your full name',e_phone:'Please enter a valid phone number',e_email:'Please enter a valid email',e_pick:'Please choose an answer',e_net:'Connection problem. Check your internet and try again.',
-  okH:'Your seat is confirmed! 🎉',okP:'Save your ticket number or take a screenshot. See you at the workshop!',waitH:"You're on the waiting list",waitP:'All seats are taken. We will contact you if a seat opens.',dupH:"You're already registered 👍",dupP:'We found your registration with the same email or phone. Here is your ticket:',
+  okH:'Your seat is confirmed! 🎉',okP:'Save your ticket number or take a screenshot. See you at the workshop!',waitH:"You're on the waiting list",waitP:'All seats are taken. We will contact you if a seat opens.',dupH:"You're already registered 👍",dupP:'We found your registration with the same email or phone. Here is your ticket:',updH:'Your details are updated ✅',updP:'We found your earlier registration and updated it. Your ticket stays the same:',
   st_ok:'Confirmed',st_wait:'Waitlist',left:n=>`${n} seats left`,full:'All seats taken, new registrations join the waiting list'}
 };
 let lang; try{lang=localStorage.getItem('rr-lang')}catch(e){}
@@ -250,7 +248,7 @@ $('#reg').onsubmit=async e=>{
 function showDone(d){
  lastResult=d;const t=T[lang],wait=d.status!=='Confirmed';
  $('#formWrap').style.display='none';$('#done').classList.add('show');
- $('#doneH').textContent=d.duplicate?t.dupH:wait?t.waitH:t.okH;$('#doneP').textContent=d.duplicate?t.dupP:wait?t.waitP:t.okP;
+ $('#doneH').textContent=d.updated?t.updH:d.duplicate?t.dupH:wait?t.waitH:t.okH;$('#doneP').textContent=d.updated?t.updP:d.duplicate?t.dupP:wait?t.waitP:t.okP;
  $('#tNo').textContent=d.ticket;$('#tSt').textContent=wait?t.st_wait:t.st_ok;$('#tSt').classList.toggle('wait',wait);$('#tName').textContent=d.name||'';
  $('#done').scrollIntoView({behavior:'smooth',block:'start'});
 }

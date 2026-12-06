@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>POWER ON · لوحة النجوم</title>
+<meta name="theme-color" content="#0B1540">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1540;--navy2:#13215E;--or:#F7941D;--gold:#FFD23F;--mut:#AEB9E8;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{color:#fff;font:600 16px/1.5 Cairo,system-ui,sans-serif;background:radial-gradient(900px 600px at 85% -10%,rgba(247,148,29,.25),transparent 60%),radial-gradient(900px 700px at -10% 20%,rgba(58,91,199,.45),transparent 60%),var(--navy);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none}
+.en{font-family:"Space Grotesk",Cairo,sans-serif}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:16px 16px 24px;min-height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wm{font:700 clamp(28px,4vw,44px)/1 "Space Grotesk";direction:ltr;letter-spacing:-1px;display:flex;align-items:center}
+.wm svg{width:.8em;height:.8em;margin:0 .02em}.wm b{color:var(--or);margin-inline-start:.2em}
+.ttl{display:flex;flex-direction:column}.ttl small{font:700 12px "Space Grotesk";letter-spacing:3px;color:var(--or)}.ttl h1{font:900 clamp(20px,2.6vw,30px)/1.2 Cairo}
+.tools{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{font:800 14px Cairo;border-radius:10px;padding:8px 12px;border:1.5px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+select option{color:#0B1540}
+button.pri{background:var(--or);border-color:var(--or);color:var(--navy)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.board{position:relative;margin-top:22px;flex:1}
+.row{position:absolute;left:0;right:0;height:calc(var(--h) - 10px);display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);padding:0 clamp(12px,2vw,24px);border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1.5px solid var(--line);transition:top .9s cubic-bezier(.2,.9,.25,1.15),background .4s,border-color .4s,box-shadow .4s;overflow:hidden}
+.row .fill{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),transparent);transition:width .9s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.row>*:not(.fill){position:relative}
+.rk{font:700 calc(var(--h)*.42)/1 "Space Grotesk";width:1.6em;text-align:center;color:var(--mut)}
+.row.r1{border-color:var(--gold);background:linear-gradient(90deg,rgba(255,210,63,.22),rgba(255,255,255,.05));box-shadow:0 0 0 3px rgba(255,210,63,.25),0 20px 50px -20px rgba(255,210,63,.6)}
+.row.r1 .rk{color:var(--gold)}.row.r2 .rk{color:#DDE3F5}.row.r3 .rk{color:#F0A860}
+.badge{width:calc(var(--h)*.62);height:calc(var(--h)*.62);border-radius:16px;background:var(--c);color:var(--navy);display:grid;place-items:center;font:700 calc(var(--h)*.26) "Space Grotesk";flex:none;box-shadow:0 8px 20px -8px var(--c)}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font:700 calc(var(--h)*.36)/1.05 "Space Grotesk";letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+.crown{font-size:calc(var(--h)*.32);margin-inline-start:.3em;display:none}.row.r1.has .crown{display:inline}
+.sc{display:flex;align-items:center;gap:.25em;font:700 calc(var(--h)*.46)/1 "Space Grotesk";color:var(--gold);flex:none;direction:ltr}
+.sc svg{width:.8em;height:.8em}
+.row.pop{animation:pop .8s}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.035)}100%{transform:scale(1)}}
+.row.pop .sc{animation:glow .9s}
+@keyframes glow{0%,100%{text-shadow:none}30%{text-shadow:0 0 24px var(--gold)}}
+.plus1{position:absolute;inset-inline-end:clamp(90px,12vw,150px);font:700 calc(var(--h)*.34) "Space Grotesk";color:var(--gold);animation:up 1s forwards;pointer-events:none}
+@keyframes up{from{opacity:1;transform:translateY(10px)}to{opacity:0;transform:translateY(-30px)}}
+.ctl{display:none;gap:6px;flex:none}
+body.admin .ctl{display:flex}
+body.admin.show .ctl{display:none}
+.ctl button{padding:6px 12px;font-size:18px;line-height:1}
+.ctl button.add{background:var(--gold);border-color:var(--gold);color:var(--navy);font:900 16px Cairo}
+#adminTools{display:contents}[hidden],#adminTools[hidden]{display:none!important}
+.hint{color:var(--mut);font-size:13px;margin-top:10px;text-align:center}
+.login{position:fixed;inset:0;display:grid;place-items:center;background:rgba(11,21,64,.85);z-index:5}
+.login form{background:#fff;color:var(--navy);border-radius:20px;padding:24px;width:min(360px,92vw)}
+.login h2{font:900 22px Cairo}.login p{color:#59639A;font-size:14px}
+.login input{width:100%;margin-top:14px;background:#F3F5FB;color:var(--navy);border:1.5px solid #D5DCF0;direction:ltr;font:600 16px "Space Grotesk";padding:12px}
+.login .bt{display:flex;gap:8px;margin-top:12px}.login .bt button{flex:1;padding:11px}.login .bt button:not(.pri){background:#F3F5FB;color:var(--navy);border-color:#D5DCF0}
+.msg{color:#C0392B;font-weight:800;font-size:13px;min-height:18px;margin-top:6px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:var(--navy);padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6}
+.toast.show{opacity:1}
+.cf{position:fixed;top:-20px;width:10px;height:16px;border-radius:2px;pointer-events:none;z-index:4;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.edit{display:none;margin-top:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px;gap:8px;flex-wrap:wrap;align-items:center}
+body.admin .edit.open{display:flex}
+.edit input{width:130px;background:rgba(255,255,255,.1);direction:ltr;font-family:"Space Grotesk"}
+@media (max-width:640px){.row{gap:8px;padding:0 10px;border-radius:14px}.rk{width:1em;font-size:calc(var(--h)*.32)}.badge{border-radius:10px;width:calc(var(--h)*.46);height:calc(var(--h)*.46);font-size:calc(var(--h)*.2)}.nm b{font-size:calc(var(--h)*.28)}.sc{font-size:calc(var(--h)*.34)}.ctl{gap:3px;flex-direction:column}.ctl button{padding:2px 8px;font-size:13px;min-width:44px}.ctl button.add{font-size:12px}.crown{display:none!important}}
+@media (prefers-reduced-motion:reduce){.row,.row .fill{transition:none}.row.pop,.row.pop .sc{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="wm">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<b>ON</b></div>
+  <div class="ttl"><small>RADAR RUSH · STAR BOARD</small><h1>لوحة النجوم</h1></div>
+  <div class="tools" id="tools">
+   <button type="button" id="loginBtn">🔑 تحكم المقدم</button>
+   <span id="adminTools" hidden>
+    <button type="button" id="showBtn" title="يخفي الأزرار للعرض على الشاشة">📽 وضع العرض</button>
+    <button type="button" id="editBtn">✏️ الفرق</button>
+    <button type="button" id="fsBtn">⛶</button>
+   </span>
+   <button type="button" id="sndBtn" title="الصوت">🔊</button>
+  </div>
+ </header>
+ <div class="edit" id="edit">
+  <span>عدد الفرق</span><select id="count"></select>
+  <span id="names" style="display:contents"></span>
+  <button type="button" id="reset" style="margin-inline-start:auto;border-color:#FF6B6B;color:#FF9C9C">تصفير النجوم</button>
+ </div>
+ <div class="board" id="board" aria-live="polite"></div>
+ <p class="hint" id="hint"></p>
+</div>
+<div class="login" id="login" hidden><form id="lf"><h2>تحكم المقدم</h2><p>نفس كلمة مرور لوحة التسجيلات.</p><input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="msg" id="lmsg"></div><div class="bt"><button class="pri" type="submit">دخول</button><button type="button" id="lc">إلغاء</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script>
+const SB_URL='https://fggepzkvpidqfbmrqjgb.supabase.co',SB_KEY='sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
+const $=s=>document.querySelector(s);
+const STAR='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+let pass='',teams=[],count=6,rows={},busy=false,sound=true,actx=null,lastLeader=null,first=true;
+try{pass=sessionStorage.getItem('po-admin')||''}catch(e){}
+async function rpc(fn,body){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function beep(f,ms,d=0){if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime+d,o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+ms/1000+.02)}catch(e){}}
+function confetti(){const cols=['#F7941D','#FFD23F','#2FD07A','#5B7CE8','#FF6FB5','#fff'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+function rowH(){const n=Math.max(teams.length,1),avail=innerHeight-$('#board').getBoundingClientRect().top-50;return Math.max(64,Math.min(130,avail/n))}
+function draw(){
+ const b=$('#board'),h=rowH();b.style.setProperty('--h',h+'px');b.style.height=teams.length*h+'px';
+ const max=Math.max(1,...teams.map(t=>t.stars));const ids=new Set(teams.map(t=>t.id));
+ Object.keys(rows).forEach(id=>{if(!ids.has(+id)){rows[id].el.remove();delete rows[id]}});
+ teams.forEach((t,i)=>{
+  let r=rows[t.id];
+  if(!r){const el=document.createElement('div');el.className='row';el.innerHTML=`<i class="fill"></i><div class="rk"></div><div class="badge"></div><div class="nm"><b></b></div><div class="sc"></div><div class="ctl"><button type="button" class="add" data-a="plus" data-id="${t.id}" aria-label="نجمة">+⭐</button><button type="button" data-a="minus" data-id="${t.id}" aria-label="ناقص">−</button></div>`;el.style.top=i*h+'px';b.appendChild(el);r=rows[t.id]={el,stars:t.stars}}
+  const el=r.el;el.style.setProperty('--c',t.color);el.style.top=i*h+'px';
+  el.className='row r'+(i+1)+(t.stars>0?' has':'');
+  el.querySelector('.rk').textContent=i+1;el.querySelector('.badge').textContent=String(t.id).padStart(2,'0');
+  el.querySelector('.nm b').innerHTML=esc(t.name)+'<span class="crown">👑</span>';
+  el.querySelector('.sc').innerHTML=STAR+t.stars;el.querySelector('.fill').style.width=(t.stars/max*100)+'%';
+  if(!first&&t.stars>r.stars){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');const p=document.createElement('span');p.className='plus1';p.textContent='+'+(t.stars-r.stars);el.appendChild(p);setTimeout(()=>p.remove(),1000);beep(880,90);beep(1320,140,.1)}
+  r.stars=t.stars;
+ });
+ const lead=teams[0]&&teams[0].stars>0?teams[0].id:null;
+ if(!first&&lead&&lead!==lastLeader){confetti();beep(523,110,.25);beep(659,110,.37);beep(784,110,.49);beep(1047,260,.61)}
+ lastLeader=lead;first=false;
+}
+async function poll(){if(busy)return;try{const d=await rpc('stars_board');if(d.ok){teams=d.teams;draw()}}catch(e){}}
+async function act(action,team,val){
+ busy=true;try{const d=await rpc('stars_admin',{pass,action,team:team||null,val:val==null?null:String(val)});
+  if(!d.ok){if(d.error==='auth'){logout();toast('سجّل دخول من جديد')}else toast('ما انحفظ');return}
+  teams=d.teams;count=d.count;draw();if(action!=='plus'&&action!=='minus')fillEdit()}
+ catch(e){toast('تعذر الاتصال')}finally{busy=false}
+}
+$('#board').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
+// keyboard: 1..9,0 = +star for team 01..10; Shift = minus
+addEventListener('keydown',e=>{if(!document.body.classList.contains('admin')||e.target.matches('input,select'))return;const k=e.code.match(/^(?:Digit|Numpad)(\d)$/);if(!k)return;const id=k[1]==='0'?10:+k[1];if(!teams.some(t=>t.id===id))return;e.preventDefault();act(e.shiftKey?'minus':'plus',id)});
+function fillEdit(){
+ $('#count').innerHTML=[2,3,4,5,6,7,8,9,10].map(n=>`<option${n===count?' selected':''}>${n}</option>`).join('');
+ $('#names').innerHTML=teams.slice().sort((a,b)=>a.id-b.id).map(t=>`<input data-id="${t.id}" value="${esc(t.name)}" maxlength="20" style="border-color:${t.color}" aria-label="Team ${t.id}">`).join('');
+}
+$('#count').onchange=()=>act('count',null,$('#count').value);
+$('#names').addEventListener('change',e=>{const i=e.target;if(i.dataset.id&&i.value.trim())act('rename',+i.dataset.id,i.value.trim())});
+$('#reset').onclick=()=>{if(confirm('تصفير كل النجوم؟'))act('reset')};
+$('#editBtn').onclick=()=>{$('#edit').classList.toggle('open');fillEdit()};
+$('#showBtn').onclick=()=>{document.body.classList.toggle('show');$('#edit').classList.remove('open');hint()};
+$('#fsBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+$('#sndBtn').onclick=()=>{sound=!sound;$('#sndBtn').textContent=sound?'🔊':'🔇';if(sound)beep(880,120)};
+function hint(){const a=document.body.classList.contains('admin');$('#hint').textContent=a?(document.body.classList.contains('show')?'وضع العرض: الأزرار مخفية. اضغط رقم الفريق في الكيبورد (1–9، و 0 للفريق 10) لإضافة نجمة، و Shift + الرقم للخصم.':'اضغط +⭐ أو رقم الفريق في الكيبورد. تقدر تتحكم من جوالك وتعرض من اللابتوب، اللوحة تتحدث وحدها.'):''}
+function setAdmin(on){document.body.classList.toggle('admin',on);$('#adminTools').hidden=!on;$('#loginBtn').hidden=on;hint()}
+function logout(){pass='';try{sessionStorage.removeItem('po-admin')}catch(e){}setAdmin(false)}
+$('#loginBtn').onclick=()=>{$('#login').hidden=false;$('#pw').focus()};
+$('#lc').onclick=()=>{$('#login').hidden=true};
+$('#lf').onsubmit=async e=>{e.preventDefault();pass=$('#pw').value;$('#lmsg').textContent='';
+ try{const d=await rpc('stars_admin',{pass,action:'get'});if(!d.ok){$('#lmsg').textContent='كلمة المرور غير صحيحة';return}
+  try{sessionStorage.setItem('po-admin',pass)}catch(e){}$('#login').hidden=true;teams=d.teams;count=d.count;draw();setAdmin(true)}catch(e){$('#lmsg').textContent='تعذر الاتصال'}};
+(async()=>{if(pass){try{const d=await rpc('stars_admin',{pass,action:'get'});if(d.ok){teams=d.teams;count=d.count;draw();setAdmin(true)}else logout()}catch(e){}}
+ await poll();setInterval(poll,2000)})();
+addEventListener('resize',()=>teams.length&&draw());
+</script>
+</body>
+</html>

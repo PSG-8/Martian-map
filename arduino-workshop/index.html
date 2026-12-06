@@ -82,8 +82,6 @@ h3{font-size:17px;margin:20px 0 8px}
 .agenda .t{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal-d);direction:ltr}
 .kit{display:flex;flex-wrap:wrap;gap:8px}
 .kit span{background:#f1f4f7;border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:14px}
-.noshield{display:flex;gap:12px;align-items:center;background:#e8f7ee;border:1px solid #9fdcb5;border-radius:14px;padding:12px 14px;margin-top:12px}
-.noshield .big{font-size:34px}
 
 /* sim */
 .sim{border:2px dashed #9ed9db;border-radius:16px;padding:14px;background:#fbfefe}
@@ -115,13 +113,6 @@ canvas{width:100%;height:auto;display:block;border-radius:12px}
 .done-row label{display:inline-flex;gap:10px;align-items:center;cursor:pointer;font-weight:700}
 .done-row input{width:20px;height:20px;accent-color:var(--green)}
 
-/* score */
-.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.team{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff}
-.team.lead{border-color:var(--amber);box-shadow:0 0 0 3px #ffe08a}
-.team input{width:100%;border:0;text-align:center;font:inherit;font-weight:800;font-size:16px;background:transparent}
-.team .sc{font:900 34px "Orbitron",sans-serif;color:var(--deep)}
-.team .row{justify-content:center;gap:6px}
 .fix{display:grid;gap:8px}
 .fix div{background:#f6f8fa;border-radius:10px;padding:8px 12px;font-size:15px}
 .fix b{display:block}
@@ -542,7 +533,7 @@ function build(){
  // kit
  h+=`<section class="card" id="kit"><div class="head"><div class="num dark">🧰</div><div><h2>${T('العدّة لكل فريق','Kit per team')}</h2></div></div><div class="kit">
  ${[['Arduino Uno + كابل USB','Arduino Uno + USB cable'],['بريدبورد','Breadboard'],['3 لمبات LED: أحمر · أصفر · أخضر','3 LEDs: red · yellow · green'],['3 مقاومات 220Ω','3 × 220Ω resistors'],['بزر Passive','Passive buzzer'],['سيرفو SG90','SG90 servo'],['حساس HC-SR04','HC-SR04 sensor'],['~15 سلك ذكر-ذكر + 4 أنثى-ذكر','~15 male-male + 4 female-male wires']].map(([a,e])=>`<span>${T(a,e)}</span>`).join('')}</div>
- <div class="noshield"><div class="big">🚫🛡️</div><div><b>${T('هل نحتاج شيلد؟ لا!','Do we need a shield? No!')}</b><br>${T('الأردوينو + البريدبورد يكفيان. كل القطع خفيفة وتعمل من 5V مباشرة. المكثف 100µF اختياري، فقط إذا أعاد الأردوينو التشغيل بسبب السيرفو.','Arduino + breadboard is enough. Every part is light and runs on 5V directly. The 100µF capacitor is optional, only if the servo makes the Arduino restart.')}</div></div></section>`;
+</section>`;
  // parts
  h+=`<section class="card" id="parts"><div class="head"><div class="num dark">🔍</div><div><h2>${T('تعرّف على القطع','Meet the parts')}</h2><div class="meta">${T('أين الموجب وأين السالب؟','Where is + and where is −?')}</div></div></div><div class="grid">
  <div class="part"><h4>${T('البريدبورد','Breadboard')}</h4>${PARTS.bb}<p>${T('كل 5 ثقوب في العمود الواحد موصولة ببعض (الأزرق الفاتح والأصفر). الخطوط الطويلة <b style="color:#e53935">(+)</b> و <b style="color:#1e66d0">(−)</b> موصولة على طول البورد. المنتصف يفصل النصفين.','Each column of 5 holes is connected (teal & yellow). The long <b style="color:#e53935">(+)</b> and <b style="color:#1e66d0">(−)</b> rails run the full length. The middle gap separates the two halves.')}</p></div>
@@ -561,9 +552,6 @@ function build(){
   ${s.code?`<h3>${T('💻 الكود','💻 Code')}</h3>${codeBox(s.code)}`:''}
   ${s.chal?chal('ch'+i,s.chal):''}${done()}</section>`;
  });
- // scoreboard
- h+=`<section class="card" id="score"><div class="head"><div class="num gold">⭐</div><div><h2>${T('لوحة النجوم','Star board')}</h2><div class="meta">${T('للمدرّب: اعرضها على الشاشة','For the presenter: show it on the projector')}</div></div></div>
- <div class="row" style="margin-bottom:12px"><span>${T('عدد الفرق','Teams')}</span><select id="tcount" class="btn ghost">${[2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===6?'selected':''}>${n}</option>`).join('')}</select><button class="btn ghost" id="treset">${T('تصفير','Reset')}</button></div><div class="teams" id="teams"></div></section>`;
  // help
  h+=`<section class="card" id="help"><div class="head"><div class="num dark">?</div><div><h2>${T('إذا لم يعمل شيء','If something does not work')}</h2></div></div><div class="fix">
  ${[['خطأ عند الرفع','Upload error','اختر Arduino Uno والمنفذ الصحيح، وأغلق Serial Monitor أثناء الرفع.','Pick Arduino Uno and the right port; close the Serial Monitor while uploading.'],['اللمبة لا تضيء','LED does not light','اقلبها: الطويلة جهة المقاومة، والقصيرة جهة الخط الأزرق.','Flip it: long leg to the resistor, short leg to the blue rail.'],['البزر صوته واحد','Buzzer makes one sound only','غالباً Active، استبدله بـ Passive.','Probably active; swap it for a passive one.'],['السيرفو يرجف أو الأردوينو يعيد التشغيل','Servo jitters or Arduino restarts','تأكد أن الأحمر على 5V، وجرّب منفذ USB آخر أو مكثف 100µF.','Check red is on 5V; try another USB port or a 100µF capacitor.'],['المسافة دائماً 999','Distance is always 999','Trig على 10 و Echo على 11، و VCC و GND موصلان.','Trig on 10, Echo on 11, and VCC and GND connected.'],['لا يوجد صوت في هذه الصفحة','No sound on this page','اضغط زر 🔊 بالأعلى، وفي الآيفون أطفئ الوضع الصامت.','Tap the 🔊 button at the top; on iPhone turn off silent mode.']].map(([a,e,x,y])=>`<div><b>${T(a,e)}</b>${T(x,y)}</div>`).join('')}</div></section>`;
@@ -583,7 +571,6 @@ function nav(){
  add(T('⭐ القوانين','⭐ Rules'),()=>$('game').scrollIntoView({behavior:'smooth'}));
  add(T('🔍 القطع','🔍 Parts'),()=>$('parts').scrollIntoView({behavior:'smooth'}));
  steps.forEach((s,i)=>{s._nav=add(i+'. '+T(s.dataset.ar,s.dataset.en),()=>s.scrollIntoView({behavior:'smooth'}));});
- add(T('🏆 النجوم','🏆 Stars'),()=>$('score').scrollIntoView({behavior:'smooth'}));
 }
 function setLang(l){const d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('rr-lang',l);}catch(e){}prog();}
 nav();
@@ -637,17 +624,6 @@ traffic('tl1',false);traffic('tl2',true);
   if(cm<NEAR){ctx.fillStyle='#ff5a5a';ctx.fillText('DANGER!',W-92,24);}else if(cm<MID){ctx.fillStyle='#ffc93a';ctx.fillText('WARNING',W-92,24);}}
  setInterval(frame,45);})();
 
-/* ============ star board ============ */
-(()=>{let st;try{st=JSON.parse(localStorage.getItem('rr-score'));}catch(e){}st=st||{n:6,t:[]};
- const save=()=>{try{localStorage.setItem('rr-score',JSON.stringify(st));}catch(e){}};
- function draw(){$('tcount').value=st.n;while(st.t.length<st.n)st.t.push({name:'',s:0});const list=st.t.slice(0,st.n);const max=Math.max(...list.map(t=>t.s));
-  $('teams').innerHTML=list.map((t,i)=>`<div class="team ${t.s>0&&t.s===max?'lead':''}"><input data-i="${i}" value="${t.name.replace(/"/g,'&quot;')}" placeholder="${document.documentElement.lang==='ar'?'فريق '+(i+1):'Team '+(i+1)}"><div class="sc">${t.s>0&&t.s===max?'👑 ':''}${t.s}</div><div class="row"><button class="btn" data-p="${i}">+⭐</button><button class="btn ghost" data-m="${i}">−</button></div></div>`).join('');
-  $('teams').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{st.t[b.dataset.p].s++;beep(880,80);setTimeout(()=>beep(1320,120),90);save();draw();});
-  $('teams').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const t=st.t[b.dataset.m];t.s=Math.max(0,t.s-1);save();draw();});
-  $('teams').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{st.t[inp.dataset.i].name=inp.value;save();});}
- $('tcount').onchange=()=>{st.n=+$('tcount').value;save();draw();};
- $('treset').onclick=()=>{st.t.forEach(t=>t.s=0);save();draw();};
- draw();})();
 </script>
 </body>
 </html>

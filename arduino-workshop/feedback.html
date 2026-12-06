@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>POWER ON · التقييم والشهادة | Feedback</title>
+<meta name="theme-color" content="#0B1540">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:CertName;font-weight:800;src:url(assets/fonts/cairo-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:CertName;font-weight:800;src:url(assets/fonts/cairo-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--navy:#0B1540;--blue:#3A5BC7;--or:#F7941D;--mut:#AEB9E8;--line:rgba(255,255,255,.14);--bad:#FF6B6B;--gold:#FFC21A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy)}
+body{min-height:100vh;color:#fff;font:500 16px/1.6 Cairo,system-ui,sans-serif;background:radial-gradient(700px 500px at 90% -5%,rgba(247,148,29,.22),transparent 60%),radial-gradient(800px 600px at -10% 10%,rgba(58,91,199,.45),transparent 60%),var(--navy);overflow-x:hidden}
+.en{font-family:"Space Grotesk",Cairo,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;gap:10px}
+.logo{background:#fff;border-radius:12px;padding:5px 9px;height:44px;display:flex;align-items:center}.logo img{height:100%;display:block}
+.lang{margin-inline-start:auto;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;border-radius:99px;padding:7px 14px;font:700 14px Cairo;cursor:pointer}
+.hero{margin-top:26px}
+.wm{font:700 clamp(44px,9vw,72px)/.9 "Space Grotesk";letter-spacing:-2px;display:flex;align-items:center;direction:ltr;white-space:nowrap}
+[dir=rtl] .wm{justify-content:flex-end}
+.wm svg{width:.8em;height:.8em;margin:0 .01em}.wm .on{color:var(--or);margin-inline-start:.22em}
+h1{font:900 clamp(24px,4.4vw,34px)/1.3 Cairo;margin-top:10px}[lang=en] h1{font:700 clamp(22px,4vw,30px)/1.25 "Space Grotesk"}
+.lead{color:var(--mut);margin-top:6px}
+.card{margin-top:24px;background:#fff;color:var(--navy);border-radius:24px;padding:24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.card h2{font:900 24px/1.3 Cairo}[lang=en] .card h2{font:700 24px "Space Grotesk"}
+.sub{color:#59639A;font-size:14px}
+.notice{display:none;margin-top:14px;background:#FFF4E5;border:1px solid #FFD39A;color:#7A4A00;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}.notice.show{display:block}
+.prev{background:#E9EEFF;border:1px solid #B9C6F5;color:#24347F;border-radius:14px;padding:10px 14px;font-weight:700;font-size:13px;margin-bottom:14px}
+form{display:grid;gap:18px;margin-top:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,.q{font-weight:800;font-size:14px}label i,.q i{color:#C0392B;font-style:normal}
+.hint{font-weight:600;color:#7882B0;font-size:12px}
+input[type=text],input[type=tel],textarea{width:100%;border:1.5px solid #D5DCF0;border-radius:12px;padding:12px 14px;font:600 16px Cairo;color:var(--navy);background:#F7F9FF}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(58,91,199,.15);background:#fff}
+input.err{border-color:var(--bad);background:#FFF5F5}
+textarea{min-height:76px;resize:vertical}
+.ltr{direction:ltr}[dir=rtl] .ltr{text-align:right}
+.stars{display:flex;gap:6px}
+.stars button{width:44px;height:44px;border:0;background:#F1F4FC;border-radius:12px;cursor:pointer;display:grid;place-items:center;color:#C8D0E6;transition:.15s}
+.stars button svg{width:26px;height:26px}
+.stars button.on{background:#FFF3D1;color:var(--gold)}
+.stars button:focus-visible,.btn:focus-visible,.opt input:focus-visible+span,.lang:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.grp.err .stars button,.grp.err .opt span{box-shadow:0 0 0 1.5px var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;border:1.5px solid #D5DCF0;background:#F7F9FF;font-weight:700;font-size:14px;cursor:pointer}
+.opt input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.opt input:checked+span:before{content:"✓";color:var(--or)}
+.err-msg{color:#C0392B;font-weight:700;font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:15px;font:900 18px Cairo;color:var(--navy);background:linear-gradient(135deg,#FFB347,var(--or));cursor:pointer;box-shadow:0 14px 30px -12px rgba(247,148,29,.8);text-decoration:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;border:1.5px solid #D5DCF0;box-shadow:none;font-size:16px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.closed{text-align:center;padding:20px 6px}.closed .ic{font-size:54px}
+.done{display:none}.done.show{display:block}
+.certbox{margin-top:16px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(11,21,64,.6);border:1px solid #E1E6F3;background:#F3F5FB}
+.certbox canvas{display:block;width:100%;height:auto}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.thanks{text-align:center}.thanks .big{font-size:48px;line-height:1}
+.foot{margin-top:26px;text-align:center;color:var(--mut);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:640px){.two,.dl{grid-template-columns:1fr}.card{padding:20px 16px}.stars button{width:42px;height:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="logo"><img src="assets/utas-logo.png" alt="UTAS Ibra"></span><button class="lang" id="langBtn" type="button">English</button></div>
+ <section class="hero">
+  <div class="wm" aria-label="POWER ON">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<span class="on">ON</span></div>
+  <h1 data-t="h1">قيّم الورشة واستلم شهادتك</h1>
+  <p class="lead" data-t="lead">رأيك يساعدنا نطوّر الورشات الجاية. أول ما ترسل التقييم تطلع لك شهادتك باسمك مباشرة.</p>
+ </section>
+ <section class="card" aria-live="polite">
+  <div id="loading" class="closed"><p class="sub" data-t="loading">جاري التحميل…</p></div>
+  <div id="closed" class="closed" hidden><div class="ic">⏳</div><h2 data-t="clH">التقييم يفتح في نهاية الورشة</h2><p class="sub" data-t="clP">ارجع لهذي الصفحة لما يطلب منكم المقدم، وبتستلم شهادتك بعد التقييم.</p></div>
+  <div id="formWrap" hidden>
+   <div class="prev" id="prevNote" hidden data-t="prev">معاينة المقدم: الصفحة مقفلة للمشاركين. الإرسال ما يحفظ شي، بس يوريك شكل الشهادة.</div>
+   <h2 data-t="fh">تقييم الورشة</h2>
+   <p class="sub" data-t="fs">دقيقة وحدة بس. الحقول المعلّمة بـ * مطلوبة.</p>
+   <div class="notice" id="notice"></div>
+   <form id="fb" novalidate>
+    <div class="two">
+     <div class="f"><label for="phone"><span data-t="phone">رقم الهاتف اللي سجلت فيه</span> <i>*</i></label><input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" autocomplete="tel" placeholder="9xxx xxxx" maxlength="20"><span class="hint" data-t="phoneH">نفس الرقم اللي استخدمته في التسجيل</span><span class="err-msg" data-for="phone"></span></div>
+     <div class="f"><label for="name"><span data-t="name">اسمك كما تبيه في الشهادة</span> <i>*</i></label><input id="name" name="name" type="text" autocomplete="name" maxlength="60"><span class="hint" data-t="nameH">بالعربي أو بالإنجليزي، تأكد من الإملاء</span><span class="err-msg" data-for="name"></span></div>
+    </div>
+    <div class="f grp" data-name="overall"><span class="q"><span data-t="overall">تقييمك العام للورشة</span> <i>*</i></span><div class="stars" data-rate="overall"></div><span class="err-msg" data-for="overall"></span></div>
+    <div class="f grp" data-name="content"><span class="q" data-t="content">وضوح الشرح والمحتوى</span><div class="stars" data-rate="content"></div></div>
+    <div class="f grp" data-name="presenter"><span class="q" data-t="presenter">تقييمك لمقدم الورشة</span><div class="stars" data-rate="presenter"></div></div>
+    <div class="f grp" data-name="pace"><span class="q" data-t="pace">سرعة الشرح كانت</span><div class="opts" data-opts="pace"></div></div>
+    <div class="f grp" data-name="recommend"><span class="q" data-t="recommend">تنصح أصدقاءك بالورشة؟</span><div class="opts" data-opts="recommend"></div></div>
+    <div class="f grp" data-name="next"><span class="q" data-t="next">وش تحب تكون الورشة الجاية؟</span><div class="opts" data-opts="next"></div></div>
+    <div class="f"><label for="liked" data-t="liked">أكثر شي عجبك</label><textarea id="liked" name="liked" maxlength="500"></textarea></div>
+    <div class="f"><label for="suggest" data-t="suggest">اقتراحاتك للتطوير</label><textarea id="suggest" name="suggest" maxlength="500"></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn" id="submit" type="submit"><span data-t="submit">أرسل التقييم واستلم الشهادة</span></button>
+   </form>
+  </div>
+  <div class="done" id="done">
+   <div class="thanks"><div class="big">🎓</div><h2 data-t="okH">شكراً لك! هذي شهادتك</h2><p class="sub" data-t="okP">نزّلها واحتفظ فيها، وتقدر تشاركها في حساباتك.</p></div>
+   <div class="certbox"><canvas id="cv" width="2246" height="1588" aria-label="Certificate"></canvas></div>
+   <div class="dl"><a class="btn" id="dlPdf" download="POWER-ON-certificate.pdf" href="#" data-t="pdf">تحميل PDF</a><a class="btn ghost" id="dlPng" download="POWER-ON-certificate.jpg" href="#" data-t="img">تحميل صورة</a></div>
+  </div>
+ </section>
+ <p class="foot">POWER ON · <span data-t="tag">شغّل مستقبلك مع الأردوينو</span></p>
+</div>
+<script>
+const SB_URL='https://fggepzkvpidqfbmrqjgb.supabase.co',SB_KEY='sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
+// name slot on the certificate template (CSS px of a 1123 x 794 page)
+const SLOT={x:370.4,y:256.3,w:718.1,h:79.4,base:1123};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const OPTS={
+ pace:[['slow','بطيئة','Too slow'],['right','مناسبة','Just right'],['fast','سريعة','Too fast']],
+ recommend:[['yes','نعم أكيد','Yes, for sure'],['maybe','ربما','Maybe'],['no','لا','No']],
+ next:[['robotics','روبوتات','Robotics'],['iot','إنترنت الأشياء IoT','IoT'],['sensors','حساسات أكثر','More sensors'],['games','ألعاب إلكترونية','Electronic games'],['ai','ذكاء اصطناعي مع أردوينو','AI with Arduino']]
+};
+const T={
+ ar:{h1:'قيّم الورشة واستلم شهادتك',lead:'رأيك يساعدنا نطوّر الورشات الجاية. أول ما ترسل التقييم تطلع لك شهادتك باسمك مباشرة.',loading:'جاري التحميل…',clH:'التقييم يفتح في نهاية الورشة',clP:'ارجع لهذي الصفحة لما يطلب منكم المقدم، وبتستلم شهادتك بعد التقييم.',
+  prev:'معاينة المقدم: الصفحة مقفلة للمشاركين. الإرسال ما يحفظ شي، بس يوريك شكل الشهادة.',fh:'تقييم الورشة',fs:'دقيقة وحدة بس. الحقول المعلّمة بـ * مطلوبة.',phone:'رقم الهاتف اللي سجلت فيه',phoneH:'نفس الرقم اللي استخدمته في التسجيل',name:'اسمك كما تبيه في الشهادة',nameH:'بالعربي أو بالإنجليزي، تأكد من الإملاء',
+  overall:'تقييمك العام للورشة',content:'وضوح الشرح والمحتوى',presenter:'تقييمك لمقدم الورشة',pace:'سرعة الشرح كانت',recommend:'تنصح أصدقاءك بالورشة؟',next:'وش تحب تكون الورشة الجاية؟',liked:'أكثر شي عجبك',suggest:'اقتراحاتك للتطوير',
+  submit:'أرسل التقييم واستلم الشهادة',sending:'جاري الإرسال…',okH:'شكراً لك! هذي شهادتك',okP:'نزّلها واحتفظ فيها، وتقدر تشاركها في حساباتك.',pdf:'تحميل PDF',img:'تحميل صورة',tag:'شغّل مستقبلك مع الأردوينو',lang:'English',
+  e_phone:'اكتب رقم هاتف صحيح',e_name:'اكتب اسمك (3 أحرف على الأقل)',e_rate:'اختر تقييم من 1 إلى 5',e_notfound:'ما لقينا تسجيل بهذا الرقم. تأكد إنه نفس الرقم اللي سجلت فيه، أو كلّم المقدم.',e_closed:'التقييم مقفل حالياً.',e_net:'صار خطأ في الاتصال. حاول مرة ثانية.'},
+ en:{h1:'Rate the workshop, get your certificate',lead:'Your feedback helps us improve the next workshops. As soon as you send it, your certificate appears with your name.',loading:'Loading…',clH:'Feedback opens at the end of the workshop',clP:'Come back to this page when the presenter asks you to. You will get your certificate after the feedback.',
+  prev:'Presenter preview: the page is closed for participants. Sending saves nothing; it only shows the certificate.',fh:'Workshop feedback',fs:'Just one minute. Fields marked * are required.',phone:'The phone number you registered with',phoneH:'Same number you used to register',name:'Your name as it should appear on the certificate',nameH:'Arabic or English, check the spelling',
+  overall:'Overall rating',content:'Clarity of the content',presenter:'Rate the presenter',pace:'The pace was',recommend:'Would you recommend it to friends?',next:'What should the next workshop be?',liked:'What did you like most?',suggest:'Suggestions to improve',
+  submit:'Send feedback & get my certificate',sending:'Sending…',okH:'Thank you! Here is your certificate',okP:'Download it, keep it, and share it if you like.',pdf:'Download PDF',img:'Download image',tag:'Build your future with Arduino',lang:'العربية',
+  e_phone:'Please enter a valid phone number',e_name:'Please write your name (at least 3 letters)',e_rate:'Please choose a rating from 1 to 5',e_notfound:'We could not find a registration with this number. Use the number you registered with, or ask the presenter.',e_closed:'Feedback is closed right now.',e_net:'Connection problem. Please try again.'}
+};
+const $=s=>document.querySelector(s);
+let lang;try{lang=localStorage.getItem('rr-lang')}catch(e){}if(lang!=='en')lang='ar';
+let rates={},preview=false,certName='',tpl=null;
+async function rpc(fn,body){const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:c.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(to)}}
+function build(){
+ document.querySelectorAll('[data-rate]').forEach(box=>{const k=box.dataset.rate,v=rates[k]||0;
+  box.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-k="${k}" data-v="${n}" class="${n<=v?'on':''}" aria-label="${n}/5" aria-pressed="${n===v}">${STAR}</button>`).join('')});
+ document.querySelectorAll('[data-opts]').forEach(box=>{const k=box.dataset.opts,cur=(box.querySelector('input:checked')||{}).value;
+  box.innerHTML=OPTS[k].map(([v,a,e])=>`<label class="opt"><input type="radio" name="${k}" value="${v}"${v===cur?' checked':''}><span>${lang==='ar'?a:e}</span></label>`).join('')});
+}
+function apply(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});$('#langBtn').textContent=t.lang;build()}
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('rr-lang',lang)}catch(e){}apply()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;rates[b.dataset.k]=+b.dataset.v;setErr(b.dataset.k,'');build();
+ const nb=document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`);nb&&nb.focus()});
+function setErr(n,msg){const m=document.querySelector(`.err-msg[data-for="${n}"]`);if(m)m.textContent=msg||'';const i=document.getElementById(n);if(i)i.classList.toggle('err',!!msg);const g=document.querySelector(`.grp[data-name="${n}"]`);if(g)g.classList.toggle('err',!!msg)}
+function normPhone(v){let d=v.replace(/[^\d+]/g,'').replace(/^00/,'+');if(/^[79]\d{7}$/.test(d))d='+968'+d;if(/^968\d{8}$/.test(d))d='+'+d;return d}
+$('#fb').addEventListener('input',e=>{if(e.target.name)setErr(e.target.name,'')});
+$('#fb').onsubmit=async e=>{
+ e.preventDefault();const t=T[lang],fd=new FormData(e.target);let first=null;
+ const chk=(n,bad,msg)=>{setErr(n,bad?msg:'');if(bad&&!first)first=n};
+ const phone=normPhone(fd.get('phone')||''),name=(fd.get('name')||'').trim().replace(/\s+/g,' ');
+ chk('phone',!/^\+?\d{8,15}$/.test(phone),t.e_phone);chk('name',name.length<3,t.e_name);chk('overall',!rates.overall,t.e_rate);
+ if(first){const el=document.getElementById(first)||document.querySelector(`.grp[data-name="${first}"]`);el.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const p={phone,name,overall:String(rates.overall||''),content:String(rates.content||''),presenter:String(rates.presenter||''),website:fd.get('website')||''};
+ ['pace','recommend','next','liked','suggest'].forEach(k=>p[k]=(fd.get(k)||'').trim());
+ if(preview){certName=name;return showCert()}
+ const btn=$('#submit'),lbl=btn.querySelector('[data-t]');btn.disabled=true;lbl.textContent=t.sending;$('#notice').classList.remove('show');
+ try{const d=await rpc('feedback_submit',{p});
+  if(d.ok){certName=d.name;await showCert()}
+  else if(d.error==='name')setErr('name',t.e_name);else if(d.error==='rate')setErr('overall',t.e_rate);
+  else{$('#notice').textContent=t['e_'+d.error]||t.e_net;$('#notice').classList.add('show');$('#notice').scrollIntoView({behavior:'smooth',block:'center'})}
+ }catch(err){$('#notice').textContent=t.e_net;$('#notice').classList.add('show')}
+ finally{btn.disabled=false;lbl.textContent=t.submit}
+};
+function loadTpl(){return tpl||(tpl=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='assets/cert-template.jpg'}))}
+async function drawCert(){
+ const img=await loadTpl();try{await document.fonts.load('800 60px CertName',certName)}catch(e){}
+ const cv=$('#cv'),x=cv.getContext('2d'),k=cv.width/SLOT.base;
+ x.drawImage(img,0,0,cv.width,cv.height);
+ const ar=/[؀-ۿ]/.test(certName);x.direction=ar?'rtl':'ltr';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#0B1540';
+ let fs=50*k;do{x.font=`800 ${fs}px CertName, Cairo, sans-serif`;fs-=2}while(x.measureText(certName).width>SLOT.w*k*.96&&fs>18*k);
+ x.fillText(certName,(SLOT.x+SLOT.w/2)*k,(SLOT.y+SLOT.h/2+(ar?2:4))*k);
+}
+function pdfFromJpeg(dataUrl,wPx,hPx){
+ const bin=atob(dataUrl.split(',')[1]),W=842,H=595,enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=s=>{const b=typeof s==='string'?enc.encode(s):s;parts.push(b);len+=b.length};
+ const img=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
+ const content=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+ push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ const obj=(n,body)=>{offs[n]=len;push(`${n} 0 obj\n`);body();push('\nendobj\n')};
+ obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+ obj(3,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+ obj(4,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${wPx} /Height ${hPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);push(img);push('\nendstream')});
+ obj(5,()=>push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+ const x=len;push(`xref\n0 6\n0000000000 65535 f \n${[1,2,3,4,5].map(n=>String(offs[n]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+async function showCert(){
+ $('#formWrap').hidden=true;$('#done').classList.add('show');
+ await drawCert();
+ const cv=$('#cv'),jpg=cv.toDataURL('image/jpeg',.92),safe=certName.replace(/[^\p{L}\p{N} ]/gu,'').trim().replace(/\s+/g,'-')||'certificate';
+ $('#dlPng').href=jpg;$('#dlPng').download=`POWER-ON-${safe}.jpg`;
+ $('#dlPdf').href=URL.createObjectURL(pdfFromJpeg(jpg,cv.width,cv.height));$('#dlPdf').download=`POWER-ON-${safe}.pdf`;
+ $('#done').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function isPresenter(){let pass='';try{pass=sessionStorage.getItem('po-admin')||''}catch(e){}if(!pass)return false;try{const d=await rpc('stars_admin',{pass,action:'get'});return !!d.ok}catch(e){return false}}
+(async()=>{
+ apply();
+ let open=false;try{const d=await rpc('feedback_status');open=!!(d&&d.open)}catch(e){}
+ if(!open&&await isPresenter()){preview=true;$('#prevNote').hidden=false;open=true}
+ $('#loading').hidden=true;$(open?'#formWrap':'#closed').hidden=false;
+ if(open)loadTpl().catch(()=>{});
+})();
+</script>
+</body>
+</html>
