@@ -1,0 +1,4 @@
+{
+  "cleanUrls": true,
+  "headers": [{"source": "/apps-script/(.*)", "headers": [{"key": "Content-Type", "value": "text/plain; charset=utf-8"}]}]
+}

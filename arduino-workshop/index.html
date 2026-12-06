@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POWER ON | شغّل مستقبلك مع الأردوينو</title>
+<meta name="description" content="دليل ورشة شغّل مستقبلك مع الأردوينو: إشارة مرور، إنذار صوتي، سيرفو، حساس مسافة، ورادار مرور. POWER ON: Build Your Future with Arduino workshop guide.">
+<meta property="og:title" content="POWER ON · شغّل مستقبلك مع الأردوينو">
+<meta property="og:description" content="Hands-on Arduino workshop guide · RADAR RUSH team challenge · UTAS – Ibra">
+<meta property="og:image" content="https://arduino-radar-mission.vercel.app/kit/poster-en.jpg">
+<meta name="theme-color" content="#0B1540">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f8;--card:#fff;--ink:#101c26;--muted:#5a6a78;--line:#dfe5eb;--teal:#00a3a8;--teal-d:#007277;--soft:#e2f5f5;--deep:#0B1540;--amber:#ffb300;--amber-soft:#fff4d6;--red:#e53935;--yellow:#fdd835;--green:#2fb35a;--purple:#8e44ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+code,.mono{font-family:"JetBrains Mono",Consolas,monospace}
+
+/* hero */
+.hero{background:radial-gradient(circle at 80% 20%,#0f3a4a 0,#08141d 60%);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,220,.06) 1px,transparent 1px);background-size:30px 30px}
+.hero .wrap{position:relative;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero-text{flex:1 1 380px}
+.logo{font-family:"Orbitron",sans-serif;font-weight:900;font-size:58px;line-height:1;letter-spacing:.04em;background:linear-gradient(90deg,#5ff7e6,#ffd54f);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;display:inline-block}
+.sub{font-size:30px;font-weight:800;margin:6px 0 0}
+.tag{color:#bfe9ea;font-size:18px;margin:8px 0 0}
+.pill{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px 12px;font-size:13px;margin:12px 4px 0 0}
+.presenter{margin-top:16px;font-size:14px;color:#9fc3c8}
+.presenter b{font-family:"JetBrains Mono",monospace;color:#fff;background:#00a3a8;padding:3px 12px;border-radius:7px;margin:0 6px;direction:ltr;display:inline-block;letter-spacing:.05em}
+.hero-art{flex:0 1 300px;margin:auto}
+.sweep{transform-origin:150px 150px;animation:sw 3s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-80deg)}to{transform:rotate(80deg)}}
+.blip{animation:bl 1.5s infinite}@keyframes bl{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.sweep,.blip{animation:none}}
+.progress{margin-top:18px;background:rgba(255,255,255,.12);height:8px;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00e5d4,#ffd54f);transition:width .4s}
+.ptxt{font-size:13px;color:#9fc3c8;margin-top:4px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(241,244,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 16px;align-items:center;scrollbar-width:none}
+nav.top button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+nav.top button.done{background:var(--soft);border-color:var(--teal);color:var(--teal-d)}
+nav.top .sp{margin-inline-start:auto}
+nav.top .lang{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:700}
+nav.top .snd{background:var(--green);color:#fff;border-color:var(--green)}
+nav.top .snd.off{background:#8a97a3;border-color:#8a97a3}
+
+/* cards */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0;box-shadow:0 2px 6px rgba(10,30,40,.04)}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.num{flex:none;width:52px;height:52px;border-radius:16px;background:var(--teal);color:#fff;display:grid;place-items:center;font:900 22px "Orbitron",sans-serif}
+.num.dark{background:var(--deep)}.num.gold{background:var(--amber);color:var(--deep)}
+.head h2{margin:0;font-size:24px;line-height:1.3}
+.meta{font-size:13px;color:var(--muted)}
+.goal{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:600}
+h3{font-size:17px;margin:20px 0 8px}
+.scene{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#f7f9fb,#eef2f6)}
+.scene svg{display:block;width:100%;min-width:720px;height:auto}
+.conn{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.conn li{display:flex;gap:10px;align-items:center;background:#f6f8fa;border-radius:10px;padding:6px 10px;font-size:15px}
+.badge{flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sw{flex:none;width:30px;height:8px;border-radius:4px}
+.tip{background:var(--amber-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.part{border:1px solid var(--line);border-radius:16px;padding:12px;background:linear-gradient(#fff,#f7f9fb)}
+.part h4{margin:0 0 4px;font-size:17px}
+.part svg{width:100%;height:auto;display:block}
+.part p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rule{border-radius:16px;padding:14px;background:linear-gradient(135deg,#fff8e1,#fff);border:1px solid #ffe08a}
+.rule .ic{font-size:30px}
+.rule b{display:block;font-size:17px}
+.agenda{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.agenda li{display:grid;grid-template-columns:90px 1fr;gap:10px;background:#f6f8fa;border-radius:10px;padding:6px 12px}
+.agenda li.k{background:var(--amber-soft)}
+.agenda .t{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal-d);direction:ltr}
+.kit{display:flex;flex-wrap:wrap;gap:8px}
+.kit span{background:#f1f4f7;border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:14px}
+.noshield{display:flex;gap:12px;align-items:center;background:#e8f7ee;border:1px solid #9fdcb5;border-radius:14px;padding:12px 14px;margin-top:12px}
+.noshield .big{font-size:34px}
+
+/* sim */
+.sim{border:2px dashed #9ed9db;border-radius:16px;padding:14px;background:#fbfefe}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--teal)}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:10px;padding:7px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.gold{background:var(--amber);color:var(--deep)}
+.ro{font-family:"JetBrains Mono",monospace;font-size:13px;direction:ltr;display:inline-block;background:var(--deep);color:#7ff0e4;padding:3px 10px;border-radius:7px}
+.serial{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:13px;background:#0b1820;color:#9be7c4;border-radius:10px;padding:8px 12px;height:110px;overflow:hidden;margin-top:10px;white-space:pre}
+canvas{width:100%;height:auto;display:block;border-radius:12px}
+
+/* code */
+.code{position:relative;margin-top:10px}
+.code pre{direction:ltr;text-align:left;background:#0b1820;color:#e2ecf1;font:13.5px/1.65 "JetBrains Mono",Consolas,monospace;border-radius:14px;padding:18px 16px 14px;overflow-x:auto;margin:0}
+.code .c{color:#7ea6b6;font-family:"Cairo","JetBrains Mono",sans-serif}
+.code .k{color:#ffcd6a}.code .s{color:#9be7a8}.code .f{color:#7fd3ff}
+.code .copy{position:absolute;top:10px;left:10px;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
+
+/* challenge */
+.chal{margin-top:16px;border-radius:16px;background:linear-gradient(135deg,#08141d,#13394a);color:#fff;padding:14px 16px}
+.chal .ch-h{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.chal b{font-size:17px}
+.chal ol{margin:10px 0 0;padding-inline-start:22px}
+.chal li{margin:4px 0}
+.stars{color:#ffd54f;letter-spacing:2px;white-space:nowrap}
+.hidden{display:none}
+.done-row{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.done-row label{display:inline-flex;gap:10px;align-items:center;cursor:pointer;font-weight:700}
+.done-row input{width:20px;height:20px;accent-color:var(--green)}
+
+/* score */
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.team{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff}
+.team.lead{border-color:var(--amber);box-shadow:0 0 0 3px #ffe08a}
+.team input{width:100%;border:0;text-align:center;font:inherit;font-weight:800;font-size:16px;background:transparent}
+.team .sc{font:900 34px "Orbitron",sans-serif;color:var(--deep)}
+.team .row{justify-content:center;gap:6px}
+.fix{display:grid;gap:8px}
+.fix div{background:#f6f8fa;border-radius:10px;padding:8px 12px;font-size:15px}
+.fix b{display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 40px}
+@media(max-width:640px){.logo{font-size:42px}.sub{font-size:24px}section.card{padding:16px}.head h2{font-size:20px}}
+.hl{display:inline-flex;gap:6px;align-items:center;background:#ffb300;color:#08141d;font-weight:800;border-radius:99px;padding:3px 14px;font-size:14px;letter-spacing:.04em}
+.ttl{font-size:58px;font-weight:800;line-height:1.15;margin:12px 0 0}
+.ttl em{font-style:normal;background:linear-gradient(90deg,#5ff7e6,#ffd54f);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:640px){.ttl{font-size:40px}}
+
+/* POWER ON identity */
+.hero{background:radial-gradient(600px 420px at 88% 0%,rgba(247,148,29,.22),transparent 60%),radial-gradient(700px 520px at 0% 0%,rgba(58,91,199,.5),transparent 60%),#0B1540}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero .wrap{position:relative}
+.po-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.po-logo{background:#fff;border-radius:12px;padding:5px 9px;height:46px;display:inline-flex;align-items:center}.po-logo img{height:100%;width:auto;display:block}
+.hero .hl{background:#F7941D;color:#0B1540}
+.po-wm{font:700 clamp(54px,11vw,96px)/.9 "Space Grotesk",sans-serif;letter-spacing:-2px;display:flex;align-items:center;direction:ltr;margin:16px 0 0;white-space:nowrap;color:#fff}
+[dir=rtl] .po-wm{justify-content:flex-end}
+.po-wm svg{width:.8em;height:.8em;margin:0 .01em;transform:translateY(.02em);filter:drop-shadow(0 0 10px rgba(247,148,29,.6))}
+.po-wm span{color:#F7941D;margin-inline-start:.22em}
+.hero .sub{color:#fff}.hero .tag{color:#C9D3FF}
+.po-date{background:#F7941D!important;color:#0B1540!important;border-color:#F7941D!important;font-weight:800}
+.po-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.po-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:12px;background:linear-gradient(135deg,#FFB347,#F7941D);color:#0B1540;font-weight:800;text-decoration:none;box-shadow:0 12px 26px -12px rgba(247,148,29,.8)}
+.po-btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.hero .presenter b{background:#3A5BC7}
+.hero .progress i{background:linear-gradient(90deg,#F7941D,#FFB347)}
+footer a{color:inherit;font-weight:800}
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="gUno" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1497a0"/><stop offset="1" stop-color="#076a73"/></linearGradient>
+ <linearGradient id="gBB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#e6e5de"/></linearGradient>
+ <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset=".5" stop-color="#b8c0c7"/><stop offset="1" stop-color="#eef1f3"/></linearGradient>
+ <linearGradient id="gBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#53585e"/><stop offset="1" stop-color="#131518"/></linearGradient>
+ <linearGradient id="gServo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa0ee"/><stop offset="1" stop-color="#1c56a6"/></linearGradient>
+ <linearGradient id="gSR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7bd6"/><stop offset="1" stop-color="#174b92"/></linearGradient>
+ <linearGradient id="gRes" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9ad7a"/><stop offset=".5" stop-color="#f1dcae"/><stop offset="1" stop-color="#c9ad7a"/></linearGradient>
+ <radialGradient id="gLedR" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffb3b3"/><stop offset=".45" stop-color="#ff2b2b"/><stop offset="1" stop-color="#8a0c0c"/></radialGradient>
+ <radialGradient id="gLedY" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#ffd500"/><stop offset="1" stop-color="#9a7a00"/></radialGradient>
+ <radialGradient id="gLedG" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#c8ffd7"/><stop offset=".45" stop-color="#1fd35b"/><stop offset="1" stop-color="#0b6b2b"/></radialGradient>
+ <linearGradient id="gLedSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a80f0f"/><stop offset=".35" stop-color="#ff5a5a"/><stop offset=".6" stop-color="#ff2323"/><stop offset="1" stop-color="#8a0c0c"/></linearGradient>
+ <radialGradient id="gTrans" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c3cad0"/><stop offset="1" stop-color="#7b858d"/></radialGradient>
+ <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#2a2e33"/><circle cx="2.5" cy="2.5" r="1.1" fill="#5d646b"/></pattern>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#0b1820" flood-opacity=".28"/></filter>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+</svg>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="hero-text">
+   <div class="po-top"><span class="po-logo"><img src="assets/utas-logo.png" alt="UTAS Ibra"></span><span class="hl">⚡ RADAR RUSH · <span class="ar">تحدي الفرق</span><span class="en">Team challenge</span></span></div>
+   <h1 class="po-wm" aria-label="POWER ON">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<span>ON</span></h1>
+   <div class="sub"><span class="ar">شغّل مستقبلك مع الأردوينو</span><span class="en">Build your future with Arduino</span></div>
+   <p class="tag"><span class="ar">ابنِ رادارك، برمجه، واكشف الهدف قبل الجميع!</span><span class="en">Build it. Code it. Detect the target first!</span></p>
+   <span class="pill po-date"><span class="ar">الثلاثاء 15 ديسمبر 2026 · 12–2 ظهراً</span><span class="en">Tue 15 Dec 2026 · 12–2 PM</span></span><span class="pill"><span class="ar">جامعة التقنية والعلوم التطبيقية – إبراء</span><span class="en">UTAS – Ibra</span></span><span class="pill"><span class="ar">ساعتان</span><span class="en">2 hours</span></span><span class="pill"><span class="ar">للمبتدئين</span><span class="en">Beginners</span></span><span class="pill"><span class="ar">تحديات ونجوم وجوائز</span><span class="en">Challenges · Stars · Prizes</span></span>
+   <div class="po-cta"><a href="/register" class="po-btn"><span class="ar">سجّل في الورشة</span><span class="en">Register</span></a><a href="/kit" class="po-btn ghost"><span class="ar">المطبوعات والملصقات</span><span class="en">Printables</span></a></div>
+   <div class="presenter"><span class="ar">تقديم</span><span class="en">Presented by</span><b>BILARAB SUWAILAM ALMUSALLAMI</b></div>
+   <div class="progress"><i id="prog"></i></div>
+   <div class="ptxt" id="ptxt"></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 300 170"><path d="M20 150A130 130 0 0 1 280 150Z" fill="rgba(0,229,212,.08)" stroke="#00e5d4" stroke-width="1.5"/><path d="M63 150A87 87 0 0 1 237 150" fill="none" stroke="#00e5d4" stroke-opacity=".5"/><path d="M106 150A44 44 0 0 1 194 150" fill="none" stroke="#00e5d4" stroke-opacity=".5"/><g class="sweep"><line x1="150" y1="150" x2="150" y2="22" stroke="#5ff7e6" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)"/></g><circle cx="210" cy="78" r="7" fill="#ff3b3f" class="blip" filter="url(#glow)"/><circle cx="150" cy="150" r="8" fill="#ffd54f"/></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="top"><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<footer><b class="ltr">POWER ON</b> · <span class="ar">شغّل مستقبلك مع الأردوينو</span><span class="en">Build your future with Arduino</span> · RADAR RUSH · <span class="ltr">BILARAB SUWAILAM ALMUSALLAMI</span><br><a href="/register"><span class="ar">التسجيل</span><span class="en">Register</span></a> · <a href="/kit"><span class="ar">المطبوعات</span><span class="en">Printables</span></a></footer>
+
+<script>
+/* ============ helpers ============ */
+const $=id=>document.getElementById(id);
+const T=(ar,en)=>`<span class="ar">${ar}</span><span class="en">${en}</span>`;
+const ST=(x,y,ar,en,a='')=>`<text x="${x}" y="${y}" ${a} class="ar">${ar}</text><text x="${x}" y="${y}" ${a} class="en">${en}</text>`;
+const C={red:'#e53935',yellow:'#f9c80e',green:'#2fb35a',black:'#262a2f',purple:'#8e44ad',orange:'#f57c00',blue:'#1e88e5',teal:'#00a3a8',brown:'#7b4a2a',power:'#e53935'};
+function shade(h){const n=parseInt(h.slice(1),16);return `rgb(${(n>>16)*.55|0},${((n>>8)&255)*.55|0},${(n&255)*.55|0})`;}
+const cub=(a,b,c,d,t)=>{const u=1-t;return [u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]];};
+
+/* ============ sound (fixed) ============ */
+let actx=null, soundOn=true;
+function unlock(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();}catch(e){}}
+document.addEventListener('pointerdown',unlock,{passive:true});
+document.addEventListener('keydown',unlock);
+function beep(f,ms){if(!soundOn)return;unlock();if(!actx)return;try{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.01);g.gain.setValueAtTime(0.18,t+ms/1000-0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+ms/1000);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+ms/1000+0.02);}catch(e){}}
+
+/* ============ breadboard scene geometry ============ */
+const P=18, cx=c=>420+(c-1)*P;
+const R={a:260,b:278,c:296,d:314,e:332,f:368,g:386,h:404,i:422,j:440,tp:214,tn:232,bn:468,bp:486};
+const BX=30,BY=200,BW=300,BH=230;
+const DP=n=>n<=7?308-11*n:214-11*(n-8);
+const PW={'IOREF':121,'RESET':132,'3.3V':143,'5V':154,'GND':165,'GND ':176,'VIN':187};
+
+function hole(x,y){return `<rect x="${x-2.6}" y="${y-2.6}" width="5.2" height="5.2" rx="1" fill="#3d3d3d"/>`;}
+function tip(x,y){return `<circle cx="${x}" cy="${y}" r="3.8" fill="#dfe3e6" stroke="#6b737a"/>`;}
+function wire(d,color,ends){return `<path d="${d}" fill="none" stroke="${shade(color)}" stroke-width="7.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round" transform="translate(-1,-1.2)"/>`+ends.map(e=>tip(e[0],e[1])).join('');}
+function arcW(x1,y1,x2,y2,color,L){const a=[x1,y1],b=[x1,y1-L],c=[x2,y2-L-40],d=[x2,y2];return {svg:wire(`M${x1} ${y1}C${b} ${c} ${x2} ${y2}`,color,[a,d]),at:t=>cub(a,b,c,d,t)};}
+function badge(n,x,y){return `<g filter="url(#sh)"><circle cx="${x}" cy="${y}" r="11" fill="#ffb300" stroke="#08141d" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#08141d" font-family="Cairo,sans-serif">${n}</text></g>`;}
+function glowPin(x,y){return `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#ffd54f" stroke-width="3" filter="url(#glow)"/>`;}
+
+function uno(hl){
+ let s=`<g filter="url(#sh)"><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="12" fill="url(#gUno)" stroke="#05555c"/></g>`;
+ [[BX+14,BY+60],[BX+290,BY+16],[BX+290,BY+212],[BX+64,BY+214]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="6" fill="#e9ecef" stroke="#9aa3aa"/>`);
+ s+=`<rect x="${BX-18}" y="${BY+30}" width="64" height="50" rx="3" fill="url(#gMetal)" stroke="#7d868e"/><rect x="${BX-14}" y="${BY+40}" width="10" height="30" fill="#9aa3aa"/>`;
+ s+=`<rect x="${BX-12}" y="${BY+156}" width="56" height="44" rx="5" fill="url(#gBlack)"/><circle cx="${BX+4}" cy="${BY+178}" r="9" fill="#0d0f11"/>`;
+ s+=`<rect x="${BX+112}" y="${BY+130}" width="140" height="36" rx="3" fill="#1b1e21"/>`;
+ for(let i=0;i<14;i++){s+=`<rect x="${BX+117+i*9.6}" y="${BY+124}" width="4" height="6" fill="#c0c6cc"/><rect x="${BX+117+i*9.6}" y="${BY+166}" width="4" height="6" fill="#c0c6cc"/>`;}
+ s+=`<text x="${BX+182}" y="${BY+152}" text-anchor="middle" font-size="9" fill="#9aa3aa" font-family="monospace">ATMEGA328P</text>`;
+ s+=`<text x="${BX+175}" y="${BY+102}" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" opacity=".92" font-family="Orbitron,sans-serif">UNO</text>`;
+ s+=`<text x="${BX+175}" y="${BY+74}" text-anchor="middle" font-size="10" fill="#d4f4f5" font-family="sans-serif" letter-spacing="2">ARDUINO</text>`;
+ s+=`<rect x="${BX+101}" y="${BY+2}" width="90" height="16" rx="2" fill="#16181b"/><rect x="${BX+195}" y="${BY+2}" width="90" height="16" rx="2" fill="#16181b"/>`;
+ const dl=[['AREF',137],['GND',148]];for(let n=13;n>=0;n--)dl.push([String(n),DP(n)]);
+ dl.forEach(([l,x])=>{s+=`<rect x="${x-2.5}" y="${BY+7.5}" width="5" height="5" fill="#000"/>`;s+=l.length>2?`<text x="${x+2}" y="${BY+24}" font-size="6.5" fill="#fff" font-family="sans-serif" transform="rotate(90 ${x+2} ${BY+24})">${l}</text>`:`<text x="${x}" y="${BY+29}" text-anchor="middle" font-size="7.5" fill="#fff" font-family="sans-serif">${l}</text>`;});
+ s+=`<text x="${BX+205}" y="${BY+44}" text-anchor="middle" font-size="8" fill="#d4f4f5" font-family="sans-serif" letter-spacing="1">DIGITAL (PWM ~)</text>`;
+ s+=`<rect x="${BX+104}" y="${BY+BH-18}" width="90" height="16" rx="2" fill="#16181b"/><rect x="${BX+199}" y="${BY+BH-18}" width="67" height="16" rx="2" fill="#16181b"/>`;
+ Object.entries(PW).forEach(([l,x])=>{s+=`<rect x="${BX+x-2.5}" y="${BY+BH-12.5}" width="5" height="5" fill="#000"/><text x="${BX+x+2}" y="${BY+BH-22}" font-size="6.5" fill="${l.trim()==='5V'||l.trim()==='GND'?'#ffe082':'#fff'}" font-weight="${l.trim()==='5V'||l.trim()==='GND'?700:400}" font-family="sans-serif" transform="rotate(-90 ${BX+x+2} ${BY+BH-22})">${l.trim()}</text>`;});
+ for(let i=0;i<6;i++){const x=BX+205+i*11;s+=`<rect x="${x-2.5}" y="${BY+BH-12.5}" width="5" height="5" fill="#000"/><text x="${x}" y="${BY+BH-22}" text-anchor="middle" font-size="7" fill="#fff" font-family="sans-serif">A${i}</text>`;}
+ s+=`<text x="${BX+150}" y="${BY+BH-44}" text-anchor="middle" font-size="8" fill="#d4f4f5" font-family="sans-serif" letter-spacing="1">POWER</text><text x="${BX+233}" y="${BY+BH-44}" text-anchor="middle" font-size="8" fill="#d4f4f5" font-family="sans-serif" letter-spacing="1">ANALOG IN</text>`;
+ s+=`<circle cx="${BX+262}" cy="${BY+70}" r="3.5" fill="#7CFC7C" filter="url(#glow)"/><text x="${BX+262}" y="${BY+84}" text-anchor="middle" font-size="7" fill="#fff" font-family="sans-serif">ON</text>`;
+ (hl||[]).forEach(p=>s+=glowPin(p[0],p[1]));
+ return s;
+}
+function bb(){
+ let s=`<g filter="url(#sh)"><rect x="400" y="196" width="566" height="308" rx="10" fill="url(#gBB)" stroke="#c9c6bb"/></g>`;
+ s+=`<rect x="400" y="342" width="566" height="16" fill="#e1dfd6"/>`;
+ s+=`<line x1="412" y1="204" x2="954" y2="204" stroke="#e53935" stroke-width="2"/><line x1="412" y1="242" x2="954" y2="242" stroke="#1e66d0" stroke-width="2"/><line x1="412" y1="458" x2="954" y2="458" stroke="#1e66d0" stroke-width="2"/><line x1="412" y1="496" x2="954" y2="496" stroke="#e53935" stroke-width="2"/>`;
+ s+=`<text x="406" y="218" font-size="13" font-weight="800" fill="#e53935">+</text><text x="406" y="236" font-size="14" font-weight="800" fill="#1e66d0">−</text><text x="406" y="472" font-size="14" font-weight="800" fill="#1e66d0">−</text><text x="406" y="490" font-size="13" font-weight="800" fill="#e53935">+</text>`;
+ for(let c=1;c<=30;c++){const x=cx(c);['tp','tn','bn','bp'].forEach(r=>{if(c%6!==0)s+=hole(x,R[r]);});'abcdefghij'.split('').forEach(r=>s+=hole(x,R[r]));if(c===1||c%5===0)s+=`<text x="${x}" y="252" text-anchor="middle" font-size="7.5" fill="#888" font-family="sans-serif">${c}</text><text x="${x}" y="454" text-anchor="middle" font-size="7.5" fill="#888" font-family="sans-serif">${c}</text>`;}
+ 'abcdefghij'.split('').forEach(r=>s+=`<text x="958" y="${R[r]+3}" font-size="8" fill="#999" font-family="sans-serif">${r}</text>`);
+ return s;
+}
+function resistor(col){const x=cx(col),m=(R.e+R.f)/2;return `<line x1="${x}" y1="${R.e}" x2="${x}" y2="${R.f}" stroke="#aeb5bb" stroke-width="2"/><g filter="url(#sh)"><rect x="${x-6}" y="${m-12}" width="12" height="24" rx="5" fill="url(#gRes)" stroke="#9c8152"/></g><rect x="${x-6}" y="${m-8}" width="12" height="3" fill="#d32f2f"/><rect x="${x-6}" y="${m-3}" width="12" height="3" fill="#d32f2f"/><rect x="${x-6}" y="${m+2}" width="12" height="3" fill="#6d4c41"/><rect x="${x-6}" y="${m+7}" width="12" height="2.5" fill="#c9a227"/>`;}
+function led(col,g){const x1=cx(col),x2=cx(col+1),y=R.h,m=(x1+x2)/2,cy=y-14;return `<line x1="${x1}" y1="${y}" x2="${m-3}" y2="${cy}" stroke="#aeb5bb" stroke-width="2"/><line x1="${x2}" y1="${y}" x2="${m+3}" y2="${cy}" stroke="#aeb5bb" stroke-width="2"/><g filter="url(#sh)"><circle cx="${m}" cy="${cy}" r="12.5" fill="url(#${g})" stroke="rgba(0,0,0,.35)"/></g><line x1="${m+9}" y1="${cy-8.5}" x2="${m+9}" y2="${cy+8.5}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><ellipse cx="${m-4}" cy="${cy-5}" rx="4" ry="2.6" fill="#fff" opacity=".75"/><g font-family="sans-serif" font-weight="800" font-size="11"><circle cx="${x1-9}" cy="${y+12}" r="7" fill="#e53935"/><text x="${x1-9}" y="${y+16}" text-anchor="middle" fill="#fff">+</text><circle cx="${x2+9}" cy="${y+12}" r="7" fill="#1e66d0"/><text x="${x2+9}" y="${y+16}" text-anchor="middle" fill="#fff">−</text></g>`;}
+function jumper(col,y1,y2){const x=cx(col);return wire(`M${x} ${y1}C${x+12} ${y1+8} ${x+12} ${y2-8} ${x} ${y2}`,C.black,[[x,y1],[x,y2]]);}
+function buzzer(cp,cn){const x1=cx(cp),x2=cx(cn),m=(x1+x2)/2,y=R.h;return `<g filter="url(#sh)"><circle cx="${m}" cy="${y}" r="26" fill="url(#gBlack)" stroke="#000"/></g><circle cx="${m}" cy="${y}" r="19" fill="none" stroke="#3b4046" stroke-width="2"/><circle cx="${m}" cy="${y}" r="4.5" fill="#000"/><text x="${m-13}" y="${y-7}" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif">+</text><g font-family="sans-serif" font-weight="800" font-size="11"><circle cx="${x1-12}" cy="${y+24}" r="7" fill="#e53935"/><text x="${x1-12}" y="${y+28}" text-anchor="middle" fill="#fff">+</text><circle cx="${x2+12}" cy="${y+24}" r="7" fill="#1e66d0"/><text x="${x2+12}" y="${y+28}" text-anchor="middle" fill="#fff">−</text></g>`;}
+function servo(){let s=`<g filter="url(#sh)"><rect x="596" y="548" width="160" height="22" rx="4" fill="#1c56a6"/><rect x="610" y="532" width="132" height="54" rx="7" fill="url(#gServo)" stroke="#123f7d"/></g><circle cx="604" cy="559" r="4" fill="#0e2e5c"/><circle cx="748" cy="559" r="4" fill="#0e2e5c"/><circle cx="712" cy="559" r="15" fill="#f4f6f8" stroke="#b9c0c6"/><rect x="706" y="553" width="62" height="12" rx="6" fill="#fbfbfb" stroke="#b9c0c6"/><circle cx="712" cy="559" r="4" fill="#9aa3aa"/><text x="652" y="563" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">SG90</text>`;[[C.orange,552],[C.red,559],[C.brown,566]].forEach(([c,y])=>s+=`<path d="M610 ${y}C592 ${y} 580 ${y} 566 ${y}" stroke="${c}" stroke-width="3.5" fill="none"/>`);s+=`<rect x="550" y="546" width="16" height="26" rx="2" fill="#1d1f22"/>`;return s;}
+function hc(){let s=`<g filter="url(#sh)"><rect x="690" y="34" width="214" height="86" rx="5" fill="url(#gSR)" stroke="#123b75"/></g>`;[[744,'T'],[850,'R']].forEach(([x,l])=>{s+=`<g filter="url(#sh)"><circle cx="${x}" cy="76" r="33" fill="url(#gTrans)" stroke="#6d767e"/></g><circle cx="${x}" cy="76" r="24" fill="url(#mesh)"/><text x="${x}" y="${l==='T'?30:30}" text-anchor="middle" font-size="9" fill="#cfe2ff" font-family="sans-serif">${l}</text>`;});
+ s+=`<rect x="785" y="46" width="24" height="12" rx="6" fill="url(#gMetal)"/><text x="797" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">HC-SR04</text>`;
+ [['Vcc',768],['Trig',786],['Echo',804],['Gnd',822]].forEach(([l,x])=>s+=`<text x="${x}" y="114" text-anchor="middle" font-size="6.5" fill="#fff" font-family="sans-serif">${l}</text><rect x="${x-1.5}" y="120" width="3" height="12" fill="#c9a227"/>`);return s;}
+
+/* step layers: svg + badges + highlighted uno pins */
+function layers(){
+ const L=[];
+ // 0 power
+ L.push({svg:wire(`M${BX+154} ${BY+BH-10}C${BX+154} ${BY+BH+50} 360 ${R.bp} ${cx(1)} ${R.bp}`,C.power,[[BX+154,BY+BH-10],[cx(1),R.bp]])+wire(`M${BX+165} ${BY+BH-10}C${BX+165} ${BY+BH+30} 370 ${R.bn} ${cx(2)} ${R.bn}`,C.black,[[BX+165,BY+BH-10],[cx(2),R.bn]]),
+  badges:[[1,372,500],[2,384,452]],pins:[[BX+154,BY+BH-10],[BX+165,BY+BH-10]]});
+ // 1 LEDs
+ let s='',bd=[],pins=[];const leds=[[4,'gLedR',2,C.red],[9,'gLedY',3,C.yellow],[14,'gLedG',4,C.green]];
+ leds.forEach(([col,g])=>{s+=resistor(col)+led(col,g)+jumper(col+1,R.j,R.bn);});
+ leds.forEach(([col,g,p,wc],i)=>{const x1=DP(p),dx=cx(col)-x1,w=arcW(x1,BY+10,cx(col),R.a,wc,40+.15*dx);s+=w.svg;bd.push([i+1,cx(col)-14,R.a-10]);pins.push([x1,BY+10]);});
+ bd.push([4,cx(5)+16,R.bn-14]);
+ L.push({svg:s,badges:bd,pins});
+ // 2 buzzer
+ const wb=arcW(DP(8),BY+10,cx(20),R.f,C.purple,40+.15*(cx(20)-DP(8)));
+ L.push({svg:buzzer(20,23)+jumper(23,R.j,R.bn)+wb.svg,badges:[[1,cx(20)-16,R.f-12],[2,cx(23)+18,R.bn-14]],pins:[[DP(8),BY+10]]});
+ // 3 servo
+ let sv=servo();
+ sv+=wire(`M550 559C528 559 ${cx(8)} 520 ${cx(8)} ${R.bp}`,C.red,[[550,559],[cx(8),R.bp]]);
+ sv+=wire(`M550 566C500 568 ${cx(6)} 520 ${cx(6)} ${R.bn}`,C.brown,[[550,566],[cx(6),R.bn]]);
+ sv+=wire(`M550 552C470 552 366 560 366 470L366 190C366 150 ${DP(9)} 150 ${DP(9)} ${BY+10}`,C.orange,[[550,552],[DP(9),BY+10]]);
+ L.push({svg:sv,badges:[[1,366,300],[2,cx(8)+18,515],[3,cx(6)-18,515]],pins:[[DP(9),BY+10]]});
+ // 4 HC-SR04
+ let h=hc();
+ h+=wire(`M768 132C768 178 972 165 972 330C972 440 ${cx(29)} 445 ${cx(29)} ${R.bp}`,C.red,[[768,132],[cx(29),R.bp]]);
+ h+=wire(`M822 132C822 165 990 150 990 320C990 430 ${cx(30)} 425 ${cx(30)} ${R.bn}`,C.black,[[822,132],[cx(30),R.bn]]);
+ h+=wire(`M786 132C786 176 ${DP(10)} 162 ${DP(10)} ${BY+10}`,C.blue,[[786,132],[DP(10),BY+10]]);
+ h+=wire(`M804 132C804 190 ${DP(11)} 172 ${DP(11)} ${BY+10}`,C.teal,[[804,132],[DP(11),BY+10]]);
+ L.push({svg:h,badges:[[1,972,300],[2,560,160],[3,520,176],[4,990,380]],pins:[[DP(10),BY+10],[DP(11),BY+10]]});
+ return L;
+}
+function scene(k){
+ const L=layers(); let body='';
+ const last=Math.min(k,4);
+ for(let i=0;i<=last;i++){const dim=(i<k&&k<5);body+=`<g opacity="${dim?.38:1}">${L[i].svg}</g>`;}
+ let badges=k<5?L[k].badges.map(b=>badge(...b)).join(''):'';
+ return `<svg viewBox="0 0 1000 620" role="img">${bb()}${uno(k<5?L[k].pins:[])}${body}${badges}${k<5?`<g><rect x="20" y="24" rx="10" width="190" height="34" fill="#08141d"/>${ST(115,47,'🟡 الجديد في هذه الخطوة','🟡 New in this step','text-anchor="middle" font-size="14" font-weight="700" fill="#ffd54f" font-family="Cairo,sans-serif"')}</g>`:''}</svg>`;
+}
+
+/* ============ part close-ups ============ */
+const lbl=(x,y,ar,en,col='#101c26',anchor='middle',size=13)=>ST(x,y,ar,en,`text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${col}" font-family="Cairo,sans-serif"`);
+const PARTS={
+ led:`<svg viewBox="0 0 320 240"><g filter="url(#sh)"><path d="M128 52a32 32 0 0 1 64 0v58h-64z" fill="url(#gLedSide)" stroke="#7a0b0b"/><rect x="122" y="108" width="72" height="11" rx="2" fill="#c62828" stroke="#7a0b0b"/></g><line x1="190" y1="108" x2="190" y2="119" stroke="#fff" stroke-width="3"/><ellipse cx="146" cy="48" rx="7" ry="12" fill="#fff" opacity=".5"/><rect x="141" y="119" width="5" height="105" fill="url(#gMetal)"/><rect x="172" y="119" width="5" height="70" fill="url(#gMetal)"/><circle cx="143" cy="232" r="0"/>
+ <g font-family="sans-serif" font-weight="900"><circle cx="100" cy="200" r="16" fill="#e53935"/><text x="100" y="207" text-anchor="middle" fill="#fff" font-size="22">+</text><circle cx="222" cy="170" r="16" fill="#1e66d0"/><text x="222" y="177" text-anchor="middle" fill="#fff" font-size="22">−</text></g><line x1="116" y1="200" x2="139" y2="200" stroke="#e53935" stroke-width="2"/><line x1="206" y1="170" x2="179" y2="170" stroke="#1e66d0" stroke-width="2"/>
+ ${lbl(70,235,'الرجل الطويلة','Long leg','#e53935')}${lbl(258,206,'الرجل القصيرة','Short leg','#1e66d0')}${lbl(250,90,'الحافة المسطحة = −','Flat edge = −','#5a6a78','middle',11)}</svg>`,
+ res:`<svg viewBox="0 0 320 160"><line x1="20" y1="70" x2="300" y2="70" stroke="#aeb5bb" stroke-width="4"/><g filter="url(#sh)"><rect x="100" y="48" width="120" height="44" rx="18" fill="url(#gRes)" stroke="#9c8152"/></g><rect x="120" y="48" width="10" height="44" fill="#d32f2f"/><rect x="140" y="48" width="10" height="44" fill="#d32f2f"/><rect x="160" y="48" width="10" height="44" fill="#6d4c41"/><rect x="196" y="48" width="8" height="44" fill="#c9a227"/>${lbl(160,124,'220Ω = أحمر · أحمر · بني','220Ω = red · red · brown')}${lbl(160,148,'لا يوجد موجب وسالب، اركبه بأي اتجاه','No + or −, any direction works','#5a6a78','middle',12)}</svg>`,
+ buz:`<svg viewBox="0 0 320 240"><g filter="url(#sh)"><rect x="90" y="60" width="140" height="62" fill="url(#gBlack)"/><ellipse cx="160" cy="122" rx="70" ry="20" fill="#111"/><ellipse cx="160" cy="60" rx="70" ry="20" fill="#3c4147" stroke="#000"/></g><ellipse cx="160" cy="60" rx="9" ry="3" fill="#000"/><text x="118" y="64" font-size="20" font-weight="900" fill="#fff" font-family="sans-serif">+</text><rect x="132" y="138" width="5" height="88" fill="url(#gMetal)"/><rect x="184" y="138" width="5" height="62" fill="url(#gMetal)"/><g font-family="sans-serif" font-weight="900"><circle cx="96" cy="200" r="16" fill="#e53935"/><text x="96" y="207" text-anchor="middle" fill="#fff" font-size="22">+</text><circle cx="232" cy="186" r="16" fill="#1e66d0"/><text x="232" y="193" text-anchor="middle" fill="#fff" font-size="22">−</text></g>${lbl(66,236,'الطويلة ← D8','Long → D8','#e53935')}${lbl(266,222,'القصيرة ← GND','Short → GND','#1e66d0')}${lbl(160,24,'علامة + مطبوعة فوق','A + mark is printed on top','#5a6a78','middle',12)}</svg>`,
+ sr:`<svg viewBox="0 0 360 250"><g filter="url(#sh)"><rect x="30" y="20" width="300" height="118" rx="7" fill="url(#gSR)"/></g>${[100,260].map(x=>`<g filter="url(#sh)"><circle cx="${x}" cy="78" r="44" fill="url(#gTrans)" stroke="#6d767e"/></g><circle cx="${x}" cy="78" r="33" fill="url(#mesh)"/>`).join('')}<text x="100" y="34" text-anchor="middle" fill="#fff" font-size="11" font-family="sans-serif">T</text><text x="260" y="34" text-anchor="middle" fill="#fff" font-size="11" font-family="sans-serif">R</text>${[['VCC',150,C.red,60,'← 5V','→ 5V'],['Trig',170,C.blue,140,'← D10','→ D10'],['Echo',190,C.teal,220,'← D11','→ D11'],['GND',210,C.black,300,'← GND','→ GND']].map(([n,x,c,tx,ar,en])=>`<rect x="${x-2}" y="138" width="4" height="16" fill="#c9a227"/><path d="M${x} 154C${x} 175 ${tx} 170 ${tx} 190" stroke="${c}" stroke-width="3" fill="none"/><rect x="${tx-34}" y="190" width="68" height="26" rx="8" fill="${c}"/><text x="${tx}" y="208" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">${n}</text>`+lbl(tx,236,ar,en,c,'middle',12)).join('')}<path d="M100 78m-56 -30a64 64 0 0 0 0 60" stroke="#00e5d4" stroke-width="2" fill="none" opacity=".0"/></svg>`,
+ servo:`<svg viewBox="0 0 420 220"><g filter="url(#sh)"><rect x="20" y="88" width="200" height="30" rx="5" fill="#1c56a6"/><rect x="36" y="58" width="168" height="90" rx="9" fill="url(#gServo)" stroke="#123f7d"/></g><circle cx="70" cy="103" r="22" fill="#f4f6f8" stroke="#b9c0c6"/><rect x="60" y="94" width="20" height="18" rx="9" fill="#fbfbfb"/><rect x="10" y="94" width="70" height="18" rx="9" fill="#fbfbfb" stroke="#b9c0c6"/><circle cx="70" cy="103" r="6" fill="#9aa3aa"/><text x="145" y="110" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="sans-serif">SG90</text>${[[C.brown,92,50,'GND (−)','GND (−)'],[C.red,103,110,'5V (+)','5V (+)'],[C.orange,114,170,'D9','D9']].map(([c,y0,y1,ar,en])=>`<path d="M204 ${y0}C250 ${y0} 250 ${y1} 296 ${y1}" stroke="${shade(c)}" stroke-width="7" fill="none"/><path d="M204 ${y0}C250 ${y0} 250 ${y1} 296 ${y1}" stroke="${c}" stroke-width="4.5" fill="none"/><rect x="296" y="${y1-17}" width="112" height="34" rx="10" fill="${c}"/>`+ST(352,y1+6,ar,en,'text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Cairo,sans-serif"')).join('')}${lbl(352,212,'البرتقالي = الإشارة','Orange = signal','#f57c00','middle',12)}</svg>`,
+ bb:`<svg viewBox="0 0 340 230"><rect x="10" y="10" width="320" height="210" rx="10" fill="url(#gBB)" stroke="#c9c6bb" filter="url(#sh)"/><rect x="10" y="111" width="320" height="10" fill="#e1dfd6"/><rect x="24" y="18" width="292" height="12" rx="6" fill="#e53935" opacity=".25"/><rect x="24" y="34" width="292" height="12" rx="6" fill="#1e66d0" opacity=".25"/><rect x="${32+3*26-8}" y="54" width="16" height="54" rx="8" fill="#00a3a8" opacity=".35"/><rect x="${32+3*26-8}" y="124" width="16" height="54" rx="8" fill="#ffb300" opacity=".45"/>${Array.from({length:11},(_,c)=>{const x=32+c*26;let s='';[24,40].forEach(y=>s+=hole(x,y));[60,71,82,93,104,130,141,152,163,174].forEach(y=>s+=hole(x,y));[190,206].forEach(y=>s+=hole(x,y));return s;}).join('')}<rect x="24" y="184" width="292" height="12" rx="6" fill="#1e66d0" opacity=".25"/><rect x="24" y="200" width="292" height="12" rx="6" fill="#e53935" opacity=".25"/></svg>`
+};
+
+/* ============ codes (bilingual comments) ============ */
+function codes(l){const c=(ar,en)=>'// '+(l==='ar'?ar:en);
+ const read=`${c('تقيس المسافة بالسنتيمتر','Measures distance in cm')}
+long readCM() {
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trig, HIGH);    ${c('Trig: أطلق نبضة صوت','Trig: fire a sound pulse')}
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  long t = pulseIn(echo, HIGH, 30000);  ${c('Echo: زمن رجوع الصدى','Echo: time until echo returns')}
+  if (t == 0) return 999;               ${c('لا يوجد هدف','no target')}
+  return t * 0.034 / 2;                 ${c('ذهاب وإياب ÷ 2','there and back ÷ 2')}
+}`;
+ return {
+c1:`${c('الخطوة 1: إشارة المرور','Step 1: Traffic light')}
+int red = 2, yellow = 3, green = 4;
+
+void setup() {
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(green, HIGH);   ${c('أخضر','green ON')}
+  delay(3000);
+  digitalWrite(green, LOW);
+
+  digitalWrite(yellow, HIGH);  ${c('أصفر','yellow ON')}
+  delay(1000);
+  digitalWrite(yellow, LOW);
+
+  digitalWrite(red, HIGH);     ${c('أحمر','red ON')}
+  delay(3000);
+  digitalWrite(red, LOW);
+}`,
+c2:`${c('الخطوة 2: صوت لكل لون','Step 2: A sound for each colour')}
+int red = 2, yellow = 3, green = 4;
+int buzzer = 8;
+
+void setup() {
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(green, HIGH);
+  tone(buzzer, 523, 200);      ${c('صفرة منخفضة','low beep')}
+  delay(3000);
+  digitalWrite(green, LOW);
+
+  digitalWrite(yellow, HIGH);
+  tone(buzzer, 784, 150);      ${c('صفرتان','two beeps')}
+  delay(300);
+  tone(buzzer, 784, 150);
+  delay(700);
+  digitalWrite(yellow, LOW);
+
+  digitalWrite(red, HIGH);
+  tone(buzzer, 1047, 800);     ${c('صفرة طويلة عالية','long high beep')}
+  delay(3000);
+  digitalWrite(red, LOW);
+}`,
+c3:`${c('الخطوة 3: السيرفو يلف ويرجع','Step 3: Servo sweep')}
+#include <Servo.h>
+Servo radar;
+
+void setup() {
+  radar.attach(9);             ${c('السلك البرتقالي على 9','orange wire on pin 9')}
+}
+
+void loop() {
+  for (int a = 0; a <= 180; a++) {
+    radar.write(a);            ${c('اذهب للزاوية a','go to angle a')}
+    delay(15);
+  }
+  for (int a = 180; a >= 0; a--) {
+    radar.write(a);
+    delay(15);
+  }
+}`,
+c4:`${c('الخطوة 4: قياس المسافة','Step 4: Measure distance')}
+int trig = 10, echo = 11;
+
+void setup() {
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+  Serial.begin(9600);
+}
+
+${read}
+
+void loop() {
+  Serial.print("Distance: ");
+  Serial.print(readCM());
+  Serial.println(" cm");
+  delay(200);
+}`,
+c5:`${c('الخطوة 5: رادار المرور','Step 5: Traffic radar')}
+#include <Servo.h>
+Servo radar;
+
+int red = 2, yellow = 3, green = 4;
+int buzzer = 8;
+int trig = 10, echo = 11;
+
+int NEAR = 20;   ${c('أقرب من 20 سم: أحمر + إنذار','closer than 20 cm: red + alarm')}
+int MID  = 40;   ${c('أقرب من 40 سم: أصفر','closer than 40 cm: yellow')}
+
+void setup() {
+  radar.attach(9);
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+  Serial.begin(9600);
+}
+
+${read}
+
+void showDistance(int angle, long cm) {
+  digitalWrite(red, LOW);
+  digitalWrite(yellow, LOW);
+  digitalWrite(green, LOW);
+
+  if (cm < NEAR) {
+    digitalWrite(red, HIGH);   ${c('خطر!','danger!')}
+    tone(buzzer, 1500, 60);
+  } else if (cm < MID) {
+    digitalWrite(yellow, HIGH);${c('انتبه','careful')}
+    if (angle % 15 == 0) tone(buzzer, 800, 40);
+  } else {
+    digitalWrite(green, HIGH); ${c('آمن','safe')}
+  }
+}
+
+void scan(int angle) {
+  radar.write(angle);
+  delay(40);
+  long cm = readCM();
+  Serial.print(angle);
+  Serial.print(" deg : ");
+  Serial.print(cm);
+  Serial.println(" cm");
+  showDistance(angle, cm);
+}
+
+void loop() {
+  for (int a = 15; a <= 165; a += 3) scan(a);
+  for (int a = 165; a >= 15; a -= 3) scan(a);
+}`};}
+const CODES={ar:codes('ar'),en:codes('en')};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(src){return src.split('\n').map(line=>{const i=line.indexOf('//');let code=i>=0?line.slice(0,i):line;const com=i>=0?line.slice(i):'';code=esc(code).replace(/"[^"]*"/g,m=>'\u0001'+m+'\u0002').replace(/(#include)/g,'<span class="k">$1</span>').replace(/\b(void|int|long|if|else|for|return)\b/g,'<span class="k">$1</span>').replace(/\b(pinMode|digitalWrite|delay|delayMicroseconds|tone|pulseIn|attach|write|begin|print|println|readCM|scan|showDistance)\b(?=\()/g,'<span class="f">$1</span>').replace(/\u0001/g,'<span class="s">').replace(/\u0002/g,'</span>');return code+(com?'<span class="c">'+esc(com)+'</span>':'');}).join('\n');}
+const codeBox=k=>`<div class="code" data-k="${k}"><button class="copy">${T('نسخ الكود','Copy code')}</button><pre class="ar"><code>${hl(CODES.ar[k])}</code></pre><pre class="en"><code>${hl(CODES.en[k])}</code></pre></div>`;
+
+/* ============ content ============ */
+const sw=c=>`<span class="sw" style="background:${c}"></span>`;
+const li=(n,c,ar,en)=>`<li><span class="badge">${n}</span>${sw(c)}<span>${T(ar,en)}</span></li>`;
+const chal=(id,items)=>`<div class="chal"><div class="ch-h"><b>${T('🏁 تحدي الجولة','🏁 Round challenge')}</b><button class="btn gold" data-reveal="${id}">${T('اكشف التحدي','Reveal challenge')}</button></div><ol id="${id}" class="hidden">${items.map(([s,ar,en])=>`<li><span class="stars">${'⭐'.repeat(s)}</span> ${T(ar,en)}</li>`).join('')}</ol></div>`;
+const done=()=>`<div class="done-row"><label><input type="checkbox" class="done-cb">${T('أنجزنا هذه الخطوة ✅','We finished this step ✅')}</label></div>`;
+const STEPS=[
+ {ar:'التجهيز',en:'Setup',time:'5',
+  goal:T('الأردوينو متصل بالكمبيوتر، وخطّا الكهرباء جاهزان في البريدبورد.','Arduino connected to the computer, power rails ready on the breadboard.'),
+  conn:li(1,C.red,'سلك أحمر: 5V ← الخط الأحمر (+)','Red wire: 5V → red rail (+)')+li(2,C.black,'سلك أسود: GND ← الخط الأزرق (−)','Black wire: GND → blue rail (−)'),
+  extra:`<div class="tip">${T('افتح <b>Arduino IDE</b> ← <span class="ltr">Tools → Board → Arduino Uno</span> ← <span class="ltr">Tools → Port</span>. لم يظهر المنفذ؟ جرّب كابلاً آخر.','Open <b>Arduino IDE</b> → <span class="ltr">Tools → Board → Arduino Uno</span> → <span class="ltr">Tools → Port</span>. No port? Try another cable.')}</div>`},
+ {ar:'إشارة المرور',en:'Traffic light',time:'15',
+  goal:T('3 لمبات تشتغل بالترتيب: أخضر ← أصفر ← أحمر.','3 LEDs light up in order: green → yellow → red.'),
+  conn:li(1,C.red,'D2 ← المقاومة ← الرجل الطويلة (+) للأحمر','D2 → resistor → red LED long leg (+)')+li(2,C.yellow,'D3 ← المقاومة ← الرجل الطويلة (+) للأصفر','D3 → resistor → yellow LED long leg (+)')+li(3,C.green,'D4 ← المقاومة ← الرجل الطويلة (+) للأخضر','D4 → resistor → green LED long leg (+)')+li(4,C.black,'كل رجل قصيرة (−) ← الخط الأزرق بسلك أسود','Each short leg (−) → blue rail with a black wire'),
+  sim:'tl1',code:'c1',
+  chal:[[1,'اجعل الأخضر يبقى 5 ثوانٍ بدل 3.','Keep green on for 5 seconds instead of 3.'],[2,'اجعل الأصفر يومض 3 مرات قبل الأحمر.','Make yellow blink 3 times before red.'],[1,'⚡ أول 3 فرق تنهي الخطوة تأخذ نجمة.','⚡ First 3 teams to finish get a star.']]},
+ {ar:'البزر',en:'Buzzer',time:'15',
+  goal:T('نضيف البزر، فيصير لكل لون صوت خاص به.','Add the buzzer so every colour has its own sound.'),
+  conn:li(1,C.purple,'D8 ← رجل البزر الطويلة (+)','D8 → buzzer long leg (+)')+li(2,C.black,'رجل البزر القصيرة (−) ← الخط الأزرق','Buzzer short leg (−) → blue rail'),
+  extra:`<div class="tip">${T('🔊 استخدم بزر <b>Passive</b> (من تحت بورد أخضر وبدون ملصق). الـ Active يصدر صوتاً واحداً فقط.','🔊 Use a <b>passive</b> buzzer (green board underneath, no sticker). An active one makes only one fixed sound.')}</div>`,
+  sim:'tl2',code:'c2',
+  chal:[[1,'غيّر نغمة الأحمر إلى صوت أعلى.','Change the red tone to a higher pitch.'],[2,'اعزف Do · Re · Mi (262 · 294 · 330) مع الألوان الثلاثة.','Play Do · Re · Mi (262 · 294 · 330) with the three colours.'],[1,'⚡ أول 3 فرق تنهي الخطوة تأخذ نجمة.','⚡ First 3 teams to finish get a star.']]},
+ {ar:'السيرفو',en:'Servo',time:'12',
+  goal:T('المحرك يلف من 0 إلى 180 درجة ويرجع، مثل رأس الرادار.','The motor sweeps 0° → 180° and back, like a radar head.'),
+  conn:li(1,C.orange,'السلك البرتقالي (الإشارة) ← D9','Orange wire (signal) → D9')+li(2,C.red,'السلك الأحمر ← الخط الأحمر (+) = 5V','Red wire → red rail (+) = 5V')+li(3,C.brown,'السلك البني ← الخط الأزرق (−) = GND','Brown wire → blue rail (−) = GND'),
+  extra:`<div class="tip">${T('السيرفو يأخذ الكهرباء من الخط الأحمر (+) الموصول بـ <b>5V</b>. لا توصله بـ 3.3V ولا بـ VIN. إذا أعاد الأردوينو التشغيل وحده، ضع مكثف <span class="ltr">100µF</span> بين (+) و (−).','The servo takes power from the red rail (+), which is connected to <b>5V</b>. Not 3.3V, not VIN. If the Arduino keeps restarting, add a <span class="ltr">100µF</span> capacitor between (+) and (−).')}</div>`,
+  sim:'servo',code:'c3',
+  chal:[[1,'اجعل السيرفو يقف عند 90° فقط.','Make the servo stop at exactly 90°.'],[2,'حركة مسّاحة السيارة: من 45° إلى 135° فقط.','Windshield-wiper move: only 45° to 135°.'],[1,'⚡ أول 3 فرق تنهي الخطوة تأخذ نجمة.','⚡ First 3 teams to finish get a star.']]},
+ {ar:'الألتراسونيك',en:'Ultrasonic',time:'16',
+  goal:T('نقيس المسافة بالسنتيمتر ونشوفها على شاشة <span class="ltr">Serial Monitor</span>.','Measure distance in cm and see it in the <span class="ltr">Serial Monitor</span>.'),
+  conn:li(1,C.red,'VCC ← الخط الأحمر (+)','VCC → red rail (+)')+li(2,C.blue,'Trig ← D10','Trig → D10')+li(3,C.teal,'Echo ← D11','Echo → D11')+li(4,C.black,'GND ← الخط الأزرق (−)','GND → blue rail (−)'),
+  sim:'us',code:'c4',
+  chal:[[1,'افتح Serial Monitor (9600) واقرأ مسافة يدك.','Open the Serial Monitor (9600) and read your hand distance.'],[2,'أول فريق يُظهر 10 cm بالضبط على الشاشة.','First team to show exactly 10 cm on screen.'],[1,'⚡ أول 3 فرق تنهي الخطوة تأخذ نجمة.','⚡ First 3 teams to finish get a star.']]},
+ {ar:'رادار المرور',en:'Traffic radar',time:'30',final:true,
+  goal:T('السيرفو يلف والحساس يقيس، والإشارة تخبرنا: 🟢 آمن · 🟡 هدف بين 20 و 40 سم · 🔴 هدف أقرب من 20 سم مع إنذار.','The servo sweeps, the sensor measures, and the light tells us: 🟢 safe · 🟡 target 20–40 cm · 🔴 target closer than 20 cm + alarm.'),
+  conn:`<li><span class="badge">✓</span><span>${T('لا توجد أسلاك جديدة! ثبّت الحساس فوق ذراع السيرفو بشريط لاصق، ثم ارفع الكود.','No new wires! Tape the sensor on top of the servo arm, then upload the code.')}</span></li>`,
+  sim:'radar',code:'c5',
+  chal:[[3,'🏆 أول فريق يشغّل الرادار كاملاً.','🏆 First team to get the full radar working.'],[2,'غيّر المسافات إلى NEAR = 10 و MID = 25.','Change the distances to NEAR = 10 and MID = 25.'],[2,'اجعل الرادار يلف أسرع (a += 5).','Make the radar sweep faster (a += 5).'],[1,'🎨 أجمل رادار (أفضل تثبيت وترتيب أسلاك).','🎨 Best-looking radar (neatest build and wiring).']]}
+];
+const SIMS={
+ tl1:()=>`<div class="sim" id="tl1"></div>`,
+ tl2:()=>`<div class="sim" id="tl2"></div>`,
+ servo:()=>`<div class="sim"><svg viewBox="0 0 300 150" style="width:100%;max-width:440px;display:block;margin:auto"><path d="M60 120A90 90 0 0 1 240 120" fill="none" stroke="#c9d3da" stroke-width="2" stroke-dasharray="4 4"/><text x="246" y="124" font-size="11" fill="#5a6a78">0°</text><text x="141" y="22" font-size="11" fill="#5a6a78">90°</text><text x="22" y="124" font-size="11" fill="#5a6a78">180°</text><g filter="url(#sh)"><rect x="112" y="104" width="76" height="36" rx="6" fill="url(#gServo)"/></g><g id="sv-arm"><rect x="150" y="113" width="84" height="14" rx="7" fill="#fff" stroke="#9aa3aa"/></g><circle cx="150" cy="120" r="8" fill="#9aa3aa"/></svg><div class="row"><input type="range" id="sv" min="0" max="180" value="90"><span class="ro" id="sv-out">radar.write(90);</span><button class="btn ghost" id="sv-sweep">${T('▶ مسح تلقائي','▶ Auto sweep')}</button></div></div>`,
+ us:()=>`<div class="sim"><svg viewBox="0 0 600 130" style="width:100%"><g filter="url(#sh)"><rect x="10" y="26" width="84" height="74" rx="6" fill="url(#gSR)"/></g><circle cx="34" cy="63" r="17" fill="url(#gTrans)"/><circle cx="34" cy="63" r="12" fill="url(#mesh)"/><circle cx="70" cy="63" r="17" fill="url(#gTrans)"/><circle cx="70" cy="63" r="12" fill="url(#mesh)"/><g id="us-waves"></g><line id="us-beam" x1="96" y1="63" x2="300" y2="63" stroke="#00a3a8" stroke-width="2.5" stroke-dasharray="7 6"/><g filter="url(#sh)"><rect id="us-obj" x="300" y="20" width="34" height="86" rx="6" fill="#f57c00"/></g><text id="us-lbl" x="190" y="48" font-size="16" font-weight="800" fill="#101c26" text-anchor="middle" font-family="JetBrains Mono,monospace">50 cm</text></svg><div class="row"><input type="range" id="us" min="2" max="200" value="50"><span class="ro" id="us-t">t = 2941 µs</span></div><div class="serial" id="us-serial"></div></div>`,
+ radar:()=>`<div class="sim"><div class="row" style="flex-wrap:nowrap;align-items:stretch"><div style="flex:1;min-width:0"><canvas dir="ltr" id="rd" width="640" height="340"></canvas></div><svg viewBox="0 0 50 140" width="46" style="flex:none"><rect x="3" y="3" width="44" height="134" rx="10" fill="#1d2930"/><circle id="rd-r" cx="25" cy="27" r="15" fill="#4a2224"/><circle id="rd-y" cx="25" cy="70" r="15" fill="#4a3d17"/><circle id="rd-g" cx="25" cy="113" r="15" fill="#173d2a"/></svg></div><div class="row" style="margin-top:10px"><span style="min-width:60px">${T('المسافة','Distance')}</span><input type="range" id="rd-d" min="5" max="80" value="30"><span class="ro" id="rd-dv">30 cm</span></div><div class="row"><span style="min-width:60px">${T('الزاوية','Angle')}</span><input type="range" id="rd-a" min="20" max="160" value="110"><span class="ro" id="rd-av">110°</span></div></div>`
+};
+
+function build(){
+ let h='';
+ // game rules
+ h+=`<section class="card" id="game"><div class="head"><div class="num gold">★</div><div><h2>${T('قوانين السباق','Race rules')}</h2><div class="meta">${T('فرق · سرعة · نجوم · جوائز','Teams · speed · stars · prizes')}</div></div></div>
+ <div class="rules"><div class="rule"><div class="ic">⭐</div><b>${T('نجمة السرعة','Speed star')}</b>${T('أول 3 فرق تنهي كل خطوة تأخذ نجمة تُلصق على طاولتها.','First 3 teams to finish each step get a star sticker on their table.')}</div>
+ <div class="rule"><div class="ic">🏁</div><b>${T('تحدي الجولة','Round challenge')}</b>${T('في نهاية كل جولة نكشف تحدياً جديداً، وكل تحدٍّ له نجوم.','At the end of each round we reveal a challenge worth extra stars.')}</div>
+ <div class="rule"><div class="ic">🍬</div><b>${T('حلاوة التشجيع','Candy bonus')}</b>${T('إجابة ذكية أو مساعدة فريق آخر = ستيكر حلاوة.','Smart answer or helping another team = candy sticker.')}</div>
+ <div class="rule"><div class="ic">🏆</div><b>${T('جائزة كاهوت','Kahoot prize')}</b>${T('مسابقة في البداية وأخرى في النهاية، والفريق الفائز يأخذ الجائزة.','A quiz at the start and one at the end. The winning team takes the prize.')}</div></div></section>`;
+ // plan
+ h+=`<section class="card" id="plan"><div class="head"><div class="num dark">⏱</div><div><h2>${T('خطة الساعتين','The 2-hour plan')}</h2></div></div><ol class="agenda">
+ ${[['00–10','مقدمة + عرض الرادار وهو يعمل','Intro + live radar demo'],['10–20','🏆 كاهوت: جولة الإحماء','🏆 Kahoot: warm-up round',1],['20–35','الخطوة 0 + 1: إشارة المرور','Steps 0 + 1: traffic light'],['35–50','الخطوة 2: صوت لكل لون','Step 2: a sound for each colour'],['50–62','الخطوة 3: السيرفو','Step 3: servo'],['62–78','الخطوة 4: الألتراسونيك','Step 4: ultrasonic'],['78–105','الخطوة 5: رادار المرور','Step 5: traffic radar',1],['105–115','🏆 كاهوت: الجولة النهائية','🏆 Kahoot: final round',1],['115–120','تتويج الفريق الفائز 🥇','Crowning the winning team 🥇']].map(([t,a,e,k])=>`<li class="${k?'k':''}"><span class="t">${t}</span><span>${T(a,e)}</span></li>`).join('')}</ol></section>`;
+ // kit
+ h+=`<section class="card" id="kit"><div class="head"><div class="num dark">🧰</div><div><h2>${T('العدّة لكل فريق','Kit per team')}</h2></div></div><div class="kit">
+ ${[['Arduino Uno + كابل USB','Arduino Uno + USB cable'],['بريدبورد','Breadboard'],['3 لمبات LED: أحمر · أصفر · أخضر','3 LEDs: red · yellow · green'],['3 مقاومات 220Ω','3 × 220Ω resistors'],['بزر Passive','Passive buzzer'],['سيرفو SG90','SG90 servo'],['حساس HC-SR04','HC-SR04 sensor'],['~15 سلك ذكر-ذكر + 4 أنثى-ذكر','~15 male-male + 4 female-male wires']].map(([a,e])=>`<span>${T(a,e)}</span>`).join('')}</div>
+ <div class="noshield"><div class="big">🚫🛡️</div><div><b>${T('هل نحتاج شيلد؟ لا!','Do we need a shield? No!')}</b><br>${T('الأردوينو + البريدبورد يكفيان. كل القطع خفيفة وتعمل من 5V مباشرة. المكثف 100µF اختياري، فقط إذا أعاد الأردوينو التشغيل بسبب السيرفو.','Arduino + breadboard is enough. Every part is light and runs on 5V directly. The 100µF capacitor is optional, only if the servo makes the Arduino restart.')}</div></div></section>`;
+ // parts
+ h+=`<section class="card" id="parts"><div class="head"><div class="num dark">🔍</div><div><h2>${T('تعرّف على القطع','Meet the parts')}</h2><div class="meta">${T('أين الموجب وأين السالب؟','Where is + and where is −?')}</div></div></div><div class="grid">
+ <div class="part"><h4>${T('البريدبورد','Breadboard')}</h4>${PARTS.bb}<p>${T('كل 5 ثقوب في العمود الواحد موصولة ببعض (الأزرق الفاتح والأصفر). الخطوط الطويلة <b style="color:#e53935">(+)</b> و <b style="color:#1e66d0">(−)</b> موصولة على طول البورد. المنتصف يفصل النصفين.','Each column of 5 holes is connected (teal & yellow). The long <b style="color:#e53935">(+)</b> and <b style="color:#1e66d0">(−)</b> rails run the full length. The middle gap separates the two halves.')}</p></div>
+ <div class="part"><h4>LED</h4>${PARTS.led}<p>${T('الرجل <b>الطويلة = موجب (+)</b> وتروح للمنفذ عبر المقاومة. الرجل <b>القصيرة = سالب (−)</b> وتروح للخط الأزرق.','The <b>long leg = positive (+)</b>, goes to the pin through the resistor. The <b>short leg = negative (−)</b>, goes to the blue rail.')}</p></div>
+ <div class="part"><h4>${T('المقاومة 220Ω','220Ω resistor')}</h4>${PARTS.res}<p>${T('تحمي اللمبة من التيار الزائد. بدونها قد تحترق الـ LED.','Protects the LED from too much current. Without it the LED can burn out.')}</p></div>
+ <div class="part"><h4>${T('البزر','Buzzer')}</h4>${PARTS.buz}<p>${T('مثل الـ LED: الطويلة (+) ← D8، والقصيرة (−) ← الخط الأزرق.','Like the LED: long leg (+) → D8, short leg (−) → blue rail.')}</p></div>
+ <div class="part"><h4>${T('السيرفو SG90','SG90 servo')}</h4>${PARTS.servo}<p>${T('ثلاثة أسلاك: <b>البني</b> سالب، <b>الأحمر</b> كهرباء 5V، <b>البرتقالي</b> إشارة من D9.','Three wires: <b>brown</b> = negative, <b>red</b> = 5V power, <b>orange</b> = signal from D9.')}</p></div>
+ <div class="part"><h4>${T('الألتراسونيك HC-SR04','HC-SR04 ultrasonic')}</h4>${PARTS.sr}<p>${T('<b>T</b> سمّاعة تطلق الصوت، و<b>R</b> ميكروفون يسمع الصدى.<br><b style="color:#1e88e5">Trig (الزناد)</b>: الأردوينو يقول للحساس «أطلق الصوت الآن».<br><b style="color:#00a3a8">Echo (الصدى)</b>: الحساس يخبر الأردوينو كم استغرق الصوت حتى رجع.<br>مثل الخفاش بالضبط! 🦇','<b>T</b> is a speaker that sends sound, <b>R</b> is a microphone that hears the echo.<br><b style="color:#1e88e5">Trig (trigger)</b>: the Arduino tells the sensor "fire the sound now".<br><b style="color:#00a3a8">Echo</b>: the sensor tells the Arduino how long the sound took to come back.<br>Just like a bat! 🦇')}</p></div>
+ </div></section>`;
+ // steps
+ STEPS.forEach((s,i)=>{
+  h+=`<section class="card step" id="s${i}" data-ar="${s.ar}" data-en="${s.en}"><div class="head"><div class="num ${s.final?'gold':''}">${i}</div><div><h2>${T(s.ar,s.en)}</h2><div class="meta">⏱ ${s.time} ${T('دقيقة','min')}</div></div></div>
+  <div class="goal">🎯 ${s.goal}</div>
+  <h3>${T('🔌 التوصيل','🔌 Wiring')}</h3><div class="scene">${scene(i)}</div><ul class="conn">${s.conn}</ul>${s.extra||''}
+  ${s.sim?`<h3>${T('🎮 جرّب قبل أن تبرمج','🎮 Try it before you code')}</h3>${SIMS[s.sim]()}`:''}
+  ${s.code?`<h3>${T('💻 الكود','💻 Code')}</h3>${codeBox(s.code)}`:''}
+  ${s.chal?chal('ch'+i,s.chal):''}${done()}</section>`;
+ });
+ // scoreboard
+ h+=`<section class="card" id="score"><div class="head"><div class="num gold">⭐</div><div><h2>${T('لوحة النجوم','Star board')}</h2><div class="meta">${T('للمدرّب: اعرضها على الشاشة','For the presenter: show it on the projector')}</div></div></div>
+ <div class="row" style="margin-bottom:12px"><span>${T('عدد الفرق','Teams')}</span><select id="tcount" class="btn ghost">${[2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===6?'selected':''}>${n}</option>`).join('')}</select><button class="btn ghost" id="treset">${T('تصفير','Reset')}</button></div><div class="teams" id="teams"></div></section>`;
+ // help
+ h+=`<section class="card" id="help"><div class="head"><div class="num dark">?</div><div><h2>${T('إذا لم يعمل شيء','If something does not work')}</h2></div></div><div class="fix">
+ ${[['خطأ عند الرفع','Upload error','اختر Arduino Uno والمنفذ الصحيح، وأغلق Serial Monitor أثناء الرفع.','Pick Arduino Uno and the right port; close the Serial Monitor while uploading.'],['اللمبة لا تضيء','LED does not light','اقلبها: الطويلة جهة المقاومة، والقصيرة جهة الخط الأزرق.','Flip it: long leg to the resistor, short leg to the blue rail.'],['البزر صوته واحد','Buzzer makes one sound only','غالباً Active، استبدله بـ Passive.','Probably active; swap it for a passive one.'],['السيرفو يرجف أو الأردوينو يعيد التشغيل','Servo jitters or Arduino restarts','تأكد أن الأحمر على 5V، وجرّب منفذ USB آخر أو مكثف 100µF.','Check red is on 5V; try another USB port or a 100µF capacitor.'],['المسافة دائماً 999','Distance is always 999','Trig على 10 و Echo على 11، و VCC و GND موصلان.','Trig on 10, Echo on 11, and VCC and GND connected.'],['لا يوجد صوت في هذه الصفحة','No sound on this page','اضغط زر 🔊 بالأعلى، وفي الآيفون أطفئ الوضع الصامت.','Tap the 🔊 button at the top; on iPhone turn off silent mode.']].map(([a,e,x,y])=>`<div><b>${T(a,e)}</b>${T(x,y)}</div>`).join('')}</div></section>`;
+ $('main').innerHTML=h;
+}
+build();
+
+/* ============ nav, lang, progress ============ */
+const steps=[...document.querySelectorAll('section.step')];
+function nav(){
+ const n=$('nav');n.innerHTML='';
+ const add=(html,fn,cls)=>{const b=document.createElement('button');b.innerHTML=html;b.onclick=fn;if(cls)b.className=cls;n.appendChild(b);return b;};
+ add('<span class="ar">🌐 English</span><span class="en">🌐 عربي</span>',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'),'lang');
+ const sb=add('',()=>{soundOn=!soundOn;if(soundOn){unlock();beep(880,150);}paint();},'snd');
+ const paint=()=>{sb.classList.toggle('off',!soundOn);sb.innerHTML=soundOn?T('🔊 الصوت يعمل','🔊 Sound on'):T('🔇 الصوت مغلق','🔇 Sound off');};paint();
+ add(T('🔊 اختبر','🔊 Test'),()=>{soundOn=true;paint();unlock();beep(523,150);setTimeout(()=>beep(784,150),180);setTimeout(()=>beep(1047,250),360);},'snd');
+ add(T('⭐ القوانين','⭐ Rules'),()=>$('game').scrollIntoView({behavior:'smooth'}));
+ add(T('🔍 القطع','🔍 Parts'),()=>$('parts').scrollIntoView({behavior:'smooth'}));
+ steps.forEach((s,i)=>{s._nav=add(i+'. '+T(s.dataset.ar,s.dataset.en),()=>s.scrollIntoView({behavior:'smooth'}));});
+ add(T('🏆 النجوم','🏆 Stars'),()=>$('score').scrollIntoView({behavior:'smooth'}));
+}
+function setLang(l){const d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('rr-lang',l);}catch(e){}prog();}
+nav();
+let saved={};try{saved=JSON.parse(localStorage.getItem('rr-done')||'{}');}catch(e){}
+function prog(){let n=0,st={};steps.forEach(s=>{const c=s.querySelector('.done-cb').checked;st[s.id]=c;if(c)n++;s._nav.classList.toggle('done',c);});$('prog').style.width=(n/steps.length*100)+'%';$('ptxt').innerHTML=n===steps.length?T('المهمة مكتملة! 🎉','Mission complete! 🎉'):T(`أنجزتم ${n} من ${steps.length} خطوات`,`${n} of ${steps.length} steps done`);try{localStorage.setItem('rr-done',JSON.stringify(st));}catch(e){}}
+steps.forEach(s=>{const cb=s.querySelector('.done-cb');cb.checked=!!saved[s.id];cb.onchange=()=>{prog();if(cb.checked){beep(660,90);setTimeout(()=>beep(990,140),100);}};});
+try{const l=localStorage.getItem('rr-lang');if(l)setLang(l);}catch(e){}
+prog();
+
+/* copy + reveal */
+document.querySelectorAll('.code').forEach(box=>{const b=box.querySelector('.copy');b.onclick=()=>{const k=box.dataset.k,txt=CODES[document.documentElement.lang][k];const ok=()=>{b.innerHTML=T('تم النسخ ✓','Copied ✓');setTimeout(()=>b.innerHTML=T('نسخ الكود','Copy code'),1600);};const fb=()=>{const r=document.createRange();r.selectNodeContents(box.querySelector('pre:not([style*="none"])')||box);const s=getSelection();s.removeAllRanges();s.addRange(r);b.innerHTML='Ctrl+C';};try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(e){fb();}};});
+document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const ol=$(b.dataset.reveal);ol.classList.toggle('hidden');if(!ol.classList.contains('hidden')){beep(523,100);setTimeout(()=>beep(659,100),110);setTimeout(()=>beep(784,100),220);setTimeout(()=>beep(1047,250),330);}});
+
+/* ============ sims ============ */
+function traffic(id,withSound){
+ const el=$(id);
+ el.innerHTML=`<div class="row"><svg viewBox="0 0 90 220" width="80"><rect x="10" y="5" width="70" height="210" rx="16" fill="#1d2930"/><circle id="${id}-r" cx="45" cy="45" r="24" fill="#4a2224"/><circle id="${id}-y" cx="45" cy="110" r="24" fill="#4a3d17"/><circle id="${id}-g" cx="45" cy="175" r="24" fill="#173d2a"/></svg><div style="flex:1;min-width:200px"><div class="row"><button class="btn" id="${id}-p">${T('▶ تشغيل','▶ Play')}</button><button class="btn ghost" id="${id}-f">×1</button></div><p style="margin:12px 0 4px;font-size:14px">${T('السطر الذي يعمل الآن:','Line running now:')}</p><span class="ro" id="${id}-l">—</span>${withSound?`<p style="margin:8px 0 0;font-size:13px;color:#5a6a78">${T('🔊 تأكد أن الصوت يعمل من الزر بالأعلى','🔊 Make sure sound is on (top button)')}</p>`:''}</div></div>`;
+ const ON={r:'#ff3b3f',y:'#ffd21f',g:'#22d36f'},OFF={r:'#4a2224',y:'#4a3d17',g:'#173d2a'};
+ const seq=withSound?[{c:'g',ms:3000,l:'tone(buzzer, 523, 200);',b:[[0,523,200]]},{c:'y',ms:1000,l:'tone(buzzer, 784, 150); ×2',b:[[0,784,150],[300,784,150]]},{c:'r',ms:3000,l:'tone(buzzer, 1047, 800);',b:[[0,1047,800]]}]:[{c:'g',ms:3000,l:'digitalWrite(green, HIGH);'},{c:'y',ms:1000,l:'digitalWrite(yellow, HIGH);'},{c:'r',ms:3000,l:'digitalWrite(red, HIGH);'}];
+ let i=0,tm=null,sp=1,tms=[];
+ const show=c=>['r','y','g'].forEach(k=>$(id+'-'+k).setAttribute('fill',k===c?ON[k]:OFF[k]));
+ function step(){const s=seq[i];show(s.c);$(id+'-l').textContent=s.l;(s.b||[]).forEach(([at,f,d])=>tms.push(setTimeout(()=>beep(f,d/sp),at/sp)));i=(i+1)%3;tm=setTimeout(step,s.ms/sp);}
+ $(id+'-p').onclick=()=>{unlock();if(tm){clearTimeout(tm);tm=null;tms.forEach(clearTimeout);tms=[];show('');$(id+'-l').textContent='—';$(id+'-p').innerHTML=T('▶ تشغيل','▶ Play');}else{i=0;step();$(id+'-p').innerHTML=T('■ إيقاف','■ Stop');}};
+ $(id+'-f').onclick=()=>{sp=sp===1?3:1;$(id+'-f').textContent='×'+sp;};
+}
+traffic('tl1',false);traffic('tl2',true);
+
+(()=>{const sv=$('sv');let sweep=null,dir=1;const set=a=>{$('sv-arm').setAttribute('transform',`rotate(${-a} 150 120)`);$('sv-out').textContent=`radar.write(${a});`;};sv.oninput=()=>set(+sv.value);set(90);
+ $('sv-sweep').onclick=()=>{if(sweep){clearInterval(sweep);sweep=null;return;}sweep=setInterval(()=>{let a=+sv.value+dir*2;if(a>=180){a=180;dir=-1;}if(a<=0){a=0;dir=1;}sv.value=a;set(a);},15);};})();
+
+(()=>{const us=$('us'),lines=[];let vis=false;try{new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(us);}catch(e){vis=true;}
+ function upd(){const cm=+us.value,x=110+(cm-2)/198*440;$('us-obj').setAttribute('x',x);$('us-beam').setAttribute('x2',x-4);$('us-lbl').setAttribute('x',(96+x)/2);$('us-lbl').textContent=cm+' cm';$('us-t').textContent='t = '+Math.round(cm*2/0.034)+' µs';}
+ us.oninput=upd;upd();setInterval(()=>{if(!vis)return;lines.push('Distance: '+us.value+' cm');if(lines.length>5)lines.shift();$('us-serial').textContent=lines.join('\n');},300);})();
+
+(()=>{const cv=$('rd'),ctx=cv.getContext('2d'),dS=$('rd-d'),aS=$('rd-a');const NEAR=20,MID=40,RANGE=80;const ON={r:'#ff3b3f',y:'#ffd21f',g:'#22d36f'},OFF={r:'#4a2224',y:'#4a3d17',g:'#173d2a'};let ang=15,dir=3,blips=[],vis=false;
+ try{new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);}catch(e){vis=true;}
+ dS.oninput=()=>$('rd-dv').textContent=dS.value+' cm';aS.oninput=()=>$('rd-av').textContent=aS.value+'°';
+ const light=c=>['r','y','g'].forEach(k=>$('rd-'+k).setAttribute('fill',k===c?ON[k]:OFF[k]));
+ function frame(){ang+=dir;if(ang>=165){ang=165;dir=-3;}if(ang<=15){ang=15;dir=3;}const cm=Math.abs(ang-(+aS.value))<=4?+dS.value:999;
+  if(cm<NEAR){light('r');if(vis)beep(1500,60);}else if(cm<MID){light('y');if(vis&&ang%15===0)beep(800,40);}else light('g');draw(cm);}
+ function draw(cm){const W=cv.width,H=cv.height,cx0=W/2,cy=H-14,Rr=H-40;ctx.fillStyle='#061a14';ctx.fillRect(0,0,W,H);
+  const zone=(a,b,c)=>{ctx.beginPath();ctx.arc(cx0,cy,Rr*b/RANGE,Math.PI,2*Math.PI);ctx.arc(cx0,cy,Rr*a/RANGE,2*Math.PI,Math.PI,true);ctx.closePath();ctx.fillStyle=c;ctx.fill();};
+  zone(0,NEAR,'rgba(229,56,59,.18)');zone(NEAR,MID,'rgba(245,183,0,.13)');zone(MID,RANGE,'rgba(31,174,91,.08)');
+  ctx.strokeStyle='rgba(95,224,170,.35)';ctx.lineWidth=1;ctx.fillStyle='rgba(150,240,200,.7)';ctx.font='12px JetBrains Mono, monospace';
+  [20,40,60,80].forEach(d=>{ctx.beginPath();ctx.arc(cx0,cy,Rr*d/RANGE,Math.PI,2*Math.PI);ctx.stroke();ctx.fillText(d+'cm',cx0+Rr*d/RANGE-34,cy-4);});
+  [30,60,90,120,150].forEach(a=>{const r=a*Math.PI/180;ctx.beginPath();ctx.moveTo(cx0,cy);ctx.lineTo(cx0+Rr*Math.cos(r),cy-Rr*Math.sin(r));ctx.stroke();});
+  for(let k=10;k>=0;k--){const a=(ang-dir*k)*Math.PI/180;ctx.strokeStyle=`rgba(90,255,170,${(1-k/11)*.85})`;ctx.lineWidth=k?2:3.5;ctx.beginPath();ctx.moveTo(cx0,cy);ctx.lineTo(cx0+Rr*Math.cos(a),cy-Rr*Math.sin(a));ctx.stroke();}
+  if(cm<=RANGE)blips.push({a:ang,d:cm,l:1});blips=blips.filter(b=>(b.l-=.01)>0);
+  blips.forEach(b=>{const r=b.a*Math.PI/180,c=b.d<NEAR?'255,70,70':b.d<MID?'255,200,40':'90,255,170';ctx.fillStyle=`rgba(${c},${b.l})`;ctx.beginPath();ctx.arc(cx0+Rr*b.d/RANGE*Math.cos(r),cy-Rr*b.d/RANGE*Math.sin(r),8,0,7);ctx.fill();});
+  ctx.fillStyle='#7fe6dc';ctx.font='15px JetBrains Mono, monospace';ctx.fillText(`angle ${String(ang).padStart(3)}°   dist ${cm<999?cm+' cm':'---'}`,14,24);
+  if(cm<NEAR){ctx.fillStyle='#ff5a5a';ctx.fillText('DANGER!',W-92,24);}else if(cm<MID){ctx.fillStyle='#ffc93a';ctx.fillText('WARNING',W-92,24);}}
+ setInterval(frame,45);})();
+
+/* ============ star board ============ */
+(()=>{let st;try{st=JSON.parse(localStorage.getItem('rr-score'));}catch(e){}st=st||{n:6,t:[]};
+ const save=()=>{try{localStorage.setItem('rr-score',JSON.stringify(st));}catch(e){}};
+ function draw(){$('tcount').value=st.n;while(st.t.length<st.n)st.t.push({name:'',s:0});const list=st.t.slice(0,st.n);const max=Math.max(...list.map(t=>t.s));
+  $('teams').innerHTML=list.map((t,i)=>`<div class="team ${t.s>0&&t.s===max?'lead':''}"><input data-i="${i}" value="${t.name.replace(/"/g,'&quot;')}" placeholder="${document.documentElement.lang==='ar'?'فريق '+(i+1):'Team '+(i+1)}"><div class="sc">${t.s>0&&t.s===max?'👑 ':''}${t.s}</div><div class="row"><button class="btn" data-p="${i}">+⭐</button><button class="btn ghost" data-m="${i}">−</button></div></div>`).join('');
+  $('teams').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{st.t[b.dataset.p].s++;beep(880,80);setTimeout(()=>beep(1320,120),90);save();draw();});
+  $('teams').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const t=st.t[b.dataset.m];t.s=Math.max(0,t.s-1);save();draw();});
+  $('teams').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{st.t[inp.dataset.i].name=inp.value;save();});}
+ $('tcount').onchange=()=>{st.n=+$('tcount').value;save();draw();};
+ $('treset').onclick=()=>{st.t.forEach(t=>t.s=0);save();draw();};
+ draw();})();
+</script>
+</body>
+</html>
