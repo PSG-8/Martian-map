@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>POWER ON · لوحة التسجيلات</title>
+<meta name="theme-color" content="#0B1540">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1540;--blue:#3A5BC7;--or:#F7941D;--mut:#59639A;--line:#E1E6F3;--ok:#14A85A;--wait:#B98500;--bad:#C0392B;--bg:#F3F5FB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 15px/1.55 Cairo,system-ui,sans-serif;color:var(--navy);background:var(--bg);min-height:100vh}
+.en{font-family:"Space Grotesk",Cairo,sans-serif;direction:ltr;unicode-bidi:isolate}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+.hw{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wm{font:700 22px "Space Grotesk";direction:ltr;letter-spacing:-.5px}.wm b{color:var(--or)}
+header small{color:#AEB9E8;font-weight:700}
+.hw .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:800 14px Cairo;border-radius:10px;padding:8px 14px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+button.pri{background:var(--or);border-color:var(--or)}
+header button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+header button.pri{background:var(--or);color:var(--navy);border-color:var(--or)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+.login{max-width:380px;margin:12vh auto 0;background:#fff;border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px rgba(11,21,64,.35)}
+.login h1{font:900 24px Cairo}.login p{color:var(--mut);font-size:14px;margin-top:4px}
+.login input{width:100%;margin-top:16px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:600 16px "Space Grotesk";direction:ltr}
+.login button{width:100%;margin-top:12px;padding:12px}
+.msg{color:var(--bad);font-weight:700;font-size:14px;margin-top:8px;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.st{background:#fff;border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.st small{color:var(--mut);font-weight:800;font-size:12px}.st b{display:block;font:700 30px "Space Grotesk";line-height:1.2}
+.st.o b{color:var(--or)}.st.g b{color:var(--ok)}.st.y b{color:var(--wait)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+.ctl input[type=search]{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font:600 15px Cairo;background:#fff}
+.ctl select{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;font:700 14px Cairo;background:#fff}
+.sw{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px}
+.sw.on{border-color:var(--ok);color:var(--ok)}.sw.off{border-color:var(--bad);color:var(--bad)}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.bk h3{font:800 14px Cairo;color:var(--mut);margin-bottom:6px}
+.bar{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.bar i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--or),#FFB347)}
+.bar span:last-child{font:700 13px "Space Grotesk";text-align:end}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:14px}
+th{font:800 12px Cairo;color:var(--mut);background:#FAFBFE;position:sticky;top:0}
+tr.new td{background:#FFF7EC}
+td .tk{font:700 14px "Space Grotesk";color:var(--or)}
+td small{display:block;color:var(--mut);font-size:12px}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:800;font-size:12px}
+.pill.Confirmed{background:#E8FBF1;color:var(--ok)}.pill.Waitlist{background:#FFF6D6;color:var(--wait)}.pill.Cancelled{background:#FDECEC;color:var(--bad)}
+td select{border:1px solid var(--line);border-radius:8px;padding:4px;font:700 13px Cairo;background:#fff}
+.chk{width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
+.del{border:0;background:none;color:var(--bad);font-size:18px;padding:2px 6px}
+.empty{padding:40px;text-align:center;color:var(--mut);font-weight:700}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.upd{color:var(--mut);font-size:12px;font-weight:700}
+@media(max-width:700px){table,thead,tbody,tr,td{display:block;min-width:0}thead{display:none}.tbl{background:none;border:0}
+ tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:8px 4px}td{border:0;padding:4px 12px}
+ td[data-l]:before{content:attr(data-l);display:block;color:var(--mut);font-size:11px;font-weight:800}}
+</style>
+</head>
+<body>
+<header><div class="hw"><span class="wm">P⏻WER <b>ON</b></span><small>لوحة التسجيلات · Registrations</small>
+ <div class="sp" id="tools" hidden><button id="refresh" type="button">↻ تحديث</button><button class="pri" id="csv" type="button">⬇ تحميل Excel</button><button id="logout" type="button">خروج</button></div></div></header>
+<main>
+ <form class="login" id="login">
+  <h1>دخول المقدم</h1><p>هذه الصفحة خاصة فيك. اكتب كلمة المرور.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+  <button class="pri" type="submit">دخول</button><div class="msg" id="lmsg"></div>
+ </form>
+ <section id="app" hidden>
+  <div class="stats">
+   <div class="st"><small>إجمالي التسجيلات</small><b id="sTotal">0</b></div>
+   <div class="st g"><small>مؤكد</small><b id="sConf">0</b></div>
+   <div class="st y"><small>قائمة الانتظار</small><b id="sWait">0</b></div>
+   <div class="st o"><small>المقاعد المتبقية</small><b id="sLeft">0</b></div>
+   <div class="st"><small>حضروا (يوم الورشة)</small><b id="sAtt">0</b></div>
+  </div>
+  <div class="ctl">
+   <input type="search" id="q" placeholder="ابحث بالاسم، الرقم، الإيميل أو التذكرة…">
+   <select id="fStatus"><option value="">كل الحالات</option><option value="Confirmed">مؤكد</option><option value="Waitlist">انتظار</option><option value="Cancelled">ملغي</option></select>
+   <span class="sw" id="openSw"></span>
+   <span class="sw">المقاعد <input id="seats" type="number" min="1" max="999" style="width:64px;border:1px solid var(--line);border-radius:8px;padding:3px 6px;font:700 14px 'Space Grotesk'"> <button id="saveSeats" type="button" style="padding:3px 10px">حفظ</button></span>
+   <span class="upd" id="upd"></span>
+  </div>
+  <div class="brk" id="brk"></div>
+  <div class="tbl"><table><thead><tr><th>#</th><th>الاسم</th><th>التواصل</th><th>الحالة</th><th>حضر</th><th>سيحضر؟</th><th>أردوينو</th><th>برمجة</th><th>لابتوب</th><th>سمع من</th><th>يتمنى يتعلم</th><th>التاريخ</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const SB_URL='https://fggepzkvpidqfbmrqjgb.supabase.co',SB_KEY='sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
+const $=s=>document.querySelector(s);
+const L={yes:'نعم بالتأكيد',probably:'غالباً',unsure:'لست متأكد',never:'أول مرة',heard:'سمع فقط',tried:'جرب مشروع',experienced:'عنده خبرة',none:'لا يوجد',beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم',no:'لا',maybe:'ربما',poster:'ملصق',whatsapp:'واتساب',instagram:'إنستغرام',friend:'صديق',lecturer:'محاضر',other:'أخرى',Confirmed:'مؤكد',Waitlist:'انتظار',Cancelled:'ملغي'};
+const lab=v=>v==null?'':(L[v]||v);
+let pass='',data=null,seen=new Set(),timer=null;
+try{pass=sessionStorage.getItem('po-admin')||''}catch(e){}
+async function rpc(fn,body){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(first){
+ try{
+  const d=await rpc('workshop_admin_list',{pass});
+  if(!d.ok){if(first){$('#lmsg').textContent='كلمة المرور غير صحيحة'}else logout();return false}
+  const fresh=data&&d.rows.filter(r=>!seen.has(r.id)).length;
+  data=d;if(fresh)toast(`🎉 ${fresh} تسجيل جديد`);
+  render(!first);d.rows.forEach(r=>seen.add(r.id));
+  $('#upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'});
+  return true;
+ }catch(e){if(first)$('#lmsg').textContent='تعذر الاتصال. حاول مرة ثانية.';return false}
+}
+function render(markNew){
+ const rows=data.rows,q=$('#q').value.trim().toLowerCase(),fs=$('#fStatus').value;
+ const conf=rows.filter(r=>r.status==='Confirmed').length;
+ $('#sTotal').textContent=rows.length;$('#sConf').textContent=conf;$('#sWait').textContent=rows.filter(r=>r.status==='Waitlist').length;
+ $('#sLeft').textContent=data.left;$('#sAtt').textContent=rows.filter(r=>r.attended).length;
+ const sw=$('#openSw');sw.className='sw '+(data.open?'on':'off');sw.innerHTML=`${data.open?'● التسجيل مفتوح':'● التسجيل مغلق'} <button type="button" id="tog" style="padding:3px 10px">${data.open?'إغلاق':'فتح'}</button>`;
+ $('#tog').onclick=()=>upd(0,'open',String(!data.open));
+ if(document.activeElement!==$('#seats'))$('#seats').value=data.seats;
+ const brk=(k,t)=>{const m={};rows.forEach(r=>{const v=r[k]||'—';m[v]=(m[v]||0)+1});const mx=Math.max(1,...Object.values(m));
+  return `<div class="bk"><h3>${t}</h3>${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<div class="bar"><span>${esc(lab(v))}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join('')||'<small>—</small>'}</div>`};
+ $('#brk').innerHTML=rows.length?brk('will_attend','هل سيحضر؟')+brk('arduino_exp','خبرة الأردوينو')+brk('heard_from','من وين سمعوا')+brk('laptop','لابتوب'):'';
+ const list=rows.filter(r=>(!fs||r.status===fs)&&(!q||[r.name,r.phone,r.email,r.ticket,r.student_id,r.major].join(' ').toLowerCase().includes(q))).slice().reverse();
+ $('#rows').innerHTML=list.length?list.map(r=>`<tr class="${markNew&&!seen.has(r.id)?'new':''}">
+  <td data-l="التذكرة"><span class="tk">${esc(r.ticket)}</span></td>
+  <td data-l="الاسم"><b>${esc(r.name)}</b><small>${esc(r.major||'')}${r.student_id?' · <span class="en">'+esc(r.student_id)+'</span>':''}</small></td>
+  <td data-l="التواصل"><a class="en" href="https://wa.me/${esc(r.phone.replace('+',''))}" target="_blank" rel="noopener">${esc(r.phone)}</a><small><a class="en" href="mailto:${esc(r.email)}">${esc(r.email)}</a></small></td>
+  <td data-l="الحالة"><select data-id="${r.id}" data-f="status">${['Confirmed','Waitlist','Cancelled'].map(s=>`<option value="${s}"${s===r.status?' selected':''}>${L[s]}</option>`).join('')}</select></td>
+  <td data-l="حضر"><input class="chk" type="checkbox" data-id="${r.id}" data-f="attended"${r.attended?' checked':''} aria-label="حضر"></td>
+  <td data-l="سيحضر؟">${esc(lab(r.will_attend))}</td><td data-l="أردوينو">${esc(lab(r.arduino_exp))}</td><td data-l="برمجة">${esc(lab(r.coding_exp))}</td><td data-l="لابتوب">${esc(lab(r.laptop))}</td><td data-l="سمع من">${esc(lab(r.heard_from))}</td>
+  <td data-l="يتمنى يتعلم" style="max-width:240px">${esc(r.expectations||'')}</td>
+  <td data-l="التاريخ"><small class="en">${new Date(r.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</small></td>
+  <td><button class="del" type="button" data-id="${r.id}" data-f="delete" title="حذف" aria-label="حذف">🗑</button></td></tr>`).join(''):`<tr><td colspan="13" class="empty">${rows.length?'ما فيه نتائج للبحث':'ما فيه تسجيلات للحين. أول ما يسجل أحد بيظهر هنا.'}</td></tr>`;
+}
+async function upd(id,field,val){
+ if(field==='delete'&&!confirm('حذف هذا التسجيل نهائياً؟'))return;
+ try{const d=await rpc('workshop_admin_update',{pass,reg_id:id,field,val});if(!d.ok)throw 0;toast('تم الحفظ ✓');await load()}catch(e){toast('ما انحفظ، حاول مرة ثانية')}
+}
+$('#rows').addEventListener('change',e=>{const t=e.target;if(!t.dataset.f)return;upd(+t.dataset.id,t.dataset.f,t.type==='checkbox'?String(t.checked):t.value)});
+$('#rows').addEventListener('click',e=>{const t=e.target.closest('.del');if(t)upd(+t.dataset.id,'delete','')});
+$('#q').oninput=()=>data&&render(false);$('#fStatus').onchange=()=>data&&render(false);
+$('#saveSeats').onclick=()=>upd(0,'seats',String($('#seats').value));
+$('#refresh').onclick=()=>load();
+$('#logout').onclick=logout;
+$('#csv').onclick=()=>{
+ const cols=[['ticket','Ticket'],['status','Status'],['attended','Attended'],['name','Name'],['phone','Phone'],['email','Email'],['student_id','Student ID'],['major','Major'],['will_attend','Will attend'],['arduino_exp','Arduino'],['coding_exp','Coding'],['laptop','Laptop'],['heard_from','Heard from'],['expectations','Expectations'],['created_at','Registered at']];
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const csv='﻿'+[cols.map(c=>c[1]).join(',')].concat(data.rows.map(r=>cols.map(([k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString('en-GB'):(['will_attend','arduino_exp','coding_exp','laptop','heard_from','status'].includes(k)?lab(r[k]):r[k]))).join(','))).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='power-on-registrations.csv';a.click();
+};
+function logout(){pass='';try{sessionStorage.removeItem('po-admin')}catch(e){}clearInterval(timer);$('#app').hidden=true;$('#tools').hidden=true;$('#login').hidden=false}
+async function enter(){
+ if(await load(true)){try{sessionStorage.setItem('po-admin',pass)}catch(e){}$('#login').hidden=true;$('#app').hidden=false;$('#tools').hidden=false;clearInterval(timer);timer=setInterval(()=>load(),30000)}
+}
+$('#login').onsubmit=e=>{e.preventDefault();pass=$('#pw').value;$('#lmsg').textContent='';enter()};
+if(pass)enter();
+</script>
+</body>
+</html>

@@ -40,6 +40,7 @@ h1{font:900 clamp(26px,4.6vw,40px)/1.3 Cairo;margin-top:10px}
 .fact svg{width:28px;height:28px;flex:none;color:var(--or)}
 .fact small{display:block;color:var(--or);font-weight:800;font-size:12px;letter-spacing:.5px}
 .fact b{font-weight:800}
+.fact.pres{background:linear-gradient(135deg,rgba(247,148,29,.22),rgba(255,255,255,.06));border-color:rgba(247,148,29,.5)}.pname{letter-spacing:.5px;direction:ltr;unicode-bidi:isolate;font-size:15px}
 .seats{display:flex;align-items:center;gap:10px;margin-top:4px;color:var(--mut);font-size:14px}
 .bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#FFB347);transition:width .8s}
 .card{margin-top:30px;background:#fff;color:var(--navy);border-radius:26px;padding:26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
@@ -92,7 +93,7 @@ textarea{min-height:84px;resize:vertical}
 <body>
 <div class="wrap">
  <div class="top">
-  <a class="home" href="/" aria-label="POWER ON"><span class="logo"><img src="assets/utas-logo.png" alt="UTAS Ibra"></span></a>
+  <span class="logo"><img src="assets/utas-logo.png" alt="UTAS Ibra"></span>
   <button class="lang" id="langBtn" type="button">English</button>
  </div>
 
@@ -104,6 +105,7 @@ textarea{min-height:84px;resize:vertical}
    <p class="lead" data-t="lead">ورشة عملية للمبتدئين: وصّل، برمج، وابنِ رادار مرور حقيقي مع فريقك. ما تحتاج أي خبرة سابقة.</p>
   </div>
   <div class="facts">
+   <div class="fact pres"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><small data-t="by">مقدم الورشة</small><b class="en pname">BILARAB SUWAILAM ALMUSALLAMI</b></div></div>
    <div class="fact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><small data-t="dL">التاريخ</small><b data-t="d">الثلاثاء 15 ديسمبر 2026</b></div></div>
    <div class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><small data-t="tL">الوقت</small><b data-t="t">12:00 – 2:00 ظهراً</b></div></div>
    <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><small data-t="pL">المكان</small><b data-t="p">جامعة التقنية والعلوم التطبيقية – إبراء</b></div></div>
@@ -141,15 +143,16 @@ textarea{min-height:84px;resize:vertical}
    <p class="sub" id="doneP"></p>
    <div class="ticket"><div class="no" id="tNo">PO-000</div><span class="st" id="tSt"></span>
     <dl><dt data-t="tn">الاسم</dt><dd id="tName"></dd><dt data-t="dL">التاريخ</dt><dd data-t="d">الثلاثاء 15 ديسمبر 2026</dd><dt data-t="tL">الوقت</dt><dd data-t="t">12:00 – 2:00 ظهراً</dd><dt data-t="pL">المكان</dt><dd data-t="pS">جامعة التقنية – إبراء</dd></dl></div>
-   <div class="cal"><a class="pri" id="gcal" target="_blank" rel="noopener" data-t="gcal">أضف إلى تقويم Google</a><a id="ics" download="power-on-arduino.ics" data-t="ics">ملف التقويم (.ics)</a><a href="/" data-t="guide">افتح دليل الورشة</a></div>
+   <div class="cal"><a class="pri" id="gcal" target="_blank" rel="noopener" data-t="gcal">أضف إلى تقويم Google</a><a id="ics" download="power-on-arduino.ics" data-t="ics">ملف التقويم (.ics)</a></div>
   </div>
  </section>
- <p class="foot"><span data-t="by">تقديم</span> <b class="en">BILARAB SUWAILAM ALMUSALLAMI</b> · <a href="/" data-t="guideL">دليل الورشة</a></p>
+ <p class="foot">POWER ON · <span data-t="h1">شغّل مستقبلك مع الأردوينو</span></p>
 </div>
 
 <script>
-// Paste the Google Apps Script Web App URL (ends with /exec) here:
-const ENDPOINT = '';
+const SB_URL = 'https://fggepzkvpidqfbmrqjgb.supabase.co';
+const SB_KEY = 'sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
+const ENDPOINT = SB_URL;
 
 const OPTS = {
  attend: [['yes','نعم، بالتأكيد','Yes, definitely'],['probably','غالباً','Probably'],['unsure','لست متأكداً','Not sure yet']],
@@ -162,7 +165,7 @@ const T = {
  ar:{badge:'تحدي الفرق',h1:'شغّل مستقبلك مع الأردوينو',lead:'ورشة عملية للمبتدئين: وصّل، برمج، وابنِ رادار مرور حقيقي مع فريقك. ما تحتاج أي خبرة سابقة.',dL:'التاريخ',d:'الثلاثاء 15 ديسمبر 2026',tL:'الوقت',t:'12:00 – 2:00 ظهراً',pL:'المكان',p:'جامعة التقنية والعلوم التطبيقية – إبراء',pS:'جامعة التقنية – إبراء',
   fh:'احجز مقعدك',fs:'يأخذ أقل من دقيقة. الحقول المعلّمة بـ * مطلوبة.',name:'الاسم الكامل',phone:'رقم الهاتف (واتساب)',phoneH:'رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة',email:'البريد الإلكتروني',emailH:'بنرسل لك تأكيد الحجز على هذا البريد',sid:'الرقم الجامعي (اختياري)',major:'الكلية / التخصص',
   attend:'هل ستحضر الورشة؟',arduino:'هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟',coding:'خبرتك في البرمجة',laptop:'هل تقدر تحضر لابتوب؟',heard:'من وين سمعت عن الورشة؟',expect:'وش تتمنى تتعلم أو تسوي في الورشة؟',submit:'سجّلني الآن',sending:'جاري التسجيل…',privacy:'بياناتك تُستخدم فقط لتنظيم الورشة والتواصل معك بخصوصها.',
-  tn:'الاسم',gcal:'أضف إلى تقويم Google',ics:'ملف التقويم (.ics)',guide:'افتح دليل الورشة',by:'تقديم',guideL:'دليل الورشة',lang:'English',
+  tn:'الاسم',gcal:'أضف إلى تقويم Google',ics:'ملف التقويم (.ics)',by:'مقدم الورشة',lang:'English',
   soon:'التسجيل يفتح قريباً جداً. احفظ هذه الصفحة وارجع لها.',closed:'التسجيل مغلق حالياً.',
   e_name:'اكتب اسمك الكامل',e_phone:'اكتب رقم هاتف صحيح',e_email:'اكتب بريد إلكتروني صحيح',e_pick:'اختر إجابة',e_net:'صار خطأ في الاتصال. تأكد من الإنترنت وحاول مرة ثانية.',
   okH:'تم تأكيد مقعدك! 🎉',okP:'أرسلنا لك التفاصيل على بريدك. نشوفك في الورشة!',waitH:'أنت في قائمة الانتظار',waitP:'اكتملت المقاعد، وبنراسلك إذا توفر مقعد.',dupH:'أنت مسجّل من قبل 👍',dupP:'لقينا تسجيلك بنفس البريد أو الرقم. هذه تذكرتك:',
@@ -170,7 +173,7 @@ const T = {
  en:{badge:'TEAM CHALLENGE',h1:'Build your future with Arduino',lead:'A hands-on workshop for beginners: wire it, code it, and build a real traffic radar with your team. No experience needed.',dL:'Date',d:'Tuesday 15 December 2026',tL:'Time',t:'12:00 – 2:00 PM',pL:'Place',p:'University of Technology and Applied Sciences – Ibra',pS:'UTAS – Ibra',
   fh:'Save your seat',fs:'Takes less than a minute. Fields marked * are required.',name:'Full name',phone:'Phone (WhatsApp)',phoneH:'8-digit Omani number, or the full number with country code',email:'Email',emailH:'We will send your confirmation here',sid:'Student ID (optional)',major:'College / major',
   attend:'Will you attend?',arduino:'Do you already know anything about Arduino or this workshop?',coding:'Programming experience',laptop:'Can you bring a laptop?',heard:'How did you hear about the workshop?',expect:'What do you hope to learn or build?',submit:'Register me',sending:'Registering…',privacy:'Your details are only used to organise the workshop and contact you about it.',
-  tn:'Name',gcal:'Add to Google Calendar',ics:'Calendar file (.ics)',guide:'Open the workshop guide',by:'Presented by',guideL:'Workshop guide',lang:'العربية',
+  tn:'Name',gcal:'Add to Google Calendar',ics:'Calendar file (.ics)',by:'Presenter',lang:'العربية',
   soon:'Registration opens very soon. Save this page and come back.',closed:'Registration is closed.',
   e_name:'Please write your full name',e_phone:'Please enter a valid phone number',e_email:'Please enter a valid email',e_pick:'Please choose an answer',e_net:'Connection problem. Check your internet and try again.',
   okH:'Your seat is confirmed! 🎉',okP:'We emailed you the details. See you at the workshop!',waitH:"You're on the waiting list",waitP:'All seats are taken. We will email you if a seat opens.',dupH:"You're already registered 👍",dupP:'We found your registration with the same email or phone. Here is your ticket:',
@@ -196,16 +199,13 @@ function apply(){
 }
 $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('rr-lang',lang)}catch(e){};apply()};
 
-function jsonp(params){
- return new Promise((res,rej)=>{
-  const cb='cb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');
-  const to=setTimeout(()=>{cleanup();rej(new Error('timeout'))},25000);
-  function cleanup(){clearTimeout(to);delete window[cb];s.remove()}
-  window[cb]=d=>{cleanup();res(d)};
-  s.onerror=()=>{cleanup();rej(new Error('net'))};
-  s.src=ENDPOINT+'?'+new URLSearchParams(Object.assign({},params,{callback:cb})).toString();
-  document.head.appendChild(s);
- });
+async function rpc(fn,body){
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+ try{
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ctl.signal});
+  if(!r.ok)throw new Error('http '+r.status);
+  return await r.json();
+ }finally{clearTimeout(to)}
 }
 function showCounts(c){
  lastCounts=c;const t=T[lang];$('#seats').hidden=false;
@@ -213,7 +213,7 @@ function showCounts(c){
  $('#seatTxt').textContent=c.left>0?t.left(c.left):t.full;
  if(c.open===false){$('#notice').textContent=t.closed;$('#notice').classList.add('show');$('#submit').disabled=true}
 }
-if(ENDPOINT)jsonp({action:'count'}).then(d=>{if(d&&d.ok)showCounts(d)}).catch(()=>{});
+if(ENDPOINT)rpc('workshop_counts').then(d=>{if(d&&d.ok)showCounts(d)}).catch(()=>{});
 
 function setErr(name,msg){
  const m=document.querySelector(`.err-msg[data-for="${name}"]`);if(m)m.textContent=msg||'';
@@ -237,9 +237,9 @@ $('#reg').onsubmit=async e=>{
  e.preventDefault();if(!ENDPOINT)return;
  const fd=new FormData(e.target);if(!validate(fd))return;
  const btn=$('#submit'),lbl=btn.querySelector('[data-t]');btn.disabled=true;lbl.textContent=T[lang].sending;
- const p={action:'register',lang};fd.forEach((v,k)=>p[k]=String(v).trim());p.phone=normPhone(p.phone);
+ const p={lang};fd.forEach((v,k)=>p[k]=String(v).trim());p.phone=normPhone(p.phone);
  try{
-  const d=await jsonp(p);
+  const d=await rpc('workshop_register',{p});
   if(d.ok){showDone(Object.assign({name:p.name},d));if(d.seats)showCounts(d)}
   else if(['name','phone','email'].includes(d.error)){setErr(d.error,T[lang]['e_'+d.error])}
   else if(d.error==='closed'){$('#notice').textContent=T[lang].closed;$('#notice').classList.add('show')}
@@ -256,7 +256,7 @@ function showDone(d){
 }
 // calendar links (Asia/Muscat = UTC+4 → 08:00–10:00 UTC)
 (function(){
- const title='POWER ON: Build Your Future with Arduino | شغّل مستقبلك مع الأردوينو',loc='UTAS – Ibra',det='Hands-on Arduino workshop · RADAR RUSH team challenge · https://arduino-radar-mission.vercel.app';
+ const title='POWER ON: Build Your Future with Arduino | شغّل مستقبلك مع الأردوينو',loc='UTAS – Ibra',det='Hands-on Arduino workshop · RADAR RUSH team challenge · Presenter: BILARAB SUWAILAM ALMUSALLAMI';
  $('#gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:'20261215T080000Z/20261215T100000Z',location:loc,details:det});
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//POWER ON//Workshop//EN','BEGIN:VEVENT','UID:power-on-arduino-20261215@arduino-radar-mission','DTSTAMP:20261201T000000Z','DTSTART:20261215T080000Z','DTEND:20261215T100000Z','SUMMARY:'+title,'LOCATION:'+loc,'DESCRIPTION:'+det,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:POWER ON workshop','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  $('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
