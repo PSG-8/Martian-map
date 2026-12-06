@@ -121,7 +121,7 @@ textarea{min-height:84px;resize:vertical}
    <form id="reg" novalidate>
     <div class="f full"><label for="name"><span data-t="name">الاسم الكامل</span> <i>*</i></label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"><span class="err-msg" data-for="name"></span></div>
     <div class="f"><label for="phone"><span data-t="phone">رقم الهاتف (واتساب)</span> <i>*</i></label><input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" autocomplete="tel" placeholder="9xxx xxxx" required maxlength="20"><span class="hint" data-t="phoneH">رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة</span><span class="err-msg" data-for="phone"></span></div>
-    <div class="f"><label for="email"><span data-t="email">البريد الإلكتروني</span> <i>*</i></label><input id="email" name="email" type="email" class="ltr" autocomplete="email" required maxlength="120" placeholder="name@example.com"><span class="hint" data-t="emailH">بنرسل لك تأكيد الحجز على هذا البريد</span><span class="err-msg" data-for="email"></span></div>
+    <div class="f"><label for="email"><span data-t="email">البريد الإلكتروني</span> <i>*</i></label><input id="email" name="email" type="email" class="ltr" autocomplete="email" required maxlength="120" placeholder="name@example.com"><span class="hint" data-t="emailH">للتواصل معك بخصوص الورشة</span><span class="err-msg" data-for="email"></span></div>
     <div class="f"><label for="sid" data-t="sid">الرقم الجامعي (اختياري)</label><input id="sid" name="sid" type="text" class="ltr" maxlength="30" inputmode="numeric"></div>
     <div class="f"><label for="major" data-t="major">الكلية / التخصص</label><input id="major" name="major" type="text" maxlength="80"></div>
 
@@ -163,20 +163,20 @@ const OPTS = {
 };
 const T = {
  ar:{badge:'تحدي الفرق',h1:'شغّل مستقبلك مع الأردوينو',lead:'ورشة عملية للمبتدئين: وصّل، برمج، وابنِ رادار مرور حقيقي مع فريقك. ما تحتاج أي خبرة سابقة.',dL:'التاريخ',d:'الثلاثاء 15 ديسمبر 2026',tL:'الوقت',t:'12:00 – 2:00 ظهراً',pL:'المكان',p:'جامعة التقنية والعلوم التطبيقية – إبراء',pS:'جامعة التقنية – إبراء',
-  fh:'احجز مقعدك',fs:'يأخذ أقل من دقيقة. الحقول المعلّمة بـ * مطلوبة.',name:'الاسم الكامل',phone:'رقم الهاتف (واتساب)',phoneH:'رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة',email:'البريد الإلكتروني',emailH:'بنرسل لك تأكيد الحجز على هذا البريد',sid:'الرقم الجامعي (اختياري)',major:'الكلية / التخصص',
+  fh:'احجز مقعدك',fs:'يأخذ أقل من دقيقة. الحقول المعلّمة بـ * مطلوبة.',name:'الاسم الكامل',phone:'رقم الهاتف (واتساب)',phoneH:'رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة',email:'البريد الإلكتروني',emailH:'للتواصل معك بخصوص الورشة',sid:'الرقم الجامعي (اختياري)',major:'الكلية / التخصص',
   attend:'هل ستحضر الورشة؟',arduino:'هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟',coding:'خبرتك في البرمجة',laptop:'هل تقدر تحضر لابتوب؟',heard:'من وين سمعت عن الورشة؟',expect:'وش تتمنى تتعلم أو تسوي في الورشة؟',submit:'سجّلني الآن',sending:'جاري التسجيل…',privacy:'بياناتك تُستخدم فقط لتنظيم الورشة والتواصل معك بخصوصها.',
   tn:'الاسم',gcal:'أضف إلى تقويم Google',ics:'ملف التقويم (.ics)',by:'مقدم الورشة',lang:'English',
   soon:'التسجيل يفتح قريباً جداً. احفظ هذه الصفحة وارجع لها.',closed:'التسجيل مغلق حالياً.',
   e_name:'اكتب اسمك الكامل',e_phone:'اكتب رقم هاتف صحيح',e_email:'اكتب بريد إلكتروني صحيح',e_pick:'اختر إجابة',e_net:'صار خطأ في الاتصال. تأكد من الإنترنت وحاول مرة ثانية.',
-  okH:'تم تأكيد مقعدك! 🎉',okP:'أرسلنا لك التفاصيل على بريدك. نشوفك في الورشة!',waitH:'أنت في قائمة الانتظار',waitP:'اكتملت المقاعد، وبنراسلك إذا توفر مقعد.',dupH:'أنت مسجّل من قبل 👍',dupP:'لقينا تسجيلك بنفس البريد أو الرقم. هذه تذكرتك:',
+  okH:'تم تأكيد مقعدك! 🎉',okP:'احفظ رقم تذكرتك أو خذ لقطة شاشة. نشوفك في الورشة!',waitH:'أنت في قائمة الانتظار',waitP:'اكتملت المقاعد، وبنتواصل معك إذا توفر مقعد.',dupH:'أنت مسجّل من قبل 👍',dupP:'لقينا تسجيلك بنفس البريد أو الرقم. هذه تذكرتك:',
   st_ok:'مؤكد',st_wait:'انتظار',left:n=>`باقي ${n} مقعد`,full:'اكتملت المقاعد، التسجيل الآن على قائمة الانتظار'},
  en:{badge:'TEAM CHALLENGE',h1:'Build your future with Arduino',lead:'A hands-on workshop for beginners: wire it, code it, and build a real traffic radar with your team. No experience needed.',dL:'Date',d:'Tuesday 15 December 2026',tL:'Time',t:'12:00 – 2:00 PM',pL:'Place',p:'University of Technology and Applied Sciences – Ibra',pS:'UTAS – Ibra',
-  fh:'Save your seat',fs:'Takes less than a minute. Fields marked * are required.',name:'Full name',phone:'Phone (WhatsApp)',phoneH:'8-digit Omani number, or the full number with country code',email:'Email',emailH:'We will send your confirmation here',sid:'Student ID (optional)',major:'College / major',
+  fh:'Save your seat',fs:'Takes less than a minute. Fields marked * are required.',name:'Full name',phone:'Phone (WhatsApp)',phoneH:'8-digit Omani number, or the full number with country code',email:'Email',emailH:'So we can contact you about the workshop',sid:'Student ID (optional)',major:'College / major',
   attend:'Will you attend?',arduino:'Do you already know anything about Arduino or this workshop?',coding:'Programming experience',laptop:'Can you bring a laptop?',heard:'How did you hear about the workshop?',expect:'What do you hope to learn or build?',submit:'Register me',sending:'Registering…',privacy:'Your details are only used to organise the workshop and contact you about it.',
   tn:'Name',gcal:'Add to Google Calendar',ics:'Calendar file (.ics)',by:'Presenter',lang:'العربية',
   soon:'Registration opens very soon. Save this page and come back.',closed:'Registration is closed.',
   e_name:'Please write your full name',e_phone:'Please enter a valid phone number',e_email:'Please enter a valid email',e_pick:'Please choose an answer',e_net:'Connection problem. Check your internet and try again.',
-  okH:'Your seat is confirmed! 🎉',okP:'We emailed you the details. See you at the workshop!',waitH:"You're on the waiting list",waitP:'All seats are taken. We will email you if a seat opens.',dupH:"You're already registered 👍",dupP:'We found your registration with the same email or phone. Here is your ticket:',
+  okH:'Your seat is confirmed! 🎉',okP:'Save your ticket number or take a screenshot. See you at the workshop!',waitH:"You're on the waiting list",waitP:'All seats are taken. We will contact you if a seat opens.',dupH:"You're already registered 👍",dupP:'We found your registration with the same email or phone. Here is your ticket:',
   st_ok:'Confirmed',st_wait:'Waitlist',left:n=>`${n} seats left`,full:'All seats taken, new registrations join the waiting list'}
 };
 let lang; try{lang=localStorage.getItem('rr-lang')}catch(e){}
