@@ -36,7 +36,7 @@
     var a = ar();
     contact.dir = a ? 'rtl' : 'ltr';
     contact.innerHTML = '<b>' + (a ? 'للتواصل والاستفسار عن الورشات' : 'Questions about the workshops? Contact us') + '</b>' +
-      '<a href="https://wa.me/96894343557" target="_blank" rel="noopener">📞 94343557</a><span class="sep">·</span>' +
+      '<a href="https://wa.me/96894342557" target="_blank" rel="noopener">📞 94342557</a><span class="sep">·</span>' +
       '<a href="mailto:32J2324@utas.edu.om">✉️ 32J2324@utas.edu.om</a>';
   }
   function mount() { if (!document.querySelector('.po-contact')) { paintContact(); document.body.appendChild(contact); } document.body.appendChild(nav); paint(phase); }
