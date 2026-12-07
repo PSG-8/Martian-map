@@ -98,7 +98,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.s
 .seg.kh{border-inline-start-color:#B38CFF}.seg.bigs{border-inline-start-color:var(--or)}.seg.end{border-inline-start-color:var(--ok)}
 .seg.cur{border-color:var(--or);border-inline-start-color:var(--or);box-shadow:0 0 0 3px rgba(247,148,29,.25)}.seg.past{opacity:.5}
 .sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sh h3{font:900 17px Cairo;flex:1;min-width:180px}
-.tm{font:700 14px "Space Grotesk";direction:ltr;background:var(--navy);color:#fff;border-radius:8px;padding:2px 9px}.du{font:800 12px Cairo;color:var(--mut);background:#F3F5FB;border-radius:8px;padding:2px 8px}
+.tm{font:700 14px "Space Grotesk";direction:ltr;unicode-bidi:isolate;background:var(--navy);color:#fff;border-radius:8px;padding:2px 9px}.du{font:800 12px Cairo;color:var(--mut);background:#F3F5FB;border-radius:8px;padding:2px 8px}
 .here{font-size:12.5px;padding:4px 10px}
 .blk{margin-top:10px}.blk h4{font:800 13px Cairo;color:var(--mut);margin-bottom:2px}.blk ul{padding-inline-start:20px}.blk li{margin:4px 0}
 .say li{font-weight:700;font-size:15.5px}.say em{font-style:normal;color:var(--blue);font-weight:800;font-size:13.5px}.do li{font-size:14px}.do a{color:var(--blue);font-weight:800}
@@ -372,7 +372,7 @@ function buildRun(){
  $('#runList').innerHTML=
   `<div class="card noprint-hint"><h2>⏩ إذا تأخرت</h2><ul class="tips"><li>تحديات الجولات للفرق السريعة بس، وكمّل مع الباقين.</li><li>الفرق اللي خلّصت تساعد غيرها (المساعدة = حلاوة 🍬).</li><li>في كاهوت تقدر تتخطى سؤال (Skip).</li><li>آخر 7 دقايق (التقييم والشهادة) لا تختصرها أبداً.</li></ul></div>`+
   CHECK.map(([h,items],gi)=>`<div class="card cl"><h2>☑️ ${h}</h2><ul>${items.map((t,i)=>{const id='c'+gi+'_'+i;return `<li><label><input type="checkbox" data-c="${id}"${chk[id]?' checked':''}> <span>${t}</span></label></li>`}).join('')}</ul></div>`).join('')+
-  `<h2 class="runh">⏱️ سير الورشة <small>${hm(b)} – ${hm(b+TOTAL*60000)} · ${TOTAL} دقيقة + 10 دقايق احتياط</small></h2>`+
+  `<h2 class="runh">⏱️ سير الورشة <small><span dir="ltr">${hm(b)} – ${hm(b+TOTAL*60000)}</span> · ${TOTAL} دقيقة + 10 دقايق احتياط</small></h2>`+
   RUN.map((s,i)=>`<article class="seg${s.k?' kh':''}${s.big?' bigs':''}" id="seg${i}"><div class="sh"><span class="tm">${hm(b+s.m*60000)} – ${hm(b+(s.m+s.d)*60000)}</span><span class="du">${s.d} د</span><h3>${s.ic} ${s.t}</h3><button type="button" class="here noprint" data-here="${i}">أنا هنا الحين</button></div>
    ${s.do&&s.do.length?`<div class="blk do"><h4>✅ سوّ</h4><ul>${s.do.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    ${s.say&&s.say.length?`<div class="blk say"><h4>🎤 قول</h4><ul>${linesHTML(s.say)}</ul></div>`:''}
