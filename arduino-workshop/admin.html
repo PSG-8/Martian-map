@@ -111,6 +111,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.s
  tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:8px 4px}td{border:0;padding:4px 12px}
  td[data-l]:before{content:attr(data-l);display:block;color:var(--mut);font-size:11px;font-weight:800}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Unbounded:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body>
 <header><div class="hw"><span class="wm">P⏻WER <b>ON</b></span><small>لوحة المقدم · Presenter</small>
@@ -125,15 +126,18 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.s
   <div class="tabs"><button type="button" class="tab on" data-tab="home">🏠 الرئيسية</button><button type="button" class="tab" data-tab="run">⏱️ سير الورشة</button><button type="button" class="tab" data-tab="regs">📝 التسجيلات</button><button type="button" class="tab" data-tab="fb">🎓 التقييم والشهادات</button></div>
   <div id="homePane">
    <div class="card"><h2>🔗 رابط المشاركين · رابط واحد بس</h2>
-    <div class="plink"><code>arduino-radar-mission.vercel.app</code></div>
+    <div class="plink"><code>poweron-ibra.vercel.app</code></div>
     <div class="btns"><button type="button" class="pri" id="showQr">📱 اعرض QR على الشاشة</button><button type="button" id="copyLink">📋 نسخ الرابط</button><a class="btn" href="/" target="_blank" rel="noopener">👁 افتح كمشارك ↗</a></div>
     <p class="hint">المشارك يفتح نفس الرابط دائماً، والصفحة توديه تلقائياً حسب المرحلة اللي تختارها تحت. ما يشوف غير: التسجيل، محتوى الورشة، والتقييم.</p></div>
    <div class="card"><h2>🎚️ المرحلة الحالية</h2>
     <div class="ph3">
      <button type="button" data-ph="register"><i>1</i><b>التسجيل</b><small>قبل الورشة. الرابط يفتح صفحة التسجيل.</small></button>
-     <button type="button" data-ph="workshop"><i>2</i><b>الورشة</b><small>يوم الورشة. الرابط يفتح الخطوات والكود، والتسجيل يبقى مفتوح للمتأخرين.</small></button>
+     <button type="button" data-ph="workshop"><i>2</i><b>الورشة</b><small>يوم الورشة. الرابط يفتح صفحة الورشة (المحتوى مقفل لين تفتحه تحت).</small></button>
      <button type="button" data-ph="feedback"><i>3</i><b>التقييم والشهادة</b><small>آخر 7 دقايق. الرابط يفتح التقييم، والتسجيل يتقفل.</small></button>
     </div><div class="chips" id="phChips"></div></div>
+   <div class="card"><h2>📖 محتوى الورشة <span class="sw" id="contSw"></span></h2>
+    <p class="hint">مقفل: المشارك اللي يفتح صفحة الورشة يشوف «المحتوى يفتح وقت الورشة»، وما يقدر يشوف الخطوات ولا التحديات. أول ما تفتحه، الصفحة عند المشاركين تفتح لحالها خلال ثواني.</p>
+    <div class="btns"><a class="btn" id="pvLink" href="/workshop" target="_blank">👁 معاينة المحتوى (لك بس) ↗</a></div></div>
    <div class="stats" id="hStats"></div>
    <div class="card"><h2>🎓 الشهادة الرقمية <span class="sw" id="certSw"></span></h2>
     <p class="hint">مفعّلة: المشارك يستلم شهادته باسمه مباشرة بعد التقييم (PDF + صورة). موقفة: يرسل التقييم بس، وتطلع له رسالة إن الشهادة الرسمية بتوصله من الجامعة.</p>
@@ -143,7 +147,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.s
     <a href="/stars" target="_blank"><span>⭐</span>لوحة النجوم</a>
     <a href="https://create.kahoot.it/details/d8470689-e44d-47d5-8a8c-720038cac870" target="_blank" rel="noopener"><span>🏆</span>كاهوت الإحماء</a>
     <a href="https://create.kahoot.it/details/2e1939bf-416e-4d3d-9077-53ff514cbd02" target="_blank" rel="noopener"><span>🏆</span>كاهوت النهائي</a>
-    <a href="/workshop" target="_blank"><span>🛠️</span>صفحة الورشة</a>
+    <a href="/workshop" target="_blank" class="pvq"><span>🛠️</span>صفحة الورشة (معاينة)</a>
     <a href="/kit" target="_blank"><span>🖨️</span>المطبوعات</a>
    </div></div>
   </div>
@@ -179,7 +183,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.s
   </div>
  </section>
 </main>
-<div class="qrov" id="qrov" hidden><button type="button" id="qrClose">✕ إغلاق</button><h2>امسح الكود 📱</h2><div class="q"><svg shape-rendering="crispEdges" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#0b1540" d="M2 2.5h7m3 0h1m2 0h7m2 0h7m-29 1h1m5 0h1m2 0h2m2 0h6m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h8m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h1m1 0h4m2 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m1 0h1m1 0h2m1 0h3m-20 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m3 0h2m1 0h1m-24 1h2m1 0h3m1 0h2m2 0h1m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m-28 1h3m2 0h1m3 0h1m2 0h2m1 0h4m2 0h6m-28 1h6m1 0h1m2 0h1m2 0h2m3 0h3m2 0h1m2 0h2m-26 1h2m1 0h2m4 0h3m2 0h2m2 0h4m1 0h1m1 0h2m-28 1h2m2 0h1m1 0h1m1 0h4m1 0h1m2 0h5m-21 1h1m1 0h4m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h6m-29 1h1m3 0h1m2 0h1m1 0h3m1 0h1m3 0h6m2 0h1m1 0h1m-27 1h1m1 0h5m1 0h2m1 0h3m1 0h2m1 0h3m5 0h1m-27 1h4m3 0h3m2 0h2m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m3 0h1m2 0h1m5 0h2m-26 1h3m1 0h1m2 0h2m3 0h1m1 0h2m4 0h1m3 0h2m-29 1h1m2 0h1m2 0h4m1 0h1m4 0h1m3 0h5m1 0h1m-19 1h1m1 0h1m5 0h1m2 0h2m3 0h1m1 0h3m-29 1h7m2 0h1m1 0h2m4 0h1m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h4m-28 1h1m1 0h3m1 0h1m5 0h1m4 0h1m2 0h5m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m7 0h3m1 0h4m-28 1h1m1 0h3m1 0h1m9 0h1m7 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h2m1 0h2m2 0h1m1 0h1m4 0h1m-28 1h7m1 0h2m1 0h5m1 0h2m1 0h2m2 0h2m1 0h1"/></svg></div><div class="u">arduino-radar-mission.vercel.app</div><p>التسجيل · محتوى الورشة · التقييم والشهادة</p></div>
+<div class="qrov" id="qrov" hidden><button type="button" id="qrClose">✕ إغلاق</button><h2>امسح الكود 📱</h2><div class="q"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#0b1540" d="M2 2.5h7m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h2m6 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h2m1 0h1m4 0h1m-18 1h1m1 0h4m1 0h5m1 0h1m1 0h2m3 0h2m1 0h2m1 0h1m-28 1h3m1 0h1m2 0h1m3 0h2m3 0h1m1 0h2m3 0h2m1 0h2m-24 1h3m1 0h8m1 0h1m3 0h3m-24 1h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h2m2 0h1m-27 1h5m2 0h2m2 0h3m3 0h4m4 0h1m-28 1h1m2 0h3m2 0h6m1 0h1m6 0h1m1 0h1m1 0h1m1 0h1m-28 1h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h3m1 0h5m-29 1h1m2 0h1m1 0h3m3 0h3m6 0h1m4 0h1m1 0h2m-29 1h3m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m1 0h3m2 0h1m-25 1h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h2m3 0h1m1 0h1m2 0h1m-29 1h3m2 0h1m2 0h2m4 0h1m3 0h1m1 0h4m2 0h3m-29 1h2m2 0h3m2 0h1m3 0h1m1 0h3m1 0h8m-19 1h2m1 0h1m1 0h1m1 0h2m1 0h3m3 0h3m-27 1h7m3 0h1m2 0h3m1 0h4m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h2m1 0h1m2 0h2m1 0h4m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m2 0h6m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m5 0h1m1 0h3m-28 1h1m1 0h3m1 0h1m5 0h1m1 0h4m2 0h2m1 0h2m2 0h2m-29 1h1m5 0h1m1 0h1m7 0h1m5 0h1m1 0h1m1 0h1m1 0h1m-29 1h7m2 0h3m2 0h2m3 0h6"/></svg></div><div class="u">poweron-ibra.vercel.app</div><p>التسجيل · محتوى الورشة · التقييم والشهادة</p></div>
 <div class="toast" id="toast"></div>
 <script>
 const SB_URL='https://fggepzkvpidqfbmrqjgb.supabase.co',SB_KEY='sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
@@ -270,7 +274,7 @@ async function enter(){
  if(await load(true)){try{sessionStorage.setItem('po-admin',pass)}catch(e){}$('#login').hidden=true;$('#app').hidden=false;let t='home';try{t=sessionStorage.getItem('po-tab')||'home'}catch(e){}showTab(t);$('#tools').hidden=false;clearInterval(timer);timer=setInterval(()=>{load();if(!$('#fbPane').hidden)loadFb()},30000)}
 }
 /* ================= presenter: home + run of show ================= */
-const SITE_URL='https://arduino-radar-mission.vercel.app',SITE_TXT='arduino-radar-mission.vercel.app';
+const SITE_URL='https://poweron-ibra.vercel.app',SITE_TXT='poweron-ibra.vercel.app';
 const KAHOOT={warm:'https://create.kahoot.it/details/d8470689-e44d-47d5-8a8c-720038cac870',final:'https://create.kahoot.it/details/2e1939bf-416e-4d3d-9077-53ff514cbd02'};
 const kA=(k,t)=>`<a href="${KAHOOT[k]}" target="_blank" rel="noopener">${t} ↗</a>`;
 const RUN=[
@@ -292,7 +296,7 @@ const RUN=[
   say:['افتحوا صفحة الورشة على الكمبيوتر وانزلوا للخطوة 0.',
    'وصّلوا الأردوينو بكيبل USB. في Arduino IDE اختاروا: <span dir="ltr">Tools → Board → Arduino Uno</span>، وبعدها <span dir="ltr">Tools → Port</span>.',
    'في البريدبورد: سلك من 5V للخط الأحمر (+)، وسلك من GND للخط الأزرق (−). هذي كهرباء المشروع كله.'],
-  do:['لف على الطاولات. أكثر مشكلة اليوم هي اختيار الـ Port. لو ما ظهر: جرّب منفذ USB ثاني أو كيبل ثاني.'],
+  do:['<b>من «الرئيسية» افتح «محتوى الورشة»</b>، وقول لهم يحدّثون الصفحة لو ما فتحت لحالها.','لف على الطاولات. أكثر مشكلة اليوم هي اختيار الـ Port. لو ما ظهر: جرّب منفذ USB ثاني أو كيبل ثاني.'],
   late:'لا تنتظر الكل. الفريق اللي جاهز يبدأ الخطوة 1.'},
  {d:15,t:'الخطوة 1 · إشارة المرور',ic:'🚦',
   say:['أول مهمة: إشارة مرور! 3 لمبات تشتغل بالترتيب: أخضر ← أصفر ← أحمر.',
@@ -357,7 +361,7 @@ const CHECK=[
  ['قبل الورشة بنص ساعة',[
   'من «الرئيسية»: حوّل المرحلة إلى ② الورشة.',
   'بطاقات الفرق والعدّة على الطاولات (6 فرق × 4 تقريباً). لو الحضور أقل من 20 خلّها 5 فرق من زر «الفرق» في لوحة النجوم.',
-  'افتح صفحة الورشة على كمبيوتر كل طاولة.',
+  'افتح صفحة الورشة على كمبيوتر كل طاولة (بتطلع «مقفل» لين تفتح المحتوى في الخطوة 0).',
   'على جهاز العرض 3 تبويبات: صفحة الورشة، لوحة النجوم (مسجّل دخول)، كاهوت الإحماء.',
   'جرّب صوت لوحة النجوم والسماعات.',
   'اعرض الـ QR على الشاشة عشان اللي ما سجّل يسجّل من نفس الرابط.']]
@@ -406,13 +410,16 @@ const PH={register:'التسجيل',workshop:'الورشة',feedback:'التقي
 function renderHome(){
  if(!data)return;const d=data,rows=d.rows||[];
  document.querySelectorAll('[data-ph]').forEach(b=>b.classList.toggle('on',b.dataset.ph===d.phase));
- $('#phChips').innerHTML=`<span class="chip ${d.open?'on':'off'}">التسجيل ${d.open?'مفتوح':'مغلق'}</span><span class="chip ${d.fb_open?'on':'off'}">التقييم ${d.fb_open?'مفتوح':'مقفل'}</span><span class="chip ${d.cert_on?'on':'off'}">الشهادة الرقمية ${d.cert_on?'مفعّلة':'موقفة'}</span>`;
+ $('#phChips').innerHTML=`<span class="chip ${d.open?'on':'off'}">التسجيل ${d.open?'مفتوح':'مغلق'}</span><span class="chip ${d.fb_open?'on':'off'}">التقييم ${d.fb_open?'مفتوح':'مقفل'}</span><span class="chip ${d.content_open?'on':'off'}">المحتوى ${d.content_open?'مفتوح':'مقفل'}</span><span class="chip ${d.cert_on?'on':'off'}">الشهادة الرقمية ${d.cert_on?'مفعّلة':'موقفة'}</span>`;
  $('#hStats').innerHTML=`<div class="st g"><small>مؤكد</small><b>${d.confirmed}<span class="of"> / ${d.seats}</span></b></div><div class="st y"><small>انتظار</small><b>${rows.filter(r=>r.status==='Waitlist').length}</b></div><div class="st"><small>حضروا</small><b>${rows.filter(r=>r.attended).length}</b></div><div class="st o"><small>تقييمات / شهادات</small><b>${d.fb_count??0}</b></div>`;
+ const ks=$('#contSw');ks.className='sw '+(d.content_open?'on':'off');ks.innerHTML=`${d.content_open?'● مفتوح للمشاركين':'● مقفل'} <button type="button" id="contTog" style="padding:3px 10px">${d.content_open?'إقفال':'فتح الحين'}</button>`;
+ $('#contTog').onclick=()=>{if(!d.content_open&&!confirm('فتح محتوى الورشة للمشاركين الحين؟'))return;if(d.content_open&&!confirm('إقفال محتوى الورشة؟ المشاركين ما بيشوفون الخطوات.'))return;upd(0,'content_open',String(!d.content_open))};
+ const pvh='/workshop?pv='+encodeURIComponent(pass);$('#pvLink').href=pvh;document.querySelectorAll('.pvq').forEach(a=>a.href=pvh);
  const cs=$('#certSw');cs.className='sw '+(d.cert_on?'on':'off');cs.innerHTML=`${d.cert_on?'● مفعّلة':'● موقفة'} <button type="button" id="certTog" style="padding:3px 10px">${d.cert_on?'إيقاف':'تفعيل'}</button>`;
  $('#certTog').onclick=()=>{if(d.cert_on&&!confirm('إيقاف الشهادة الرقمية؟ المشارك بيرسل التقييم بس، وبتطلع له رسالة إن الشهادة من الجامعة.'))return;upd(0,'cert_on',String(!d.cert_on))};
 }
 document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const p=b.dataset.ph;if(data&&data.phase===p)return;
- const msg={register:'تحويل الرابط إلى «التسجيل»؟\nالمشارك اللي يفتح الرابط بيوصل لصفحة التسجيل.',workshop:'تحويل الرابط إلى «الورشة»؟\nالرابط بيفتح الخطوات والكود. التسجيل يبقى مفتوح للمتأخرين، والتقييم مقفل.',feedback:'فتح «التقييم والشهادة» الحين؟\nالرابط بيودّي الكل للتقييم، والتسجيل بيتقفل.'}[p];
+ const msg={register:'تحويل الرابط إلى «التسجيل»؟\nالمشارك اللي يفتح الرابط بيوصل لصفحة التسجيل.',workshop:'تحويل الرابط إلى «الورشة»؟\nالرابط بيفتح صفحة الورشة. المحتوى يبقى مقفل لين تفتحه أنت من «محتوى الورشة». التسجيل يبقى مفتوح للمتأخرين.',feedback:'فتح «التقييم والشهادة» الحين؟\nالرابط بيودّي الكل للتقييم، والتسجيل بيتقفل.'}[p];
  if(confirm(msg))upd(0,'phase',p)});
 $('#copyLink').onclick=()=>{const ok=()=>toast('تم نسخ الرابط ✓');try{navigator.clipboard.writeText(SITE_URL).then(ok,()=>prompt('انسخ الرابط:',SITE_URL))}catch(e){prompt('انسخ الرابط:',SITE_URL)}};
 $('#showQr').onclick=()=>{$('#qrov').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};

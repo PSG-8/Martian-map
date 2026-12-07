@@ -1,0 +1,10 @@
+/* POWER ON brand layer: wordmark, headings, logo */
+.wm,.po-wm{font-family:"Unbounded","Space Grotesk",sans-serif!important;font-weight:800!important;letter-spacing:-.045em!important}
+h1,h2,h3,h4,.sub{font-family:"Alexandria","Cairo",system-ui,sans-serif!important}
+.logo,.po-logo{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.logo img,.po-logo img{filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.po-contact{max-width:640px;margin:26px auto 0;padding:12px 16px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.05);color:#C9D3FF;font:700 13.5px/1.6 Cairo,system-ui,sans-serif;text-align:center}
+.po-contact b{display:block;color:#fff;font-family:"Alexandria","Cairo",sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.po-contact a{color:#FFB347;text-decoration:none;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-family:"Space Grotesk",Cairo,sans-serif}
+.po-contact a:hover{text-decoration:underline}.po-contact .sep{opacity:.5;margin:0 8px}
+@media print{.po-contact{display:none}}

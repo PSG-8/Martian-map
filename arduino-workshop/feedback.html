@@ -66,10 +66,11 @@ textarea{min-height:76px;resize:vertical}
 [hidden]{display:none!important}
 @media(max-width:640px){.two,.dl{grid-template-columns:1fr}.card{padding:20px 16px}.stars button{width:42px;height:42px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Unbounded:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body>
 <div class="wrap">
- <div class="top"><span class="logo"><img src="assets/utas-logo.png" alt="UTAS Ibra"></span><button class="lang" id="langBtn" type="button">English</button></div>
+ <div class="top"><span class="logo"><img src="assets/utas-logo-light.png" alt="UTAS Ibra"></span><button class="lang" id="langBtn" type="button">English</button></div>
  <section class="hero">
   <div class="wm" aria-label="POWER ON">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<span class="on">ON</span></div>
   <h1 data-t="h1">قيّم الورشة واستلم شهادتك</h1>
@@ -86,8 +87,9 @@ textarea{min-height:76px;resize:vertical}
    <form id="fb" novalidate>
     <div class="two">
      <div class="f"><label for="phone"><span data-t="phone">رقم الهاتف اللي سجلت فيه</span> <i>*</i></label><input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" autocomplete="tel" placeholder="9xxx xxxx" maxlength="20"><span class="hint" data-t="phoneH">نفس الرقم اللي استخدمته في التسجيل</span><span class="err-msg" data-for="phone"></span></div>
-     <div class="f"><label for="name"><span data-t="name">اسمك كما تبيه في الشهادة</span> <i>*</i></label><input id="name" name="name" type="text" autocomplete="name" maxlength="60"><span class="hint" data-t="nameH">بالعربي أو بالإنجليزي، تأكد من الإملاء</span><span class="err-msg" data-for="name"></span></div>
+     <div class="f"><label for="email"><span data-t="email">الإيميل اللي سجلت فيه</span> <i>*</i></label><input id="email" name="email" type="email" class="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="120"><span class="hint" data-t="emailH">نفس الإيميل اللي كتبته في التسجيل</span><span class="err-msg" data-for="email"></span></div>
     </div>
+    <div class="f"><label for="name"><span data-t="name">اسمك كما تبيه في الشهادة</span> <i>*</i></label><input id="name" name="name" type="text" autocomplete="name" maxlength="60"><span class="hint" data-t="nameH">بالعربي أو بالإنجليزي، تأكد من الإملاء</span><span class="err-msg" data-for="name"></span></div>
     <div class="f grp" data-name="overall"><span class="q"><span data-t="overall">تقييمك العام للورشة</span> <i>*</i></span><div class="stars" data-rate="overall"></div><span class="err-msg" data-for="overall"></span></div>
     <div class="f grp" data-name="content"><span class="q" data-t="content">وضوح الشرح والمحتوى</span><div class="stars" data-rate="content"></div></div>
     <div class="f grp" data-name="presenter"><span class="q" data-t="presenter">تقييمك لمقدم الورشة</span><div class="stars" data-rate="presenter"></div></div>
@@ -111,7 +113,7 @@ textarea{min-height:76px;resize:vertical}
 <script>
 const SB_URL='https://fggepzkvpidqfbmrqjgb.supabase.co',SB_KEY='sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
 // name slot on the certificate template (CSS px of a 1123 x 794 page)
-const SLOT={x:370.4,y:256.3,w:718.1,h:79.4,base:1123};
+const SLOT={x:370.4,y:301.7,w:718.1,h:79.4,base:1123};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const OPTS={
  pace:[['slow','بطيئة','Too slow'],['right','مناسبة','Just right'],['fast','سريعة','Too fast']],
@@ -120,16 +122,16 @@ const OPTS={
 };
 const T={
  ar:{h1:'قيّم الورشة واستلم شهادتك',lead:'رأيك يساعدنا نطوّر الورشات الجاية. أول ما ترسل التقييم تطلع لك شهادتك باسمك مباشرة.',loading:'جاري التحميل…',clH:'التقييم يفتح في نهاية الورشة',clP:'ارجع لهذي الصفحة لما يطلب منكم المقدم، وبتستلم شهادتك بعد التقييم.',
-  prev:'معاينة المقدم: الصفحة مقفلة للمشاركين. الإرسال ما يحفظ شي، بس يوريك شكل الشهادة.',fh:'تقييم الورشة',fs:'دقيقة وحدة بس. الحقول المعلّمة بـ * مطلوبة.',phone:'رقم الهاتف اللي سجلت فيه',phoneH:'نفس الرقم اللي استخدمته في التسجيل',name:'اسمك كما تبيه في الشهادة',nameH:'بالعربي أو بالإنجليزي، تأكد من الإملاء',
+  prev:'معاينة المقدم: الصفحة مقفلة للمشاركين. الإرسال ما يحفظ شي، بس يوريك شكل الشهادة.',fh:'تقييم الورشة',fs:'دقيقة وحدة بس. الحقول المعلّمة بـ * مطلوبة.',phone:'رقم الهاتف اللي سجلت فيه',phoneH:'نفس الرقم اللي استخدمته في التسجيل',email:'الإيميل اللي سجلت فيه',emailH:'نفس الإيميل اللي كتبته في التسجيل',e_email:'اكتب إيميل صحيح',name:'اسمك كما تبيه في الشهادة',nameH:'بالعربي أو بالإنجليزي، تأكد من الإملاء',
   overall:'تقييمك العام للورشة',content:'وضوح الشرح والمحتوى',presenter:'تقييمك لمقدم الورشة',pace:'سرعة الشرح كانت',recommend:'تنصح أصدقاءك بالورشة؟',next:'وش تحب تكون الورشة الجاية؟',liked:'أكثر شي عجبك',suggest:'اقتراحاتك للتطوير',
   submit:'أرسل التقييم واستلم الشهادة',sending:'جاري الإرسال…',okH:'شكراً لك! هذي شهادتك',okP:'نزّلها واحتفظ فيها، وتقدر تشاركها في حساباتك.',pdf:'تحميل PDF',img:'تحميل صورة',tag:'شغّل مستقبلك مع الأردوينو',lang:'English',
-  e_phone:'اكتب رقم هاتف صحيح',e_name:'اكتب اسمك (3 أحرف على الأقل)',e_rate:'اختر تقييم من 1 إلى 5',e_notfound:'ما لقينا تسجيل بهذا الرقم. تأكد إنه نفس الرقم اللي سجلت فيه، أو كلّم المقدم.',e_closed:'التقييم مقفل حالياً.',e_net:'صار خطأ في الاتصال. حاول مرة ثانية.',
+  e_phone:'اكتب رقم هاتف صحيح',e_name:'اكتب اسمك (3 أحرف على الأقل)',e_rate:'اختر تقييم من 1 إلى 5',e_notfound:'ما لقينا تسجيل بهذا الرقم أو الإيميل. تأكد إنهم نفس اللي سجلت فيهم، أو كلّم المقدم.',e_closed:'التقييم مقفل حالياً.',e_net:'صار خطأ في الاتصال. حاول مرة ثانية.',
   h1_n:'قيّم الورشة',lead_n:'رأيك يساعدنا نطوّر الورشات الجاية. دقيقة وحدة بس.',clP_n:'ارجع لهذي الصفحة لما يطلب منكم المقدم.',submit_n:'أرسل التقييم',okH_n:'شكراً لك! وصل تقييمك ✅',okP_n:'شهادة المشاركة بتوصلك من الجامعة. نشوفك في الورشة الجاية!'},
  en:{h1:'Rate the workshop, get your certificate',lead:'Your feedback helps us improve the next workshops. As soon as you send it, your certificate appears with your name.',loading:'Loading…',clH:'Feedback opens at the end of the workshop',clP:'Come back to this page when the presenter asks you to. You will get your certificate after the feedback.',
-  prev:'Presenter preview: the page is closed for participants. Sending saves nothing; it only shows the certificate.',fh:'Workshop feedback',fs:'Just one minute. Fields marked * are required.',phone:'The phone number you registered with',phoneH:'Same number you used to register',name:'Your name as it should appear on the certificate',nameH:'Arabic or English, check the spelling',
+  prev:'Presenter preview: the page is closed for participants. Sending saves nothing; it only shows the certificate.',fh:'Workshop feedback',fs:'Just one minute. Fields marked * are required.',phone:'The phone number you registered with',phoneH:'Same number you used to register',email:'The email you registered with',emailH:'Same email you used to register',e_email:'Please enter a valid email',name:'Your name as it should appear on the certificate',nameH:'Arabic or English, check the spelling',
   overall:'Overall rating',content:'Clarity of the content',presenter:'Rate the presenter',pace:'The pace was',recommend:'Would you recommend it to friends?',next:'What should the next workshop be?',liked:'What did you like most?',suggest:'Suggestions to improve',
   submit:'Send feedback & get my certificate',sending:'Sending…',okH:'Thank you! Here is your certificate',okP:'Download it, keep it, and share it if you like.',pdf:'Download PDF',img:'Download image',tag:'Build your future with Arduino',lang:'العربية',
-  e_phone:'Please enter a valid phone number',e_name:'Please write your name (at least 3 letters)',e_rate:'Please choose a rating from 1 to 5',e_notfound:'We could not find a registration with this number. Use the number you registered with, or ask the presenter.',e_closed:'Feedback is closed right now.',e_net:'Connection problem. Please try again.',
+  e_phone:'Please enter a valid phone number',e_name:'Please write your name (at least 3 letters)',e_rate:'Please choose a rating from 1 to 5',e_notfound:'We could not find a registration with this number or email. Use the ones you registered with, or ask the presenter.',e_closed:'Feedback is closed right now.',e_net:'Connection problem. Please try again.',
   h1_n:'Rate the workshop',lead_n:'Your feedback helps us improve the next workshops. Just one minute.',clP_n:'Come back to this page when the presenter asks you to.',submit_n:'Send feedback',okH_n:'Thank you! Your feedback was sent ✅',okP_n:'Your participation certificate will come from the university. See you at the next workshop!'}
 };
 const $=s=>document.querySelector(s);
@@ -154,10 +156,10 @@ $('#fb').addEventListener('input',e=>{if(e.target.name)setErr(e.target.name,'')}
 $('#fb').onsubmit=async e=>{
  e.preventDefault();const t=T[lang],fd=new FormData(e.target);let first=null;
  const chk=(n,bad,msg)=>{setErr(n,bad?msg:'');if(bad&&!first)first=n};
- const phone=normPhone(fd.get('phone')||''),name=(fd.get('name')||'').trim().replace(/\s+/g,' ');
- chk('phone',!/^\+?\d{8,15}$/.test(phone),t.e_phone);chk('name',name.length<3,t.e_name);chk('overall',!rates.overall,t.e_rate);
+ const phone=normPhone(fd.get('phone')||''),email=(fd.get('email')||'').trim().toLowerCase(),name=(fd.get('name')||'').trim().replace(/\s+/g,' ');
+ chk('phone',!/^\+?\d{8,15}$/.test(phone),t.e_phone);chk('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),t.e_email);chk('name',name.length<3,t.e_name);chk('overall',!rates.overall,t.e_rate);
  if(first){const el=document.getElementById(first)||document.querySelector(`.grp[data-name="${first}"]`);el.scrollIntoView({behavior:'smooth',block:'center'});return}
- const p={phone,name,overall:String(rates.overall||''),content:String(rates.content||''),presenter:String(rates.presenter||''),website:fd.get('website')||''};
+ const p={phone,email,name,overall:String(rates.overall||''),content:String(rates.content||''),presenter:String(rates.presenter||''),website:fd.get('website')||''};
  ['pace','recommend','next','liked','suggest'].forEach(k=>p[k]=(fd.get(k)||'').trim());
  if(preview){certName=name;return showCert()}
  const btn=$('#submit'),lbl=btn.querySelector('[data-t]');btn.disabled=true;lbl.textContent=t.sending;$('#notice').classList.remove('show');

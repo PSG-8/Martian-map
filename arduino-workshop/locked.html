@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>POWER ON | محتوى الورشة</title>
+<meta name="theme-color" content="#0B1540">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1540;--or:#F7941D;--mut:#AEB9E8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy)}
+body{min-height:100vh;color:#fff;font:600 16px/1.6 Cairo,system-ui,sans-serif;background:radial-gradient(700px 500px at 90% -5%,rgba(247,148,29,.22),transparent 60%),radial-gradient(800px 600px at -10% 10%,rgba(58,91,199,.45),transparent 60%),var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;text-align:center}
+.logo{height:50px;display:inline-flex}.logo img{height:100%;display:block}
+.wm{font:700 clamp(46px,12vw,76px)/.95 "Space Grotesk";display:flex;align-items:center;justify-content:center;direction:ltr;margin-top:18px;white-space:nowrap}
+.wm svg{width:.8em;height:.8em;margin:0 .01em;transform:translateY(.02em)}.wm .on{color:var(--or);margin-left:.22em}
+.box{margin-top:26px;max-width:440px;width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px 20px}
+.lock{font-size:46px;line-height:1;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+h1{font-size:24px;font-weight:800;margin-top:10px}
+p{color:var(--mut);font-size:15px;margin-top:6px}
+.en{font-family:"Space Grotesk",Cairo,sans-serif;direction:ltr;font-size:14px;color:#8F9BD0;margin-top:10px}
+.wait{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:800;color:#FFB347;font-size:14px}
+.wait i{width:9px;height:9px;border-radius:50%;background:#2FD07A;box-shadow:0 0 0 0 rgba(47,208,122,.6);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(47,208,122,0)}100%{box-shadow:0 0 0 0 rgba(47,208,122,0)}}
+@media(prefers-reduced-motion:reduce){.lock,.wait i{animation:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Unbounded:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/brand.css">
+</head>
+<body>
+<span class="logo"><img src="/assets/utas-logo-light.png" alt="UTAS Ibra"></span>
+<div class="wm" aria-label="POWER ON">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<span class="on">ON</span></div>
+<div class="box">
+ <span class="lock" aria-hidden="true">🔒</span>
+ <h1>محتوى الورشة يفتح وقت الورشة</h1>
+ <p>الخطوات والكود والتحديات بتظهر هنا أول ما يفتحها المقدم. خلّ الصفحة مفتوحة.</p>
+ <p class="en">The workshop guide opens during the workshop. Keep this page open.</p>
+ <div class="wait"><i></i><span>الصفحة بتفتح لحالها</span></div>
+</div>
+<script src="/assets/pnav.js"></script>
+<script>
+(function(){
+ function check(){fetch('https://fggepzkvpidqfbmrqjgb.supabase.co/rest/v1/rpc/workshop_counts',{method:'POST',headers:{apikey:'sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp','Content-Type':'application/json'},body:'{}',cache:'no-store'})
+  .then(function(r){return r.json()}).then(function(d){if(d&&d.content_open)location.replace('/workshop?t='+Date.now())}).catch(function(){})}
+ setInterval(check,8000);
+})();
+</script>
+</body>
+</html>

@@ -31,9 +31,17 @@
     }).join('');
   }
   var phase = null;
-  function mount() { document.body.appendChild(nav); paint(phase); }
+  var contact = document.createElement('div'); contact.className = 'po-contact';
+  function paintContact() {
+    var a = ar();
+    contact.dir = a ? 'rtl' : 'ltr';
+    contact.innerHTML = '<b>' + (a ? 'للتواصل والاستفسار عن الورشات' : 'Questions about the workshops? Contact us') + '</b>' +
+      '<a href="https://wa.me/96894343557" target="_blank" rel="noopener">📞 94343557</a><span class="sep">·</span>' +
+      '<a href="mailto:32J2324@utas.edu.om">✉️ 32J2324@utas.edu.om</a>';
+  }
+  function mount() { if (!document.querySelector('.po-contact')) { paintContact(); document.body.appendChild(contact); } document.body.appendChild(nav); paint(phase); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
-  new MutationObserver(function () { paint(phase); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(function () { paint(phase); paintContact(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   try {
     fetch(SB + '/rest/v1/rpc/workshop_counts', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
       .then(function (r) { return r.json(); }).then(function (d) { if (d && d.phase) { phase = d.phase; paint(phase); } }).catch(function () {});
