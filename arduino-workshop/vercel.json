@@ -1,44 +1,53 @@
 {
- "cleanUrls": true,
- "headers": [
-  {
-   "source": "/admin",
-   "headers": [
+  "cleanUrls": true,
+  "headers": [
     {
-     "key": "X-Robots-Tag",
-     "value": "noindex, nofollow"
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
-     "key": "Cache-Control",
-     "value": "no-store"
-    }
-   ]
-  },
-  {
-   "source": "/stars",
-   "headers": [
-    {
-     "key": "X-Robots-Tag",
-     "value": "noindex, nofollow"
+      "source": "/stars",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
-     "key": "Cache-Control",
-     "value": "no-store"
-    }
-   ]
-  },
-  {
-   "source": "/feedback",
-   "headers": [
-    {
-     "key": "X-Robots-Tag",
-     "value": "noindex, nofollow"
+      "source": "/feedback",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
-     "key": "Cache-Control",
-     "value": "no-store"
+      "source": "/kit",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

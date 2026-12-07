@@ -57,7 +57,7 @@ textarea{min-height:76px;resize:vertical}
 .btn.ghost{background:#fff;border:1.5px solid #D5DCF0;box-shadow:none;font-size:16px}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .closed{text-align:center;padding:20px 6px}.closed .ic{font-size:54px}
-.done{display:none}.done.show{display:block}
+.done{display:none}.done.show{display:block}.done.nocert .certbox,.done.nocert .dl{display:none}.done.nocert .thanks{padding:24px 0 10px}
 .certbox{margin-top:16px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(11,21,64,.6);border:1px solid #E1E6F3;background:#F3F5FB}
 .certbox canvas{display:block;width:100%;height:auto}
 .dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -123,16 +123,19 @@ const T={
   prev:'معاينة المقدم: الصفحة مقفلة للمشاركين. الإرسال ما يحفظ شي، بس يوريك شكل الشهادة.',fh:'تقييم الورشة',fs:'دقيقة وحدة بس. الحقول المعلّمة بـ * مطلوبة.',phone:'رقم الهاتف اللي سجلت فيه',phoneH:'نفس الرقم اللي استخدمته في التسجيل',name:'اسمك كما تبيه في الشهادة',nameH:'بالعربي أو بالإنجليزي، تأكد من الإملاء',
   overall:'تقييمك العام للورشة',content:'وضوح الشرح والمحتوى',presenter:'تقييمك لمقدم الورشة',pace:'سرعة الشرح كانت',recommend:'تنصح أصدقاءك بالورشة؟',next:'وش تحب تكون الورشة الجاية؟',liked:'أكثر شي عجبك',suggest:'اقتراحاتك للتطوير',
   submit:'أرسل التقييم واستلم الشهادة',sending:'جاري الإرسال…',okH:'شكراً لك! هذي شهادتك',okP:'نزّلها واحتفظ فيها، وتقدر تشاركها في حساباتك.',pdf:'تحميل PDF',img:'تحميل صورة',tag:'شغّل مستقبلك مع الأردوينو',lang:'English',
-  e_phone:'اكتب رقم هاتف صحيح',e_name:'اكتب اسمك (3 أحرف على الأقل)',e_rate:'اختر تقييم من 1 إلى 5',e_notfound:'ما لقينا تسجيل بهذا الرقم. تأكد إنه نفس الرقم اللي سجلت فيه، أو كلّم المقدم.',e_closed:'التقييم مقفل حالياً.',e_net:'صار خطأ في الاتصال. حاول مرة ثانية.'},
+  e_phone:'اكتب رقم هاتف صحيح',e_name:'اكتب اسمك (3 أحرف على الأقل)',e_rate:'اختر تقييم من 1 إلى 5',e_notfound:'ما لقينا تسجيل بهذا الرقم. تأكد إنه نفس الرقم اللي سجلت فيه، أو كلّم المقدم.',e_closed:'التقييم مقفل حالياً.',e_net:'صار خطأ في الاتصال. حاول مرة ثانية.',
+  h1_n:'قيّم الورشة',lead_n:'رأيك يساعدنا نطوّر الورشات الجاية. دقيقة وحدة بس.',clP_n:'ارجع لهذي الصفحة لما يطلب منكم المقدم.',submit_n:'أرسل التقييم',okH_n:'شكراً لك! وصل تقييمك ✅',okP_n:'شهادة المشاركة بتوصلك من الجامعة. نشوفك في الورشة الجاية!'},
  en:{h1:'Rate the workshop, get your certificate',lead:'Your feedback helps us improve the next workshops. As soon as you send it, your certificate appears with your name.',loading:'Loading…',clH:'Feedback opens at the end of the workshop',clP:'Come back to this page when the presenter asks you to. You will get your certificate after the feedback.',
   prev:'Presenter preview: the page is closed for participants. Sending saves nothing; it only shows the certificate.',fh:'Workshop feedback',fs:'Just one minute. Fields marked * are required.',phone:'The phone number you registered with',phoneH:'Same number you used to register',name:'Your name as it should appear on the certificate',nameH:'Arabic or English, check the spelling',
   overall:'Overall rating',content:'Clarity of the content',presenter:'Rate the presenter',pace:'The pace was',recommend:'Would you recommend it to friends?',next:'What should the next workshop be?',liked:'What did you like most?',suggest:'Suggestions to improve',
   submit:'Send feedback & get my certificate',sending:'Sending…',okH:'Thank you! Here is your certificate',okP:'Download it, keep it, and share it if you like.',pdf:'Download PDF',img:'Download image',tag:'Build your future with Arduino',lang:'العربية',
-  e_phone:'Please enter a valid phone number',e_name:'Please write your name (at least 3 letters)',e_rate:'Please choose a rating from 1 to 5',e_notfound:'We could not find a registration with this number. Use the number you registered with, or ask the presenter.',e_closed:'Feedback is closed right now.',e_net:'Connection problem. Please try again.'}
+  e_phone:'Please enter a valid phone number',e_name:'Please write your name (at least 3 letters)',e_rate:'Please choose a rating from 1 to 5',e_notfound:'We could not find a registration with this number. Use the number you registered with, or ask the presenter.',e_closed:'Feedback is closed right now.',e_net:'Connection problem. Please try again.',
+  h1_n:'Rate the workshop',lead_n:'Your feedback helps us improve the next workshops. Just one minute.',clP_n:'Come back to this page when the presenter asks you to.',submit_n:'Send feedback',okH_n:'Thank you! Your feedback was sent ✅',okP_n:'Your participation certificate will come from the university. See you at the next workshop!'}
 };
 const $=s=>document.querySelector(s);
 let lang;try{lang=localStorage.getItem('rr-lang')}catch(e){}if(lang!=='en')lang='ar';
-let rates={},preview=false,certName='',tpl=null;
+let rates={},preview=false,certName='',tpl=null,certOn=true;
+const tk=(t,k)=>(!certOn&&t[k+'_n'])?t[k+'_n']:t[k];
 async function rpc(fn,body){const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:c.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(to)}}
 function build(){
  document.querySelectorAll('[data-rate]').forEach(box=>{const k=box.dataset.rate,v=rates[k]||0;
@@ -141,7 +144,7 @@ function build(){
   box.innerHTML=OPTS[k].map(([v,a,e])=>`<label class="opt"><input type="radio" name="${k}" value="${v}"${v===cur?' checked':''}><span>${lang==='ar'?a:e}</span></label>`).join('')});
 }
 function apply(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});$('#langBtn').textContent=t.lang;build()}
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=tk(t,el.dataset.t);if(typeof v==='string')el.textContent=v});$('#langBtn').textContent=t.lang;build()}
 $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('rr-lang',lang)}catch(e){}apply()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;rates[b.dataset.k]=+b.dataset.v;setErr(b.dataset.k,'');build();
  const nb=document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`);nb&&nb.focus()});
@@ -163,7 +166,7 @@ $('#fb').onsubmit=async e=>{
   else if(d.error==='name')setErr('name',t.e_name);else if(d.error==='rate')setErr('overall',t.e_rate);
   else{$('#notice').textContent=t['e_'+d.error]||t.e_net;$('#notice').classList.add('show');$('#notice').scrollIntoView({behavior:'smooth',block:'center'})}
  }catch(err){$('#notice').textContent=t.e_net;$('#notice').classList.add('show')}
- finally{btn.disabled=false;lbl.textContent=t.submit}
+ finally{btn.disabled=false;lbl.textContent=tk(t,'submit')}
 };
 function loadTpl(){return tpl||(tpl=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='assets/cert-template.jpg'}))}
 async function drawCert(){
@@ -191,6 +194,7 @@ function pdfFromJpeg(dataUrl,wPx,hPx){
 }
 async function showCert(){
  $('#formWrap').hidden=true;$('#done').classList.add('show');
+ if(!certOn){$('#done').classList.add('nocert');$('#done').scrollIntoView({behavior:'smooth',block:'start'});return}
  await drawCert();
  const cv=$('#cv'),jpg=cv.toDataURL('image/jpeg',.92),safe=certName.replace(/[^\p{L}\p{N} ]/gu,'').trim().replace(/\s+/g,'-')||'certificate';
  $('#dlPng').href=jpg;$('#dlPng').download=`POWER-ON-${safe}.jpg`;
@@ -200,11 +204,12 @@ async function showCert(){
 async function isPresenter(){let pass='';try{pass=sessionStorage.getItem('po-admin')||''}catch(e){}if(!pass)return false;try{const d=await rpc('stars_admin',{pass,action:'get'});return !!d.ok}catch(e){return false}}
 (async()=>{
  apply();
- let open=false;try{const d=await rpc('feedback_status');open=!!(d&&d.open)}catch(e){}
+ let open=false;try{const d=await rpc('feedback_status');open=!!(d&&d.open);if(d&&d.cert_on===false){certOn=false;apply()}}catch(e){}
  if(!open&&await isPresenter()){preview=true;$('#prevNote').hidden=false;open=true}
  $('#loading').hidden=true;$(open?'#formWrap':'#closed').hidden=false;
- if(open)loadTpl().catch(()=>{});
+ if(open&&certOn)loadTpl().catch(()=>{});
 })();
 </script>
+<script src="/assets/pnav.js" defer></script>
 </body>
 </html>
