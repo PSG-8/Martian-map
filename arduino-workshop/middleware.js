@@ -12,8 +12,8 @@ function readCookie(req, name) {
 export default async function middleware(req) {
   const url = new URL(req.url);
   const pv = url.searchParams.get('pv') || '';
-  const pass = pv || readCookie(req, 'po_pv');
-  let gate = { open: true, admin: false };
+  const pass = (pv || readCookie(req, 'po_pv')).slice(0, 128);
+  let gate = { open: false, admin: false };
   try {
     const r = await fetch(SB + '/rest/v1/rpc/content_gate', {
       method: 'POST',
@@ -21,7 +21,7 @@ export default async function middleware(req) {
       body: JSON.stringify({ pass })
     });
     if (r.ok) gate = await r.json();
-  } catch (e) { /* if the check fails, keep the guide reachable during the workshop */ }
+  } catch (e) { /* fail closed: if the check fails, the guide stays locked */ }
 
   if (pv) {
     const back = new URL('/workshop', url);
