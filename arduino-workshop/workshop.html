@@ -627,5 +627,24 @@ traffic('tl1',false);traffic('tl2',true);
 
 </script>
 <script src="/assets/pnav.js" defer></script>
+<script>
+/* content lock: re-lock open pages when the presenter closes the content; banner in presenter preview */
+(function(){
+ var SB='https://fggepzkvpidqfbmrqjgb.supabase.co',K='sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
+ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}}
+ function banner(){if(document.getElementById('pvBan'))return;var b=document.createElement('div');b.id='pvBan';
+  b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:950;background:#FFB347;color:#0B1540;font:800 14px/1.5 Cairo,system-ui,sans-serif;text-align:center;padding:8px 12px;direction:rtl';
+  b.textContent='👁 معاينة المقدم: المحتوى مقفل للمشاركين، وأنت بس تشوفه.';document.body.appendChild(b)}
+ function counts(){return fetch(SB+'/rest/v1/rpc/workshop_counts',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:'{}',cache:'no-store'}).then(function(r){return r.json()})}
+ if(ss('po_relock')){ss('po_relock',null);ss('po_presenter','1')}
+ function check(){if(document.hidden)return;counts().then(function(d){
+  if(!d||d.content_open===undefined)return;
+  if(d.content_open){ss('po_presenter',null);var b=document.getElementById('pvBan');if(b)b.remove();return}
+  if(ss('po_presenter')){banner();return}
+  ss('po_relock','1');location.replace('/workshop?t='+Date.now());
+ }).catch(function(){})}
+ check();setInterval(check,3000);document.addEventListener("visibilitychange",check);
+})();
+</script>
 </body>
 </html>

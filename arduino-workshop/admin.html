@@ -38,6 +38,8 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
 .ctl select{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;font:700 14px Cairo;background:#fff}
 .sw{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:14px}
 .sw.on{border-color:var(--ok);color:var(--ok)}.sw.off{border-color:var(--bad);color:var(--bad)}
+.ctl4{display:grid;gap:10px;margin:12px 0}.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px}.crow b{display:block;font-size:16px}.crow small{display:block;color:#6b739c;font-size:12.5px;line-height:1.5}.crow .sw{flex:none}
+@media(max-width:560px){.crow{flex-direction:column;align-items:stretch}.crow .sw{justify-content:space-between}}
 .brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
 .bk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
 .bk h3{font:800 14px Cairo;color:var(--mut);margin-bottom:6px}
@@ -128,18 +130,24 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}header a.btn.s
    <div class="card"><h2>🔗 رابط المشاركين · رابط واحد بس</h2>
     <div class="plink"><code>poweron-ibra.vercel.app</code></div>
     <div class="btns"><button type="button" class="pri" id="showQr">📱 اعرض QR على الشاشة</button><button type="button" id="copyLink">📋 نسخ الرابط</button><a class="btn" href="/" target="_blank" rel="noopener">👁 افتح كمشارك ↗</a></div>
-    <p class="hint">المشارك يفتح نفس الرابط دائماً، والصفحة توديه تلقائياً حسب المرحلة اللي تختارها تحت. ما يشوف غير: التسجيل، محتوى الورشة، والتقييم.</p></div>
+    <p class="hint">المشارك يفتح نفس الرابط دائماً، والصفحة توديه تلقائياً حسب المرحلة اللي تختارها تحت. المرحلة تحدد وين يروح الرابط بس، والفتح والإقفال كله من «التحكم».</p></div>
    <div class="card"><h2>🎚️ المرحلة الحالية</h2>
     <div class="ph3">
      <button type="button" data-ph="register"><i>1</i><b>التسجيل</b><small>قبل الورشة. الرابط يفتح صفحة التسجيل.</small></button>
-     <button type="button" data-ph="workshop"><i>2</i><b>الورشة</b><small>يوم الورشة. الرابط يفتح صفحة الورشة (المحتوى مقفل لين تفتحه تحت).</small></button>
-     <button type="button" data-ph="feedback"><i>3</i><b>التقييم والشهادة</b><small>آخر 7 دقايق. الرابط يفتح التقييم، والتسجيل يتقفل.</small></button>
+     <button type="button" data-ph="workshop"><i>2</i><b>الورشة</b><small>يوم الورشة. الرابط يفتح صفحة الورشة.</small></button>
+     <button type="button" data-ph="feedback"><i>3</i><b>التقييم والشهادة</b><small>آخر 7 دقايق. الرابط يفتح صفحة التقييم.</small></button>
     </div><div class="chips" id="phChips"></div></div>
-   <div class="card"><h2>📖 محتوى الورشة <span class="sw" id="contSw"></span></h2>
-    <p class="hint">مقفل: المشارك اللي يفتح صفحة الورشة يشوف «المحتوى يفتح وقت الورشة»، وما يقدر يشوف الخطوات ولا التحديات. أول ما تفتحه، الصفحة عند المشاركين تفتح لحالها خلال ثواني.</p>
-    <div class="btns"><a class="btn" id="pvLink" href="/workshop" target="_blank">👁 معاينة المحتوى (لك بس) ↗</a></div></div>
+   <div class="card"><h2>🔐 الفتح والإقفال</h2>
+    <p class="hint">كل مفتاح مستقل. صفحات المشاركين المفتوحة تتحدّث لحالها خلال 3 ثواني تقريباً.</p>
+    <div class="ctl4">
+     <div class="crow"><div><b>📝 التسجيل</b><small>مفتوح: يقدرون يحجزون. مقفل: تطلع رسالة «التسجيل مغلق».</small></div><span class="sw" id="cReg"></span></div>
+     <div class="crow"><div><b>📖 محتوى الورشة</b><small>مقفل: يشوفون «المحتوى يفتح وقت الورشة» بدل الخطوات والتحديات.</small></div><span class="sw" id="contSw"></span></div>
+     <div class="crow"><div><b>🎓 التقييم</b><small>مفتوح: يقدرون يرسلون التقييم. مقفل: «التقييم يفتح في نهاية الورشة».</small></div><span class="sw" id="cFb"></span></div>
+     <div class="crow"><div><b>📜 الشهادة الرقمية</b><small>مفعّلة: تطلع الشهادة بعد التقييم. موقفة: التقييم بس.</small></div><span class="sw" id="certSw"></span></div>
+    </div>
+    <div class="btns"><a class="btn" id="pvLink" href="/workshop" target="_blank">👁 معاينة المحتوى (لك بس) ↗</a><a class="btn" href="/feedback" target="_blank">👁 معاينة التقييم ↗</a></div></div>
    <div class="stats" id="hStats"></div>
-   <div class="card"><h2>🎓 الشهادة الرقمية <span class="sw" id="certSw"></span></h2>
+   <div class="card"><h2>🎓 الشهادة الرقمية</h2>
     <p class="hint">مفعّلة: المشارك يستلم شهادته باسمه مباشرة بعد التقييم (PDF + صورة). موقفة: يرسل التقييم بس، وتطلع له رسالة إن الشهادة الرسمية بتوصله من الجامعة.</p>
     <p class="hint">ختم الجامعة: الشهادة الحين فيها شعار الورشة مكان الختم. لو وافقت الإدارة أرسل صورة الختم وأحطه. ولو الجامعة بتصدر شهادتها، أوقف الشهادة الرقمية من هنا.</p>
     <div class="btns"><a class="btn" href="/feedback" target="_blank">👁 معاينة التقييم والشهادة ↗</a></div></div>
@@ -412,14 +420,18 @@ function renderHome(){
  document.querySelectorAll('[data-ph]').forEach(b=>b.classList.toggle('on',b.dataset.ph===d.phase));
  $('#phChips').innerHTML=`<span class="chip ${d.open?'on':'off'}">التسجيل ${d.open?'مفتوح':'مغلق'}</span><span class="chip ${d.fb_open?'on':'off'}">التقييم ${d.fb_open?'مفتوح':'مقفل'}</span><span class="chip ${d.content_open?'on':'off'}">المحتوى ${d.content_open?'مفتوح':'مقفل'}</span><span class="chip ${d.cert_on?'on':'off'}">الشهادة الرقمية ${d.cert_on?'مفعّلة':'موقفة'}</span>`;
  $('#hStats').innerHTML=`<div class="st g"><small>مؤكد</small><b>${d.confirmed}<span class="of"> / ${d.seats}</span></b></div><div class="st y"><small>انتظار</small><b>${rows.filter(r=>r.status==='Waitlist').length}</b></div><div class="st"><small>حضروا</small><b>${rows.filter(r=>r.attended).length}</b></div><div class="st o"><small>تقييمات / شهادات</small><b>${d.fb_count??0}</b></div>`;
- const ks=$('#contSw');ks.className='sw '+(d.content_open?'on':'off');ks.innerHTML=`${d.content_open?'● مفتوح للمشاركين':'● مقفل'} <button type="button" id="contTog" style="padding:3px 10px">${d.content_open?'إقفال':'فتح الحين'}</button>`;
+ const rs=$('#cReg');rs.className='sw '+(d.open?'on':'off');rs.innerHTML=`${d.open?'● مفتوح':'● مقفل'} <button type="button" id="cRegTog" style="padding:3px 10px">${d.open?'إقفال':'فتح'}</button>`;
+ $('#cRegTog').onclick=()=>{if(!confirm(d.open?'إقفال التسجيل؟':'فتح التسجيل؟'))return;upd(0,'open',String(!d.open))};
+ const fs=$('#cFb');fs.className='sw '+(d.fb_open?'on':'off');fs.innerHTML=`${d.fb_open?'● مفتوح':'● مقفل'} <button type="button" id="cFbTog" style="padding:3px 10px">${d.fb_open?'إقفال':'فتح'}</button>`;
+ $('#cFbTog').onclick=()=>{if(!confirm(d.fb_open?'إقفال التقييم؟':'فتح التقييم الحين؟ المشاركين بيقدرون يرسلون التقييم.'))return;upd(0,'feedback_open',String(!d.fb_open))};
+ const ks=$('#contSw');ks.className='sw '+(d.content_open?'on':'off');ks.innerHTML=`${d.content_open?'● مفتوح':'● مقفل'} <button type="button" id="contTog" style="padding:3px 10px">${d.content_open?'إقفال':'فتح الحين'}</button>`;
  $('#contTog').onclick=()=>{if(!d.content_open&&!confirm('فتح محتوى الورشة للمشاركين الحين؟'))return;if(d.content_open&&!confirm('إقفال محتوى الورشة؟ المشاركين ما بيشوفون الخطوات.'))return;upd(0,'content_open',String(!d.content_open))};
  const pvh='/workshop?pv='+encodeURIComponent(pass);$('#pvLink').href=pvh;document.querySelectorAll('.pvq').forEach(a=>a.href=pvh);
  const cs=$('#certSw');cs.className='sw '+(d.cert_on?'on':'off');cs.innerHTML=`${d.cert_on?'● مفعّلة':'● موقفة'} <button type="button" id="certTog" style="padding:3px 10px">${d.cert_on?'إيقاف':'تفعيل'}</button>`;
  $('#certTog').onclick=()=>{if(d.cert_on&&!confirm('إيقاف الشهادة الرقمية؟ المشارك بيرسل التقييم بس، وبتطلع له رسالة إن الشهادة من الجامعة.'))return;upd(0,'cert_on',String(!d.cert_on))};
 }
 document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const p=b.dataset.ph;if(data&&data.phase===p)return;
- const msg={register:'تحويل الرابط إلى «التسجيل»؟\nالمشارك اللي يفتح الرابط بيوصل لصفحة التسجيل.',workshop:'تحويل الرابط إلى «الورشة»؟\nالرابط بيفتح صفحة الورشة. المحتوى يبقى مقفل لين تفتحه أنت من «محتوى الورشة». التسجيل يبقى مفتوح للمتأخرين.',feedback:'فتح «التقييم والشهادة» الحين؟\nالرابط بيودّي الكل للتقييم، والتسجيل بيتقفل.'}[p];
+ const msg={register:'تحويل الرابط إلى «التسجيل»؟\nالمشارك اللي يفتح الرابط بيوصل لصفحة التسجيل.',workshop:'تحويل الرابط إلى «الورشة»؟\nالرابط بيفتح صفحة الورشة. الفتح والإقفال من «التحكم» تحت.',feedback:'تحويل الرابط إلى «التقييم والشهادة»؟\nالرابط بيفتح صفحة التقييم. لا تنسى تفتح التقييم من «التحكم» تحت.'}[p];
  if(confirm(msg))upd(0,'phase',p)});
 $('#copyLink').onclick=()=>{const ok=()=>toast('تم نسخ الرابط ✓');try{navigator.clipboard.writeText(SITE_URL).then(ok,()=>prompt('انسخ الرابط:',SITE_URL))}catch(e){prompt('انسخ الرابط:',SITE_URL)}};
 $('#showQr').onclick=()=>{$('#qrov').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};

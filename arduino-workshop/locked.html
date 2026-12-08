@@ -44,7 +44,7 @@ p{color:var(--mut);font-size:15px;margin-top:6px}
 (function(){
  function check(){fetch('https://fggepzkvpidqfbmrqjgb.supabase.co/rest/v1/rpc/workshop_counts',{method:'POST',headers:{apikey:'sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp','Content-Type':'application/json'},body:'{}',cache:'no-store'})
   .then(function(r){return r.json()}).then(function(d){if(d&&d.content_open)location.replace('/workshop?t='+Date.now())}).catch(function(){})}
- setInterval(check,8000);
+ setInterval(check,3000);document.addEventListener("visibilitychange",check);
 })();
 </script>
 </body>

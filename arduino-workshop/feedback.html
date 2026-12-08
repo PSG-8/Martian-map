@@ -210,7 +210,16 @@ async function isPresenter(){let pass='';try{pass=sessionStorage.getItem('po-adm
  if(!open&&await isPresenter()){preview=true;$('#prevNote').hidden=false;open=true}
  $('#loading').hidden=true;$(open?'#formWrap':'#closed').hidden=false;
  if(open&&certOn)loadTpl().catch(()=>{});
+ setInterval(live,3000);document.addEventListener('visibilitychange',live);
 })();
+async function live(){
+ if(document.hidden||$('#done').classList.contains('show'))return;
+ let d;try{d=await rpc('feedback_status')}catch(e){return}if(!d||!d.ok)return;
+ const c=d.cert_on!==false;if(c!==certOn){certOn=c;apply();if(certOn)loadTpl().catch(()=>{})}
+ if(d.open&&preview){preview=false;$('#prevNote').hidden=true}
+ if(preview)return;
+ $('#loading').hidden=true;$('#formWrap').hidden=!d.open;$('#closed').hidden=!!d.open;
+}
 </script>
 <script src="/assets/pnav.js" defer></script>
 </body>

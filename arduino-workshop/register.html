@@ -210,9 +210,12 @@ function showCounts(c){
  lastCounts=c;const t=T[lang];$('#seats').hidden=false;
  const pct=Math.min(100,Math.round(c.confirmed/c.seats*100));$('#seatBar').style.width=pct+'%';
  $('#seatTxt').textContent=c.left>0?t.left(c.left):t.full;
- if(c.open===false){$('#notice').textContent=t.closed;$('#notice').classList.add('show');$('#submit').disabled=true}
+ if(c.open===false){$('#notice').textContent=t.closed;$('#notice').classList.add('show');$('#submit').disabled=true;regClosed=true}
+ else if(regClosed){regClosed=false;$('#notice').classList.remove('show');$('#notice').textContent='';$('#submit').disabled=false}
 }
-if(ENDPOINT)rpc('workshop_counts').then(d=>{if(d&&d.ok)showCounts(d)}).catch(()=>{});
+let regClosed=false;
+function liveCounts(){if(document.hidden)return;rpc('workshop_counts').then(d=>{if(d&&d.ok)showCounts(d)}).catch(()=>{})}
+if(ENDPOINT){liveCounts();setInterval(liveCounts,3000);document.addEventListener('visibilitychange',liveCounts)}
 
 function setErr(name,msg){
  const m=document.querySelector(`.err-msg[data-for="${name}"]`);if(m)m.textContent=msg||'';
