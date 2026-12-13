@@ -3,268 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>POWER ON · التسجيل | Register</title>
-<meta name="description" content="سجّل في ورشة شغّل مستقبلك مع الأردوينو — الثلاثاء 15 ديسمبر 2026، 12–2 ظهراً، جامعة التقنية – إبراء">
-<meta property="og:title" content="POWER ON · شغّل مستقبلك مع الأردوينو">
-<meta property="og:description" content="Tuesday 15 Dec 2026 · 12:00–2:00 PM · UTAS – Ibra. Register now, seats are limited.">
+<title>POWER ON · الورشة تأجلت | Postponed</title>
+<meta name="description" content="ورشات POWER ON تأجلت حتى إشعار آخر. خلك متواصل معنا.">
+<meta property="og:title" content="POWER ON · الورشة تأجلت حتى إشعار آخر">
+<meta property="og:description" content="Our workshops are postponed until further notice. Stay connected!">
 <meta property="og:image" content="https://poweron-ibra.vercel.app/assets/og.jpg">
 <meta name="theme-color" content="#0B1540">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Alexandria:wght@600;700;800;900&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1540;--navy2:#13215E;--blue:#3A5BC7;--blue2:#5B7CE8;--or:#F7941D;--mut:#AEB9E8;--line:rgba(255,255,255,.14);--ok:#2FD07A;--bad:#FF6B6B}
+:root{--navy:#0B1540;--navy2:#13215E;--blue:#3A5BC7;--or:#F7941D;--or2:#FFB347;--mut:#AEB9E8;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--navy)}
-body{min-height:100vh;color:#fff;font:500 16px/1.6 Cairo,system-ui,sans-serif;background:radial-gradient(700px 500px at 90% -5%,rgba(247,148,29,.22),transparent 60%),radial-gradient(800px 600px at -10% 10%,rgba(58,91,199,.45),transparent 60%),var(--navy);position:relative;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
-.en{font-family:"Space Grotesk",Cairo,sans-serif}
-.wrap{position:relative;max-width:980px;margin:0 auto;padding:18px 16px 60px}
-.top{display:flex;align-items:center;gap:10px}
-.top a.home{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 15px "Space Grotesk"}
-.logo{background:#fff;border-radius:12px;padding:5px 9px;height:44px;display:flex;align-items:center}
-.logo img{height:100%;width:auto;display:block}
-.lang{margin-inline-start:auto;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;border-radius:99px;padding:7px 14px;font:700 14px Cairo;cursor:pointer}
-.lang:focus-visible,.btn:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end;margin-top:30px}
-.badge{display:inline-flex;border-radius:99px;overflow:hidden;font:700 12px "Space Grotesk";letter-spacing:1.5px}
-.badge b{background:var(--or);color:var(--navy);padding:5px 12px}.badge span{background:#fff;color:var(--navy);padding:5px 12px}
-.wm{font:700 clamp(52px,10vw,92px)/.9 "Space Grotesk";letter-spacing:-2px;display:flex;align-items:center;direction:ltr;justify-content:flex-start;margin-top:14px;white-space:nowrap}
-[dir=rtl] .wm{justify-content:flex-end}
-.wm svg{width:.8em;height:.8em;margin:0 .01em;transform:translateY(.02em)}
-.wm .on{color:var(--or);margin-inline-start:.22em}
-h1{font:900 clamp(26px,4.6vw,40px)/1.3 Cairo;margin-top:10px}
-[lang=en] h1{font:700 clamp(24px,4vw,34px)/1.2 "Space Grotesk"}
-.lead{color:var(--mut);margin-top:6px}
-.facts{display:grid;gap:10px}
-.fact{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.fact svg{width:28px;height:28px;flex:none;color:var(--or)}
-.fact small{display:block;color:var(--or);font-weight:800;font-size:12px;letter-spacing:.5px}
-.fact b{font-weight:800}
-.fact.pres{background:linear-gradient(135deg,rgba(247,148,29,.22),rgba(255,255,255,.06));border-color:rgba(247,148,29,.5)}.pname{letter-spacing:.5px;direction:ltr;unicode-bidi:isolate;font-size:15px}
-.seats{display:flex;align-items:center;gap:10px;margin-top:4px;color:var(--mut);font-size:14px}
-.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#FFB347);transition:width .8s}
-.card{margin-top:30px;background:#fff;color:var(--navy);border-radius:26px;padding:26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.card h2{font:900 26px/1.3 Cairo}[lang=en] .card h2{font:700 26px "Space Grotesk"}
-.card .sub{color:#59639A;font-size:14px}
-.notice{display:none;margin-top:14px;background:#FFF4E5;border:1px solid #FFD39A;color:#7A4A00;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
-.notice.show{display:block}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
-label,.q{font-weight:800;font-size:14px}
-label i,.q i{color:#C0392B;font-style:normal}
-.hint{font-weight:600;color:#7882B0;font-size:12px}
-input[type=text],input[type=tel],input[type=email],textarea{width:100%;border:1.5px solid #D5DCF0;border-radius:12px;padding:12px 14px;font:600 16px Cairo;color:var(--navy);background:#F7F9FF;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(58,91,199,.15);background:#fff}
-input.err{border-color:var(--bad);background:#FFF5F5}
-textarea{min-height:84px;resize:vertical}
-.ltr{direction:ltr;text-align:start}[dir=rtl] .ltr{text-align:right}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.opt span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;border:1.5px solid #D5DCF0;background:#F7F9FF;font-weight:700;font-size:14px;cursor:pointer;transition:.15s}
-.opt input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
-.opt input:checked+span:before{content:"✓";color:var(--or)}
-.grp.err .opt span{border-color:var(--bad)}
-.err-msg{color:#C0392B;font-weight:700;font-size:13px;min-height:1px}
-.btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:16px;font:900 19px Cairo;color:var(--navy);background:linear-gradient(135deg,#FFB347,var(--or));cursor:pointer;box-shadow:0 14px 30px -12px rgba(247,148,29,.8);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn svg{width:22px;height:22px}
-.privacy{grid-column:1/-1;font-size:12px;color:#7882B0;text-align:center}
-.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.done{display:none;text-align:center;padding:10px 0}
-.done.show{display:block}
-.ticket{margin:18px auto 0;max-width:420px;border-radius:20px;background:var(--navy);color:#fff;padding:20px;position:relative;overflow:hidden}
-.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;transform:translateY(-50%)}
-.ticket:before{left:-13px}.ticket:after{right:-13px}
-.ticket .no{font:700 38px "Space Grotesk";color:var(--or);letter-spacing:2px}
-.ticket .st{display:inline-block;margin-top:4px;padding:3px 12px;border-radius:99px;background:var(--ok);color:var(--navy);font-weight:900;font-size:13px}
-.ticket .st.wait{background:#FFD23F}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:start;margin-top:14px;border-top:1px dashed rgba(255,255,255,.3);padding-top:12px;font-size:14px}
-.ticket dt{color:var(--mut)}
-.cal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.cal a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:1.5px solid #D5DCF0;color:var(--navy);text-decoration:none;font-weight:800;font-size:14px}
-.cal a.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
-.big-ok{width:74px;height:74px;margin:0 auto;border-radius:50%;background:#E8FBF1;display:grid;place-items:center}
-.big-ok svg{width:40px;height:40px;color:#14A85A}
-.foot{margin-top:28px;text-align:center;color:var(--mut);font-size:13px}.foot a{color:#fff}
-@media (max-width:760px){.hero{grid-template-columns:1fr;gap:18px;margin-top:20px}form{grid-template-columns:1fr}.card{padding:20px 16px;border-radius:20px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{min-height:100vh;color:#fff;font:600 16px/1.7 Cairo,system-ui,sans-serif;background:radial-gradient(700px 500px at 90% -5%,rgba(247,148,29,.24),transparent 60%),radial-gradient(800px 600px at -10% 10%,rgba(58,91,199,.45),transparent 60%),var(--navy);overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:22px 16px 48px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.logo{height:46px;display:inline-flex}.logo img{height:100%;display:block}
+.wm{font:800 clamp(40px,11vw,64px)/.95 Unbounded,"Space Grotesk",sans-serif;letter-spacing:-.045em;display:flex;align-items:center;justify-content:center;direction:ltr;margin-top:14px;white-space:nowrap}
+.wm svg{width:.8em;height:.8em;margin:0 .01em;transform:translateY(.02em)}.wm .on{color:var(--or);margin-left:.22em}
+
+/* ---------- 3D scene ---------- */
+.scene{position:relative;width:100%;max-width:420px;aspect-ratio:420/360;margin-top:8px;perspective:900px}
+.scene svg.art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;direction:ltr}
+.rocket{transform-origin:200px 250px;animation:eager 2.6s ease-in-out infinite}
+@keyframes eager{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.shake{animation:jit .18s linear infinite;transform-origin:200px 230px}
+@keyframes jit{0%{transform:translateX(0)}25%{transform:translateX(.7px)}75%{transform:translateX(-.7px)}100%{transform:translateX(0)}}
+.flame{transform-origin:200px 262px;animation:fl .16s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scaleY(.82) scaleX(1.04);opacity:.85}to{transform:scaleY(1.12) scaleX(.94);opacity:1}}
+.shadow{transform-origin:200px 318px;animation:sh 2.6s ease-in-out infinite}
+@keyframes sh{50%{transform:scaleX(.88);opacity:.55}}
+.spark{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark:nth-of-type(2){animation-delay:.6s}.spark:nth-of-type(3){animation-delay:1.2s}.spark:nth-of-type(4){animation-delay:1.8s}.spark:nth-of-type(5){animation-delay:.3s}.spark:nth-of-type(6){animation-delay:1.5s}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:0}45%{transform:scale(1) rotate(45deg);opacity:1}}
+.blink{animation:bl 1.4s steps(2,start) infinite}
+@keyframes bl{to{visibility:hidden}}
+.conf{animation:fall 3.4s linear infinite;transform-box:fill-box}
+@keyframes fall{0%{transform:translateY(-14px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px) rotate(260deg);opacity:0}}
+
+/* 3D pause coin */
+.coin{position:absolute;width:23%;aspect-ratio:1;top:8%;left:6%;transform-style:preserve-3d;animation:spin 4.5s ease-in-out infinite}
+[dir=rtl] .coin{left:auto;right:6%}
+@keyframes spin{0%,100%{transform:rotateY(-28deg) rotateX(12deg) translateY(0)}50%{transform:rotateY(28deg) rotateX(6deg) translateY(-10px)}}
+.coin i{position:absolute;inset:0;border-radius:50%;background:#B5600A}
+.coin i:nth-child(1){transform:translateZ(-9px)}.coin i:nth-child(2){transform:translateZ(-7px)}.coin i:nth-child(3){transform:translateZ(-5px)}.coin i:nth-child(4){transform:translateZ(-3px)}.coin i:nth-child(5){transform:translateZ(-1px);background:#C96F0F}
+.coin b{position:absolute;inset:0;border-radius:50%;transform:translateZ(1px);background:radial-gradient(circle at 32% 28%,#FFD9A0 0,#FFB347 28%,#F7941D 62%,#D9780D 100%);box-shadow:inset 0 -6px 12px rgba(120,50,0,.35),inset 0 4px 8px rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:12%}
+.coin b:before,.coin b:after{content:"";width:13%;height:42%;border-radius:4px;background:#fff;box-shadow:0 2px 0 rgba(120,50,0,.35)}
+.coin-sh{position:absolute;top:36%;left:9%;width:18%;height:4%;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(4px);animation:csh 4.5s ease-in-out infinite}
+[dir=rtl] .coin-sh{left:auto;right:9%}
+@keyframes csh{50%{transform:scaleX(.75);opacity:.6}}
+
+/* ---------- message ---------- */
+.tag{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:rgba(247,148,29,.16);border:1px solid rgba(247,148,29,.55);color:var(--or2);border-radius:99px;padding:5px 14px;font:800 13px Cairo}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(247,148,29,.7);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(247,148,29,0)}100%{box-shadow:0 0 0 0 rgba(247,148,29,0)}}
+h1{font:800 clamp(26px,7vw,34px)/1.35 Alexandria,Cairo,sans-serif;margin-top:12px}
+.msg{margin-top:12px;font-size:17px;color:#E4E9FF;line-height:1.95}
+.msg strong{color:var(--or2);font-weight:800}
+.en{font-family:"Space Grotesk",Cairo,sans-serif;direction:ltr;color:#8F9BD0;font-size:14px;font-weight:500;margin-top:10px}
+.card{margin-top:24px;width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:18px 16px}
+.card h2{font:700 16px Alexandria,Cairo,sans-serif;color:#fff}
+.btns{display:grid;gap:10px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:12px 14px;text-decoration:none;font:800 16px Cairo;transition:transform .15s,background .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+.btn:focus-visible{box-shadow:0 0 0 3px var(--or)}
+.btn.wa{background:linear-gradient(135deg,#FFB347,#F7941D);color:var(--navy)}
+.btn.ml{background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff}
+.btn svg{width:22px;height:22px;flex:none}
+.btn .v{direction:ltr;unicode-bidi:isolate;font-family:"Space Grotesk",Cairo,sans-serif;font-weight:700;word-break:break-all}
+.home{margin-top:22px;color:var(--mut);font-size:14px;text-decoration:none;border-bottom:1px dashed rgba(174,185,232,.5)}
+.home:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Unbounded:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/brand.css">
 </head>
 <body>
-<div class="wrap">
- <div class="top">
-  <span class="logo"><img src="assets/utas-logo-light.png" alt="UTAS Ibra"></span>
-  <button class="lang" id="langBtn" type="button">English</button>
+<main class="wrap">
+ <span class="logo"><img src="assets/utas-logo-light.png" alt="UTAS Ibra"></span>
+ <div class="wm" aria-label="POWER ON">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<span class="on">ON</span></div>
+
+ <div class="scene" aria-hidden="true">
+  <svg class="art" viewBox="0 0 420 360">
+   <defs>
+    <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#9FAAD6"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6EAFA"/><stop offset="1" stop-color="#7C88BE"/></linearGradient>
+    <linearGradient id="nose" x1="0" x2="1"><stop offset="0" stop-color="#C9680A"/><stop offset=".38" stop-color="#FFB347"/><stop offset=".62" stop-color="#F7941D"/><stop offset="1" stop-color="#A85507"/></linearGradient>
+    <linearGradient id="fin" x1="0" x2="1"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#C9680A"/></linearGradient>
+    <linearGradient id="finL" x1="1" x2="0"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#A85507"/></linearGradient>
+    <linearGradient id="noz" x1="0" x2="1"><stop offset="0" stop-color="#1A2556"/><stop offset=".45" stop-color="#4A5690"/><stop offset="1" stop-color="#121B45"/></linearGradient>
+    <radialGradient id="glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8FB0FF"/><stop offset=".55" stop-color="#2E4BB5"/><stop offset="1" stop-color="#0B1540"/></radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".35" stop-color="#FFB347"/><stop offset=".8" stop-color="#F7941D" stop-opacity=".7"/><stop offset="1" stop-color="#F7941D" stop-opacity="0"/></linearGradient>
+    <linearGradient id="padTop" x1="0" x2="1"><stop offset="0" stop-color="#2A3B86"/><stop offset=".5" stop-color="#4560C9"/><stop offset="1" stop-color="#24337A"/></linearGradient>
+    <linearGradient id="padSide" x1="0" x2="1"><stop offset="0" stop-color="#121B45"/><stop offset=".5" stop-color="#1E2C6B"/><stop offset="1" stop-color="#0E1638"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1030"/><stop offset="1" stop-color="#16204F"/></linearGradient>
+    <linearGradient id="scrSide" x1="0" x2="1"><stop offset="0" stop-color="#2C3A7E"/><stop offset="1" stop-color="#101945"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+   </defs>
+
+   <!-- ground glow & shadow -->
+   <ellipse cx="210" cy="322" rx="170" ry="26" fill="#3A5BC7" opacity=".18" filter="url(#soft)"/>
+   <ellipse class="shadow" cx="200" cy="318" rx="70" ry="11" fill="#000" opacity=".45" filter="url(#soft)"/>
+
+   <!-- launch pad (3D cylinder) -->
+   <path d="M118 292 v16 a82 18 0 0 0 164 0 v-16" fill="url(#padSide)"/>
+   <ellipse cx="200" cy="292" rx="82" ry="18" fill="url(#padTop)"/>
+   <ellipse cx="200" cy="292" rx="60" ry="12" fill="none" stroke="#F7941D" stroke-width="2" stroke-dasharray="6 6" opacity=".8"/>
+   <g fill="#FFB347"><circle cx="128" cy="300" r="2.2" class="blink"/><circle cx="272" cy="300" r="2.2" class="blink"/></g>
+
+   <!-- countdown screen (3D box) -->
+   <g transform="translate(286 208)">
+    <path d="M0 0 l92 -14 l0 54 l-92 14 z" fill="url(#scr)" stroke="#5B7CE8" stroke-width="1.5"/>
+    <path d="M92 -14 l10 6 l0 54 l-10 -6 z" fill="url(#scrSide)"/>
+    <path d="M0 54 l92 -14 l10 6 l-92 14 z" fill="#0A1030"/>
+    <path d="M30 60 l-6 34 h22 l-6 -36 z" fill="url(#padSide)"/>
+    <text x="46" y="20" transform="skewY(-8.7)" text-anchor="middle" font-family="Space Grotesk,monospace" font-weight="700" font-size="17" fill="#FFB347" letter-spacing="1" direction="ltr">T–00:00</text>
+    <g transform="skewY(-8.7)" class="blink"><rect x="34" y="32" width="6" height="15" rx="1.5" fill="#fff"/><rect x="46" y="32" width="6" height="15" rx="1.5" fill="#fff"/></g>
+    <text x="46" y="60" transform="skewY(-8.7)" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="8" fill="#AEB9E8" letter-spacing="2">ON HOLD</text>
+   </g>
+
+   <!-- rocket -->
+   <g class="rocket"><g class="shake">
+    <g class="flame">
+     <path d="M184 262 Q200 330 216 262 Z" fill="url(#flame)" filter="url(#glow)"/>
+     <path d="M190 262 Q200 304 210 262 Z" fill="#FFF4C2" opacity=".9"/>
+    </g>
+    <!-- fins back -->
+    <path d="M168 214 L138 262 Q140 268 150 266 L172 248 Z" fill="url(#finL)"/>
+    <path d="M232 214 L262 262 Q260 268 250 266 L228 248 Z" fill="url(#fin)"/>
+    <!-- nozzle -->
+    <path d="M184 250 h32 l6 16 h-44 z" fill="url(#noz)"/>
+    <ellipse cx="200" cy="266" rx="22" ry="5" fill="#0B1540"/>
+    <!-- body -->
+    <path d="M168 110 Q168 92 200 60 Q232 92 232 110 L232 240 Q232 252 216 254 L184 254 Q168 252 168 240 Z" fill="url(#body)"/>
+    <!-- nose cone -->
+    <path d="M200 60 Q222 82 229 104 Q200 112 171 104 Q178 82 200 60 Z" fill="url(#nose)"/>
+    <path d="M171 104 Q200 114 229 104 L229 110 Q200 120 171 110 Z" fill="#C9680A" opacity=".6"/>
+    <!-- band -->
+    <path d="M168 214 Q200 222 232 214 L232 226 Q200 234 168 226 Z" fill="url(#nose)"/>
+    <!-- window with power icon -->
+    <circle cx="200" cy="158" r="25" fill="#C7CFEF"/>
+    <circle cx="200" cy="158" r="20" fill="url(#glass)"/>
+    <g fill="none" stroke="#F7941D" stroke-width="3.6" stroke-linecap="round"><path d="M193 151 A10 10 0 1 0 207 151"/><path d="M200 145 V157"/></g>
+    <ellipse cx="192" cy="149" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 192 149)"/>
+    <!-- center fin -->
+    <path d="M196 226 h8 l3 34 h-14 z" fill="url(#nose)"/>
+    <!-- specular -->
+    <path d="M182 108 Q180 170 184 238" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/>
+   </g></g>
+
+   <!-- hold clamps -->
+   <g stroke-linecap="round">
+    <path d="M140 286 L140 236 L164 236" stroke="#4A5690" stroke-width="7" fill="none"/>
+    <path d="M140 286 L140 236 L164 236" stroke="#7C88BE" stroke-width="2.5" fill="none"/>
+    <rect x="160" y="229" width="10" height="14" rx="3" fill="#F7941D"/>
+   </g>
+
+   <!-- sparks -->
+   <g fill="#FFB347">
+    <path class="spark" d="M96 120 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+    <path class="spark" d="M330 92 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#fff"/>
+    <path class="spark" d="M300 160 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z"/>
+    <path class="spark" d="M70 210 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="#8FB0FF"/>
+    <path class="spark" d="M250 46 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" fill="#fff"/>
+    <path class="spark" d="M120 60 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"/>
+   </g>
+   <!-- confetti -->
+   <rect class="conf" x="110" y="150" width="6" height="10" rx="1.5" fill="#F7941D"/>
+   <rect class="conf" x="300" y="120" width="6" height="10" rx="1.5" fill="#5B7CE8" style="animation-delay:1.1s"/>
+   <rect class="conf" x="80" y="80" width="5" height="9" rx="1.5" fill="#fff" style="animation-delay:2.2s"/>
+   <rect class="conf" x="350" y="170" width="5" height="9" rx="1.5" fill="#FFB347" style="animation-delay:.6s"/>
+  </svg>
+  <div class="coin-sh"></div>
+  <div class="coin"><i></i><i></i><i></i><i></i><i></i><b></b></div>
  </div>
 
- <section class="hero">
-  <div>
-   <div class="badge"><b>⚡ RADAR RUSH</b><span data-t="badge">تحدي الفرق</span></div>
-   <div class="wm" aria-label="POWER ON">P<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F7941D" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg>WER<span class="on">ON</span></div>
-   <h1 data-t="h1">شغّل مستقبلك مع الأردوينو</h1>
-   <p class="lead" data-t="lead">ورشة عملية للمبتدئين: وصّل، برمج، وابنِ رادار مرور حقيقي مع فريقك. ما تحتاج أي خبرة سابقة.</p>
-  </div>
-  <div class="facts">
-   <div class="fact pres"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><small data-t="by">مقدم الورشة</small><b class="en pname">BILARAB SUWAILAM ALMUSALLAMI</b></div></div>
-   <div class="fact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><small data-t="dL">التاريخ</small><b data-t="d">الثلاثاء 15 ديسمبر 2026</b></div></div>
-   <div class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><small data-t="tL">الوقت</small><b data-t="t">12:00 – 2:00 ظهراً</b></div></div>
-   <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><small data-t="pL">المكان</small><b data-t="p">جامعة التقنية والعلوم التطبيقية – إبراء</b></div></div>
-   <div class="seats" id="seats" hidden><div class="bar"><i id="seatBar"></i></div><span id="seatTxt"></span></div>
+ <span class="tag"><i></i>تأجيل مؤقت · On hold</span>
+ <h1>نورتنا وأسعدتنا بدخولك 🤍</h1>
+ <p class="msg">بس حبينا تعرف إن <strong>ورشاتنا تأجلت حتى إشعار آخر</strong>.<br>خلك متواصل وشابك في كل وقت 😉🤍</p>
+ <p class="en">Thanks for stopping by! Our workshops are postponed until further notice. Stay connected 😉</p>
+
+ <section class="card">
+  <h2>للتواصل والاستفسار</h2>
+  <div class="btns">
+   <a class="btn wa" href="https://wa.me/96894342557" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>واتساب</span><span class="v">94342557</span></a>
+   <a class="btn ml" href="mailto:32J2324@utas.edu.om"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="v">32J2324@utas.edu.om</span></a>
   </div>
  </section>
-
- <section class="card" aria-live="polite">
-  <div id="formWrap">
-   <h2 data-t="fh">احجز مقعدك</h2>
-   <p class="sub" data-t="fs">يأخذ أقل من دقيقة. الحقول المعلّمة بـ * مطلوبة.</p>
-   <div class="notice" id="notice"></div>
-   <form id="reg" novalidate>
-    <div class="f full"><label for="name"><span data-t="name">الاسم الكامل</span> <i>*</i></label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"><span class="err-msg" data-for="name"></span></div>
-    <div class="f"><label for="phone"><span data-t="phone">رقم الهاتف (واتساب)</span> <i>*</i></label><input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" autocomplete="tel" placeholder="9xxx xxxx" required maxlength="20"><span class="hint" data-t="phoneH">رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة</span><span class="err-msg" data-for="phone"></span></div>
-    <div class="f"><label for="email"><span data-t="email">البريد الإلكتروني</span> <i>*</i></label><input id="email" name="email" type="email" class="ltr" autocomplete="email" required maxlength="120" placeholder="name@example.com"><span class="hint" data-t="emailH">للتواصل معك بخصوص الورشة</span><span class="err-msg" data-for="email"></span></div>
-    <div class="f"><label for="sid" data-t="sid">الرقم الجامعي (اختياري)</label><input id="sid" name="sid" type="text" class="ltr" maxlength="30" inputmode="numeric"></div>
-    <div class="f"><label for="major" data-t="major">الكلية / التخصص</label><input id="major" name="major" type="text" maxlength="80"></div>
-
-    <div class="f full grp" data-name="attend"><span class="q"><span data-t="attend">هل ستحضر الورشة؟</span> <i>*</i></span><div class="opts" data-opts="attend"></div><span class="err-msg" data-for="attend"></span></div>
-    <div class="f full grp" data-name="arduino"><span class="q"><span data-t="arduino">هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟</span> <i>*</i></span><div class="opts" data-opts="arduino"></div><span class="err-msg" data-for="arduino"></span></div>
-    <div class="f full grp" data-name="coding"><span class="q" data-t="coding">خبرتك في البرمجة</span><div class="opts" data-opts="coding"></div></div>
-    <div class="f full grp" data-name="heard"><span class="q"><span data-t="heard">من وين سمعت عن الورشة؟</span> <i>*</i></span><div class="opts" data-opts="heard"></div><span class="err-msg" data-for="heard"></span></div>
-    <div class="f full"><label for="expect" data-t="expect">وش تتمنى تتعلم أو تسوي في الورشة؟</label><textarea id="expect" name="expect" maxlength="500"></textarea></div>
-    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn" id="submit" type="submit"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"><path d="M29.4 25.5 A36 36 0 1 0 70.6 25.5"/><path d="M50 8 V52"/></g></svg><span data-t="submit">سجّلني الآن</span></button>
-    <p class="privacy" data-t="privacy">بياناتك تُستخدم فقط لتنظيم الورشة والتواصل معك بخصوصها.</p>
-   </form>
-  </div>
-
-  <div class="done" id="done">
-   <div class="big-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-   <h2 id="doneH" style="margin-top:12px"></h2>
-   <p class="sub" id="doneP"></p>
-   <div class="ticket"><div class="no" id="tNo">PO-000</div><span class="st" id="tSt"></span>
-    <dl><dt data-t="tn">الاسم</dt><dd id="tName"></dd><dt data-t="dL">التاريخ</dt><dd data-t="d">الثلاثاء 15 ديسمبر 2026</dd><dt data-t="tL">الوقت</dt><dd data-t="t">12:00 – 2:00 ظهراً</dd><dt data-t="pL">المكان</dt><dd data-t="pS">جامعة التقنية – إبراء</dd></dl></div>
-   <div class="cal"><a class="pri" id="gcal" target="_blank" rel="noopener" data-t="gcal">أضف إلى تقويم Google</a><a id="ics" download="power-on-arduino.ics" data-t="ics">ملف التقويم (.ics)</a></div>
-  </div>
- </section>
- <p class="foot">POWER ON · <span data-t="h1">شغّل مستقبلك مع الأردوينو</span></p>
-</div>
-
-<script>
-const SB_URL = 'https://fggepzkvpidqfbmrqjgb.supabase.co';
-const SB_KEY = 'sb_publishable_NBC3OhgS38OpxGj8EzZ6qA_HGFqGsKp';
-const ENDPOINT = SB_URL;
-
-const OPTS = {
- attend: [['yes','نعم، بالتأكيد','Yes, definitely'],['probably','غالباً','Probably'],['unsure','لست متأكداً','Not sure yet']],
- arduino: [['never','أول مرة أسمع عنه','Never heard of it'],['heard','أعرف عنه بس ما جربت','Heard of it, never tried'],['tried','جربت مشروع بسيط','Tried a small project'],['experienced','عندي خبرة','Experienced']],
- coding: [['none','ما عندي','None'],['beginner','مبتدئ','Beginner'],['intermediate','متوسط','Intermediate'],['advanced','متقدم','Advanced']],
- heard: [['poster','ملصق','Poster'],['whatsapp','واتساب','WhatsApp'],['instagram','إنستغرام','Instagram'],['friend','صديق','A friend'],['lecturer','محاضر','Lecturer'],['other','أخرى','Other']]
-};
-const T = {
- ar:{badge:'تحدي الفرق',h1:'شغّل مستقبلك مع الأردوينو',lead:'ورشة عملية للمبتدئين: وصّل، برمج، وابنِ رادار مرور حقيقي مع فريقك. ما تحتاج أي خبرة سابقة.',dL:'التاريخ',d:'الثلاثاء 15 ديسمبر 2026',tL:'الوقت',t:'12:00 – 2:00 ظهراً',pL:'المكان',p:'جامعة التقنية والعلوم التطبيقية – إبراء',pS:'جامعة التقنية – إبراء',
-  fh:'احجز مقعدك',fs:'يأخذ أقل من دقيقة. الحقول المعلّمة بـ * مطلوبة.',name:'الاسم الكامل',phone:'رقم الهاتف (واتساب)',phoneH:'رقم عماني من 8 أرقام، أو الرقم كامل مع رمز الدولة',email:'البريد الإلكتروني',emailH:'للتواصل معك بخصوص الورشة',sid:'الرقم الجامعي (اختياري)',major:'الكلية / التخصص',
-  attend:'هل ستحضر الورشة؟',arduino:'هل عندك فكرة مسبقة عن الأردوينو أو الورشة؟',coding:'خبرتك في البرمجة',heard:'من وين سمعت عن الورشة؟',expect:'وش تتمنى تتعلم أو تسوي في الورشة؟',submit:'سجّلني الآن',sending:'جاري التسجيل…',privacy:'بياناتك تُستخدم فقط لتنظيم الورشة والتواصل معك بخصوصها.',
-  tn:'الاسم',gcal:'أضف إلى تقويم Google',ics:'ملف التقويم (.ics)',by:'مقدم الورشة',lang:'English',
-  soon:'التسجيل يفتح قريباً جداً. احفظ هذه الصفحة وارجع لها.',closed:'التسجيل مغلق حالياً.',
-  e_name:'اكتب اسمك الكامل',e_phone:'اكتب رقم هاتف صحيح',e_email:'اكتب بريد إلكتروني صحيح',e_pick:'اختر إجابة',e_net:'صار خطأ في الاتصال. تأكد من الإنترنت وحاول مرة ثانية.',
-  okH:'تم تأكيد مقعدك! 🎉',okP:'احفظ رقم تذكرتك أو خذ لقطة شاشة. نشوفك في الورشة!',waitH:'أنت في قائمة الانتظار',waitP:'اكتملت المقاعد، وبنتواصل معك إذا توفر مقعد.',dupH:'أنت مسجّل من قبل 👍',dupP:'لقينا تسجيلك بنفس البريد أو الرقم. هذه تذكرتك:',updH:'تم تحديث بياناتك ✅',updP:'لقينا تسجيلك السابق وعدّلنا المعلومات. تذكرتك نفسها ما تغيّرت:',
-  st_ok:'مؤكد',st_wait:'انتظار',left:n=>`باقي ${n} مقعد`,full:'اكتملت المقاعد، التسجيل الآن على قائمة الانتظار'},
- en:{badge:'TEAM CHALLENGE',h1:'Build your future with Arduino',lead:'A hands-on workshop for beginners: wire it, code it, and build a real traffic radar with your team. No experience needed.',dL:'Date',d:'Tuesday 15 December 2026',tL:'Time',t:'12:00 – 2:00 PM',pL:'Place',p:'University of Technology and Applied Sciences – Ibra',pS:'UTAS – Ibra',
-  fh:'Save your seat',fs:'Takes less than a minute. Fields marked * are required.',name:'Full name',phone:'Phone (WhatsApp)',phoneH:'8-digit Omani number, or the full number with country code',email:'Email',emailH:'So we can contact you about the workshop',sid:'Student ID (optional)',major:'College / major',
-  attend:'Will you attend?',arduino:'Do you already know anything about Arduino or this workshop?',coding:'Programming experience',heard:'How did you hear about the workshop?',expect:'What do you hope to learn or build?',submit:'Register me',sending:'Registering…',privacy:'Your details are only used to organise the workshop and contact you about it.',
-  tn:'Name',gcal:'Add to Google Calendar',ics:'Calendar file (.ics)',by:'Presenter',lang:'العربية',
-  soon:'Registration opens very soon. Save this page and come back.',closed:'Registration is closed.',
-  e_name:'Please write your full name',e_phone:'Please enter a valid phone number',e_email:'Please enter a valid email',e_pick:'Please choose an answer',e_net:'Connection problem. Check your internet and try again.',
-  okH:'Your seat is confirmed! 🎉',okP:'Save your ticket number or take a screenshot. See you at the workshop!',waitH:"You're on the waiting list",waitP:'All seats are taken. We will contact you if a seat opens.',dupH:"You're already registered 👍",dupP:'We found your registration with the same email or phone. Here is your ticket:',updH:'Your details are updated ✅',updP:'We found your earlier registration and updated it. Your ticket stays the same:',
-  st_ok:'Confirmed',st_wait:'Waitlist',left:n=>`${n} seats left`,full:'All seats taken, new registrations join the waiting list'}
-};
-let lang; try{lang=localStorage.getItem('rr-lang')}catch(e){}
-if(lang!=='en'&&lang!=='ar')lang='ar';
-const $=s=>document.querySelector(s);
-let lastCounts=null,lastResult=null;
-
-function buildOpts(){
- document.querySelectorAll('[data-opts]').forEach(box=>{
-  const k=box.dataset.opts,cur=(box.querySelector('input:checked')||{}).value;
-  box.innerHTML=OPTS[k].map(([v,a,e])=>`<label class="opt"><input type="radio" name="${k}" value="${v}"${v===cur?' checked':''}><span>${lang==='ar'?a:e}</span></label>`).join('');
- });
-}
-function apply(){
- const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.textContent=v});
- $('#langBtn').textContent=t.lang;buildOpts();
- if(!ENDPOINT){$('#notice').textContent=t.soon;$('#notice').classList.add('show');$('#submit').disabled=true}
- if(lastCounts)showCounts(lastCounts);if(lastResult)showDone(lastResult);
-}
-$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('rr-lang',lang)}catch(e){};apply()};
-
-async function rpc(fn,body){
- const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
- try{
-  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ctl.signal});
-  if(!r.ok)throw new Error('http '+r.status);
-  return await r.json();
- }finally{clearTimeout(to)}
-}
-function showCounts(c){
- lastCounts=c;const t=T[lang];$('#seats').hidden=false;
- const pct=Math.min(100,Math.round(c.confirmed/c.seats*100));$('#seatBar').style.width=pct+'%';
- $('#seatTxt').textContent=c.left>0?t.left(c.left):t.full;
- if(c.open===false){$('#notice').textContent=t.closed;$('#notice').classList.add('show');$('#submit').disabled=true;regClosed=true}
- else if(regClosed){regClosed=false;$('#notice').classList.remove('show');$('#notice').textContent='';$('#submit').disabled=false}
-}
-let regClosed=false;
-function liveCounts(){if(document.hidden)return;rpc('workshop_counts').then(d=>{if(d&&d.ok)showCounts(d)}).catch(()=>{})}
-if(ENDPOINT){liveCounts();setInterval(liveCounts,3000);document.addEventListener('visibilitychange',liveCounts)}
-
-function setErr(name,msg){
- const m=document.querySelector(`.err-msg[data-for="${name}"]`);if(m)m.textContent=msg||'';
- const inp=document.getElementById(name);if(inp)inp.classList.toggle('err',!!msg);
- const g=document.querySelector(`.grp[data-name="${name}"]`);if(g)g.classList.toggle('err',!!msg);
-}
-function normPhone(v){let d=v.replace(/[^\d+]/g,'').replace(/^00/,'+');if(/^[79]\d{7}$/.test(d))d='+968'+d;if(/^968\d{8}$/.test(d))d='+'+d;return d}
-function validate(fd){
- const t=T[lang];let ok=true,first=null;
- const chk=(n,bad,msg)=>{setErr(n,bad?msg:'');if(bad){ok=false;first=first||n}};
- chk('name',fd.get('name').trim().length<3,t.e_name);
- chk('phone',!/^\+?\d{8,15}$/.test(normPhone(fd.get('phone')||'')),t.e_phone);
- chk('email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((fd.get('email')||'').trim()),t.e_email);
- ['attend','arduino','heard'].forEach(n=>chk(n,!fd.get(n),t.e_pick));
- if(first){const el=document.getElementById(first)||document.querySelector(`.grp[data-name="${first}"]`);el.scrollIntoView({behavior:'smooth',block:'center'});if(el.focus)el.focus({preventScroll:true})}
- return ok;
-}
-$('#reg').addEventListener('input',e=>{if(e.target.name)setErr(e.target.name,'')});
-$('#reg').addEventListener('change',e=>{if(e.target.name)setErr(e.target.name,'')});
-$('#reg').onsubmit=async e=>{
- e.preventDefault();if(!ENDPOINT)return;
- const fd=new FormData(e.target);if(!validate(fd))return;
- const btn=$('#submit'),lbl=btn.querySelector('[data-t]');btn.disabled=true;lbl.textContent=T[lang].sending;
- const p={lang};fd.forEach((v,k)=>p[k]=String(v).trim());p.phone=normPhone(p.phone);
- try{
-  const d=await rpc('workshop_register',{p});
-  if(d.ok){showDone(Object.assign({name:p.name},d));if(d.seats)showCounts(d)}
-  else if(['name','phone','email'].includes(d.error)){setErr(d.error,T[lang]['e_'+d.error])}
-  else if(d.error==='closed'){$('#notice').textContent=T[lang].closed;$('#notice').classList.add('show')}
-  else throw new Error(d.error);
- }catch(err){$('#notice').textContent=T[lang].e_net;$('#notice').classList.add('show')}
- finally{btn.disabled=false;lbl.textContent=T[lang].submit}
-};
-function showDone(d){
- lastResult=d;const t=T[lang],wait=d.status!=='Confirmed';
- $('#formWrap').style.display='none';$('#done').classList.add('show');
- $('#doneH').textContent=d.updated?t.updH:d.duplicate?t.dupH:wait?t.waitH:t.okH;$('#doneP').textContent=d.updated?t.updP:d.duplicate?t.dupP:wait?t.waitP:t.okP;
- $('#tNo').textContent=d.ticket;$('#tSt').textContent=wait?t.st_wait:t.st_ok;$('#tSt').classList.toggle('wait',wait);$('#tName').textContent=d.name||'';
- $('#done').scrollIntoView({behavior:'smooth',block:'start'});
-}
-// calendar links (Asia/Muscat = UTC+4 → 08:00–10:00 UTC)
-(function(){
- const title='POWER ON: Build Your Future with Arduino | شغّل مستقبلك مع الأردوينو',loc='UTAS – Ibra',det='Hands-on Arduino workshop · RADAR RUSH team challenge · Presenter: BILARAB SUWAILAM ALMUSALLAMI';
- $('#gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:'20261215T080000Z/20261215T100000Z',location:loc,details:det});
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//POWER ON//Workshop//EN','BEGIN:VEVENT','UID:power-on-arduino-20261215@arduino-radar-mission','DTSTAMP:20261201T000000Z','DTSTART:20261215T080000Z','DTEND:20261215T100000Z','SUMMARY:'+title,'LOCATION:'+loc,'DESCRIPTION:'+det,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:POWER ON workshop','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
- $('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-})();
-apply();
-</script>
-<script src="/assets/pnav.js" defer></script>
+ <a class="home" href="/?menu">الصفحة الرئيسية</a>
+</main>
 </body>
 </html>
