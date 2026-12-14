@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IIoT-Enabled Remote Health Monitoring | Group 3</title>
+<meta name="description" content="Interactive 3D presentation: IIoT-enabled remote health monitoring and smart healthcare. Group 3.">
+<meta name="theme-color" content="#06132A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306132A'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23FF5C7A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* Stage at night. Coral = stack, mint = queue, gold = the line running now, red = an error. */
+:root{--bg:#06132A;--bg2:#0B1E3E;--ink:#F2F7FF;--mut:#A9BAD6;--dim:#6F84A8;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.1);
+ --hr:#FF5C7A;--hr2:#FF9A8B;--net:#38D6FF;--net2:#5B8CFF;--sec:#FFB547;--ai:#A98BFF;--ai2:#E07BFF;--gold:#FFD166;--bad:#FF4D6A;--ok:#3BE8B0;--li:#8FB8FF;
+ --st:var(--hr);--qu:var(--net);
+ --fd:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--fb:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--fm:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+ --e:cubic-bezier(.2,.75,.15,1);--tb:58px;--nb:74px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+.sky{position:fixed;inset:-15%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.6}
+.sky i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+.sky i:nth-child(1){width:48vmax;height:48vmax;left:0;top:-6%;background:radial-gradient(circle,#1D4ED8 0,transparent 66%)}
+.sky i:nth-child(2){width:38vmax;height:38vmax;right:-4%;top:18%;background:radial-gradient(circle,#E0365E 0,transparent 66%);opacity:.55;animation-duration:31s}
+.sky i:nth-child(3){width:40vmax;height:40vmax;left:34%;bottom:-16%;background:radial-gradient(circle,#0EA5A0 0,transparent 66%);opacity:.5;animation-duration:37s}
+@keyframes drift{to{transform:translate(5vmax,-4vmax) scale(1.1)}}
+
+/* top bar */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;height:calc(var(--tb) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,3vw,env(safe-area-inset-right,0px)) 0 max(16px,3vw,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:16px;color:var(--mut);font-size:14px;font-weight:600}
+.brand{display:flex;align-items:center;gap:9px;font:800 18px var(--fd);color:var(--ink);letter-spacing:-.01em}
+.brand i{width:11px;height:11px;border-radius:3px;background:var(--st)}.brand i+i{background:var(--qu);border-radius:50%;margin-left:-4px}
+.who{margin-left:auto}
+#count{font-variant-numeric:tabular-nums;color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+
+/* slides */
+#deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;padding:calc(var(--tb) + env(safe-area-inset-top,0px) + 6px) max(16px,3.2vw,env(safe-area-inset-right,0px)) calc(var(--nb) + env(safe-area-inset-bottom,0px) + 6px) max(16px,3.2vw,env(safe-area-inset-left,0px));opacity:0;visibility:hidden;transform:translateX(36px);transition:opacity .55s var(--e),transform .8s var(--e),visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--e),transform .8s var(--e),visibility 0s}
+.slide.past{transform:translateX(-36px)}
+.lay{height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"vis head" "vis panel" "cap panel" "chips panel";column-gap:clamp(20px,2.8vw,46px);row-gap:12px}
+.head{grid-area:head;padding-top:4px}.vis{grid-area:vis}.cap{grid-area:cap}.chips{grid-area:chips}.panel{grid-area:panel;min-height:0;overflow:auto;scrollbar-width:thin}
+.tagline{display:inline-flex;align-items:center;gap:8px;font:700 clamp(13px,1.05vw,16px) var(--fb);color:var(--c,var(--li));background:color-mix(in srgb,var(--c,var(--li)) 13%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--li)) 35%,transparent);padding:4px 12px;border-radius:99px}
+.tagline i{width:9px;height:9px;border-radius:2px;background:currentColor}.q .tagline i,.tagline.qi i{border-radius:50%}
+.p1{--c:var(--hr)}.p2{--c:var(--net)}.p3{--c:var(--sec)}.p4{--c:var(--ai)}.p0{--c:var(--li)}
+h1{font:800 clamp(58px,9.4vw,160px)/.88 var(--fd);letter-spacing:-.045em}
+h2{font:800 clamp(30px,3.4vw,58px)/1.02 var(--fd);letter-spacing:-.03em;margin-top:10px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.4vw,23px);color:var(--mut);margin-top:10px;max-width:38ch;line-height:1.45}
+.cs{color:var(--st)}.cq{color:var(--qu)}
+
+/* visual frame */
+.vis{position:relative;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c,var(--li)) 16%,transparent),rgba(255,255,255,.015) 62%),rgba(3,10,24,.4);border:1px solid var(--line);overflow:hidden;min-height:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 34px 70px -36px rgba(0,0,0,.7)}
+.gl{position:absolute;inset:0}
+.glc{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.glc:active{cursor:grabbing}
+.lbl-l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;white-space:nowrap;font:700 clamp(12px,1.05vw,16px)/1.2 var(--fb);padding:5px 11px;border-radius:99px;background:rgba(6,19,42,.78);border:1px solid var(--line);color:var(--ink);transition:opacity .35s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tg.out{opacity:0}
+.tg-val{background:var(--c);color:#061226;border-color:transparent;font-family:var(--fm)}
+.tg-top{color:var(--gold);border-color:rgba(255,209,102,.55);font-family:var(--fm)}
+.tg-ghost{color:var(--mut);background:transparent;border-style:dashed}
+.tg-name{background:rgba(255,255,255,.12)}
+.tg-front{background:var(--qu);color:#06261D;border:0}.tg-rear{background:var(--qu2);color:#05253A;border:0}
+.tg-big{font:800 clamp(15px,1.5vw,24px) var(--fd);padding:6px 16px}
+.tg-bs{background:var(--st);color:#2A1206;border:0}.tg-bq{background:var(--qu);color:#06261D;border:0}
+.tg-bub{font-family:var(--fm);font-weight:700}
+.tg-bad{background:var(--bad);color:#fff;border:0}.tg-ok{background:var(--ok);color:#06261D;border:0}.tg-gold{background:var(--gold);color:#2A1E00;border:0}
+
+/* caption + chapter chips */
+.cap{position:relative;border-radius:18px;background:rgba(4,12,28,.78);border:1px solid var(--line);padding:12px 18px 15px 26px;overflow:hidden;--c:var(--li)}
+.cap:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c);transition:background .4s}
+.cap .t{font:800 clamp(18px,1.75vw,29px)/1.18 var(--fd);letter-spacing:-.01em}
+.cap .d{font:500 clamp(14px,1.12vw,18px)/1.45 var(--fm);color:var(--c);margin-top:4px}
+.cap.new .t,.cap.new .d{animation:capin .45s var(--e)}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}}
+.cap .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}.cap .bar i{display:block;height:100%;width:0;background:var(--c);transition:width .6s var(--e)}
+.chips{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip,.pp{all:unset;cursor:pointer;flex:none;padding:8px 15px;border-radius:99px;font:600 clamp(13px,1vw,15px) var(--fb);background:var(--glass);border:1px solid var(--line);color:var(--mut);transition:background .25s,color .25s,border-color .25s}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.chip.on{background:var(--cc,var(--li));border-color:var(--cc,var(--li));color:#061226}
+.pp{display:inline-flex;gap:7px;align-items:center;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pp svg{width:13px;height:13px}
+.chip:focus-visible,.pp:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* operations list */
+.ops{list-style:none;padding:0;margin-top:18px;display:grid;gap:2px}
+.ops li{display:grid;grid-template-columns:minmax(0,9.5em) 1fr;gap:12px;align-items:baseline;padding:10px 14px;border-radius:14px;transition:background .3s}
+.ops b{font:700 clamp(15px,1.2vw,20px) var(--fm);color:var(--c)}
+.ops span{font-size:clamp(15px,1.15vw,19px);color:var(--mut)}
+.ops li.on{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.ops li.on span{color:var(--ink)}
+.ops li.warn b{color:var(--bad)}
+.ops li.warn.on{background:rgba(255,84,112,.15)}
+.rule{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--c) 50%,transparent);font:700 clamp(17px,1.4vw,23px) var(--fd);color:var(--ink)}
+.rule small{display:block;font:500 clamp(13px,1vw,16px) var(--fb);color:var(--mut);margin-top:2px}
+
+/* title + thanks */
+.hero{position:absolute;inset:0}
+.hero .gl{position:absolute;inset:0}
+.hero-copy{position:absolute;left:max(16px,4vw);top:50%;transform:translateY(-50%);width:min(46%,640px);z-index:2;pointer-events:none}
+.hero-copy *{pointer-events:auto}
+.hero h1 .cs,.hero h1 .cq{display:block}
+.hero h1 .amp{font-weight:600;color:var(--li);font-size:.55em;display:block;margin:.05em 0 .02em .06em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.legend span{display:inline-flex;gap:8px;align-items:center;font:700 clamp(14px,1.15vw,18px) var(--fb);padding:7px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--st)}.legend span+span i{background:var(--qu);border-radius:50%}
+.pres{margin-top:28px;display:flex;gap:14px;align-items:center}
+.av{width:56px;height:56px;border-radius:16px;flex:none;object-fit:cover;object-position:50% 40%;border:2px solid rgba(255,255,255,.22);box-shadow:0 10px 24px -12px rgba(0,0,0,.7);background:#2C2268}
+.pres small{display:block;font-size:14px;color:var(--mut)}
+.pres b{display:block;font:800 clamp(17px,1.5vw,24px) var(--fd);letter-spacing:.005em}
+.pres em{font-style:normal;font:600 14px var(--fm);color:var(--gold)}
+.course{margin-top:14px;font:600 clamp(14px,1.1vw,17px) var(--fb);color:var(--mut)}
+.thx h1{font-size:clamp(56px,8.6vw,150px)}
+.thx .q2{font:800 clamp(28px,3vw,48px) var(--fd);color:var(--gold);margin-top:8px}
+
+/* nav */
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:rgba(6,19,42,.82);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);max-width:calc(100% - 24px)}
+.nb{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
+.nb:hover{background:var(--glass2)}.nb:focus-visible{outline:2px solid var(--gold)}
+.nb svg{width:20px;height:20px}
+.nb.on{background:var(--li);color:#061226}
+.dots{display:flex;gap:6px;padding:0 8px}
+.dots button{all:unset;cursor:pointer;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s}
+.dots button.on{width:26px;border-radius:5px;background:var(--ink)}
+.dots button.s.on{background:var(--st)}.dots button.q.on{background:var(--qu)}
+.sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+#notes{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:min(900px,calc(100% - 24px));max-height:36vh;overflow:auto;z-index:21;padding:18px 22px;border-radius:20px;background:rgba(3,10,24,.95);border:1px solid var(--line);font-size:17px;line-height:1.6;color:#E2DCFF;opacity:0;pointer-events:none;transition:all .35s var(--e)}
+#notes.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+
+@media (max-width:900px),(max-aspect-ratio:4/5){
+ .slide{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .lay{height:auto;grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "vis" "cap" "chips" "panel";row-gap:12px}
+ .vis{height:min(48vh,460px)}
+ .panel{overflow:visible}
+ .uses{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+ .mini.s{flex-direction:row-reverse;justify-content:flex-end;align-items:center;border:2px dashed rgba(255,255,255,.14);border-left-color:transparent;border-radius:20px 6px 6px 20px}
+ .who,.dots,.sep.d,.nb.d{display:none}
+ .hero-copy{left:16px;right:16px;width:auto;top:auto;bottom:calc(var(--nb) + 18px);transform:none}
+ .hero .gl{bottom:42%}
+ .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,transparent,rgba(6,19,42,.92) 35%);pointer-events:none;z-index:1}
+ .lead{max-width:none}
+}
+@media (max-height:560px) and (min-width:901px){.cons{height:90px}.lead{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
+
+
+/* ===== IIoT healthcare additions ===== */
+.brand svg{width:22px;height:22px;color:var(--hr)}
+.who b{color:var(--ink);font-weight:700}
+.who span{color:var(--c,var(--li))}
+.dots button.p1.on{background:var(--hr)}.dots button.p2.on{background:var(--net)}.dots button.p3.on{background:var(--sec)}.dots button.p4.on{background:var(--ai)}
+.part{display:inline-flex;align-items:center;gap:8px;margin-left:8px;font:700 clamp(12px,.95vw,14px) var(--fm);color:var(--dim)}
+.hl1{color:var(--hr)}.hl2{color:var(--net)}.hl3{color:var(--sec)}.hl4{color:var(--ai)}.hlg{color:var(--gold)}.hlo{color:var(--ok)}
+h2 .c{color:var(--c)}
+
+/* hero */
+.hero-copy{width:min(50%,720px)}
+.hero h1{font-size:clamp(44px,5.6vw,96px);line-height:.92}
+.hero h1 em{font-style:normal;color:var(--hr);display:block}
+.hero .sub2{font:700 clamp(20px,2vw,34px)/1.1 var(--fd);color:var(--net);margin-top:12px;letter-spacing:-.02em}
+.team{display:grid;gap:8px;margin-top:24px;max-width:560px}
+.mem{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:9px 12px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.ini{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font:800 16px var(--fd);color:#061226;background:var(--mc)}
+.mem b{display:block;font:800 clamp(14px,1.12vw,18px) var(--fd);letter-spacing:.01em}
+.mem small{display:block;font-size:clamp(12px,.95vw,14px);color:var(--mut)}
+.mem i{font:700 12px var(--fm);font-style:normal;color:var(--mc);border:1px solid color-mix(in srgb,var(--mc) 50%,transparent);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.grp{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font:600 clamp(13px,1vw,16px) var(--fb);color:var(--mut)}
+
+/* generic icon list */
+.il{list-style:none;padding:0;margin-top:16px;display:grid;gap:4px}
+.il li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:9px 12px;border-radius:14px;transition:background .3s,opacity .3s;cursor:pointer}
+.il li:hover{background:var(--glass)}
+.il li.on{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.il li>svg{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--glass2);color:var(--c)}
+.il li.on>svg{background:var(--c);color:#061226}
+.il b{display:block;font:700 clamp(15px,1.2vw,20px) var(--fd)}
+.il span{display:block;font-size:clamp(13px,1.02vw,17px);color:var(--mut);line-height:1.4}
+.il li.on span{color:var(--ink)}
+.il.dim li:not(.on){opacity:.62}
+.vt{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vt em{font:600 clamp(11px,.85vw,13px) var(--fm);font-style:normal;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--mut)}
+.il li.on .vt em{background:color-mix(in srgb,var(--c) 26%,transparent);color:var(--ink)}
+.gh{margin-top:14px;font:800 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--c) 50%,transparent);font:600 clamp(14px,1.08vw,17px)/1.45 var(--fb);color:var(--ink)}
+.note small{display:block;color:var(--mut);font-weight:500;margin-top:2px}
+.src-n{margin-top:10px;font:500 clamp(11px,.85vw,13px)/1.4 var(--fm);color:var(--dim)}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{padding:12px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(22px,2.1vw,36px)/1 var(--fd);color:var(--c);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:clamp(12px,.92vw,14px);color:var(--mut);margin-top:4px;line-height:1.3}
+
+/* HTML visual stage */
+.hv{position:absolute;inset:0;padding:clamp(14px,1.8vw,24px);display:flex;flex-direction:column;gap:12px}
+
+/* patient monitor */
+.mon{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
+.waves{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.wv{position:relative;border-radius:16px;background:#020A18;border:1px solid var(--line);overflow:hidden}
+.wv canvas{position:absolute;inset:0;width:100%;height:100%}
+.wv .wl{position:absolute;left:12px;top:8px;font:700 12px var(--fm);letter-spacing:.08em;color:var(--wc)}
+.wv .ws{position:absolute;right:12px;top:8px;font:600 11px var(--fm);color:var(--dim)}
+.nums{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.num{position:relative;border-radius:16px;background:#020A18;border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,box-shadow .3s}
+.num small{font:700 11px var(--fm);letter-spacing:.08em;color:var(--wc)}
+.num b{font:700 clamp(24px,2.6vw,46px)/1 var(--fm);white-space:nowrap;color:var(--wc);font-variant-numeric:tabular-nums}
+.num[data-v=bp] b{font-size:clamp(20px,2vw,36px)}
+.num b sub{font-size:.32em;color:var(--dim);vertical-align:baseline;margin-left:3px}
+.num em{font:600 11px var(--fb);font-style:normal;color:var(--dim)}
+.num.on{border-color:var(--wc);box-shadow:0 0 0 1px var(--wc),0 0 26px -8px var(--wc)}
+.num.alarm{animation:alarm .8s steps(2) infinite}
+@keyframes alarm{50%{background:rgba(255,77,106,.28)}}
+.mtab{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(13px,1vw,16px)}
+.mtab td,.mtab th{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;transition:background .3s}
+.mtab th{font:700 12px var(--fm);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.mtab td:first-child{font-weight:700;white-space:nowrap}
+.mtab td:last-child{color:var(--mut)}
+.mtab tr.on td{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
+.mtab i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wc);margin-right:7px}
+
+/* radar + type cards */
+.rad{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center}
+.rad svg{width:100%;height:100%;max-height:100%}
+.tcards{display:grid;gap:10px}
+.tc{border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:all .4s var(--e);cursor:pointer}
+.tc b{font:800 clamp(16px,1.35vw,22px) var(--fd);color:var(--tc)}
+.tc p{font-size:clamp(12px,.95vw,15px);color:var(--mut);margin-top:3px;line-height:1.4}
+.tc.on{background:color-mix(in srgb,var(--tc) 14%,transparent);border-color:var(--tc);transform:translateX(-6px)}
+.tc .pc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:clamp(11px,.85vw,13px)}
+.tc .pc span{color:var(--ok)}.tc .pc span.m{color:var(--bad)}
+
+/* clinic dashboard */
+.dash{flex:1;min-height:0;border-radius:18px;background:#EEF4FF;color:#0B1B36;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.dbar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#0B1E3E;color:#CFE0FF;font:700 13px var(--fb)}
+.dbar i{width:9px;height:9px;border-radius:50%;background:#FF6F91}.dbar i:nth-child(2){background:#FFC15E}.dbar i:nth-child(3){background:#3BE8B0}
+.dbar span{margin-left:8px}.dbar em{margin-left:auto;font:600 12px var(--fm);font-style:normal;color:#8FB8FF}
+.pat{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #D5E0F5}
+.pav{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#5B8CFF,#38D6FF);display:grid;place-items:center;color:#fff;font:800 15px var(--fd)}
+.pat b{font:800 clamp(15px,1.2vw,19px) var(--fd)}.pat small{display:block;color:#5A6B8C;font-size:13px}
+.pst{font:800 12px var(--fm);padding:5px 10px;border-radius:99px;background:#D9F7EC;color:#0B7A55;transition:all .3s}
+.pst.red{background:#FFE0E6;color:#C21B3B;animation:alarm2 1s steps(2) infinite}
+@keyframes alarm2{50%{background:#FF4D6A;color:#fff}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;padding:12px 14px;min-height:0}
+.dcol{display:grid;gap:10px;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.dcard[data-d=af]{display:flex;flex-direction:column}
+.dcard{border-radius:14px;background:#fff;border:1px solid #D5E0F5;padding:10px 12px;transition:box-shadow .3s,border-color .3s}
+.dcard h4{font:800 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#5A6B8C}
+.dcard.on{border-color:#5B8CFF;box-shadow:0 0 0 3px rgba(91,140,255,.25)}
+.dcard.redc{border-color:#FF4D6A;box-shadow:0 0 0 3px rgba(255,77,106,.22)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.kv div b{display:block;font:800 clamp(17px,1.45vw,24px) var(--fm);color:#0B1B36}
+.kv div small{font-size:11.5px;color:#5A6B8C}
+.afb{display:flex;align-items:flex-end;gap:4px;flex:1;min-height:70px;margin-top:8px}
+.afb i{flex:1;border-radius:3px 3px 0 0;background:#B8CBF0;transition:height .6s var(--e),background .3s}
+.afb i.hi{background:#FF4D6A}
+.tx{list-style:none;padding:0;margin-top:6px;display:grid;gap:5px;font-size:12.5px}
+.tx li{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;background:#F3F7FF;animation:capin .4s var(--e)}
+.tx li i{width:8px;height:8px;border-radius:50%;background:#3BE8B0;flex:none}
+.tx li.r{background:#FFE9ED}.tx li.r i{background:#FF4D6A}
+.tx li em{margin-left:auto;font:600 11px var(--fm);font-style:normal;color:#5A6B8C}
+.call{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#0B1E3E;color:#fff;font:700 13px var(--fb);opacity:0;transform:translateY(8px);transition:all .4s var(--e)}
+.call.on{opacity:1;transform:none}
+.call svg{width:22px;height:22px;color:#3BE8B0}
+
+/* shield demo */
+.sh{flex:1;min-height:0;position:relative}
+.sh svg.wire{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;text-align:center}
+.node .bx{width:clamp(64px,6.4vw,98px);aspect-ratio:1;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#10305E,#0A1C3A);border:2px solid color-mix(in srgb,var(--nc) 60%,transparent);box-shadow:0 0 34px -10px var(--nc)}
+.node .bx svg{width:52%;height:52%;color:var(--nc)}
+.node b{font:800 clamp(13px,1.05vw,16px) var(--fd)}
+.node small{font:600 clamp(11px,.85vw,13px) var(--fm);color:var(--dim)}
+.node.hack .bx{animation:hk 1.2s ease-in-out infinite}
+@keyframes hk{50%{box-shadow:0 0 50px -6px var(--bad)}}
+.pk{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:5px 9px;border-radius:9px;font:700 clamp(11px,.9vw,13px) var(--fm);white-space:nowrap;background:var(--net);color:#061226;box-shadow:0 0 18px -4px var(--net);pointer-events:none}
+.pk.enc{background:var(--ok);color:#06261D;box-shadow:0 0 18px -4px var(--ok)}
+.pk.bad{background:var(--bad);color:#fff}
+.peek{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(92%,560px);border-radius:16px;background:#020A18;border:1px solid var(--line);padding:10px 14px;font:600 clamp(12px,1vw,15px)/1.5 var(--fm);min-height:84px}
+.peek .h{font:800 11px var(--fm);letter-spacing:.12em;color:var(--bad);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.peek .h i{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.peek .t{color:#FFD7DE;margin-top:4px;word-break:break-all}
+.peek .t.enc{color:var(--ok)}
+.peek .t.blk{color:var(--sec)}
+.locks{position:absolute;left:50%;transform:translateX(-50%);top:4px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.lk{display:flex;gap:7px;align-items:center;font:700 clamp(11px,.85vw,13px) var(--fb);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);transition:all .3s}
+.lk i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.lk.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}.lk.on i{background:var(--ok)}
+
+/* cases */
+.cases{display:grid;gap:8px;margin-top:14px}
+.case{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line);transition:all .3s;cursor:pointer}
+.case .yr{font:800 clamp(15px,1.2vw,19px) var(--fm);color:var(--sec)}
+.case b{display:block;font:700 clamp(14px,1.1vw,18px) var(--fd)}
+.case span{display:block;font-size:clamp(12px,.95vw,15px);color:var(--mut);line-height:1.4}
+.case.on{background:color-mix(in srgb,var(--sec) 14%,transparent);border-color:color-mix(in srgb,var(--sec) 55%,transparent)}
+
+/* laws */
+.laws{display:grid;gap:8px;margin-top:14px}
+.law{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line);transition:all .3s;cursor:pointer}
+.law .fl{width:52px;height:38px;border-radius:9px;display:grid;place-items:center;font:800 13px var(--fm);background:rgba(255,255,255,.08);color:var(--ink)}
+.law b{display:block;font:800 clamp(15px,1.2vw,19px) var(--fd)}
+.law span{display:block;font-size:clamp(12px,.95vw,15px);color:var(--mut);line-height:1.4}
+.law.on{background:color-mix(in srgb,var(--c) 15%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.law.on .fl{background:var(--c);color:#061226}
+.chal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chal em{font:600 clamp(11px,.88vw,13px) var(--fb);font-style:normal;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mut)}
+
+/* trend chart */
+.trend{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,13vw,210px);gap:12px}
+.chart{position:relative;border-radius:16px;background:#020A18;border:1px solid var(--line);overflow:hidden}
+.chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.gauge{border-radius:16px;background:#020A18;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+.gauge svg{width:100%;max-width:180px}
+.gauge b{font:800 clamp(18px,1.6vw,26px) var(--fd);transition:color .4s}
+.gauge small{font:600 12px var(--fm);color:var(--dim)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font:600 clamp(11px,.85vw,13px) var(--fb);color:var(--mut)}
+.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:14px;height:3px;border-radius:2px;background:var(--lc)}
+
+/* recap */
+.recap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.rc{position:relative;border-radius:20px;padding:clamp(12px,1.4vw,20px);background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 18%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);display:flex;flex-direction:column;gap:6px;opacity:.35;transform:scale(.96);transition:all .6s var(--e);overflow:hidden}
+.rc.on{opacity:1;transform:none;box-shadow:0 20px 50px -26px var(--rc)}
+.rc .n{font:800 clamp(30px,3vw,52px)/1 var(--fd);color:var(--rc)}
+.rc b{font:800 clamp(16px,1.4vw,24px)/1.15 var(--fd)}
+.rc span{font-size:clamp(12px,1vw,16px);color:var(--mut);line-height:1.4}
+.rc svg.ic{position:absolute;right:12px;top:12px;width:clamp(30px,2.8vw,44px);height:auto;color:var(--rc);opacity:.85}
+
+/* quiz */
+.quiz{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(6px,1.5vw,24px)}
+.qn{font:700 14px var(--fm);color:var(--ai)}
+.qq{font:800 clamp(22px,2.3vw,40px)/1.15 var(--fd);letter-spacing:-.02em}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qo button{all:unset;cursor:pointer;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font:700 clamp(14px,1.2vw,20px) var(--fb);transition:all .25s;display:flex;gap:10px;align-items:center}
+.qo button i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 14px var(--fm);font-style:normal;background:rgba(255,255,255,.08)}
+.qo button:hover{border-color:rgba(255,255,255,.35)}
+.qo button:focus-visible{outline:2px solid var(--gold)}
+.qo button.ok{background:rgba(59,232,176,.18);border-color:var(--ok)}.qo button.ok i{background:var(--ok);color:#06261D}
+.qo button.no{background:rgba(255,77,106,.16);border-color:var(--bad);animation:shake .45s}.qo button.no i{background:var(--bad);color:#fff}
+@keyframes shake{20%{translate:-7px}40%{translate:7px}60%{translate:-4px}80%{translate:4px}}
+.qx{min-height:2.8em;font-size:clamp(14px,1.1vw,18px);color:var(--mut);line-height:1.45}
+.qx b{color:var(--ok)}
+.score{display:flex;gap:8px;margin-top:14px}
+.score i{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.1);transition:background .3s}
+.score i.ok{background:var(--ok)}.score i.no{background:var(--bad)}.score i.cur{background:var(--ai)}
+
+/* references + thanks */
+.thxw{position:absolute;inset:0}
+.thxw .gl{position:absolute;inset:0}
+.thx{position:absolute;left:max(16px,4vw);top:50%;transform:translateY(-50%);width:min(52%,760px);z-index:2}
+.thx h1{font-size:clamp(56px,7.6vw,130px)}
+.thx .q2{font:800 clamp(24px,2.6vw,42px) var(--fd);color:var(--gold);margin-top:8px}
+.refs{list-style:none;padding:0;margin-top:18px;display:grid;gap:5px;max-height:44vh;overflow:auto;scrollbar-width:thin}
+.refs li{font-size:clamp(11.5px,.9vw,14px);line-height:1.4;color:var(--mut);padding-left:1.6em;text-indent:-1.6em}
+.refs li b{color:var(--ink);font-weight:700}
+.qr[hidden]{display:none}
+.qr{position:absolute;right:max(16px,4vw);bottom:calc(var(--nb) + 24px);z-index:2;display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:rgba(4,12,28,.8);border:1px solid var(--line)}
+.qr .qri{width:clamp(84px,8vw,120px);aspect-ratio:1;background:#fff;border-radius:10px;padding:6px}
+.qr .qri svg{width:100%;height:100%;display:block}
+.qr small{display:block;font-size:13px;color:var(--mut)}.qr b{font:700 14px var(--fm);color:var(--ink)}
+
+@media (max-width:900px),(max-aspect-ratio:4/5){
+ .hero-copy{width:auto}
+ .hero .gl{bottom:50%}.hero h1{font-size:40px}.hero .sub2{font-size:20px;margin-top:6px}.team{margin-top:14px;gap:6px}.mem{padding:7px 10px}
+ .part{display:none}.brand{white-space:nowrap;font-size:16px}
+ .rc>span:not(.n){display:none}.rc{padding:12px 14px}.rc .n{font-size:26px}
+ .locks{flex-wrap:nowrap}.lk{font-size:10px;padding:3px 7px;gap:5px}.sh .node:not(.hack){top:36%!important}.node .bx{width:56px;border-radius:16px}
+ .refs{max-height:26vh}.thx h1{font-size:52px}
+ .mon{grid-template-columns:1fr;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}
+ .nums{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+ .rad{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ .tcards{grid-template-columns:repeat(3,1fr)}.tc p,.tc .pc{display:none}
+ .dgrid{grid-template-columns:1fr}.dcol+.dcol{display:none}
+ .trend{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.gauge{flex-direction:row}.gauge svg{max-width:90px}
+ .recap{grid-template-columns:1fr;grid-template-rows:none}.rc{opacity:1;transform:none}
+ .qo{grid-template-columns:1fr}
+ .thx{left:16px;right:16px;width:auto;top:auto;bottom:calc(var(--nb) + 18px);transform:none}
+ .thxw .gl{bottom:62%}
+ .qr{display:none}
+ .stats{grid-template-columns:1fr 1fr 1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Smart Healthcare<span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 15</div></header>
+
+<main id="deck">
+
+<!-- 1 HERO -->
+<section class="slide p1" data-key="hero" data-by="all" data-part="">
+ <div class="hero"><div class="gl" data-scene="hero"></div>
+  <div class="hero-copy">
+   <div class="tagline"><i></i>Group 3 · Healthcare &amp; Remote Monitoring</div>
+   <h1 style="margin-top:16px">IIoT-Enabled <em>Remote Health Monitoring</em></h1>
+   <div class="sub2">and Smart Healthcare</div>
+   <div class="team">
+    <div class="mem" style="--mc:var(--hr)"><span class="ini">BA</span><div><b>BILARAB SUWAILAM ALMUSALLAMI</b><small>Sensors and vital signs</small></div><i>Part 1</i></div>
+    <div class="mem" style="--mc:var(--net)"><span class="ini">TJ</span><div><b>THEEYAZAN SAIF HAMED AL JABRI</b><small>Medtronic data journey and security</small></div><i>Part 2 · 3</i></div>
+    <div class="mem" style="--mc:var(--ai)"><span class="ini">AM</span><div><b>ALWALID AHMED SALIM AL-MABSALI</b><small>Regulations and AI early warning</small></div><i>Part 3 · 4</i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 ARCHITECTURE -->
+<section class="slide p0" data-key="arch" data-by="B" data-part="Introduction">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Introduction</span><h2>Care that follows the patient <span class="c">home</span></h2><p class="lead">IIoT links medical devices, networks, cloud and clinicians, so health is watched all day, not only during a hospital visit.</p></div>
+  <div class="vis"><div class="gl" data-scene="arch"></div></div>
+  <div class="cap"><div class="t">Four layers</div><div class="d">The demo starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="arch">
+    <li data-k="0"><svg data-i="pulse"></svg><div><b>1 · Sense</b><span>Wearables, implants and home monitors measure the body.</span></div></li>
+    <li data-k="1"><svg data-i="wifi"></svg><div><b>2 · Connect</b><span>Bluetooth, Wi-Fi and cellular carry the readings out.</span></div></li>
+    <li data-k="2"><svg data-i="cloud"></svg><div><b>3 · Cloud and AI</b><span>Secure servers store data and look for patterns.</span></div></li>
+    <li data-k="3"><svg data-i="doctor"></svg><div><b>4 · Act</b><span>Doctors get dashboards and alerts, then act early.</span></div></li>
+   </ul>
+   <div class="gh">Today's roadmap</div>
+   <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="stat p1"><b>01</b><span>Sensors</span></div><div class="stat p2"><b>02</b><span>Medtronic</span></div><div class="stat p3"><b>03</b><span>Security and law</span></div><div class="stat p4"><b>04</b><span>AI</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 BODY SENSORS -->
+<section class="slide p1" data-key="body" data-by="B" data-part="Part 1 · Sensors">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 1 · Healthcare IoT sensors</span><h2>Three families of <span class="c">sensors</span></h2><p class="lead">On the body, inside the body, or next to the patient at home. Drag the model to turn it.</p></div>
+  <div class="vis"><div class="gl" data-scene="body"></div></div>
+  <div class="cap"><div class="t">Sensors</div><div class="d">The tour starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <div class="gh">Wearables</div>
+   <ul class="il dim" data-list="body" style="margin-top:6px">
+    <li data-k="watch"><svg data-i="watch"></svg><div><b>Smartwatch and ring</b><span>light sensor (PPG), electrodes, motion</span><div class="vt"><em>heart rate</em><em>SpO₂</em><em>ECG</em><em>sleep</em><em>steps</em></div></div></li>
+    <li data-k="patch"><svg data-i="patch"></svg><div><b>ECG patch</b><span>sticks on the chest for days</span><div class="vt"><em>ECG rhythm</em><em>breathing</em><em>temperature</em></div></div></li>
+    <li data-k="cgm"><svg data-i="drop"></svg><div><b>Glucose sensor (CGM)</b><span>tiny filament under the skin</span><div class="vt"><em>glucose every few minutes</em></div></div></li>
+   </ul>
+   <div class="gh">Implantables</div>
+   <ul class="il dim" data-list="body" style="margin-top:6px">
+    <li data-k="pace"><svg data-i="chip"></svg><div><b>Pacemaker and ICD</b><span>keeps the heart rhythm safe</span><div class="vt"><em>rhythm</em><em>heart rate</em><em>fluid in lungs</em><em>battery</em></div></div></li>
+    <li data-k="ilr"><svg data-i="pulse"></svg><div><b>Insertable heart monitor</b><span>a small recorder under the skin</span><div class="vt"><em>ECG for years</em><em>AF episodes</em></div></div></li>
+   </ul>
+   <div class="gh">Remote monitors</div>
+   <ul class="il dim" data-list="body" style="margin-top:6px">
+    <li data-k="home"><svg data-i="home"></svg><div><b>Home devices</b><span>blood pressure cuff, pulse oximeter, smart scale, thermometer</span><div class="vt"><em>BP</em><em>SpO₂</em><em>weight</em><em>temperature</em></div></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 4 VITALS -->
+<section class="slide p1" data-key="vitals" data-by="B" data-part="Part 1 · Sensors">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 1 · Vital signs</span><h2>What the sensors <span class="c">measure</span></h2><p class="lead">A live remote monitor. Each number comes from a different sensing method.</p></div>
+  <div class="vis"><div class="hv">
+   <div class="mon">
+    <div class="waves">
+     <div class="wv" style="--wc:#3BE8B0"><canvas data-w="ecg"></canvas><span class="wl">ECG · II</span><span class="ws">25 mm/s</span></div>
+     <div class="wv" style="--wc:#38D6FF"><canvas data-w="ppg"></canvas><span class="wl">PLETH · SpO₂</span><span class="ws">PPG</span></div>
+     <div class="wv" style="--wc:#FFD166"><canvas data-w="resp"></canvas><span class="wl">RESP</span><span class="ws">impedance</span></div>
+    </div>
+    <div class="nums">
+     <div class="num" data-v="hr" style="--wc:#3BE8B0"><small>HR</small><b><span>72</span><sub>bpm</sub></b><em>ECG electrodes</em></div>
+     <div class="num" data-v="spo2" style="--wc:#38D6FF"><small>SpO₂</small><b><span>98</span><sub>%</sub></b><em>red + infrared light</em></div>
+     <div class="num" data-v="bp" style="--wc:#FF5C7A"><small>NIBP</small><b><span>118/76</span></b><em>cuff, oscillometric</em></div>
+     <div class="num" data-v="rr" style="--wc:#FFD166"><small>RESP</small><b><span>14</span><sub>/min</sub></b><em>chest impedance</em></div>
+     <div class="num" data-v="temp" style="--wc:#FFB547"><small>TEMP</small><b><span>36.8</span><sub>°C</sub></b><em>thermistor</em></div>
+     <div class="num" data-v="glu" style="--wc:#A98BFF"><small>GLUCOSE</small><b><span>5.6</span><sub>mmol/L</sub></b><em>CGM enzyme sensor</em></div>
+    </div>
+   </div>
+  </div></div>
+  <div class="cap"><div class="t">Vital signs</div><div class="d">The monitor runs by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <table class="mtab">
+    <tr><th>Vital sign</th><th>How it is measured</th></tr>
+    <tr data-v="hr"><td style="--wc:#3BE8B0"><i></i>Heart rate, ECG</td><td>electrodes read the heart's electrical signal</td></tr>
+    <tr data-v="spo2"><td style="--wc:#38D6FF"><i></i>Oxygen (SpO₂)</td><td>red and infrared light through the finger or wrist</td></tr>
+    <tr data-v="bp"><td style="--wc:#FF5C7A"><i></i>Blood pressure</td><td>a cuff senses pressure waves in the artery</td></tr>
+    <tr data-v="rr"><td style="--wc:#FFD166"><i></i>Breathing rate</td><td>chest movement or electrical impedance</td></tr>
+    <tr data-v="temp"><td style="--wc:#FFB547"><i></i>Temperature</td><td>a thermistor changes resistance with heat</td></tr>
+    <tr data-v="glu"><td style="--wc:#A98BFF"><i></i>Glucose</td><td>an enzyme reaction makes a tiny current</td></tr>
+   </table>
+   <div class="note">Normal ranges for adults at rest<small>Heart rate 60 to 100 bpm · SpO₂ 95 to 100% · breathing 12 to 20 per minute</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 COMPARE -->
+<section class="slide p1" data-key="types" data-by="B" data-part="Part 1 · Sensors">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 1 · Comparison</span><h2>Each family has a <span class="c">trade-off</span></h2><p class="lead">No single device does everything. Doctors combine them.</p></div>
+  <div class="vis"><div class="hv"><div class="rad">
+   <svg viewBox="-60 10 520 380" id="radar"></svg>
+   <div class="tcards">
+    <div class="tc" data-t="0" style="--tc:#FF5C7A"><b>Wearables</b><p>Easy to use and cheap. Readings can be noisy when the person moves.</p><div class="pc"><span>+ comfortable, low cost</span><span class="m">− motion errors, charging</span></div></div>
+    <div class="tc" data-t="1" style="--tc:#A98BFF"><b>Implantables</b><p>Very accurate and always on, but need surgery and last years on one battery.</p><div class="pc"><span>+ continuous, precise</span><span class="m">− surgery, cost</span></div></div>
+    <div class="tc" data-t="2" style="--tc:#38D6FF"><b>Remote monitors</b><p>Clinical-grade spot checks at home, but only when the patient uses them.</p><div class="pc"><span>+ trusted, simple</span><span class="m">− not continuous</span></div></div>
+   </div>
+  </div></div></div>
+  <div class="cap"><div class="t">Comparison</div><div class="d">The chart plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <table class="mtab">
+    <tr><th></th><th>Wearable</th><th>Implant</th><th>Remote</th></tr>
+    <tr><td>Data</td><td>continuous</td><td>continuous</td><td>spot checks</td></tr>
+    <tr><td>Invasive</td><td>no</td><td>yes, surgery</td><td>no</td></tr>
+    <tr><td>Battery</td><td>days</td><td>years</td><td>mains or months</td></tr>
+    <tr><td>Example</td><td>smartwatch, CGM</td><td>pacemaker, loop recorder</td><td>BP cuff, scale</td></tr>
+   </table>
+   <div class="note">Scores on the chart are a simple teaching scale (1 to 5), not lab measurements.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 MEDTRONIC JOURNEY -->
+<section class="slide p2" data-key="journey" data-by="T" data-part="Part 2 · Medtronic">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 2 · Medtronic example</span><h2>From a pacemaker to the <span class="c">doctor</span></h2><p class="lead">How real-time data leaves an implant and reaches the clinic, using Medtronic CareLink.</p></div>
+  <div class="vis"><div class="gl" data-scene="journey"></div></div>
+  <div class="cap"><div class="t">Data journey</div><div class="d">The journey plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="journey">
+    <li data-k="0"><svg data-i="chip"></svg><div><b>1 · The device records</b><span>The pacemaker stores rhythm, pacing, battery and lead data every day.</span></div></li>
+    <li data-k="1"><svg data-i="phone"></svg><div><b>2 · Bluetooth to the phone</b><span>BlueSync devices talk to the MyCareLink Heart app. Older ones use a bedside monitor or Relay.</span></div></li>
+    <li data-k="2"><svg data-i="cloud"></svg><div><b>3 · Internet to CareLink</b><span>The app sends the data over Wi-Fi or mobile data to the secure CareLink network.</span></div></li>
+    <li data-k="3"><svg data-i="doctor"></svg><div><b>4 · The clinic reviews</b><span>Doctors open the report on a secure website.</span></div></li>
+    <li data-k="4"><svg data-i="bell"></svg><div><b>5 · Alerts</b><span>Important events trigger an alert to the clinic, between planned checks.</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 7 CLINIC -->
+<section class="slide p2" data-key="clinic" data-by="T" data-part="Part 2 · Medtronic">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 2 · What the doctor sees</span><h2>Data becomes a <span class="c">decision</span></h2><p class="lead">A simplified clinic dashboard with simulated data. Watch a normal check, then an alert.</p></div>
+  <div class="vis"><div class="hv">
+   <div class="dash">
+    <div class="dbar"><i></i><i></i><i></i><span>Remote monitoring · Clinic portal</span><em id="dclock">08:00</em></div>
+    <div class="pat"><span class="pav">AS</span><div><b>Patient A. S., 67</b><small>Dual-chamber pacemaker · Bluetooth app</small></div><span class="pst" id="pst">STABLE</span></div>
+    <div class="dgrid">
+     <div class="dcol">
+      <div class="dcard" data-d="dev"><h4>Device status</h4><div class="kv"><div><b id="dBat">8.2 y</b><small>battery left</small></div><div><b id="dLead">520 Ω</b><small>lead impedance</small></div><div><b id="dPace">34%</b><small>paced beats</small></div></div></div>
+      <div class="dcard" data-d="af"><h4>AF burden · last 14 days</h4><div class="afb" id="afb"></div></div>
+     </div>
+     <div class="dcol">
+      <div class="dcard" data-d="tx"><h4>Transmissions</h4><ul class="tx" id="txl"></ul></div>
+      <div class="call" id="call"><svg data-i="phone"></svg><span>Nurse calls the patient, clinic visit booked</span></div>
+     </div>
+    </div>
+   </div>
+  </div></div>
+  <div class="cap"><div class="t">Clinic</div><div class="d">The dashboard plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="clinic">
+    <li data-k="0"><svg data-i="check"></svg><div><b>Scheduled check</b><span>The device reports on a plan, often every few months. No trip to hospital.</span></div></li>
+    <li data-k="1"><svg data-i="chart"></svg><div><b>Trends, not single numbers</b><span>Battery, leads, pacing and arrhythmia burden over weeks.</span></div></li>
+    <li data-k="2"><svg data-i="bell"></svg><div><b>Alert between checks</b><span>For example, a long atrial fibrillation (AF) episode.</span></div></li>
+    <li data-k="3"><svg data-i="doctor"></svg><div><b>Human decision</b><span>The team reviews, calls the patient and changes treatment in clinic.</span></div></li>
+   </ul>
+   <div class="note">Why it matters<small>Problems are found earlier and patients travel less. The doctor still makes the decision.</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 THREATS -->
+<section class="slide p3" data-key="threats" data-by="T" data-part="Part 3 · Security">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 3 · Security</span><h2>Every link is an <span class="c">attack surface</span></h2><p class="lead">Health data is valuable and devices can be life-critical. These are real cases.</p></div>
+  <div class="vis"><div class="gl" data-scene="threats"></div></div>
+  <div class="cap"><div class="t">Threats</div><div class="d">The tour starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <div class="cases" data-list="threats">
+    <div class="case" data-k="0"><span class="yr">2017</span><div><b>Pacemaker firmware fix</b><span>FDA: about 465,000 Abbott pacemakers in the US needed a firmware update against unauthorized radio commands.</span></div></div>
+    <div class="case" data-k="1"><span class="yr">2019</span><div><b>Unencrypted telemetry</b><span>FDA warned that Medtronic's Conexus radio protocol in some ICDs had no encryption or authentication.</span></div></div>
+    <div class="case" data-k="2"><span class="yr">App</span><div><b>Phones and home networks</b><span>A lost phone, weak Wi-Fi or a fake app can leak data.</span></div></div>
+    <div class="case" data-k="3"><span class="yr">Cloud</span><div><b>Breaches and ransomware</b><span>Servers hold data for many patients, so they are a big target.</span></div></div>
+    <div class="case" data-k="4"><span class="yr">People</span><div><b>Insiders and weak passwords</b><span>Too much access, shared logins and phishing.</span></div></div>
+   </div>
+   <div class="src-n">No patient harm was reported in the 2017 and 2019 cases. Sources: FDA safety communications.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 SHIELD -->
+<section class="slide p3" data-key="shield" data-by="T" data-part="Part 3 · Security">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 3 · Protection</span><h2>Defense in <span class="c">layers</span></h2><p class="lead">Watch what an attacker sees as each protection is switched on.</p></div>
+  <div class="vis"><div class="hv"><div class="sh" id="sh">
+   <svg class="wire" id="shw" preserveAspectRatio="none"></svg>
+   <div class="node" style="left:12%;top:30%;--nc:var(--hr)"><div class="bx"><svg data-i="chip"></svg></div><b>Implant</b><small>sensor</small></div>
+   <div class="node" style="left:50%;top:30%;--nc:var(--net)"><div class="bx"><svg data-i="phone"></svg></div><b>Phone app</b><small>gateway</small></div>
+   <div class="node" style="left:88%;top:30%;--nc:var(--ok)"><div class="bx"><svg data-i="cloud"></svg></div><b>Cloud</b><small>hospital</small></div>
+   <div class="node hack" style="left:50%;top:62%;--nc:var(--bad)"><div class="bx"><svg data-i="bug"></svg></div><b>Attacker</b><small>listening nearby</small></div>
+   <div class="locks"><div class="lk" data-l="enc"><i></i>Encryption</div><div class="lk" data-l="auth"><i></i>Authentication</div><div class="lk" data-l="upd"><i></i>Signed updates</div></div>
+   <div class="peek"><div class="h"><i></i>What the attacker sees</div><div class="t" id="peek">waiting…</div></div>
+  </div></div></div>
+  <div class="cap"><div class="t">Protection</div><div class="d">The demo starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="shield">
+    <li data-k="0"><svg data-i="eye"></svg><div><b>No protection</b><span>Readable data and fake commands get through.</span></div></li>
+    <li data-k="1"><svg data-i="lock"></svg><div><b>Encryption</b><span>AES on the device, TLS on the internet. Stolen data is unreadable.</span></div></li>
+    <li data-k="2"><svg data-i="key"></svg><div><b>Authentication</b><span>Only paired, trusted devices and users can send commands. MFA for staff.</span></div></li>
+    <li data-k="3"><svg data-i="shield"></svg><div><b>Signed updates and monitoring</b><span>Firmware is checked before install. Logs and least-privilege access.</span></div></li>
+   </ul>
+   <div class="note">Privacy by design<small>Collect only what is needed, keep it only as long as needed, and remove names when data is used for research.</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 LAWS -->
+<section class="slide p4" data-key="laws" data-by="W" data-part="Part 3 · Regulation">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 3 · Regulation</span><h2>Laws that protect <span class="c">health data</span></h2><p class="lead">The same device can face different rules in each country it is sold in.</p></div>
+  <div class="vis"><div class="gl" data-scene="globe"></div></div>
+  <div class="cap"><div class="t">Regulation</div><div class="d">The globe turns by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <div class="laws" data-list="laws">
+    <div class="law" data-k="0"><span class="fl">US</span><div><b>HIPAA · 1996</b><span>Privacy and Security Rules protect patient health information held by providers, insurers and their partners.</span></div></div>
+    <div class="law" data-k="1"><span class="fl">US</span><div><b>FDA cyber devices · 2023</b><span>Section 524B: new connected devices must show a cybersecurity plan, patches and a software bill of materials (SBOM).</span></div></div>
+    <div class="law" data-k="2"><span class="fl">EU</span><div><b>GDPR · 2018</b><span>Health data is a special category. Fines up to €20 million or 4% of global turnover.</span></div></div>
+    <div class="law" data-k="3"><span class="fl">OM</span><div><b>Oman PDPL · 2023</b><span>Royal Decree 6/2022. Health data is sensitive and needs a permit before it is processed.</span></div></div>
+   </div>
+   <div class="gh">Other challenges</div>
+   <div class="chal"><em>patient consent</em><em>data sent across borders</em><em>who owns the data</em><em>old devices without updates</em><em>systems that cannot share data</em></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 AI TREND -->
+<section class="slide p4" data-key="trend" data-by="W" data-part="Part 4 · AI">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 4 · AI and long-term data</span><h2>Spot the warning <span class="c">before</span> the emergency</h2><p class="lead">AI learns each patient's normal, then notices slow changes a person would miss.</p></div>
+  <div class="vis"><div class="hv">
+   <div class="trend">
+    <div class="chart"><canvas id="tchart"></canvas></div>
+    <div class="gauge"><svg viewBox="0 0 120 74" id="gsvg"></svg><b id="glab">Low</b><small>30-day risk</small></div>
+   </div>
+   <div class="leg"><span style="--lc:#38D6FF"><i></i>Thoracic impedance (fluid)</span><span style="--lc:#FF5C7A"><i></i>Night heart rate</span><span style="--lc:#3BE8B0"><i></i>Daily activity</span><span style="--lc:rgba(169,139,255,.6)"><i></i>Personal normal (AI baseline)</span></div>
+  </div></div>
+  <div class="cap"><div class="t">Early warning</div><div class="d">The data plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="trend">
+    <li data-k="0"><svg data-i="chart"></svg><div><b>1 · Learn the baseline</b><span>Months of daily data show what is normal for this person.</span></div></li>
+    <li data-k="1"><svg data-i="eye"></svg><div><b>2 · Detect a drift</b><span>Fluid builds up in the lungs, activity falls, night heart rate rises.</span></div></li>
+    <li data-k="2"><svg data-i="bell"></svg><div><b>3 · Raise the risk score</b><span>Signals are combined into one score, days or weeks ahead.</span></div></li>
+    <li data-k="3"><svg data-i="doctor"></svg><div><b>4 · Act early</b><span>The doctor adjusts treatment and the hospital stay may be avoided.</span></div></li>
+   </ul>
+   <div class="note">Real example: Medtronic TriageHF<small>Combines fluid index, activity, AF burden, night heart rate and heart rate variability into a high, medium or low 30-day heart-failure risk. In its 2013 validation study, high-risk patients had about 10 times the hospital risk of low-risk ones.</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 AI BRAIN -->
+<section class="slide p4" data-key="brain" data-by="W" data-part="Part 4 · AI">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 4 · How the AI works</span><h2>From raw signals to a <span class="c">risk score</span></h2><p class="lead">A model turns millions of readings into one clear message for the doctor.</p></div>
+  <div class="vis"><div class="gl" data-scene="brain"></div></div>
+  <div class="cap"><div class="t">AI pipeline</div><div class="d">The model runs by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="brain">
+    <li data-k="0"><svg data-i="pulse"></svg><div><b>Collect and clean</b><span>Remove noise, fill gaps, line up time stamps.</span></div></li>
+    <li data-k="1"><svg data-i="brain"></svg><div><b>Learn patterns</b><span>Machine learning finds links between signals and past events.</span></div></li>
+    <li data-k="2"><svg data-i="bell"></svg><div><b>Predict and alert</b><span>Abnormal rhythm, falling oxygen or a coming heart-failure event.</span></div></li>
+    <li data-k="3"><svg data-i="doctor"></svg><div><b>Human in the loop</b><span>AI supports the doctor. It does not replace the decision.</span></div></li>
+   </ul>
+   <div class="stats"><div class="stat"><b data-count="419297">0</b><span>people in the Apple Heart Study (2019)</span></div><div class="stat"><b>0.52%</b><span>got an irregular rhythm alert</span></div><div class="stat"><b>30 days</b><span>risk window in TriageHF</span></div></div>
+   <div class="note">Limits to remember<small>False alarms cause stress, biased training data can miss some groups, and doctors need to understand why a model raised an alert.</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 RECAP -->
+<section class="slide p0" data-key="recap" data-by="W" data-part="Conclusion">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Conclusion</span><h2>Four ideas to <span class="c">remember</span></h2><p class="lead">IIoT turns care from occasional visits into continuous, data-driven care.</p></div>
+  <div class="vis"><div class="hv"><div class="recap">
+   <div class="rc" data-r="0" style="--rc:var(--hr)"><svg class="ic" data-i="watch"></svg><span class="n">01</span><b>Sensors everywhere</b><span>Wearables, implants and home monitors measure heart, oxygen, pressure and glucose.</span></div>
+   <div class="rc" data-r="1" style="--rc:var(--net)"><svg class="ic" data-i="cloud"></svg><span class="n">02</span><b>Data reaches the doctor</b><span>Device, phone, secure cloud, clinic. Alerts arrive between visits.</span></div>
+   <div class="rc" data-r="2" style="--rc:var(--sec)"><svg class="ic" data-i="shield"></svg><span class="n">03</span><b>Security is patient safety</b><span>Encryption, authentication, updates and laws like HIPAA, GDPR and Oman's PDPL.</span></div>
+   <div class="rc" data-r="3" style="--rc:var(--ai)"><svg class="ic" data-i="brain"></svg><span class="n">04</span><b>AI sees it early</b><span>Long-term data reveals risk weeks ahead, with the doctor in control.</span></div>
+  </div></div></div>
+  <div class="cap"><div class="t">Recap</div><div class="d">The summary plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <div class="gh">What comes next</div>
+   <ul class="il" style="margin-top:6px">
+    <li><svg data-i="chip"></svg><div><b>Edge AI</b><span>Analysis on the device itself, faster and more private.</span></div></li>
+    <li><svg data-i="wifi"></svg><div><b>5G and hospital at home</b><span>More patients treated safely from home.</span></div></li>
+    <li><svg data-i="user"></svg><div><b>Digital twins</b><span>A virtual model of a patient to test treatments first.</span></div></li>
+   </ul>
+   <div class="note">Our view<small>The technology is ready. Trust depends on strong security, clear laws and doctors staying in charge.</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 QUIZ -->
+<section class="slide p4" data-key="quiz" data-by="all" data-part="Quick quiz">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Quick quiz</span><h2>Test the <span class="c">room</span></h2><p class="lead">Tap an answer. Ask the audience first.</p></div>
+  <div class="vis"><div class="hv"><div class="quiz">
+   <div class="qn" id="qn">Question 1 of 4</div>
+   <div class="qq" id="qq"></div>
+   <div class="qo" id="qo"></div>
+   <div class="qx" id="qx"></div>
+  </div></div></div>
+  <div class="cap"><div class="t">Quiz</div><div class="d">Choose an answer</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <div class="gh">Score</div>
+   <div class="score" id="score"><i></i><i></i><i></i><i></i></div>
+   <ul class="il" style="margin-top:14px">
+    <li><svg data-i="watch"></svg><div><b>Part 1</b><span>Sensors and vital signs</span></div></li>
+    <li><svg data-i="cloud"></svg><div><b>Part 2</b><span>Medtronic data journey</span></div></li>
+    <li><svg data-i="shield"></svg><div><b>Part 3</b><span>Security and law</span></div></li>
+    <li><svg data-i="brain"></svg><div><b>Part 4</b><span>AI early warning</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 15 THANKS + REFERENCES -->
+<section class="slide p0" data-key="thanks" data-by="all" data-part="References">
+ <div class="thxw"><div class="gl" data-scene="hero2"></div>
+  <div class="thx">
+   <div class="tagline"><i></i>Group 3 · Healthcare &amp; Remote Monitoring</div>
+   <h1 style="margin-top:14px">Thank you</h1>
+   <div class="q2">Questions?</div>
+   <ol class="refs">
+    <li><b>Medtronic.</b> (n.d.). MyCareLink Heart app and CareLink remote monitoring network. medtronic.com</li>
+    <li><b>Medtronic.</b> (n.d.). TriageHF technology. medtronic.com</li>
+    <li><b>U.S. Food and Drug Administration.</b> (2017, August 29). Firmware update to address cybersecurity vulnerabilities identified in Abbott's (formerly St. Jude Medical's) implantable cardiac pacemakers.</li>
+    <li><b>U.S. Food and Drug Administration.</b> (2019, March 21). Cybersecurity vulnerabilities affecting Medtronic implantable cardiac devices, programmers, and home monitors.</li>
+    <li><b>U.S. Food and Drug Administration.</b> (2025). Cybersecurity in medical devices: Quality system considerations and content of premarket submissions.</li>
+    <li><b>U.S. Department of Health and Human Services.</b> (n.d.). HIPAA Privacy Rule and Security Rule. hhs.gov</li>
+    <li><b>European Union.</b> (2016). Regulation (EU) 2016/679, General Data Protection Regulation, Articles 9 and 83.</li>
+    <li><b>Sultanate of Oman.</b> (2022). Royal Decree 6/2022 promulgating the Personal Data Protection Law. decree.om</li>
+    <li><b>Perez, M. V., et al.</b> (2019). Large-scale assessment of a smartwatch to identify atrial fibrillation. <i>New England Journal of Medicine, 381</i>(20), 1909–1917.</li>
+    <li><b>Cowie, M. R., et al.</b> (2013). Development and validation of an integrated diagnostic algorithm derived from parameters monitored in implantable devices for identifying patients at risk for heart failure hospitalization. <i>European Heart Journal, 34</i>(31), 2472–2480.</li>
+   </ol>
+  </div>
+  <div class="qr" id="qrbox" hidden><div class="qri" id="qri"></div><div><small>Open the slides</small><b id="qru"></b></div></div>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Presentation controls">
+ <button class="nb" id="bPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="dots" id="dots"></div>
+ <button class="nb" id="bNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+ <span class="sep"></span>
+ <button class="nb" id="bAuto" aria-label="Play the whole presentation automatically" title="Auto play (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg></button>
+ <button class="nb" id="bSnd" aria-label="Mute sound" title="Sound (M)"></button>
+ <button class="nb d" id="bNotes" aria-label="Speaker notes" title="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></button>
+ <button class="nb d" id="bFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<aside id="notes" aria-live="polite"></aside>
+
+<script src="three.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EZ=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+/* ---------- sound ---------- */
+const AU={c:null,on:true};try{AU.on=localStorage.getItem('hk-sound')!=='off'}catch(e){}
+function auInit(){if(AU.c)return;const C=window.AudioContext||window.webkitAudioContext;if(C)try{AU.c=new C()}catch(e){}}
+function tone(f,d,v,type,f2,dl){const c=AU.c;if(!c||!AU.on)return;if(c.state==='suspended')c.resume();const t=c.currentTime+(dl||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={clink(){tone(1900,.22,.025,'sine',1500);tone(2700,.16,.012,'sine',2300,.01)},up(){tone(520,.16,.035,'triangle',820)},down(){tone(760,.18,.035,'triangle',400)},step(){tone(900,.06,.014)},
+ bad(){tone(230,.32,.04,'square',150)},good(){tone(660,.16,.03,'triangle');tone(990,.22,.03,'triangle',null,.09)},slide(){tone(392,.22,.018,'sine',523)},tick(){tone(1250,.04,.01)}};
+function sndIcon(){$('#bSnd').innerHTML=AU.on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';$('#bSnd').setAttribute('aria-label',AU.on?'Mute sound':'Turn sound on')}
+function setSound(on){AU.on=on;try{localStorage.setItem('hk-sound',on?'on':'off')}catch(e){}sndIcon()}
+
+/* ---------- guided demo runner: plays chapters by itself, with captions ---------- */
+const STOP={};
+function Runner(el,chapters,o){o=o||{};const capEl=$('.cap',el),capT=$('.cap .t',el),capD=$('.cap .d',el),bar=$('.cap .bar i',el),chips=$('.chips',el);
+ let tok=0,paused=false,cur=0,run=false;
+ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Play',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>Pause';
+ const pp=document.createElement('button');pp.className='pp';chips.appendChild(pp);
+ chapters.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=c.k;b.style.setProperty('--cc',c.c==='bad'?'var(--bad)':c.c==='ok'?'var(--ok)':c.c==='gold'?'var(--gold)':'var(--c)');
+  b.addEventListener('click',e=>{e.stopPropagation();auInit();play(i,true)});chips.appendChild(b)});
+ const ui=()=>{pp.innerHTML=run&&!paused?PAUSE:PLAY;$$('.chip',chips).forEach((c,i)=>c.classList.toggle('on',i===cur));const on=chips.children[cur+1];if(on&&on.scrollIntoView&&chips.scrollWidth>chips.clientWidth)chips.scrollTo({left:on.offsetLeft-40,behavior:'smooth'})};
+ pp.addEventListener('click',e=>{e.stopPropagation();auInit();if(!run)play(cur,true);else{paused=!paused;ui()}});
+ const x={
+  wait:async ms=>{const my=tok;let left=ms;while(left>0){await sleep(50);if(my!==tok)throw STOP;if(!paused)left-=50}},
+  go:async p=>{const my=tok,r=await p;if(my!==tok)throw STOP;return r},
+  cap:(t,d,kind)=>{capT.textContent=t;capD.textContent=d||'';capEl.style.setProperty('--c',kind==='bad'?'var(--bad)':kind==='ok'?'var(--ok)':kind==='gold'?'var(--gold)':o.color||'var(--c)');capEl.classList.remove('new');void capEl.offsetWidth;capEl.classList.add('new')},
+  get paused(){return paused}
+ };
+ async function play(from,jump){const my=++tok;paused=false;run=true;let i=from||0;if(o.setup)o.setup(chapters[i],i,jump);
+  try{for(;;){cur=i;ui();bar.style.width=((i+1)/chapters.length*100)+'%';if(o.onChapter)o.onChapter(chapters[i],i);await chapters[i].run(x);await x.wait(500);
+   i++;if(i>=chapters.length){i=0;if(o.loopEnd)await o.loopEnd(x);slideDone(el);if(o.setup)o.setup(chapters[0],0,true)}}}catch(e){if(e!==STOP)console.error(e)}}
+ return {start(){play(0,true)},play(i){auInit();play(i,true)},stop(){tok++;run=false;paused=false;ui()},toggle(){if(run){paused=!paused;ui()}},x};
+}
+
+/* ---------- 3D engine: one renderer that moves into the slide on screen ---------- */
+function rbox(w,h,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;r=Math.min(r||.1,w/2-.01,d/2-.01);
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.01,h-.06),bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,.03,0);return g}
+function tag(S,html,cls,o,dx,dy,ax){const el=document.createElement('div');el.className='tg '+(cls||'');el.innerHTML=html;S.L.appendChild(el);const l={el,o,dx:dx||0,dy:dy||0,ax:ax||'-50%'};S.labels.push(l);return l}
+function untag(S,l){if(!l)return;l.el.classList.add('out');setTimeout(()=>{l.el.remove();const i=S.labels.indexOf(l);if(i>=0)S.labels.splice(i,1)},380)}
+function bubble(S,o,dy,txt,cls,ms){const l=tag(S,txt,'tg-bub '+(cls||''),o,0,dy);l.el.style.opacity=0;requestAnimationFrame(()=>l.el.style.opacity='');setTimeout(()=>untag(S,l),ms||2200);return l}
+function lights(sc){sc.add(new THREE.HemisphereLight(0xD6E6FF,0x0A1A3A,1));const k=new THREE.DirectionalLight(0xFFF2E6,.95);k.position.set(5,11,8);k.castShadow=true;k.shadow.mapSize.set(2048,2048);
+ Object.assign(k.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:45});k.shadow.camera.updateProjectionMatrix();k.shadow.bias=-.0005;sc.add(k);
+ const p1=new THREE.PointLight(0xFF5C7A,.9,26);p1.position.set(-7,5,4);sc.add(p1);const p2=new THREE.PointLight(0x38D6FF,.85,26);p2.position.set(7,5,4);sc.add(p2)}
+function stageFloor(sc,r){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);
+ gr.addColorStop(0,'rgba(91,140,255,.34)');gr.addColorStop(.55,'rgba(56,214,255,.10)');gr.addColorStop(1,'rgba(56,214,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+ const f=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));f.rotation.x=-Math.PI/2;sc.add(f);
+ const s=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.ShadowMaterial({opacity:.5}));s.rotation.x=-Math.PI/2;s.position.y=.004;s.receiveShadow=true;sc.add(s);
+ [r*.5,r*.82].forEach(rr=>{const m=new THREE.Mesh(new THREE.RingGeometry(rr-.015,rr+.015,128),new THREE.MeshBasicMaterial({color:0x38D6FF,transparent:true,opacity:.16,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.008;sc.add(m)})}
+let SPR=null;function sprTex(){if(SPR)return SPR;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return SPR=new THREE.CanvasTexture(c)}
+function sparkles(sc,n,r){const p=new Float32Array(n*3),col=new Float32Array(n*3),pal=[[1,.36,.48],[.22,.84,1],[.66,.55,1],[1,.82,.4]];for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*r*2;p[i*3+1]=Math.random()*r*.8;p[i*3+2]=(Math.random()-.5)*r*1.4;const c=pal[i%4];col.set(c,i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.16,map:sprTex(),vertexColors:true,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);return pts}
+
+const ENG=(()=>{let R=null,cv=null,cur=null,host=null,W=1,H=1,drag=null,ro=null,V=null;const defs={},built={};
+ function init(){if(!window.THREE)return false;try{cv=document.createElement('canvas');cv.className='glc';R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){R=null;return false}
+  R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;V=new THREE.Vector3();if(window.ResizeObserver)ro=new ResizeObserver(()=>resize());else addEventListener('resize',()=>resize());
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY}});
+  addEventListener('pointermove',e=>{if(!drag||!cur)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};cur.uaz-=dx*.007;cur.uel=Math.max(-.22,Math.min(.4,cur.uel+dy*.003));cur.userT=performance.now()});
+  addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});return true}
+ function get(n){if(!built[n]){const d=defs[n],sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(d.cam.fov||30,1,.1,200),L=document.createElement('div');L.className='lbl-l';
+  const S={d,sc,cam,L,labels:[],uaz:0,uel:0,userT:-1e9,t:0};lights(sc);d.build(S);built[n]=S}return built[n]}
+ function mount(slide){const el=slide&&slide.querySelector('.gl');if(cur&&cur.d.leave)cur.d.leave(cur);if(host&&ro)ro.unobserve(host);
+  if(!R||!el){cur=null;host=null;if(cv&&cv.parentNode)cv.remove();return}
+  cur=get(el.dataset.scene);host=el;el.prepend(cv);el.appendChild(cur.L);if(ro)ro.observe(el);cur.uaz=0;cur.uel=0;resize();if(cur.d.enter)cur.d.enter(cur)}
+ function resize(){if(!host||!cur)return;W=host.clientWidth||1;H=host.clientHeight||1;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(W,H,false);cur.cam.aspect=W/H;cur.cam.updateProjectionMatrix()}
+ function frame(dt,now){if(!cur)return;const S=cur,c=S.d.cam,t=now/1000;S.t+=dt;if(!drag&&now-S.userT>5000){S.uaz*=.975;S.uel*=.975}
+  const sh=c.shift&&S.cam.aspect>1.15?c.shift:0;if(sh){S.cam.setViewOffset(W,H,-W*sh,0,W,H)}else if(S.cam.view&&S.cam.view.enabled){S.cam.clearViewOffset()}
+  const vf=(c.fov||30)*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*S.cam.aspect*(1-2*sh)),dist=((S.cam.aspect<1.2&&c.rm)?c.rm:c.r)/Math.sin(Math.min(vf,hf)/2);
+  const az=c.az+S.uaz+(RM?0:Math.sin(t*.2)*(c.sway==null?.1:c.sway)),el=c.el+S.uel;
+  S.cam.position.set(c.tx+Math.sin(az)*Math.cos(el)*dist,c.ty+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);S.cam.lookAt(c.tx,c.ty,0);
+  if(S.d.frame)S.d.frame(dt,t,S);R.render(S.sc,S.cam);
+  for(const l of S.labels){l.o.getWorldPosition(V);V.x+=l.dx;V.y+=l.dy;V.project(S.cam);l.el.style.transform=`translate(${((V.x+1)/2*W).toFixed(1)}px,${((1-V.y)/2*H).toFixed(1)}px) translate(${l.ax},-50%)`}}
+ return {init,reg:(n,d)=>{defs[n]=d},get,mount,frame,ok:()=>!!R}})();
+
+/* ---------- plates: the stack ---------- */
+
+
+/* ---------- shared 3D parts ---------- */
+const COL={hr:0xFF5C7A,net:0x38D6FF,net2:0x5B8CFF,sec:0xFFB547,ai:0xA98BFF,ok:0x3BE8B0,gold:0xFFD166,bad:0xFF4D6A,li:0x8FB8FF};
+const MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.42,metalness:.08},o||{}));
+const lerp=(a,b,k)=>a+(b-a)*k;
+function glowSpr(color,size,op){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sprTex(),color,transparent:true,opacity:op==null?.9:op,depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(size);return s}
+let HEART=null;function heartGeo(){if(HEART)return HEART;const s=new THREE.Shape();
+ s.moveTo(.5,.5);s.bezierCurveTo(.5,.5,.4,0,0,0);s.bezierCurveTo(-.6,0,-.6,.7,-.6,.7);s.bezierCurveTo(-.6,1.1,-.3,1.54,.5,1.9);s.bezierCurveTo(1.2,1.54,1.6,1.1,1.6,.7);s.bezierCurveTo(1.6,.7,1.6,0,1,0);s.bezierCurveTo(.7,0,.5,.5,.5,.5);
+ const g=new THREE.ExtrudeGeometry(s,{depth:.5,bevelEnabled:true,bevelThickness:.28,bevelSize:.22,bevelSegments:10,curveSegments:28});g.center();g.rotateZ(Math.PI);g.scale(.55,.55,.55);g.computeVertexNormals();return HEART=g}
+function heartMesh(sc){return new THREE.Mesh(heartGeo(),new THREE.MeshPhysicalMaterial({color:0xE8314F,roughness:.22,metalness:.05,clearcoat:1,clearcoatRoughness:.15,emissive:0x5A0614,emissiveIntensity:.6*(sc||1)}))}
+/* ECG shape inside one beat, p in 0..1 */
+function ecgY(p){const g=(c,w,a)=>a*Math.exp(-((p-c)*(p-c))/(2*w*w));return g(.18,.025,.12)+g(.37,.008,-.12)+g(.4,.011,1)+g(.43,.009,-.25)+g(.66,.045,.26)}
+function beatK(t,bpm){const p=(t*bpm/60)%1;return Math.exp(-((p-.4)*(p-.4))/.0018)+.45*Math.exp(-((p-.56)*(p-.56))/.003)}
+function Flow(par,curve,color,n,size){const g=new THREE.Group();par.add(g);
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.014,6,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.3,depthWrite:false}));g.add(tube);
+ const ps=[];for(let i=0;i<n;i++){const s=glowSpr(color,size||.24);g.add(s);ps.push(s)}
+ const f={g,tube,ps,curve,speed:.32,on:1,to:1,u:Math.random(),col:new THREE.Color(color),
+  set(c){f.col.set(c);ps.forEach(s=>s.material.color.copy(f.col));tube.material.color.copy(f.col)},
+  update(dt){f.on=lerp(f.on,f.to,Math.min(1,dt*4));f.u=(f.u+dt*f.speed)%1;ps.forEach((s,i)=>{const u=(f.u+i/n)%1;curve.getPointAt(u,s.position);s.material.opacity=f.on*Math.sin(u*Math.PI)});tube.material.opacity=.07+.36*f.on}};
+ return f}
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+function arc(a,b,h){const m=a.clone().add(b).multiplyScalar(.5);m.y+=h;return new THREE.QuadraticBezierCurve3(a,m,b)}
+function ring(color,r,w,op){const m=new THREE.Mesh(new THREE.RingGeometry(r-w,r,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:op==null?.6:op,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));return m}
+function cloudMesh(){const g=new THREE.Group(),m=MAT(0xEAF3FF,{roughness:.3,emissive:0x2A5BC8,emissiveIntensity:.25});
+ [[0,0,0,.46],[.46,-.08,0,.34],[-.46,-.1,0,.32],[.2,.24,.02,.34],[-.2,.2,-.04,.3],[.05,-.12,.18,.3]].forEach(p=>{const s=new THREE.Mesh(new THREE.SphereGeometry(p[3],32,20),m);s.position.set(p[0],p[1],p[2]);s.castShadow=true;g.add(s)});
+ g.scale.set(1,.85,.8);g.userData.mat=m;return g}
+function canvasTex(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.anisotropy=4;return {c,g:c.getContext('2d'),t}}
+function screenSlab(w,h,th,body,tex){const g=new THREE.Group();const b=new THREE.Mesh(rbox(w,th,h,.06),MAT(body,{roughness:.35,metalness:.4}));b.rotation.x=Math.PI/2;b.castShadow=true;g.add(b);
+ const sc=new THREE.Mesh(new THREE.PlaneGeometry(w*.9,h*.9),new THREE.MeshBasicMaterial({map:tex}));sc.position.z=Math.max(th,.07)+.008;g.add(sc);return g}
+function person(coat,skin){const g=new THREE.Group();const M=(c)=>MAT(c,{roughness:.6});
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,.95,24),M(coat));body.position.y=.48;body.castShadow=true;g.add(body);
+ const sh=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),M(coat));sh.scale.set(1.05,.5,1);sh.position.y=.95;g.add(sh);
+ const h=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),M(skin||0xD9A47E));h.position.y=1.17;h.castShadow=true;g.add(h);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.165,24,12,0,Math.PI*2,0,Math.PI*.5),M(0x1B1512));hair.position.y=1.19;g.add(hair);
+ const st=new THREE.Mesh(new THREE.TorusGeometry(.12,.012,8,24,Math.PI),MAT(0x223355,{metalness:.6}));st.position.set(0,.86,.2);st.rotation.z=Math.PI;g.add(st);
+ return g}
+
+/* a low-poly human body, faces +z, feet at y=0, about 3.2 tall */
+function mannequin(){const g=new THREE.Group();
+ const skin=new THREE.MeshStandardMaterial({color:0x9DB8E8,roughness:.32,metalness:.15,transparent:true,opacity:.42,depthWrite:false,emissive:0x16306A,emissiveIntensity:.5});
+ const rim=new THREE.MeshBasicMaterial({color:0x5B8CFF,side:THREE.BackSide,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false});
+ const add=(geo,x,y,z,sx,sy,sz)=>{const m=new THREE.Mesh(geo,skin);m.position.set(x||0,y||0,z||0);if(sx)m.scale.set(sx,sy,sz);g.add(m);const r=new THREE.Mesh(geo,rim);r.position.copy(m.position);r.scale.copy(m.scale).multiplyScalar(1.045);g.add(r);return m};
+ const tor=new THREE.LatheGeometry([[0,1.5],[.3,1.52],[.36,1.7],[.32,1.95],[.3,2.15],[.36,2.45],[.43,2.66],[.38,2.8],[.14,2.9],[0,2.92]].map(p=>new THREE.Vector2(p[0],p[1])),40);
+ add(tor,0,0,0,1,1,.62);
+ add(new THREE.CylinderGeometry(.075,.085,.18,20),0,2.94,0);
+ add(new THREE.SphereGeometry(.23,32,24),0,3.18,0,.9,1.08,1);
+ [1,-1].forEach(sd=>{
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(sd*.4,2.74,0),V3(sd*.54,2.25,.02),V3(sd*.6,1.76,.14)]),24,.072,12),0,0,0);
+  add(new THREE.SphereGeometry(.085,16,12),sd*.61,1.66,.16,1,1.3,.8);
+  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(sd*.17,1.6,0),V3(sd*.19,.88,.04),V3(sd*.2,.14,0)]),24,.105,12),0,0,0);
+  add(new THREE.SphereGeometry(.1,16,12),sd*.2,.06,.08,1,.6,1.8)});
+ return g}
+
+/* ---------- HERO: beating heart, ECG ring, devices sending to the cloud ---------- */
+function buildHero(S){const sc=S.sc;stageFloor(sc,5.2);S.sp=sparkles(sc,140,6);
+ const H=heartMesh();H.position.set(0,1.75,0);H.castShadow=true;sc.add(H);S.heart=H;
+ const hg=glowSpr(COL.hr,3.4,.35);hg.position.copy(H.position);sc.add(hg);S.hg=hg;
+ // ECG ring
+ const N=720,R=2.05,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const a=i/N*Math.PI*2,p=(i/N*5)%1;pos.set([Math.cos(a)*R,1.75+ecgY(p)*.42-.05,Math.sin(a)*R],i*3)}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const ln=new THREE.LineLoop(lg,new THREE.LineBasicMaterial({color:0x3BE8B0,transparent:true,opacity:.85}));const rg=new THREE.Group();rg.add(ln);rg.rotation.x=.18;sc.add(rg);S.ring=rg;
+ const head=glowSpr(0x3BE8B0,.5,1);rg.add(head);S.head=head;
+ const disk=ring(COL.net,2.4,.012,.35);disk.rotation.x=-Math.PI/2;disk.position.y=.02;sc.add(disk);
+ // cloud
+ const cl=cloudMesh();cl.position.set(0,4.05,-.4);cl.scale.multiplyScalar(.8);sc.add(cl);S.cloud=cl;
+ // orbiting devices
+ const orb=new THREE.Group();sc.add(orb);S.orb=orb;const devs=[];
+ const watch=new THREE.Group();{const b=new THREE.Mesh(new THREE.TorusGeometry(.2,.06,12,32),MAT(0x22324F));b.rotation.y=Math.PI/2;watch.add(b);const f=new THREE.Mesh(rbox(.3,.1,.34,.07),MAT(0x0B1220,{metalness:.6,roughness:.25}));f.rotation.x=Math.PI/2;f.position.set(0,0,.18);watch.add(f);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(.24,.28),new THREE.MeshBasicMaterial({color:0x3BE8B0,transparent:true,opacity:.9}));s.position.set(0,0,.29);watch.add(s)}
+ const phone=new THREE.Group();{const b=new THREE.Mesh(rbox(.36,.05,.7,.07),MAT(0x1A2338,{metalness:.5,roughness:.3}));b.rotation.x=Math.PI/2;phone.add(b);const s=new THREE.Mesh(new THREE.PlaneGeometry(.3,.62),new THREE.MeshBasicMaterial({color:0x38D6FF,transparent:true,opacity:.85}));s.position.z=.078;phone.add(s)}
+ const patch=new THREE.Group();{const b=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.06,32),MAT(0xF4F7FF,{roughness:.7}));b.rotation.x=Math.PI/2;patch.add(b);const l=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),new THREE.MeshBasicMaterial({color:0xFF5C7A}));l.position.z=.05;patch.add(l)}
+ const pace=new THREE.Group();{const b=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.08,40),MAT(0xC9D3E0,{metalness:.95,roughness:.22}));b.rotation.x=Math.PI/2;pace.add(b);const hd=new THREE.Mesh(new THREE.BoxGeometry(.2,.1,.09),MAT(0x9FD8FF,{transparent:true,opacity:.7}));hd.position.y=.24;pace.add(hd)}
+ const cuff=new THREE.Group();{const b=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.32,28,1,true),MAT(0x2A4A8A,{side:THREE.DoubleSide,roughness:.8}));cuff.add(b);const d=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.05,24),MAT(0xEEF3FF));d.rotation.x=Math.PI/2;d.position.z=.2;cuff.add(d)}
+ [[watch,0x3BE8B0],[phone,COL.net],[patch,COL.hr],[pace,COL.ai],[cuff,COL.gold]].forEach((d,i)=>{const o=d[0];o.traverse(m=>{if(m.isMesh)m.castShadow=true});orb.add(o);const gl=glowSpr(d[1],.9,.3);o.add(gl);
+  const a=i/5*Math.PI*2;devs.push({o,a,col:d[1]})});S.devs=devs;
+ // data packets: device -> cloud
+ S.pk=[];for(let i=0;i<14;i++){const s=glowSpr(i%2?COL.net:0x3BE8B0,.22,0);sc.add(s);S.pk.push({s,d:i%5,u:Math.random()})}
+ S.tg=tag(S,'<b style="color:#3BE8B0">♥</b> 72 bpm','tg-val',H,0,-1.15);S.tg.el.style.background='rgba(6,19,42,.85)';S.tg.el.style.color='var(--ink)';S.tg.el.style.border='1px solid rgba(59,232,176,.5)';
+ tag(S,'Cloud','tg-name',cl,0,.78);
+}
+function frameHero(dt,t,S){const k=RM?0:beatK(t,72);S.heart.scale.setScalar(1+k*.07);S.heart.rotation.y=Math.sin(t*.5)*.5;S.hg.material.opacity=.22+k*.35;
+ S.ring.rotation.y=-t*.35;const a=t*1.3;S.head.position.set(Math.cos(a)*2.05,1.75+ecgY(((a/(Math.PI*2))*5)%1)*.42-.05,Math.sin(a)*2.05);
+ S.devs.forEach((d,i)=>{const a=d.a+t*.25,r=3.05,y=1.75+Math.sin(t*.8+i)*.35;d.o.position.set(Math.cos(a)*r,y,Math.sin(a)*r);d.o.lookAt(S.cam.position.x,y,S.cam.position.z)});
+ S.pk.forEach(p=>{p.u+=dt*.38;if(p.u>1){p.u=0;p.d=(Math.random()*5)|0}const d=S.devs[p.d].o.position,c=S.cloud.position,u=p.u;
+  p.s.position.set(lerp(d.x,c.x,u),lerp(d.y,c.y,u)+Math.sin(u*Math.PI)*.8,lerp(d.z,c.z,u));p.s.material.opacity=Math.sin(u*Math.PI)*.95});
+ S.cloud.position.y=4.05+Math.sin(t*.7)*.06;if(S.sp)S.sp.rotation.y=t*.03;
+ if(!S._n||t-S._n>1.2){S._n=t;S.tg.el.innerHTML='<b style="color:#3BE8B0">&#9829;</b> '+(70+Math.round(Math.random()*5))+' bpm'}}
+ENG.reg('hero',{cam:{az:.45,el:.2,r:4.3,tx:0,ty:2.05,fov:30,sway:.18,shift:.24},build:buildHero,frame:frameHero});
+ENG.reg('hero2',{cam:{az:-.4,el:.22,r:4.4,tx:0,ty:2.05,fov:30,sway:.18,shift:.26},build:buildHero,frame:frameHero});
+
+/* ---------- ARCH: four layers, a reading climbs from sensor to doctor ---------- */
+ENG.reg('arch',{cam:{az:.55,el:.42,r:3.4,rm:3.2,tx:0,ty:1.95,fov:30,sway:.12},
+ build(S){const sc=S.sc;stageFloor(sc,4.4);sparkles(sc,60,4);
+  const cols=[COL.hr,COL.net,COL.ai,COL.ok],names=['Sense','Connect','Cloud and AI','Act'],Y=[.35,1.25,2.15,3.05];S.slabs=[];
+  Y.forEach((y,i)=>{const m=new THREE.MeshPhysicalMaterial({color:cols[i],roughness:.25,metalness:.1,transparent:true,opacity:.55,emissive:cols[i],emissiveIntensity:.08,clearcoat:.6});
+   const s=new THREE.Mesh(rbox(3.6,.14,2.3,.18),m);s.position.y=y;s.receiveShadow=true;sc.add(s);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6,.14,2.3)),new THREE.LineBasicMaterial({color:cols[i],transparent:true,opacity:.5}));e.position.y=y+.07;sc.add(e);
+   const g=new THREE.Group();g.position.y=y+.14;sc.add(g);S.slabs.push({s,m,e,g,y});
+   const l=tag(S,`<b>${i+1}</b> · ${names[i]}`,'tg-name',s,-2.35,.1);l.el.style.borderColor='#'+cols[i].toString(16).padStart(6,'0')});
+  // layer contents
+  const L0=S.slabs[0].g;{const h=heartMesh(.5);h.scale.setScalar(.38);h.position.set(-.9,.3,.2);L0.add(h);S.ah=h;
+   const w=new THREE.Mesh(new THREE.TorusGeometry(.16,.05,10,28),MAT(0x22324F));w.position.set(.2,.16,.3);L0.add(w);const wf=new THREE.Mesh(rbox(.22,.07,.26,.05),MAT(0x0B1220,{metalness:.6}));wf.position.set(.2,.08,.3);L0.add(wf);
+   const p=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.05,28),MAT(0xF4F7FF));p.position.set(.9,.03,-.2);L0.add(p);const c=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.12,28),MAT(0xC9D3E0,{metalness:.9,roughness:.2}));c.position.set(1.2,.06,.45);L0.add(c)}
+  const L1=S.slabs[1].g;{S.waves=[];for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.25+i*.2,.025,8,40,Math.PI*.6),new THREE.MeshBasicMaterial({color:COL.net,transparent:true,opacity:.8}));t.rotation.z=Math.PI*.2;t.position.set(0,.05,0);L1.add(t);S.waves.push(t)}
+   const m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,.55,10),MAT(0xC9D3E0,{metalness:.8}));m.position.set(0,.28,0);L1.add(m);const ph=new THREE.Mesh(rbox(.3,.05,.56,.06),MAT(0x1A2338,{metalness:.5}));ph.rotation.x=Math.PI/2;ph.position.set(-1.1,.3,.2);L1.add(ph);
+   const r=new THREE.Mesh(rbox(.5,.22,.36,.06),MAT(0xEEF3FF));r.position.set(1.1,0,.1);L1.add(r)}
+  const L2=S.slabs[2].g;{const c=cloudMesh();c.scale.multiplyScalar(.55);c.position.set(-.6,.42,0);L2.add(c);for(let i=0;i<3;i++){const b=new THREE.Mesh(rbox(.32,.62,.42,.04),MAT(0x1A2338,{metalness:.5,roughness:.3}));b.position.set(.55+i*.38,0,-.1);L2.add(b);
+    for(let j=0;j<3;j++){const l=new THREE.Mesh(new THREE.BoxGeometry(.2,.03,.01),new THREE.MeshBasicMaterial({color:COL.ai}));l.position.set(.55+i*.38,.15+j*.16,.115);L2.add(l)}}}
+  const L3=S.slabs[3].g;{const ct=canvasTex(256,160);S.mt=ct;const m=screenSlab(.9,.58,.05,0x1A2338,ct.t);m.position.set(.45,.45,0);L3.add(m);const st=new THREE.Mesh(new THREE.CylinderGeometry(.04,.08,.2,12),MAT(0x1A2338));st.position.set(.45,.1,0);L3.add(st);
+   const d=person(0xF4F7FF);d.scale.setScalar(.52);d.position.set(-.7,0,.15);L3.add(d)}
+  S.pkt=glowSpr(0xFFFFFF,.5,1);sc.add(S.pkt);S.trail=[];for(let i=0;i<10;i++){const s=glowSpr(0xFFFFFF,.3-i*.02,0);sc.add(s);S.trail.push(s)}
+  S.act=-1;S.u=0},
+ frame(dt,t,S){const k=RM?0:beatK(t,70);S.ah.scale.setScalar(.38*(1+k*.1));
+  S.waves.forEach((w,i)=>{w.material.opacity=.25+.6*Math.max(0,Math.sin(t*4-i*.9))});
+  S.slabs.forEach((s,i)=>{const on=S.act<0||S.act===i||S.act===9;const tgt=S.act===i||(S.act===9&&Math.abs(S.u*3-i)<.5)?.9:on?.12:.03;s.m.emissiveIntensity=lerp(s.m.emissiveIntensity,tgt,dt*5);s.m.opacity=lerp(s.m.opacity,on?.6:.25,dt*4);s.e.material.opacity=on?.6:.18});
+  // packet climbs spiral through layers
+  S.u=(S.u+dt*(S.act===9?.22:.16))%1;const u=S.u,y=.4+u*2.85,a=u*Math.PI*3;S.pkt.position.set(Math.cos(a)*.9,y+.25,Math.sin(a)*.6);
+  const L=Math.min(3,Math.floor(u*4)),pc=[COL.hr,COL.net,COL.ai,COL.ok][L];S.pkt.material.color.setHex(pc);
+  S.trail.forEach((s,i)=>{const uu=Math.max(0,u-(i+1)*.012),yy=.4+uu*2.85,aa=uu*Math.PI*3;s.position.set(Math.cos(aa)*.9,yy+.25,Math.sin(aa)*.6);s.material.color.setHex(pc);s.material.opacity=uu>0?.5*(1-i/10):0});
+  if(!S._m||t-S._m>.06){S._m=t;const g=S.mt.g;g.fillStyle='#04101F';g.fillRect(0,0,256,160);g.strokeStyle='#3BE8B0';g.lineWidth=3;g.beginPath();for(let x=0;x<256;x++){const p=((x/256*3)+t*1.1)%1,y=100-ecgY(p)*60;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+   g.fillStyle='#8FB8FF';g.font='700 22px JetBrains Mono,monospace';g.fillText('HR 72',14,32);g.fillStyle=S.act===3||S.act===9?'#3BE8B0':'#6F84A8';g.fillText(S.act===3||S.act===9?'REVIEWED':'IDLE',130,32);S.mt.t.needsUpdate=true}},
+ enter(S){S.act=-1}});
+
+/* ---------- BODY: where each sensor sits ---------- */
+ENG.reg('body',{cam:{az:.3,el:.1,r:2.05,tx:0,ty:1.75,fov:30,sway:.1},
+ build(S){const sc=S.sc;stageFloor(sc,2.6);sparkles(sc,50,3);const man=mannequin();sc.add(man);S.man=man;S.base={az:.3,el:.1,r:2.05,tx:0,ty:1.75};S.goal=Object.assign({},S.base);
+  const H=heartMesh(.6);H.scale.setScalar(.13);H.position.set(.08,2.38,0);sc.add(H);S.h=H;
+  const spots={};const mk=(k,obj,lp,txt)=>{sc.add(obj);obj.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.material.emissive)m.material=m.material.clone()}});const r=glowSpr(COL.hr,.35,0);r.position.copy(lp);sc.add(r);
+   const l=tag(S,txt,'tg-name',r,0,.16);l.el.style.opacity=.0;l.el.style.borderColor='rgba(255,92,122,.7)';spots[k]={obj,r,l,lp}};
+  // watch on left wrist (+x)
+  {const g=new THREE.Group();const b=new THREE.Mesh(new THREE.TorusGeometry(.085,.025,10,28),MAT(0x22324F));b.rotation.x=Math.PI/2;g.add(b);const f=new THREE.Mesh(new THREE.BoxGeometry(.1,.035,.12),MAT(0x0B1220,{metalness:.6,emissive:0x3BE8B0,emissiveIntensity:.4}));f.position.set(.07,0,0);f.rotation.z=Math.PI/2;g.add(f);g.position.set(.6,1.78,.13);g.rotation.z=-.12;mk('watch',g,V3(.72,1.8,.14),'Smartwatch')}
+  {const g=new THREE.Mesh(new THREE.BoxGeometry(.2,.11,.02),MAT(0xF4F7FF,{roughness:.8,emissive:0xFF5C7A,emissiveIntensity:.15}));g.position.set(-.12,2.42,.232);mk('patch',g,V3(-.12,2.42,.26),'ECG patch')}
+  {const g=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.025,24),MAT(0xEEF3FF,{emissive:0xA98BFF,emissiveIntensity:.2}));g.rotation.z=Math.PI/2;g.position.set(.575,2.32,.02);mk('cgm',g,V3(.6,2.32,.03),'Glucose sensor (CGM)')}
+  {const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.022,32),MAT(0xC9D3E0,{metalness:.95,roughness:.2,emissive:0x5B8CFF,emissiveIntensity:.1}));b.rotation.x=Math.PI/2;g.add(b);g.position.set(.2,2.6,.13);
+   const lead=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.2,2.6,.13),V3(.14,2.55,.08),V3(.1,2.45,.02),V3(.08,2.36,0)]),20,.006,6),MAT(0xDDE6F5,{metalness:.6}));sc.add(lead);mk('pace',g,V3(.2,2.6,.15),'Pacemaker')}
+  {const g=new THREE.Mesh(new THREE.BoxGeometry(.08,.02,.01),MAT(0x9FB0C8,{metalness:.8,emissive:0xA98BFF,emissiveIntensity:.2}));g.position.set(.02,2.3,.215);g.rotation.z=.6;mk('ilr',g,V3(.02,2.3,.23),'Insertable monitor')}
+  {const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.2,28,1,true),MAT(0x2A4A8A,{side:THREE.DoubleSide,roughness:.8,emissive:0xFFB547,emissiveIntensity:.0}));c.position.set(-.55,2.33,.02);c.rotation.z=-.25;g.add(c);
+   const sc2=new THREE.Mesh(rbox(.8,.06,.6,.08),MAT(0xEEF3FF,{roughness:.4,emissive:0xFFB547,emissiveIntensity:0}));sc2.position.set(0,-.06,.02);g.add(sc2);const dsp=new THREE.Mesh(new THREE.PlaneGeometry(.16,.06),new THREE.MeshBasicMaterial({color:0x38D6FF}));dsp.rotation.x=-Math.PI/2;dsp.position.set(0,.005,.24);g.add(dsp);
+   const ox=new THREE.Mesh(rbox(.09,.07,.12,.03),MAT(0x38D6FF,{emissive:0x38D6FF,emissiveIntensity:.0}));ox.position.set(-.62,1.6,.2);g.add(ox);mk('home',g,V3(-.62,2.33,.1),'BP cuff · oximeter · scale')}
+  S.spots=spots;S.key=null;S.focus={watch:{az:.6,el:.08,r:.95,tx:.45,ty:1.95},patch:{az:-.25,el:.06,r:.95,tx:0,ty:2.4},cgm:{az:1.0,el:.1,r:.95,tx:.4,ty:2.35},pace:{az:.3,el:.1,r:.9,tx:.1,ty:2.5},ilr:{az:.15,el:.08,r:.9,tx:.05,ty:2.38},home:{az:-.55,el:.12,r:1.95,tx:-.2,ty:1.5}}},
+ frame(dt,t,S){const c=S.d.cam,g=S.goal,k=Math.min(1,dt*2.2);['az','el','r','tx','ty'].forEach(p=>{c[p]=lerp(c[p],g[p],k)});
+  const b=RM?0:beatK(t,72);S.h.scale.setScalar(.13*(1+b*.12));
+  for(const key in S.spots){const s=S.spots[key],on=S.key===key||S.key==='all';const p=.5+.5*Math.sin(t*5);s.r.material.opacity=lerp(s.r.material.opacity,on?.55+.4*p:.18,dt*5);s.r.scale.setScalar(on?.12+.06*p:.08);
+   s.l.el.style.opacity=on&&S.key!=='all'?1:0;s.obj.traverse(m=>{if(m.isMesh&&m.material.emissive)m.material.emissiveIntensity=lerp(m.material.emissiveIntensity,on?.75+.25*p:.12,dt*5)})}},
+ enter(S){S.key=null;Object.assign(S.d.cam,S.base);S.goal=Object.assign({},S.base)},
+ leave(S){Object.assign(S.d.cam,S.base)}});
+function bodyFocus(k){const S=ENG.get('body');S.key=k;S.goal=Object.assign({},k&&S.focus[k]?S.focus[k]:S.base)}
+
+/* ---------- JOURNEY + THREATS: implant -> phone -> cloud -> clinic ---------- */
+function buildChain(S){const sc=S.sc;stageFloor(sc,6);sparkles(sc,90,6);
+ const man=mannequin();man.scale.setScalar(.72);man.position.set(-3.4,0,0);sc.add(man);
+ const H=heartMesh(.6);H.scale.setScalar(.1);H.position.set(-3.4+.06,.72*2.38,0);sc.add(H);S.h=H;
+ const pace=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.024,32),MAT(0xC9D3E0,{metalness:.95,roughness:.2,emissive:0x5B8CFF,emissiveIntensity:.3}));pace.rotation.x=Math.PI/2;pace.position.set(-3.4+.15,.72*2.6,.1);sc.add(pace);S.pace=pace;
+ const pg=glowSpr(COL.ai,.7,.5);pg.position.copy(pace.position);sc.add(pg);S.pg=pg;
+ // phone on stand
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(.32,.38,.85,32),MAT(0x14284D,{roughness:.5}));ped.position.set(-1.3,.42,0);ped.castShadow=true;sc.add(ped);
+ const pt=canvasTex(160,300);S.ptx=pt;const ph=screenSlab(.5,.96,.05,0x1A2338,pt.t);ph.position.set(-1.3,1.38,0);ph.rotation.y=.25;ph.rotation.x=-.08;sc.add(ph);S.phone=ph;
+ // cloud
+ const cl=cloudMesh();cl.position.set(.9,2.9,-.3);sc.add(cl);S.cloud=cl;
+ // clinic
+ const desk=new THREE.Mesh(rbox(1.7,.08,.8,.06),MAT(0xEAF0FA,{roughness:.5}));desk.position.set(3.2,.85,0);desk.castShadow=true;sc.add(desk);
+ [[-.75,-.3],[.75,-.3],[-.75,.3],[.75,.3]].forEach(p=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.85,8),MAT(0x8FA3C4,{metalness:.6}));l.position.set(3.2+p[0],.42,p[1]);sc.add(l)});
+ const mt=canvasTex(320,200);S.mtx=mt;const mon=screenSlab(1.2,.76,.06,0x1A2338,mt.t);mon.position.set(3.2,1.55,-.15);mon.rotation.y=-.25;sc.add(mon);S.mon=mon;
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.04,.1,.3,12),MAT(0x1A2338));st.position.set(3.2,1.05,-.15);sc.add(st);
+ const doc=person(0xF4F7FF);doc.scale.setScalar(1.05);doc.position.set(3.75,0,.75);doc.rotation.y=-2.6;sc.add(doc);
+ // links
+ const P0=V3(-3.25,1.87,.15),P1=V3(-1.3,1.4,.1),P2=V3(.9,2.8,-.2),P3=V3(3.1,1.6,0);S.P=[P0,P1,P2,P3];
+ S.links=[Flow(sc,arc(P0,P1,.6),COL.net,4,.22),Flow(sc,arc(P1,P2,1),COL.net2,5,.25),Flow(sc,arc(P2,P3,1),COL.ok,5,.25)];
+ S.labels2=[tag(S,'Pacemaker','tg-name',pace,0,.42),tag(S,'Phone app or Relay','tg-name',ph,0,.72),tag(S,'CareLink network','tg-name',cl,0,.78),tag(S,'Clinic','tg-name',mon,0,.62)];
+ S.alert=0;S.mode='ok'}
+function drawPhone(S,t){const g=S.ptx.g;g.fillStyle='#071A33';g.fillRect(0,0,160,300);g.fillStyle='#38D6FF';g.font='700 15px Figtree,sans-serif';g.fillText('MyCareLink',14,30);g.fillStyle='#8FB8FF';g.font='600 12px Figtree,sans-serif';g.fillText('Heart app',14,48);
+ g.fillStyle='#FF5C7A';g.beginPath();g.arc(80,118,30+beatK(t,72)*4,0,7);g.fill();g.fillStyle='#fff';g.font='800 18px Figtree';g.textAlign='center';g.fillText('72',80,124);g.textAlign='left';
+ const u=(t*.4)%1;g.fillStyle='#14305A';g.fillRect(14,190,132,10);g.fillStyle=S.mode==='bad'?'#FF4D6A':'#3BE8B0';g.fillRect(14,190,132*u,10);g.fillStyle='#A9BAD6';g.font='600 12px Figtree';g.fillText(S.mode==='bad'?'Connection at risk':'Syncing securely',14,226);g.fillText('Last sync: now',14,248);S.ptx.t.needsUpdate=true}
+function drawMon(S,t,red){const g=S.mtx.g;g.fillStyle=red?'#2A0712':'#04101F';g.fillRect(0,0,320,200);g.fillStyle='#8FB8FF';g.font='700 16px Figtree,sans-serif';g.fillText('CareLink · Patient A.S.',14,26);
+ g.strokeStyle=red?'#FF4D6A':'#3BE8B0';g.lineWidth=3;g.beginPath();for(let x=0;x<320;x++){const p=((x/320*3.2)+t*1.2)%1,y=110-ecgY(p)*55*(red?1.2:1)+(red?Math.sin(x*.9+t*20)*4:0);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ if(red&&Math.sin(t*8)>0){g.fillStyle='#FF4D6A';g.fillRect(14,150,292,36);g.fillStyle='#fff';g.font='800 17px Figtree';g.fillText('ALERT · AF episode > 6 h',28,174)}else{g.fillStyle='#6F84A8';g.font='600 14px JetBrains Mono,monospace';g.fillText(red?'':'Battery OK · Leads OK',14,176)}S.mtx.t.needsUpdate=true}
+function frameChain(dt,t,S){const b=RM?0:beatK(t,72);S.h.scale.setScalar(.1*(1+b*.14));S.pg.material.opacity=.25+b*.5;S.cloud.position.y=2.9+Math.sin(t*.7)*.05;S.links.forEach(l=>l.update(dt));
+ if(!S._d||t-S._d>.06){S._d=t;drawPhone(S,t);drawMon(S,t,S.alert>0)}}
+ENG.reg('journey',{cam:{az:0,el:.14,r:3.45,rm:4.4,tx:0,ty:1.65,fov:30,sway:.14},build(S){buildChain(S)},frame:frameChain,
+ enter(S){S.alert=0;S.links.forEach(l=>{l.to=1;l.speed=.32})}});
+function journeyStep(k){const S=ENG.get('journey');S.alert=k===4?1:0;S.links.forEach((l,i)=>{l.to=k<0||k===4?1:(k===0?.15:(i===k-1||k===3&&i===2)?1:.12);l.speed=k===4?.9:.32;l.set(k===4?COL.bad:[COL.net,COL.net2,COL.ok][i])});
+ S.pg.scale.setScalar(k===0?1.3:.7)}
+ENG.reg('threats',{cam:{az:0,el:.14,r:3.45,rm:4.4,tx:0,ty:1.65,fov:30,sway:.14},
+ build(S){buildChain(S);const sc=S.sc;S.att=[];S.mode='ok';
+  const spots=[[S.P[0].clone().add(V3(.2,-.35,.5)),'Radio commands'],[S.P[0].clone().lerp(S.P[1],.5).add(V3(0,.15,.4)),'Eavesdropping'],[S.P[1].clone().add(V3(.15,-.25,.45)),'Fake app, weak Wi-Fi'],[S.P[2].clone().add(V3(.4,-.3,.4)),'Breach, ransomware'],[S.P[3].clone().add(V3(-.9,.35,.5)),'Phishing, insiders']];
+  spots.forEach((sp,i)=>{const g=new THREE.Group();g.position.copy(sp[0]);sc.add(g);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.11,0),MAT(COL.bad,{emissive:COL.bad,emissiveIntensity:.8,flatShading:true}));g.add(m);
+   const gl=glowSpr(COL.bad,.8,.4);g.add(gl);const rr=[];for(let j=0;j<2;j++){const r=ring(COL.bad,.3,.02,.5);g.add(r);rr.push(r)}const l=tag(S,sp[1],'tg-name',m,0,-.42);l.el.style.borderColor='rgba(255,77,106,.7)';l.el.style.color='#FFB3C0';
+   S.att.push({g,m,gl,rr,l,on:0})});S.k=-1},
+ frame(dt,t,S){frameChain(dt,t,S);S.att.forEach((a,i)=>{const on=S.k===i||S.k===9;a.on=lerp(a.on,on?1:.0,dt*4);a.m.rotation.y=t*2;a.m.rotation.x=t;a.g.scale.setScalar(.6+.4*a.on);a.gl.material.opacity=.12+.5*a.on*(.6+.4*Math.sin(t*6));
+  a.rr.forEach((r,j)=>{const u=((t*.8)+j*.5)%1;r.scale.setScalar(.4+u*2.2*a.on);r.material.opacity=(1-u)*.6*a.on;r.lookAt(S.cam.position)});a.l.el.style.opacity=a.on>.5?1:0});
+  },
+ enter(S){S.k=-1;S.alert=0;S.mode='ok';S.links.forEach((l,i)=>{l.to=1;l.set([COL.net,COL.net2,COL.ok][i])})}});
+function threatStep(k){const S=ENG.get('threats');S.k=k;S.mode=k===2?'bad':'ok';S.alert=k===4?1:0;const hit=[[0],[0],[0,1],[1,2],[2]][k]||[];
+ S.links.forEach((l,i)=>{const h=hit.includes(i);l.set(h?COL.bad:[COL.net,COL.net2,COL.ok][i]);l.to=h?1:.35})}
+
+/* ---------- GLOBE: where the laws apply ---------- */
+ENG.reg('globe',{cam:{az:0,el:.12,r:2.2,tx:0,ty:1.9,fov:30,sway:.08},
+ build(S){const sc=S.sc;sparkles(sc,90,5);const R=1.55,G=new THREE.Group();G.position.y=1.9;sc.add(G);S.G=G;
+  const core=new THREE.Mesh(new THREE.SphereGeometry(R*.985,64,48),new THREE.MeshBasicMaterial({color:0x061533,transparent:true,opacity:.96}));G.add(core);
+  const atm=new THREE.Mesh(new THREE.SphereGeometry(R*1.12,48,32),new THREE.MeshBasicMaterial({color:0x38D6FF,side:THREE.BackSide,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false}));G.add(atm);
+  const blobs=[[48,-100,22],[60,-115,16],[62,-75,12],[32,-95,10],[20,-100,7],[72,-40,10],[-10,-60,15],[-28,-62,11],[5,-70,9],[50,10,11],[58,25,10],[45,0,7],[64,15,7],[8,20,18],[-15,25,15],[22,10,14],[25,30,10],[-28,26,9],[52,85,26],[62,115,18],[35,75,12],[38,105,14],[24,45,9],[21,78,9],[12,103,7],[0,113,8],[-25,134,13],[-33,145,7],[36,138,5],[63,-150,9],[-20,47,4]];
+  const ll=(la,lo)=>{const p=la*Math.PI/180,t=lo*Math.PI/180;return V3(Math.cos(p)*Math.sin(t),Math.sin(p),Math.cos(p)*Math.cos(t))};
+  const dist=(a,b)=>Math.acos(Math.max(-1,Math.min(1,a.dot(b))))*180/Math.PI;const BL=blobs.map(b=>[ll(b[0],b[1]),b[2]]);
+  const N=5200,land=[],sea=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.39996;const v=V3(Math.cos(th)*r,y,Math.sin(th)*r);(BL.some(b=>dist(v,b[0])<b[1])?land:sea).push(v)}
+  const pts=(arr,c,s,o)=>{const p=new Float32Array(arr.length*3);arr.forEach((v,i)=>p.set([v.x*R,v.y*R,v.z*R],i*3));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));return new THREE.Points(g,new THREE.PointsMaterial({color:c,size:s,map:sprTex(),transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}))};
+  G.add(pts(land,0x7FE3FF,.075,1));G.add(pts(sea,0x2E5BA8,.035,.4));
+  const pins=[[38,-97,COL.net,'HIPAA · FDA'],[50,10,COL.ai,'GDPR'],[21,57,COL.ok,'Oman PDPL']];S.pins=[];
+  pins.forEach(p=>{const v=ll(p[0],p[1]);const g=new THREE.Group();g.position.copy(v.clone().multiplyScalar(R));g.quaternion.setFromUnitVectors(V3(0,1,0),v);G.add(g);
+   const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.3,8),new THREE.MeshBasicMaterial({color:p[2]}));st.position.y=.15;g.add(st);const hd=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),MAT(p[2],{emissive:p[2],emissiveIntensity:.8}));hd.position.y=.32;g.add(hd);
+   const gl=glowSpr(p[2],.6,.6);gl.position.y=.32;g.add(gl);const rg=ring(p[2],.2,.015,.7);rg.rotation.x=-Math.PI/2;rg.position.y=.005;g.add(rg);
+   const l=tag(S,p[3],'tg-name',hd,0,.16);l.el.style.borderColor='#'+p[2].toString(16).padStart(6,'0');S.pins.push({g,hd,gl,rg,l,v,lat:p[0],lon:p[1]})});
+  const A=(a,b)=>{const va=a.v.clone().multiplyScalar(R*1.02),vb=b.v.clone().multiplyScalar(R*1.02),m=va.clone().add(vb).normalize().multiplyScalar(R*1.45);return new THREE.QuadraticBezierCurve3(va,m,vb)};
+  S.arcs=[Flow(G,A(S.pins[0],S.pins[1]),COL.li,3,.16),Flow(G,A(S.pins[1],S.pins[2]),COL.li,3,.16)];
+  S.shield=new THREE.Mesh(new THREE.TorusGeometry(.32,.012,8,64),new THREE.MeshBasicMaterial({color:COL.gold,transparent:true,opacity:.9}));G.add(S.shield);
+  S.ry=0;S.rx=0;S.tgt=-1;S.free=true},
+ frame(dt,t,S){S.arcs.forEach(a=>a.update(dt));let ty,tx;if(S.tgt<0){S.ry+=dt*.18;ty=S.ry;tx=.25}else{const p=S.pins[S.tgt];ty=-p.lon*Math.PI/180;tx=p.lat*Math.PI/180*.75;
+   let d=ty-S.ry;d=Math.atan2(Math.sin(d),Math.cos(d));S.ry+=d*Math.min(1,dt*2.4)}
+  S.rx=lerp(S.rx,tx==null?.25:tx,dt*2);S.G.rotation.set(S.rx,S.ry,0,'XYZ');
+  S.pins.forEach((p,i)=>{const on=S.tgt<0||S.pin===i;const k=.5+.5*Math.sin(t*4);p.gl.scale.setScalar(on?.5+.3*k:.3);p.rg.scale.setScalar(on?1+k*.8:.6);p.rg.material.opacity=on?.8-.5*k:.2;p.l.el.style.opacity=on?1:.35});
+  if(S.pin!=null&&S.tgt>=0){const p=S.pins[S.pin];S.shield.visible=true;S.shield.position.copy(p.v.clone().multiplyScalar(1.55*1.25));S.shield.lookAt(p.v.clone().multiplyScalar(10));S.shield.rotation.z=t;S.shield.scale.setScalar(1+.1*Math.sin(t*3))}else S.shield.visible=false},
+ enter(S){S.tgt=-1;S.pin=null}});
+function globeTo(k){const S=ENG.get('globe');const m=[0,0,1,2];S.tgt=k<0?-1:m[k];S.pin=k<0?null:m[k]}
+
+/* ---------- BRAIN: signals -> neural network -> risk ---------- */
+ENG.reg('brain',{cam:{az:.35,el:.16,r:2.75,rm:3.6,tx:-.1,ty:1.85,fov:30,sway:.12},
+ build(S){const sc=S.sc;stageFloor(sc,4.2);sparkles(sc,80,5);const LX=[-1.5,-.5,.5,1.5],LN=[5,7,7,3],cy=1.75;S.nodes=[];
+  LX.forEach((x,li)=>{const arr=[];for(let i=0;i<LN[li];i++){const a=LN[li]===1?0:(i/(LN[li]))*Math.PI*2,rad=li===0||li===3?0:.32;const y=cy+(LN[li]===1?0:(li===0||li===3?(i-(LN[li]-1)/2)*.42:Math.sin(a)*.75)),z=li===0||li===3?0:Math.cos(a)*.55;
+    const m=new THREE.Mesh(new THREE.SphereGeometry(li===3?.11:.085,20,14),MAT(0x6F84A8,{emissive:COL.ai,emissiveIntensity:.1,roughness:.3}));m.position.set(x,y,z);m.castShadow=true;sc.add(m);arr.push(m)}S.nodes.push(arr)});
+  const segs=[],cols=[];S.segL=[];for(let l=0;l<3;l++)S.nodes[l].forEach(a=>S.nodes[l+1].forEach(b=>{segs.push(a.position.x,a.position.y,a.position.z,b.position.x,b.position.y,b.position.z);cols.push(.3,.3,.5,.3,.3,.5);S.segL.push(l)}));
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(segs,3));lg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));S.lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(S.lines);
+  const ins=[[COL.net,'fluid'],[COL.hr,'night HR'],[COL.ok,'activity'],[COL.ai,'AF burden'],[COL.gold,'HRV']];S.ins=[];
+  S.nodes[0].forEach((n,i)=>{const a=V3(-2.9,n.position.y+(i-2)*.05,0),c=new THREE.CatmullRomCurve3([a,V3(-2.4,n.position.y+Math.sin(i)*.15,0),n.position.clone()]);const f=Flow(sc,c,ins[i][0],5,.2);f.speed=.5;S.ins.push(f);const o=new THREE.Object3D();o.position.copy(a);sc.add(o);const l=tag(S,ins[i][1],'tg-name',o,-.1,0);l.el.style.borderColor='#'+ins[i][0].toString(16).padStart(6,'0')});
+  const outs=['Low','Medium','High'];S.outL=S.nodes[3].map((n,i)=>tag(S,outs[i],'tg-name',n,.32,0,'0%'));
+  const d=person(0xF4F7FF);d.position.set(2.75,0,.4);d.rotation.y=-.9;sc.add(d);S.doc=d;S.docL=tag(S,'Doctor reviews','tg-name',d,0,1.55);
+  S.k=-1;S.ph=0},
+ frame(dt,t,S){S.ins.forEach(f=>f.update(dt));S.ph=(S.ph+dt*(S.k===1?1.6:1.1))%5;const col=S.lines.geometry.attributes.color,c=new THREE.Color(),hi=S.k>=2?2:0;
+  S.nodes.forEach((arr,l)=>{const w=Math.exp(-Math.pow(S.ph-l-.5,2)/.18);arr.forEach((n,i)=>{let e=.1+w*.9;let cc=COL.ai;if(l===3){const pick=S.k>=2?2:0;e=i===pick?.35+.65*Math.max(w,S.k>=2?.6:0):.1;cc=i===2?COL.bad:i===1?COL.sec:COL.ok}
+   n.material.emissive.setHex(cc);n.material.emissiveIntensity=lerp(n.material.emissiveIntensity,e,dt*8);n.scale.setScalar(1+w*.35)})});
+  let j=0;for(let s=0;s<S.segL.length;s++){const l=S.segL[s],w=Math.exp(-Math.pow(S.ph-l-1,2)/.25);c.setRGB(.2+.6*w,.2+.45*w,.45+.55*w);col.setXYZ(j++,c.r,c.g,c.b);col.setXYZ(j++,c.r,c.g,c.b)}col.needsUpdate=true;
+  S.outL.forEach((l,i)=>{const on=S.k>=2&&i===2;l.el.style.opacity=S.k>=2?(on?1:.35):.7;l.el.style.background=on?'#FF4D6A':'';l.el.style.color=on?'#fff':''});
+  S.doc.visible=S.k===3||S.k===9;S.docL.el.style.opacity=S.doc.visible?1:0;S.ins.forEach(f=>{f.to=S.k===0?1:.7})},
+ enter(S){S.k=-1}});
+
+/* ---------- start ---------- */
+
+
+/* ---------- icons ---------- */
+const ICON={pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.6 4.2 4.2 0 0 0 7 18z"/>',doctor:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1M12 15.5v4M10 17.5h4"/>',
+ watch:'<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3M9.5 12h1.5l1-2 1 3.5 1-1.5h.5"/>',patch:'<rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>',
+ drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M8 15h2l1-2 1.5 3 1-1H16"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',chart:'<path d="M4 4v16h16M7 15l4-4 3 3 5-6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bug:'<rect x="8" y="7" width="8" height="13" rx="4"/><path d="M12 7V5M9 3.5l1.5 2M15 3.5l-1.5 2M4 11h4M16 11h4M4 17h4M16 17h4M12 11v9"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3 3 3 0 0 1-3-3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+$$('svg[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[s.dataset.i]||''});
+
+/* ---------- shared helpers ---------- */
+const CTRL={};
+function listOn(el,k){let hit=null;$$('[data-list] [data-k]',el).forEach(li=>{const on=k!=null&&String(li.dataset.k)===String(k);li.classList.toggle('on',on);if(on)hit=li});
+ const pn=$('.panel',el);if(hit&&pn&&pn.scrollHeight>pn.clientHeight+4){const a=hit.getBoundingClientRect(),b=pn.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)pn.scrollTo({top:pn.scrollTop+a.top-b.top-40,behavior:'smooth'})}}
+function listClick(el,R,map){$$('[data-list] [data-k]',el).forEach(li=>li.addEventListener('click',e=>{e.stopPropagation();auInit();const i=map?map(li.dataset.k):+li.dataset.k;if(i>=0)R.play(i)}))}
+function Loop(fn){let id=0,on=false,last=0;const f=now=>{if(!on)return;const dt=Math.min(.05,(now-last)/1000);last=now;fn(dt,now/1000);id=requestAnimationFrame(f)};return {start(){if(on)return;on=true;last=performance.now();id=requestAnimationFrame(f)},stop(){on=false;cancelAnimationFrame(id)}}}
+function fitCanvas(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return {w,h,d}}
+function sceneSlide(el,chapters,opts){opts=opts||{};const R=Runner(el,chapters,{color:'var(--c)',setup:opts.setup});listClick(el,{play:i=>R.play(i)},opts.map);
+ return {enter(){ENG.mount(el);R.start()},leave(){R.stop();if(opts.leave)opts.leave()},toggle:()=>R.toggle()}}
+
+/* ---------- 2: architecture ---------- */
+CTRL.arch=el=>{const S=()=>ENG.get('arch');const step=k=>{S().act=k;listOn(el,k===9?null:k);if(k===9)$$('[data-list] [data-k]',el).forEach(li=>li.classList.add('on'))};
+ return sceneSlide(el,[
+  {k:'1 · Sense',run:async x=>{step(0);SFX.up();x.cap('Sense: the body is measured','Wearables, implants and home monitors read heart, oxygen, pressure, glucose');await x.wait(4200)}},
+  {k:'2 · Connect',run:async x=>{step(1);SFX.up();x.cap('Connect: readings leave the device','Bluetooth to a phone or hub, then Wi-Fi or cellular to the internet');await x.wait(4200)}},
+  {k:'3 · Cloud and AI',run:async x=>{step(2);SFX.up();x.cap('Cloud and AI: store and analyse','Secure servers keep the history and look for risky patterns');await x.wait(4200)}},
+  {k:'4 · Act',run:async x=>{step(3);SFX.up();x.cap('Act: the care team responds','Dashboards and alerts help doctors act early','ok');await x.wait(4200)}},
+  {k:'All together',run:async x=>{step(9);SFX.good();x.cap('One loop, all day','Sense → Connect → Cloud and AI → Act, then back to the patient','ok');await x.wait(5200)}}
+ ],{setup:()=>step(-1)})};
+
+/* ---------- 3: body sensors ---------- */
+CTRL.body=el=>{const K=['watch','patch','cgm','pace','ilr','home'];const step=k=>{bodyFocus(k);listOn(el,k)};
+ const ch=[
+  {k:'Overview',run:async x=>{step(null);bodyFocus('all');x.cap('Sensors on, in and around the body','Six common devices, three families');await x.wait(4200)}},
+  {k:'Watch',run:async x=>{step('watch');SFX.up();x.cap('Wearable · smartwatch','Green light (PPG) gives heart rate and SpO₂; electrodes record a one-lead ECG');await x.wait(4800)}},
+  {k:'Patch',run:async x=>{step('patch');SFX.up();x.cap('Wearable · ECG patch','Worn for days, records every heartbeat, breathing and temperature');await x.wait(4800)}},
+  {k:'CGM',run:async x=>{step('cgm');SFX.up();x.cap('Wearable · continuous glucose monitor','A thin filament under the skin reads glucose every few minutes');await x.wait(4800)}},
+  {k:'Pacemaker',run:async x=>{step('pace');SFX.up();x.cap('Implantable · pacemaker','Under the collarbone, a lead to the heart. Paces and records rhythm for years','gold');await x.wait(5200)}},
+  {k:'Loop rec.',run:async x=>{step('ilr');SFX.up();x.cap('Implantable · insertable cardiac monitor','About the size of a paper clip; records ECG for up to several years');await x.wait(4800)}},
+  {k:'Home',run:async x=>{step('home');SFX.up();x.cap('Remote monitors at home','Blood pressure cuff, pulse oximeter and smart scale send results to the clinic','ok');await x.wait(5200)}}];
+ return sceneSlide(el,ch,{map:k=>K.indexOf(k)+1,setup:()=>step(null),leave:()=>bodyFocus(null)})};
+
+/* ---------- 4: vitals monitor ---------- */
+CTRL.vitals=el=>{const cv={};$$('canvas[data-w]',el).forEach(c=>cv[c.dataset.w]={c,g:c.getContext('2d'),x:0,py:null});
+ const N={hr:72,spo2:98,sys:118,dia:76,rr:14,temp:36.8,glu:5.6},T=Object.assign({},N);let ph=0,rp=0,alarm=false,on=null;
+ const num=k=>$(`.num[data-v="${k}"] b span`,el);
+ const set=o=>Object.assign(T,o);const hi=ks=>{$$('.num',el).forEach(n=>n.classList.toggle('on',ks.includes(n.dataset.v)));$$('.mtab tr[data-v]',el).forEach(r=>r.classList.toggle('on',ks.includes(r.dataset.v)))};
+ const L=Loop((dt,t)=>{for(const k in T)N[k]=lerp(N[k],T[k],Math.min(1,dt*1.5));
+  num('hr').textContent=Math.round(N.hr);num('spo2').textContent=Math.round(N.spo2);num('bp').textContent=Math.round(N.sys)+'/'+Math.round(N.dia);num('rr').textContent=Math.round(N.rr);num('temp').textContent=N.temp.toFixed(1);num('glu').textContent=N.glu.toFixed(1);
+  $(`.num[data-v="spo2"]`,el).classList.toggle('alarm',alarm);
+  ph=(ph+dt*N.hr/60)%1;rp=(rp+dt*N.rr/60)%1;
+  for(const k in cv){const o=cv[k],{w,h,d}=fitCanvas(o.c),g=o.g;let v;
+   if(k==='ecg')v=ecgY(ph);else if(k==='ppg'){const p=(ph+.82)%1;v=Math.exp(-Math.pow(p-.25,2)/.012)*.9+Math.exp(-Math.pow(p-.5,2)/.01)*.32;v*=N.spo2<92?.55:1}else v=.5+.45*Math.sin(rp*Math.PI*2);
+   const y=h*(.78-v*.55);const nx=o.x+dt*w/4.2;g.fillStyle='#020A18';g.fillRect(o.x,0,Math.min(w-o.x,28*d),h);
+   g.strokeStyle=getComputedStyle(o.c.parentNode).getPropertyValue('--wc');g.lineWidth=2.2*d;g.lineJoin='round';g.beginPath();g.moveTo(o.x,o.py==null?y:o.py);g.lineTo(nx,y);g.stroke();o.py=y;o.x=nx;if(o.x>w){o.x=0;o.py=null}}});
+ const R=Runner(el,[
+  {k:'ECG',run:async x=>{set({hr:72,spo2:98,sys:118,dia:76,rr:14});hi(['hr']);x.cap('Heart rate and ECG','Electrodes read the heart\'s electrical signal. Normal at rest: 60 to 100 bpm');await x.wait(4600)}},
+  {k:'SpO₂',run:async x=>{hi(['spo2']);SFX.step();x.cap('Blood oxygen (SpO₂)','Red and infrared light: oxygen-rich blood absorbs them differently. Normal 95 to 100%');await x.wait(4600)}},
+  {k:'BP · RR · Temp',run:async x=>{hi(['bp','rr','temp']);SFX.step();x.cap('Pressure, breathing and temperature','Cuff pressure waves, chest movement, and a thermistor');await x.wait(4600)}},
+  {k:'Glucose',run:async x=>{hi(['glu']);SFX.step();x.cap('Glucose','A CGM enzyme reaction makes a tiny current, read every few minutes');await x.wait(4200)}},
+  {k:'Exercise',run:async x=>{hi(['hr','rr','bp']);set({hr:128,rr:26,sys:146,dia:80,spo2:97});SFX.up();x.cap('During exercise','Heart rate, breathing and pressure rise together. This is normal','gold');await x.wait(5000)}},
+  {k:'Alarm',c:'bad',run:async x=>{hi(['spo2']);set({hr:104,rr:24,sys:124,dia:78,spo2:87});await x.wait(1400);alarm=true;SFX.bad();x.cap('Alarm: SpO₂ below 90%','The system alerts the care team at once, without waiting for a visit','bad');await x.wait(1600);SFX.bad();await x.wait(2400)}},
+  {k:'Recovery',c:'ok',run:async x=>{alarm=false;set({hr:74,rr:15,sys:120,dia:77,spo2:97});hi(['hr','spo2','bp','rr','temp','glu']);SFX.good();x.cap('Back to normal','Continuous data shows the whole story, not one reading','ok');await x.wait(4600)}}
+ ],{setup:()=>{alarm=false;set({hr:72,spo2:98,sys:118,dia:76,rr:14,temp:36.8,glu:5.6});hi([])}});
+ $$('.mtab tr[data-v]',el).forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();R.stop();hi([r.dataset.v])}));
+ return {enter(){ENG.mount(el);L.start();R.start()},leave(){R.stop();L.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- 5: radar comparison ---------- */
+CTRL.types=el=>{const svg=$('#radar',el),ax=['Continuous data','Accuracy','Comfort','Low cost','No surgery'],cx=200,cy=200,R0=118;
+ const D=[[4,3,4,5,5],[5,5,4,1,1],[2,4,3,4,5]],C=['#FF5C7A','#A98BFF','#38D6FF'];
+ const pt=(i,v)=>{const a=-Math.PI/2+i/5*Math.PI*2;return [cx+Math.cos(a)*R0*v/5,cy+Math.sin(a)*R0*v/5]};
+ let h='';for(let r=1;r<=5;r++)h+=`<polygon points="${ax.map((_,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,${r===5?.22:.09})"/>`;
+ ax.forEach((a,i)=>{const p=pt(i,5),q=pt(i,6.15);h+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="rgba(255,255,255,.1)"/><text x="${q[0]}" y="${q[1]+4}" text-anchor="${Math.abs(q[0]-cx)<10?'middle':q[0]>cx?'start':'end'}" fill="#A9BAD6" font-size="13" font-weight="700" font-family="Figtree">${a}</text>`});
+ D.forEach((_,j)=>h+=`<polygon class="rp" data-j="${j}" fill="${C[j]}" fill-opacity=".16" stroke="${C[j]}" stroke-width="2.5" stroke-linejoin="round" points="${ax.map(()=>cx+','+cy).join(' ')}" style="transition:opacity .4s"/>`);
+ svg.innerHTML=h;const polys=$$('.rp',svg);const cur=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],tgt=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
+ const L=Loop(dt=>{polys.forEach((p,j)=>{for(let i=0;i<5;i++)cur[j][i]=lerp(cur[j][i],tgt[j][i],Math.min(1,dt*4));p.setAttribute('points',cur[j].map((v,i)=>pt(i,Math.max(.01,v)).join(',')).join(' '))})});
+ const show=js=>{for(let j=0;j<3;j++){tgt[j]=js.includes(j)?D[j].slice():[0,0,0,0,0];polys[j].style.opacity=js.includes(j)?1:0}$$('.tc',el).forEach(c=>c.classList.toggle('on',js.length===1&&js.includes(+c.dataset.t)))};
+ const R=Runner(el,[
+  {k:'Wearables',run:async x=>{show([0]);SFX.up();x.cap('Wearables','Comfortable, cheap, continuous. Accuracy drops when the person moves');await x.wait(4600)}},
+  {k:'Implantables',run:async x=>{show([1]);SFX.up();x.cap('Implantables','The most accurate and always on, but need surgery and cost more','gold');await x.wait(4600)}},
+  {k:'Remote monitors',run:async x=>{show([2]);SFX.up();x.cap('Remote monitors','Trusted clinical readings at home, but only when the patient uses them');await x.wait(4600)}},
+  {k:'Compare all',c:'ok',run:async x=>{show([0,1,2]);SFX.good();x.cap('No single winner','Doctors combine devices to fit each patient','ok');await x.wait(5200)}}
+ ],{setup:()=>show([])});
+ $$('.tc',el).forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();R.play(+c.dataset.t)}));
+ return {enter(){L.start();R.start()},leave(){R.stop();L.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- 6: Medtronic journey ---------- */
+CTRL.journey=el=>{const step=k=>{journeyStep(k);listOn(el,k)};return sceneSlide(el,[
+  {k:'1 · Device',run:async x=>{step(0);SFX.up();x.cap('The pacemaker records','Rhythm, pacing, lead and battery data are stored inside the device');await x.wait(4600)}},
+  {k:'2 · Bluetooth',run:async x=>{step(1);SFX.up();x.cap('Bluetooth to the phone','BlueSync devices send to the MyCareLink Heart app, automatically');await x.wait(4800)}},
+  {k:'3 · Internet',run:async x=>{step(2);SFX.up();x.cap('Over the internet to CareLink','Wi-Fi or mobile data carries an encrypted transmission to Medtronic\'s network');await x.wait(4800)}},
+  {k:'4 · Clinic',run:async x=>{step(3);SFX.up();x.cap('The clinic reviews','Doctors and nurses open the report on a secure website','ok');await x.wait(4600)}},
+  {k:'5 · Alert',c:'bad',run:async x=>{step(4);SFX.bad();x.cap('Alert between checks','An important event, like a long AF episode, is flagged to the clinic quickly','bad');await x.wait(5600)}}
+ ],{setup:()=>step(-1)})};
+
+/* ---------- 7: clinic dashboard ---------- */
+CTRL.clinic=el=>{const afb=$('#afb',el),txl=$('#txl',el),pst=$('#pst',el),call=$('#call',el),clk=$('#dclock',el);afb.innerHTML='<i></i>'.repeat(14);const bars=$$('i',afb);
+ const card=(d,c)=>$$('.dcard',el).forEach(x=>{x.classList.toggle('on',d===x.dataset.d&&c!=='red');x.classList.toggle('redc',d===x.dataset.d&&c==='red')});
+ const tx=(t,tm,r)=>{const li=document.createElement('li');if(r)li.className='r';li.innerHTML=`<i></i>${esc(t)}<em>${tm}</em>`;txl.prepend(li);while(txl.children.length>4)txl.lastChild.remove()};
+ const count=async(x,id,a,b,suf,dec,ms)=>{const e=$(id,el),t0=performance.now();for(;;){const u=Math.min(1,(performance.now()-t0)/ms);e.textContent=(a+(b-a)*EZ(u)).toFixed(dec)+suf;if(u>=1)break;await x.wait(40)}};
+ const reset=()=>{txl.innerHTML='';tx('Scheduled transmission','Mar 02');bars.forEach(b=>{b.style.height='4%';b.classList.remove('hi')});pst.textContent='STABLE';pst.classList.remove('red');call.classList.remove('on');card(null);clk.textContent='08:00';listOn(el,null);
+  $('#dBat',el).textContent='0 y';$('#dLead',el).textContent='0 Ω';$('#dPace',el).textContent='0%'};
+ const R=Runner(el,[
+  {k:'Scheduled check',run:async x=>{listOn(el,0);card('dev');clk.textContent='08:02';tx('Scheduled transmission · received','08:02');SFX.up();x.cap('A scheduled transmission arrives','The patient did nothing: the device and app sent it from home');
+   await Promise.all([count(x,'#dBat',0,8.2,' y',1,1400),count(x,'#dLead',0,520,' Ω',0,1400),count(x,'#dPace',0,34,'%',0,1400)]);await x.wait(3000)}},
+  {k:'Trends',run:async x=>{listOn(el,1);card('af');x.cap('Trends over two weeks','Atrial fibrillation (AF) burden stays low. Leads and battery are stable');const H=[3,5,2,4,6,3,2,5,4,3,6,4,0,0];for(let i=0;i<14;i++){bars[i].style.height=Math.max(4,H[i]*4)+'%';SFX.tick();await x.wait(140)}await x.wait(3000)}},
+  {k:'AF alert',c:'bad',run:async x=>{listOn(el,2);clk.textContent='02:17';bars[12].style.height='72%';bars[12].classList.add('hi');await x.wait(500);bars[13].style.height='96%';bars[13].classList.add('hi');card('af','red');
+   tx('ALERT · AF episode 6 h 40 min','02:17',true);pst.textContent='ALERT';pst.classList.add('red');SFX.bad();x.cap('Alert: a long AF episode','The device flags it at night; the clinic sees it first thing in the morning','bad');await x.wait(5200)}},
+  {k:'Decision',c:'ok',run:async x=>{listOn(el,3);clk.textContent='08:35';call.classList.add('on');pst.textContent='REVIEWED';pst.classList.remove('red');card('tx');tx('Reviewed by Dr. on call','08:35');SFX.good();x.cap('A human decision','The nurse calls the patient and the doctor reviews the treatment, for example, the stroke-prevention medicine','ok');await x.wait(5600)}}
+ ],{setup:(c,i)=>{reset();if(i>=1){$('#dBat',el).textContent='8.2 y';$('#dLead',el).textContent='520 Ω';$('#dPace',el).textContent='34%';tx('Scheduled transmission · received','08:02')}
+  if(i>=2)[3,5,2,4,6,3,2,5,4,3,6,4,0,0].forEach((h,k)=>bars[k].style.height=Math.max(4,h*4)+'%');if(i>=3){bars[12].style.height='72%';bars[13].style.height='96%';bars[12].classList.add('hi');bars[13].classList.add('hi');tx('ALERT · AF episode 6 h 40 min','02:17',true)}}});
+ listClick(el,R);reset();
+ return {enter(){R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- 8: threats ---------- */
+CTRL.threats=el=>{const step=k=>{threatStep(k);listOn(el,k)};return sceneSlide(el,[
+  {k:'2017 · Radio',c:'bad',run:async x=>{step(0);SFX.bad();x.cap('2017 · Abbott pacemakers','FDA: unauthorized radio commands could change settings or drain the battery. Fixed with firmware','bad');await x.wait(5400)}},
+  {k:'2019 · Telemetry',c:'bad',run:async x=>{step(1);SFX.bad();x.cap('2019 · Medtronic Conexus','No encryption or authentication on the radio link. An attacker nearby could read or change data','bad');await x.wait(5400)}},
+  {k:'Phone app',c:'bad',run:async x=>{step(2);SFX.bad();x.cap('The phone and home network','Lost phones, fake apps and weak Wi-Fi can expose readings','bad');await x.wait(4600)}},
+  {k:'Cloud',c:'bad',run:async x=>{step(3);SFX.bad();x.cap('The cloud','One breach can expose thousands of patients. Ransomware can stop care','bad');await x.wait(4600)}},
+  {k:'People',c:'bad',run:async x=>{step(4);SFX.bad();x.cap('People in the clinic','Phishing, shared passwords and too much access','bad');await x.wait(4600)}}
+ ],{setup:()=>step(-1)})};
+
+/* ---------- 9: shield demo ---------- */
+CTRL.shield=el=>{const box=$('#sh',el),svg=$('#shw',el),peek=$('#peek',el),P={imp:[12,30],ph:[50,30],cl:[88,30],at:[50,62]};
+ svg.setAttribute('viewBox','0 0 100 100');svg.innerHTML=`<line x1="12" y1="30" x2="88" y2="30" stroke="rgba(56,214,255,.45)" stroke-width=".6" stroke-dasharray="2 1.4" vector-effect="non-scaling-stroke"/><path id="atk" d="M50 62 Q 30 52 22 34" fill="none" stroke="rgba(255,77,106,.6)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>`;
+ const lk=l=>$(`.lk[data-l="${l}"]`,el),locks=a=>['enc','auth','upd'].forEach(l=>lk(l).classList.toggle('on',a.includes(l)));
+ const say=(t,c)=>{peek.textContent=t;peek.className='t'+(c?' '+c:'')};
+ const imp=$('.node .bx',el);
+ const fly=async(x,a,b,txt,cls,ms)=>{const d=document.createElement('div');d.className='pk '+(cls||'');d.textContent=txt;box.appendChild(d);const t0=performance.now();
+  try{for(;;){const u=Math.min(1,(performance.now()-t0)/ms),e=EZ(u);d.style.left=lerp(a[0],b[0],e)+'%';d.style.top=(lerp(a[1],b[1],e)-Math.sin(u*Math.PI)*6)+'%';if(u>=1)break;await x.wait(30)}}finally{d.remove()}};
+ const hex=()=>Array.from({length:4},()=>Math.floor(Math.random()*65536).toString(16).padStart(4,'0')).join(' ');
+ const R=Runner(el,[
+  {k:'No protection',c:'bad',run:async x=>{listOn(el,0);locks([]);say('listening…');await fly(x,P.imp,P.ph,'HR 72 · ID 4471','',1500);say('HR=72 bpm  patient=4471  battery=82%');SFX.bad();await x.wait(900);
+   x.cap('Without protection, data is readable','And a fake command is accepted','bad');await fly(x,P.at,P.imp,'SET RATE 150','bad',1400);imp.style.boxShadow='0 0 40px 0 var(--bad)';say('fake command ACCEPTED');SFX.bad();await x.wait(1800);imp.style.boxShadow=''}},
+  {k:'+ Encryption',run:async x=>{listOn(el,1);locks(['enc']);SFX.up();x.cap('Encryption on','AES on the radio, TLS on the internet. The attacker sees noise');say('listening…');
+   for(let i=0;i<2;i++){const h=hex();await fly(x,P.imp,P.ph,h.slice(0,9),'enc',1300);say(h+'  (unreadable)','enc');await x.wait(500)}await fly(x,P.ph,P.cl,'TLS 1.3','enc',1300);await x.wait(1200)}},
+  {k:'+ Authentication',c:'ok',run:async x=>{listOn(el,2);locks(['enc','auth']);SFX.up();x.cap('Authentication on','The implant only obeys paired, trusted devices');await fly(x,P.at,P.imp,'SET RATE 150','bad',1400);
+   say('command REJECTED: sender not paired','blk');SFX.good();await x.wait(2600)}},
+  {k:'+ Signed updates',c:'ok',run:async x=>{listOn(el,3);locks(['enc','auth','upd']);SFX.up();x.cap('Signed updates on','Firmware must carry the maker\'s digital signature');await fly(x,P.at,P.imp,'firmware v9 (fake)','bad',1500);
+   say('update BLOCKED: signature check failed','blk');SFX.good();await x.wait(1400);await fly(x,P.cl,P.imp,'firmware v2.1 signed','enc',1900);say('signed update installed, patient safe','enc');x.cap('Defense in depth','Each layer stops a different attack','ok');await x.wait(2600)}}
+ ],{setup:()=>{locks([]);say('waiting…');listOn(el,null)}});
+ listClick(el,R);
+ return {enter(){R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- 10: laws ---------- */
+CTRL.laws=el=>{const step=k=>{globeTo(k);listOn(el,k)};return sceneSlide(el,[
+  {k:'HIPAA',run:async x=>{step(0);SFX.up();x.cap('United States · HIPAA (1996)','Who may see patient data, and how it must be protected');await x.wait(4800)}},
+  {k:'FDA 524B',run:async x=>{step(1);SFX.up();x.cap('United States · FDA cyber devices (2023)','Before sale: a plan for vulnerabilities, updates and an SBOM');await x.wait(4800)}},
+  {k:'GDPR',run:async x=>{step(2);SFX.up();x.cap('European Union · GDPR (2018)','Health data needs a legal basis such as explicit consent. Heavy fines');await x.wait(4800)}},
+  {k:'Oman PDPL',c:'ok',run:async x=>{step(3);SFX.good();x.cap('Oman · Personal Data Protection Law','Royal Decree 6/2022, in force February 2023. Health data needs a permit','ok');await x.wait(5200)}}
+ ],{setup:()=>step(-1)})};
+
+/* ---------- 11: AI trend ---------- */
+CTRL.trend=el=>{const c=$('#tchart',el),g=c.getContext('2d'),gs=$('#gsvg',el),gl=$('#glab',el),D=120;
+ const rnd=(i,s)=>{const v=Math.sin(i*12.9898+s*78.233)*43758.5453;return v-Math.floor(v)};
+ const imp=[],nhr=[],act=[];for(let i=0;i<D;i++){const n=(rnd(i,1)-.5)*.06,dr=i>72&&i<104?Math.min(1,(i-72)/24):i>=104?Math.max(0,1-(i-104)/12):0;
+  imp.push(.62-dr*.3+n);nhr.push(.32+dr*.2+(rnd(i,2)-.5)*.05);act.push(.5-dr*.22+(rnd(i,3)-.5)*.08)}
+ let shown=0,goal=0,band=0,bandT=0,mark=-1,treat=-1,risk=0,riskT=0;
+ gs.innerHTML=`<path d="M10 64 A50 50 0 0 1 43 17" stroke="#3BE8B0" stroke-width="10" fill="none"/><path d="M45 16 A50 50 0 0 1 75 16" stroke="#FFB547" stroke-width="10" fill="none"/><path d="M77 17 A50 50 0 0 1 110 64" stroke="#FF4D6A" stroke-width="10" fill="none"/><g id="ndl"><line x1="60" y1="64" x2="60" y2="22" stroke="#F2F7FF" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="60" cy="64" r="6" fill="#F2F7FF"/>`;
+ const ndl=$('#ndl',gs);
+ const L=Loop(dt=>{shown=lerp(shown,goal,Math.min(1,dt*1.6));band=lerp(band,bandT,dt*3);risk=lerp(risk,riskT,dt*2.5);ndl.setAttribute('transform',`rotate(${-80+risk*160} 60 64)`);
+  const lab=risk>.7?'High':risk>.35?'Medium':'Low';gl.textContent=lab;gl.style.color=risk>.7?'var(--bad)':risk>.35?'var(--sec)':'var(--ok)';
+  const {w,h,d}=fitCanvas(c);g.clearRect(0,0,w,h);const px=i=>20*d+(w-40*d)*i/(D-1),py=v=>h-(18*d)-(h-46*d)*v;
+  g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(px(0),py(i/4));g.lineTo(px(D-1),py(i/4));g.stroke()}
+  g.fillStyle='#6F84A8';g.font=`600 ${11*d}px JetBrains Mono,monospace`;['day 0','day 30','day 60','day 90','day 120'].forEach((t,i)=>{g.textAlign=i===0?'left':i===4?'right':'center';g.fillText(t,px(i*29.75),h-4*d)});g.textAlign='left';
+  if(band>.01){g.fillStyle=`rgba(169,139,255,${.18*band})`;g.fillRect(px(0),py(.69),px(D-1)-px(0),py(.55)-py(.69));g.fillStyle=`rgba(169,139,255,${.8*band})`;g.fillText('personal normal',px(2),py(.71))}
+  if(mark>=0&&shown>mark){g.fillStyle='rgba(255,77,106,.12)';g.fillRect(px(80),18*d,px(Math.min(shown,100))-px(80),h-36*d);g.fillStyle='#FF4D6A';g.font=`800 ${12*d}px Figtree,sans-serif`;g.fillText('drift detected',px(81),26*d)}
+  if(treat>=0&&shown>treat){g.strokeStyle='#3BE8B0';g.setLineDash([5*d,4*d]);g.beginPath();g.moveTo(px(treat),18*d);g.lineTo(px(treat),h-18*d);g.stroke();g.setLineDash([]);g.fillStyle='#3BE8B0';g.font=`800 ${12*d}px Figtree,sans-serif`;g.textAlign='right';g.fillText('treatment changed',px(treat)-6*d,40*d);g.textAlign='left'}
+  const n=Math.max(1,Math.floor(shown));[[imp,'#38D6FF'],[nhr,'#FF5C7A'],[act,'#3BE8B0']].forEach(s=>{g.strokeStyle=s[1];g.lineWidth=2.4*d;g.lineJoin='round';g.beginPath();for(let i=0;i<n&&i<D;i++){i?g.lineTo(px(i),py(s[0][i])):g.moveTo(px(i),py(s[0][i]))}g.stroke();
+   if(n<D){g.fillStyle=s[1];g.beginPath();g.arc(px(n-1),py(s[0][n-1]),4*d,0,7);g.fill()}})});
+ const R=Runner(el,[
+  {k:'1 · Baseline',run:async x=>{listOn(el,0);goal=70;bandT=1;riskT=.1;SFX.up();x.cap('Day 0 to 70: learning what is normal','Fluid level, night heart rate and activity stay inside this patient\'s band');await x.wait(5200)}},
+  {k:'2 · Drift',c:'gold',run:async x=>{listOn(el,1);bandT=1;mark=80;goal=100;riskT=.45;SFX.step();x.cap('Day 80: a slow drift','Impedance falls (fluid building), activity drops, night heart rate rises','gold');await x.wait(5200)}},
+  {k:'3 · Risk score',c:'bad',run:async x=>{listOn(el,2);bandT=1;mark=80;goal=100;riskT=.9;SFX.bad();x.cap('Risk score: HIGH','Signals combined into one 30-day risk, before the patient feels very ill','bad');await x.wait(4800)}},
+  {k:'4 · Act early',c:'ok',run:async x=>{listOn(el,3);bandT=1;mark=80;treat=102;goal=120;riskT=.12;SFX.good();x.cap('Early treatment, no emergency','The doctor changes medicine and the trends return to normal','ok');await x.wait(5600)}}
+ ],{setup:(c,i)=>{shown=goal=i>=2?100:i===1?70:1;bandT=i>0?1:0;band=bandT;mark=-1;treat=-1;riskT=i===2||i===3?.45:0;listOn(el,null)}});
+ listClick(el,R);
+ return {enter(){L.start();R.start()},leave(){R.stop();L.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- 12: AI brain ---------- */
+CTRL.brain=el=>{const S=()=>ENG.get('brain');const step=k=>{S().k=k;listOn(el,k===9?null:k)};const cnt=$('[data-count]',el);
+ const count=async x=>{const n=+cnt.dataset.count,t0=performance.now();for(;;){const u=Math.min(1,(performance.now()-t0)/1600);cnt.textContent=Math.round(n*EZ(u)).toLocaleString('en-US');if(u>=1)break;await x.wait(40)}};
+ return sceneSlide(el,[
+  {k:'Collect',run:async x=>{step(0);SFX.up();x.cap('Collect and clean','Five signals stream in every day, for months or years');count(x).catch(()=>{});await x.wait(4800)}},
+  {k:'Learn',run:async x=>{step(1);SFX.up();x.cap('Learn patterns','The model links past signal patterns to past hospital visits');await x.wait(4800)}},
+  {k:'Predict',c:'bad',run:async x=>{step(2);SFX.bad();x.cap('Predict: high risk in the next 30 days','An alert goes to the clinic with the reasons behind it','bad');await x.wait(4800)}},
+  {k:'Doctor decides',c:'ok',run:async x=>{step(3);SFX.good();x.cap('Human in the loop','The doctor checks the patient and decides. AI only supports','ok');await x.wait(5000)}}
+ ],{setup:(c,i)=>{step(-1);cnt.textContent=i>0?(+cnt.dataset.count).toLocaleString('en-US'):'0'}})};
+
+/* ---------- 13: recap ---------- */
+CTRL.recap=el=>{const cards=$$('.rc',el);const on=n=>cards.forEach((c,i)=>c.classList.toggle('on',i<=n));
+ const R=Runner(el,[
+  {k:'Sensors',run:async x=>{on(0);SFX.up();x.cap('1 · Sensors everywhere','On the body, inside it, and at home');await x.wait(3600)}},
+  {k:'Data journey',run:async x=>{on(1);SFX.up();x.cap('2 · Data reaches the doctor','Device, phone, cloud, clinic');await x.wait(3600)}},
+  {k:'Security',run:async x=>{on(2);SFX.up();x.cap('3 · Security is patient safety','Technology and law work together');await x.wait(3600)}},
+  {k:'AI',c:'ok',run:async x=>{on(3);SFX.good();x.cap('4 · AI sees it early','Weeks of warning, with the doctor in control','ok');await x.wait(4400)}}
+ ],{setup:()=>on(-1)});
+ cards.forEach((c,i)=>c.addEventListener('click',e=>{e.stopPropagation();R.play(i)}));
+ return {enter(){R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- 14: quiz ---------- */
+CTRL.quiz=el=>{const Q=[
+  {q:'Which sensor uses red and infrared light?',o:['ECG electrodes','Pulse oximeter (SpO₂)','Thermistor','Blood pressure cuff'],a:1,x:'Oxygen-rich and oxygen-poor blood absorb red and infrared light differently.'},
+  {q:'How does a BlueSync pacemaker first send its data?',o:['By cable to the hospital','Bluetooth to the MyCareLink Heart app','USB to a laptop','It cannot send data'],a:1,x:'The phone app then sends it over Wi-Fi or mobile data to CareLink.'},
+  {q:'What did the FDA find in the 2019 Medtronic case?',o:['No encryption or authentication','A battery fire','A GDPR fine','A cracked screen'],a:0,x:'The Conexus radio protocol did not encrypt or authenticate. No harm was reported.'},
+  {q:'What does Medtronic TriageHF estimate?',o:['Battery life','Daily step count','30-day heart-failure risk','Blood glucose'],a:2,x:'It combines device signals into a high, medium or low 30-day risk.'}];
+ const qn=$('#qn',el),qq=$('#qq',el),qo=$('#qo',el),qx=$('#qx',el),sc=$$('#score i',el),capT=$('.cap .t',el),capD=$('.cap .d',el),chips=$('.chips',el);let i=0,res=[],tm=[];
+ const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+ chips.innerHTML='<button class="chip" id="qr1">Restart</button><button class="chip" id="qnx">Next question</button>';
+ const show=()=>{clr();const d=Q[i];qn.textContent=`Question ${i+1} of ${Q.length}`;qq.textContent=d.q;qx.innerHTML='';qo.innerHTML='';
+  d.o.forEach((t,j)=>{const b=document.createElement('button');b.innerHTML=`<i>${'ABCD'[j]}</i>${esc(t)}`;b.onclick=e=>{e.stopPropagation();auInit();pick(j)};qo.appendChild(b)});
+  sc.forEach((s,k)=>{s.className=res[k]==null?(k===i?'cur':''):res[k]?'ok':'no'});capT.textContent='Question '+(i+1);capD.textContent='Ask the room, then tap an answer';$('.cap .bar i',el).style.width=((i+1)/Q.length*100)+'%';
+  if(auto)tm.push(setTimeout(()=>pick(Q[i].a,true),7000))};
+ const pick=(j,silent)=>{if(res[i]!=null)return;clr();const d=Q[i],bs=$$('button',qo);res[i]=j===d.a;bs[d.a].classList.add('ok');if(j!==d.a)bs[j].classList.add('no');
+  if(!silent)(res[i]?SFX.good:SFX.bad)();qx.innerHTML=`<b>${res[i]?'Correct.':'Answer: '+esc(d.o[d.a])+'.'}</b> ${esc(d.x)}`;sc[i].className=res[i]?'ok':'no';
+  const ok=res.filter(Boolean).length;if(i===Q.length-1){capT.textContent=`Score: ${ok} / ${Q.length}`;capD.textContent='Thank you for playing'}
+  if(auto)tm.push(setTimeout(()=>{if(i<Q.length-1){i++;show()}else slideDone(el)},4200))};
+ $('#qr1',el).onclick=e=>{e.stopPropagation();i=0;res=[];show()};$('#qnx',el).onclick=e=>{e.stopPropagation();if(i<Q.length-1){i++;show()}};
+ return {enter(){i=0;res=[];show()},leave(){clr()}}};
+
+/* ---------- hero + thanks ---------- */
+CTRL.hero=el=>({enter(){ENG.mount(el);clearTimeout(el._t);el._t=setTimeout(()=>slideDone(el),9000)},leave(){clearTimeout(el._t)}});
+CTRL.thanks=el=>({enter(){ENG.mount(el)},leave(){}});
+
+
+/* ---------- speaker notes (about 15 minutes) ---------- */
+const NOTES=[
+ '[Bilarab · 0:45] Good morning everyone. We are Group 3, and our topic is IIoT-enabled remote health monitoring and smart healthcare. I am Bilarab Almusallami and I will cover the sensors and the vital signs they measure. Theeyazan will explain how Medtronic sends pacemaker data to doctors, and the security risks. Alwalid will cover the laws and how AI uses long-term data to warn doctors early.',
+ '[Bilarab · 1:00] First, the big picture. IIoT in healthcare has four layers. Sense: devices measure the body. Connect: Bluetooth, Wi-Fi or cellular carry the reading out. Cloud and AI: secure servers store the history and look for patterns. Act: doctors get dashboards and alerts. The result is care that follows the patient home, all day, not only during a hospital visit. These four layers are also our roadmap for today.',
+ '[Bilarab · 1:15] There are three families of sensors. Wearables sit on the body: a smartwatch uses light to read heart rate and oxygen, and electrodes for a one-lead ECG. An ECG patch records every heartbeat for days. A CGM reads glucose under the skin every few minutes. Implantables sit inside the body: a pacemaker under the collarbone keeps the rhythm safe and records it for years, and an insertable monitor, about the size of a paper clip, records ECG. Remote monitors are home devices like a blood pressure cuff, a pulse oximeter and a smart scale.',
+ '[Bilarab · 1:00] These are the vital signs. Heart rate and ECG come from electrodes. Oxygen saturation, SpO2, uses red and infrared light. Blood pressure comes from pressure waves in a cuff. Breathing rate from chest movement. Temperature from a thermistor. Glucose from an enzyme reaction. Watch the monitor: during exercise the numbers rise, which is normal. When oxygen drops below 90 percent the system raises an alarm straight away. This is the value of continuous monitoring.',
+ '[Bilarab · 0:50] Each family has a trade-off. Wearables are cheap and comfortable but noisy when the person moves. Implants are the most accurate and always on, but need surgery. Remote monitors give trusted readings but only when the patient uses them. The scores on the chart are a simple teaching scale. Now Theeyazan will show how this data actually reaches the doctor.',
+ '[Theeyazan · 1:20] Thank you Bilarab. Let us follow one real example: a Medtronic pacemaker with BlueSync technology. Step one, the device records rhythm, pacing, lead and battery data. Step two, it sends the data by Bluetooth Low Energy to the MyCareLink Heart app on the patient\'s phone. Older devices use a bedside monitor or the MyCareLink Relay. Step three, the app sends it over Wi-Fi or mobile data to the CareLink network. Step four, the clinic reviews it on a secure website. Step five, important events trigger an alert between planned checks.',
+ '[Theeyazan · 1:10] This is a simplified dashboard with simulated data. First, a scheduled transmission arrives from home, so the patient does not travel. The doctor sees trends: battery, leads, pacing, and atrial fibrillation burden over two weeks. Then at night, the device detects a long AF episode and an alert reaches the clinic. In the morning a nurse calls the patient and the doctor decides on treatment. The data supports the decision, but a person makes it.',
+ '[Theeyazan · 1:20] Now part three, security. Every link in this chain can be attacked. These are real cases. In 2017 the FDA announced that about 465,000 Abbott pacemakers in the US needed a firmware update, because unauthorized radio commands could change settings. In 2019 the FDA warned that Medtronic\'s Conexus radio protocol had no encryption and no authentication. In both cases no patient harm was reported. Phones, the cloud and people are also targets: ransomware, phishing and weak passwords.',
+ '[Theeyazan · 1:10] How do we protect it? Watch what an attacker sees. Without protection the data is readable and a fake command is accepted. With encryption the attacker only sees noise. With authentication, the implant ignores devices that are not paired. With signed updates, fake firmware is blocked, and only the maker\'s signed update installs. This is defense in depth: each layer stops a different attack. And privacy by design means collecting only what is needed. Now Alwalid will explain the laws and AI.',
+ '[Alwalid · 1:10] Thank you Theeyazan. Technology is not enough; the law also protects patients. In the US, HIPAA from 1996 controls who may see health information and how it is protected. Since 2023, section 524B lets the FDA require new connected devices to show a cybersecurity plan, patches, and a software bill of materials. In Europe, GDPR treats health data as a special category, with fines up to 20 million euros or 4 percent of global turnover. Here in Oman, the Personal Data Protection Law, Royal Decree 6 of 2022, in force since February 2023, requires a permit before processing health data. Other challenges are consent, data crossing borders, and old devices that cannot be updated.',
+ '[Alwalid · 1:20] Part four: AI and long-term data. First, the AI learns this patient\'s personal normal over months. Then it detects a slow drift: thoracic impedance falls because fluid builds up in the lungs, activity falls, and night heart rate rises. These changes are small each day, so a person could miss them. The AI combines them into one risk score, here high. The doctor changes treatment early and the emergency is avoided. A real example is Medtronic TriageHF: in its 2013 validation study, high-risk patients had about ten times the hospitalization risk of low-risk patients.',
+ '[Alwalid · 1:00] Inside the AI: the signals are cleaned and lined up, a model learns links between past patterns and past events, then it predicts risk and sends an alert with reasons. Wearables do this at large scale: the Apple Heart Study enrolled 419,297 people, and about half a percent got an irregular rhythm alert. But there are limits: false alarms, bias in training data, and the need to explain the alert. So the doctor always stays in the loop.',
+ '[Alwalid · 0:50] To conclude, four ideas. Sensors are everywhere: on, in and around the body. Data reaches the doctor through the device, phone, cloud and clinic. Security is patient safety, supported by laws like HIPAA, GDPR and Oman\'s PDPL. And AI sees problems early, with the doctor in control. Next comes edge AI, hospital at home with 5G, and digital twins.',
+ '[All · 1:00] Let us check what you remember. Ask the room before tapping. Answers: B, B, A, C.',
+ '[All · Q&A] Thank you for listening. We are happy to take your questions.\nLikely questions:\n1) Can a pacemaker be hacked today? The known cases were fixed by firmware updates; no harm was reported, and new devices must meet FDA cybersecurity rules.\n2) Who owns the data? The patient has rights over it; the hospital and maker must protect it under laws like HIPAA, GDPR and PDPL.\n3) Does AI replace the doctor? No. It gives a risk score and reasons; the doctor decides.\n4) What if there is no internet? The device keeps recording and sends the data when the connection returns.'];
+
+/* ---------- deck ---------- */
+const WHO={B:'Bilarab Almusallami',T:'Theeyazan Al Jabri',W:'Alwalid Al-Mabsali',all:'Group 3'};
+const slides=$$('.slide');let cur=-1,auto=false;const ctl=slides.map(el=>{const f=CTRL[el.dataset.key];return f?f(el):{enter(){ENG.mount(el)},leave(){}}});
+const dots=$('#dots');slides.forEach((el,i)=>{const b=document.createElement('button');b.className=[...el.classList].find(c=>/^p\d$/.test(c))||'';b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',e=>{e.stopPropagation();go(i)});dots.appendChild(b)});
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const prev=cur;if(prev>=0)ctl[prev].leave();cur=i;
+ slides.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('past',k<i);el.setAttribute('aria-hidden',k===i?'false':'true');if(k===i)el.scrollTop=0});
+ const el=slides[i],by=el.dataset.by||'all';$('#who').innerHTML=by==='all'?'<span>Group 3</span>':'Presenter <b>'+WHO[by]+'</b>';$('#part').textContent=el.dataset.part?'· '+el.dataset.part:'';
+ document.body.style.setProperty('--c',getComputedStyle(el).getPropertyValue('--c'));
+ $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));$('#count').textContent=`${i+1} / ${slides.length}`;$('#notes').textContent=NOTES[i]||'';ctl[i].enter();if(prev>=0)SFX.slide();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function slideDone(el){if(auto&&slides[cur]===el){if(cur<slides.length-1)go(cur+1);else setAuto(false)}}
+function setAuto(on){auto=on;$('#bAuto').classList.toggle('on',on);$('#bAuto').setAttribute('aria-pressed',on?'true':'false')}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+$('#bNext').onclick=e=>{e.stopPropagation();auInit();next()};$('#bPrev').onclick=e=>{e.stopPropagation();auInit();prev()};
+$('#bAuto').onclick=e=>{e.stopPropagation();auInit();setAuto(!auto)};$('#bSnd').onclick=e=>{e.stopPropagation();auInit();setSound(!AU.on)};
+$('#bNotes').onclick=e=>{e.stopPropagation();$('#notes').classList.toggle('show')};
+async function full(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
+$('#bFull').onclick=e=>{e.stopPropagation();full()};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;auInit();
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('show');else if(e.key==='f'||e.key==='F')full();else if(e.key==='m'||e.key==='M')setSound(!AU.on);else if(e.key==='a'||e.key==='A')setAuto(!auto);
+ else if(e.key==='p'||e.key==='P'){if(ctl[cur].toggle)ctl[cur].toggle()}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+let sw=null;$('#deck').addEventListener('pointerdown',e=>{auInit();if(e.target.closest('.glc,button,.chips,.panel,.hv'))return;sw={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?next():prev()}});
+
+/* ---------- loop ---------- */
+ENG.init();sndIcon();let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;ENG.frame(dt,now);requestAnimationFrame(tick)}
+const start=parseInt((location.hash||'').slice(1),10);go(start>=1&&start<=slides.length?start-1:0);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
