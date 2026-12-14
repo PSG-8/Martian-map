@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RAFEEQ · IIoT Remote Health Monitoring | Group 3</title>
+<title>IIoT Remote Health Monitoring | Group 3</title>
 <meta name="description" content="Interactive 3D presentation: IIoT-enabled remote health monitoring and smart healthcare. Group 3.">
 <meta name="theme-color" content="#06132A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306132A'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23FF5C7A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -383,12 +383,12 @@ h2 .c{color:var(--c)}
  .stats{grid-template-columns:1fr 1fr 1fr}
 }
 
-/* ===== RAFEEQ v2 ===== */
+/* ===== v2 ===== */
 .brand .bs{font:600 13px var(--fm);color:var(--dim);margin-left:4px;letter-spacing:.02em}
 .cl{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font:700 clamp(11px,.9vw,13px) var(--fm);color:var(--gold);border:1px dashed rgba(255,209,102,.5);padding:3px 10px;border-radius:99px;vertical-align:middle}
 .cl:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.hero h1.rq{margin-top:14px;font-size:clamp(64px,8vw,138px);line-height:.9;letter-spacing:-.03em;background:linear-gradient(95deg,#FF5C7A,#FFD166 48%,#38D6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub1{font:700 clamp(19px,1.8vw,30px)/1.2 var(--fd);margin-top:10px;max-width:24ch}
+.hero h1.rq{margin-top:14px;font-size:clamp(40px,4.4vw,80px);line-height:1.02;letter-spacing:-.03em;background:linear-gradient(95deg,#FF5C7A,#FFD166 48%,#38D6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub1{font:600 clamp(16px,1.35vw,23px)/1.3 var(--fd);margin-top:12px;max-width:36ch;color:var(--ink2,#C9D6EE)}
 .topic{font:600 clamp(12px,1vw,15px) var(--fm);color:var(--net);margin-top:10px}
 .hchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .hchips span{display:inline-flex;align-items:center;gap:6px;font:700 clamp(12px,.95vw,14px) var(--fb);padding:5px 11px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
@@ -478,7 +478,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 .tot b[data-l="1"]{color:var(--gold)}.tot b[data-l="2"]{color:var(--sec)}.tot b[data-l="3"]{color:var(--bad)}
 .tot em{font-style:normal;font:600 12px var(--fm);color:var(--mut)}
 .lad{list-style:none;padding:0;display:grid;gap:4px}
-.lad li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;font:700 clamp(12px,1vw,15px) var(--fd);opacity:.4;transition:all .3s}
+.lad li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;font:700 clamp(12px,1vw,15px) var(--fd);opacity:.62;transition:all .3s}
 .lad li small{margin-left:auto;font:500 11px var(--fb);color:var(--mut)}
 .lad li i{width:10px;height:10px;border-radius:3px;background:var(--ok)}
 .lad li[data-l="1"] i{background:var(--gold)}.lad li[data-l="2"] i{background:var(--sec)}.lad li[data-l="3"] i{background:var(--bad)}
@@ -497,7 +497,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 @media (max-width:900px),(max-aspect-ratio:4/5){
  .brand .bs{display:none}
  .cl{margin:6px 0 0;display:flex;width:max-content}
- .hero h1.rq{font-size:54px}.sub1{font-size:17px}.topic{font-size:11px}.hchips{display:none}
+ .hero-copy>.tagline{display:none}.hero h1.rq{font-size:32px}.sub1{font-size:15px}.topic{font-size:11px}.hchips{display:none}
  .tlr{grid-template-columns:1fr;gap:4px}.tax{margin-left:0}.ev small{font-size:9px}.ev small b{font-size:10px}.ev:not(.show) small{display:none}
  .mn{width:24%}.mn small,.mn .sb{display:none}.mn .bx{width:34px;height:34px;border-radius:10px}.mn .bx svg{width:18px;height:18px}
  .mb{width:40%;padding:7px}.mbh small{display:none}.tt{font-size:9.5px}
@@ -505,11 +505,15 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  .tgs{flex-direction:column}.lad li small{display:none}.phn{display:none}.tot b{font-size:30px}
 }
 
+/* auto-fit for tall side panels */
+.slide.fit1 .il{margin-top:10px;gap:2px}.slide.fit1 .il li{padding:6px 10px}.slide.fit1 .il li>svg{width:32px;height:32px;padding:6px}.slide.fit1 .note{margin-top:8px;padding:9px 12px;font-size:13.5px}.slide.fit1 .head .lead{font-size:clamp(15px,1.12vw,19px);margin-top:6px}
+.slide.fit2 .head h2{font-size:clamp(30px,2.7vw,46px)}.slide.fit2 .il li span{font-size:13px;line-height:1.35}.slide.fit2 .il li b{font-size:15px}
+
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>RAFEEQ<span class="bs">Smart Healthcare IoT</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 17</div></header>
+<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>IIoT Health<span class="bs">Remote Monitoring · Smart Healthcare</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 17</div></header>
 
 <main id="deck">
 
@@ -517,10 +521,10 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 <section class="slide p0" data-key="hero" data-by="all" data-part="">
  <div class="hero"><div class="gl" data-scene="home"></div>
   <div class="hero-copy">
-   <div class="tagline"><i></i>Group 3 · IIoT in Healthcare</div>
-   <h1 class="rq">RAFEEQ</h1>
-   <div class="sub1">An IoT companion that watches over older adults at home</div>
-   <div class="topic">IIoT-Enabled Remote Health Monitoring and Smart Healthcare</div>
+   <div class="tagline"><i></i>Group 3 · Industrial IoT in Healthcare</div>
+   <h1 class="rq">IIoT-Enabled<br>Remote Health Monitoring</h1>
+   <div class="sub1">and Smart Healthcare: sensors, secure data and AI that care for patients at home</div>
+   <div class="topic">Sensors · Medtronic pacemaker · Privacy and law · AI early detection</div>
    <div class="hchips"><span><svg data-i="chip"></svg>ESP32-S3 sensor node</span><span><svg data-i="router"></svg>Raspberry Pi 5 gateway</span><span><svg data-i="topic"></svg>MQTT</span><span><svg data-i="brain"></svg>Edge AI</span></div>
    <div class="team">
     <div class="mem" style="--mc:var(--hr)"><span class="ini">BA</span><div><b>BILARAB SUWAILAM ALMUSALLAMI</b><small>The idea, the sensors and our kit</small></div><i>Part 1</i></div>
@@ -538,7 +542,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
   <div class="vis"><div class="hv"><div class="tl" id="tl">
    <div class="tlh"><span>Scenario · 90 days · simulated</span><em id="tlc">0 of 5 events seen</em></div>
    <div class="tlr" data-r="v"><b><svg data-i="doctor"></svg>Clinic visits only</b><div class="trk"></div></div>
-   <div class="tlr" data-r="r"><b><svg data-i="pulse"></svg>With RAFEEQ</b><div class="trk"><svg class="tll" viewBox="0 0 1000 60" preserveAspectRatio="none"><path id="tlp" d=""/></svg></div></div>
+   <div class="tlr" data-r="r"><b><svg data-i="pulse"></svg>With IIoT</b><div class="trk"><svg class="tll" viewBox="0 0 1000 60" preserveAspectRatio="none"><path id="tlp" d=""/></svg></div></div>
    <div class="tax"><span>Day 0</span><span>Day 30</span><span>Day 60</span><span>Day 90</span></div>
   </div></div></div>
   <div class="cap"><div class="t">The gap</div><div class="d">The story plays by itself</div><div class="bar"><i></i></div></div>
@@ -599,7 +603,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
    <ul class="il dim" data-list="body" style="margin-top:6px">
     <li data-k="home"><svg data-i="home"></svg><div><b>Home devices</b><span>blood pressure cuff, pulse oximeter, smart scale, thermometer</span><div class="vt"><em>BP</em><em>SpO₂</em><em>weight</em><em>temperature</em></div></div></li>
    </ul>
-   <div class="note">Where RAFEEQ fits<small>Our kit is a low-cost wearable plus a home monitor. Medical implants are shown so we can compare.</small></div>
+   <div class="note">Where a home system fits<small>Our kit is a low-cost wearable plus a home monitor. Medical implants are shown so we can compare.</small></div>
   </div>
  </div>
 </section>
@@ -607,7 +611,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 <!-- 6 OUR KIT -->
 <section class="slide p1" data-key="kit" data-by="B" data-part="Part 1 · Our kit">
  <div class="lay">
-  <div class="head"><span class="tagline"><i></i>Part 1 · Our hardware</span><span class="cl">Course · Sensors and embedded systems</span><h2>Seven sensors on one <span class="c">ESP32-S3</span></h2><p class="lead">The RAFEEQ sensor node, wired as we build it. Four sensors share the same two I²C wires.</p></div>
+  <div class="head"><span class="tagline"><i></i>Part 1 · Our hardware</span><span class="cl">Course · Sensors and embedded systems</span><h2>Seven sensors on one <span class="c">ESP32-S3</span></h2><p class="lead">Our example sensor node, wired as we build it. Four sensors share the same two I²C wires.</p></div>
   <div class="vis"><div class="gl" data-scene="kit"></div></div>
   <div class="cap"><div class="t">Sensor kit</div><div class="d">The tour starts by itself</div><div class="bar"><i></i></div></div>
   <div class="chips"></div>
@@ -698,13 +702,13 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <div class="mn pub" data-n="r" style="left:12%;top:50%"><div class="bx"><svg data-i="thermo"></svg></div><b>Room node</b><small>DHT22</small></div>
     <div class="mn pub" data-n="p" style="left:12%;top:82%"><div class="bx"><svg data-i="pill"></svg></div><b>Pill box</b><small>reed switch</small></div>
     <div class="mb" id="mb" style="left:47%;top:50%"><div class="mbh"><svg data-i="router"></svg><div><b>Mosquitto broker</b><small>on the Raspberry Pi 5</small></div></div>
-     <ul class="tt"><li class="t0">rafeeq/</li><li class="t1">p-7f3a/</li><li class="t2" data-t="vitals">vitals</li><li class="t2" data-t="motion">motion</li><li class="t2" data-t="room">room</li><li class="t2" data-t="meds">meds</li><li class="t2" data-t="status">status</li></ul>
+     <ul class="tt"><li class="t0">home/</li><li class="t1">p-7f3a/</li><li class="t2" data-t="vitals">vitals</li><li class="t2" data-t="motion">motion</li><li class="t2" data-t="room">room</li><li class="t2" data-t="meds">meds</li><li class="t2" data-t="status">status</li></ul>
      <span class="mq-q" id="mqq"></span>
     </div>
-    <div class="mn sub" data-n="d" style="left:88%;top:14%"><div class="bx"><svg data-i="chart"></svg></div><b>Dashboard</b><small>Node-RED</small><em class="sb">rafeeq/#</em></div>
-    <div class="mn sub" data-n="a" style="left:88%;top:38%"><div class="bx"><svg data-i="brain"></svg></div><b>AI service</b><small>Python</small><em class="sb">rafeeq/+/vitals</em></div>
-    <div class="mn sub" data-n="t" style="left:88%;top:62%"><div class="bx"><svg data-i="bell"></svg></div><b>Telegram</b><small>alerts</small><em class="sb">rafeeq/+/motion</em></div>
-    <div class="mn sub" data-n="c" style="left:88%;top:86%"><div class="bx"><svg data-i="cloud"></svg></div><b>Cloud bridge</b><small>TLS · port 8883</small><em class="sb">rafeeq/#</em></div>
+    <div class="mn sub" data-n="d" style="left:88%;top:14%"><div class="bx"><svg data-i="chart"></svg></div><b>Dashboard</b><small>Node-RED</small><em class="sb">home/#</em></div>
+    <div class="mn sub" data-n="a" style="left:88%;top:38%"><div class="bx"><svg data-i="brain"></svg></div><b>AI service</b><small>Python</small><em class="sb">home/+/vitals</em></div>
+    <div class="mn sub" data-n="t" style="left:88%;top:62%"><div class="bx"><svg data-i="bell"></svg></div><b>Telegram</b><small>alerts</small><em class="sb">home/+/motion</em></div>
+    <div class="mn sub" data-n="c" style="left:88%;top:86%"><div class="bx"><svg data-i="cloud"></svg></div><b>Cloud bridge</b><small>TLS · port 8883</small><em class="sb">home/#</em></div>
    </div>
    <div class="insp"><span class="ih">PACKET</span><code id="mqi">waiting…</code></div>
   </div></div></div>
@@ -712,7 +716,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
   <div class="chips"></div>
   <div class="panel">
    <ul class="il dim" data-list="mqtt">
-    <li data-k="0"><svg data-i="topic"></svg><div><b>Publish to a topic</b><span>The node sends to <code>rafeeq/p-7f3a/vitals</code>. It does not need to know who listens.</span></div></li>
+    <li data-k="0"><svg data-i="topic"></svg><div><b>Publish to a topic</b><span>The node sends to <code>home/p-7f3a/vitals</code>. It does not need to know who listens.</span></div></li>
     <li data-k="1"><svg data-i="eye"></svg><div><b>Subscribe with wildcards</b><span><code>+</code> matches one level, <code>#</code> matches everything below.</span></div></li>
     <li data-k="2"><svg data-i="check"></svg><div><b>QoS 1 for alarms</b><span>A fall message is resent until the broker replies with PUBACK.</span></div></li>
     <li data-k="3"><svg data-i="bell"></svg><div><b>Last Will (LWT)</b><span>If a node drops off, the broker announces it to everyone.</span></div></li>
@@ -738,7 +742,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <li data-k="3"><svg data-i="doctor"></svg><div><b>4 · The clinic reviews</b><span>Doctors open the report on a secure website.</span></div></li>
     <li data-k="4"><svg data-i="bell"></svg><div><b>5 · Alerts</b><span>Important events trigger an alert to the clinic, between planned checks.</span></div></li>
    </ul>
-   <div class="note">Same pattern as RAFEEQ<small>Medtronic: implant → phone app → CareLink cloud → clinic. RAFEEQ: sensor node → Pi gateway → cloud → nurse and family.</small></div>
+   <div class="note">The general IIoT pattern<small>Medtronic: implant → phone app → CareLink cloud → clinic. Home kit: sensor node → Pi gateway → cloud → nurse and family.</small></div>
   </div>
  </div>
 </section>
@@ -772,7 +776,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <li data-k="2"><svg data-i="bell"></svg><div><b>Alert between checks</b><span>For example, a long atrial fibrillation (AF) episode.</span></div></li>
     <li data-k="3"><svg data-i="doctor"></svg><div><b>Human decision</b><span>The team reviews, calls the patient and changes treatment in clinic.</span></div></li>
    </ul>
-   <div class="note">In RAFEEQ<small>The nurse sees the same kind of view in Node-RED: trends, alerts and who has been contacted.</small></div>
+   <div class="note">In a home system<small>The nurse sees the same kind of view in Node-RED: trends, alerts and who has been contacted.</small></div>
   </div>
  </div>
 </section>
@@ -797,10 +801,10 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  </div>
 </section>
 
-<!-- 13 SECURE RAFEEQ -->
+<!-- 13 SECURE -->
 <section class="slide p3" data-key="secure" data-by="W" data-part="Part 3 · Security">
  <div class="lay">
-  <div class="head"><span class="tagline"><i></i>Part 3 · Protecting RAFEEQ</span><span class="cl">Course · Security by design</span><h2>Four locks on our <span class="c">own system</span></h2><p class="lead">An attacker joins the home Wi-Fi. Watch what they see as each protection is switched on.</p></div>
+  <div class="head"><span class="tagline"><i></i>Part 3 · Securing a health IoT system</span><span class="cl">Course · Security by design</span><h2>Four locks on our <span class="c">own system</span></h2><p class="lead">An attacker joins the home Wi-Fi. Watch what they see as each protection is switched on.</p></div>
   <div class="vis"><div class="hv"><div class="sh" id="sh">
    <svg class="wire" id="shw" preserveAspectRatio="none"></svg>
    <div class="node" style="left:12%;top:30%;--nc:var(--hr)"><div class="bx"><svg data-i="cpu"></svg></div><b>ESP32-S3</b><small>sensor node</small></div>
@@ -838,7 +842,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <div class="law" data-k="1"><span class="fl">US</span><div><b>FDA cyber devices · 2023</b><span>Section 524B: new connected devices must show a cybersecurity plan, patches and a software bill of materials (SBOM).</span></div></div>
     <div class="law" data-k="2"><span class="fl">EU</span><div><b>GDPR · 2018</b><span>Health data is a special category. Fines up to €20 million or 4% of global turnover.</span></div></div>
     <div class="law" data-k="3"><span class="fl">OM</span><div><b>Oman PDPL · 2023</b><span>Royal Decree 6/2022. Health data is sensitive and needs a permit before it is processed.</span></div></div>
-    <div class="law us" data-k="4"><span class="fl">RQ</span><div><b>What it means for RAFEEQ</b><span>Clear consent that can be withdrawn, a permit for health data in Oman, minimum data, and a security plan like 524B asks for.</span></div></div>
+    <div class="law us" data-k="4"><span class="fl">IoT</span><div><b>What it means for any health IoT system</b><span>Clear consent that can be withdrawn, a permit for health data in Oman, minimum data, and a security plan like 524B asks for.</span></div></div>
    </div>
    <div class="gh">Other challenges</div>
    <div class="chal"><em>patient consent</em><em>data sent across borders</em><em>who owns the data</em><em>old devices without updates</em><em>systems that cannot share data</em></div>
@@ -860,7 +864,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
    <div class="alr">
     <div class="tot"><small>Total score</small><b id="alT">0</b><em id="alN">all normal</em></div>
     <ol class="lad"><li data-l="0"><i></i>Normal<small>keep watching</small></li><li data-l="1"><i></i>Watch<small>OLED + family message</small></li><li data-l="2"><i></i>Urgent<small>nurse calls now</small></li><li data-l="3"><i></i>Emergency<small>call 9999</small></li></ol>
-    <div class="phn" id="alP"><b><svg data-i="bell"></svg>RAFEEQ</b><span>All good. Salma is resting.</span></div>
+    <div class="phn" id="alP"><b><svg data-i="bell"></svg>Health alert</b><span>All good. Salma is resting.</span></div>
    </div>
   </div></div></div>
   <div class="cap"><div class="t">Smart alerts</div><div class="d">The cases play by themselves</div><div class="bar"><i></i></div></div>
@@ -925,7 +929,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <li data-k="3"><svg data-i="doctor"></svg><div><b>4 · Act early</b><span>The doctor adjusts treatment and the hospital stay may be avoided.</span></div></li>
    </ul>
    <div class="note">Real example: Medtronic TriageHF<small>Combines fluid index, activity, AF burden, night heart rate and heart rate variability into a high, medium or low 30-day heart-failure risk. In its 2013 validation study, high-risk patients had about 10 times the hospital risk of low-risk ones.</small></div>
-   <div class="note">RAFEEQ does the same, at low cost<small>Night heart rate, SpO₂, activity and skin temperature, each compared with Salma's own baseline.</small></div>
+   <div class="note">A home system can do the same, at low cost<small>Night heart rate, SpO₂, activity and skin temperature, each compared with Salma's own baseline.</small></div>
   </div>
  </div>
 </section>
@@ -934,9 +938,8 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 <section class="slide p0" data-key="thanks" data-by="all" data-part="References">
  <div class="thxw"><div class="gl" data-scene="home2"></div>
   <div class="thx">
-   <div class="tagline"><i></i>Group 3 · RAFEEQ</div>
+   <div class="tagline"><i></i>Group 3 · IIoT Remote Health Monitoring</div>
    <h1 style="margin-top:14px">Thank you</h1>
-   <div class="q2">Questions?</div>
    <ol class="refs">
     <li><b>Medtronic.</b> (n.d.). MyCareLink Heart app and CareLink remote monitoring network. medtronic.com</li>
     <li><b>Medtronic.</b> (n.d.). TriageHF technology. medtronic.com</li>
@@ -1141,11 +1144,11 @@ function miniEsp(){const g=new THREE.Group();put(g,pcb(.9,.36,0x10131C),0,0,0);p
 function miniPi(){const g=new THREE.Group();put(g,pcb(.85,.56,0x1B6B3A),0,0,0);put(g,box(.42,.05,.36,0xB9C3CE,{metalness:.9,roughness:.3}),-.08,.1,-.02);fins(g,7,.025,.08,.3,.055,-.25,.16,-.02,0x9AA6B4);
  const fan=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.03,24),MAT(0x15171C));put(g,fan,-.08,.22,-.02);put(g,box(.16,.14,.16,0xC9D3E0,{metalness:.9}),.36,.12,-.15);put(g,box(.16,.14,.14,0xC9D3E0,{metalness:.9}),.36,.12,.1);g.userData.fan=fan;return g}
 
-/* ---------- HOME: the RAFEEQ system in one room ---------- */
-function drawOled(ct,S,t,mode){const g=ct.g,w=ct.c.width,h=ct.c.height;g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#FFD34D';g.font=`800 ${h*.2}px JetBrains Mono,monospace`;g.textBaseline='top';g.fillText('RAFEEQ',w*.05,h*.03);
+/* ---------- HOME: the home system in one room ---------- */
+function drawOled(ct,S,t,mode){const g=ct.g,w=ct.c.width,h=ct.c.height;g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#FFD34D';g.font=`800 ${h*.2}px JetBrains Mono,monospace`;g.textBaseline='top';g.fillText('HEALTH',w*.05,h*.03);
  g.fillStyle='#7FE3FF';g.font=`700 ${h*.17}px JetBrains Mono,monospace`;if(mode==='fall'&&Math.sin(t*7)>-.3){g.fillStyle='#FF6F8A';g.fillText('ARE YOU OK?',w*.05,h*.32);g.fillStyle='#7FE3FF';g.fillText('press button',w*.05,h*.58)}
  else{const v=S.vit||{hr:72,spo2:98,skin:36.6,room:31};g.fillText('HR '+v.hr+'  O2 '+v.spo2+'%',w*.05,h*.3);g.fillText('Skin '+v.skin.toFixed(1)+'C',w*.05,h*.52);g.fillText('Room '+v.room+'C',w*.05,h*.74)}ct.t.needsUpdate=true}
-function drawPhoneApp(ct,t,alert){const g=ct.g,w=ct.c.width,h=ct.c.height;g.fillStyle='#071A33';g.fillRect(0,0,w,h);g.fillStyle='#38D6FF';g.font='800 17px Figtree,sans-serif';g.textBaseline='alphabetic';g.fillText('RAFEEQ',14,30);g.fillStyle='#8FB8FF';g.font='600 12px Figtree,sans-serif';g.fillText('Family view',14,48);
+function drawPhoneApp(ct,t,alert){const g=ct.g,w=ct.c.width,h=ct.c.height;g.fillStyle='#071A33';g.fillRect(0,0,w,h);g.fillStyle='#38D6FF';g.font='800 17px Figtree,sans-serif';g.textBaseline='alphabetic';g.fillText('Health Monitor',14,30);g.fillStyle='#8FB8FF';g.font='600 12px Figtree,sans-serif';g.fillText('Family view',14,48);
  g.fillStyle=alert?'#FF4D6A':'#3BE8B0';g.beginPath();g.arc(w/2,118,34,0,7);g.fill();g.strokeStyle='#071A33';g.lineWidth=7;g.lineCap='round';g.beginPath();if(alert){g.moveTo(w/2,100);g.lineTo(w/2,122);g.moveTo(w/2,136);g.lineTo(w/2,137)}else{g.moveTo(w/2-14,118);g.lineTo(w/2-3,129);g.lineTo(w/2+15,106)}g.stroke();
  g.fillStyle='#F2F7FF';g.font='800 16px Figtree';g.textAlign='center';g.fillText(alert?'Check on Mother':'Mother is OK',w/2,180);g.fillStyle='#A9BAD6';g.font='600 12px Figtree';g.fillText(alert?'No answer on device':'HR 72 · SpO2 98% · 31°C',w/2,202);g.textAlign='left';
  g.fillStyle='#14305A';g.fillRect(14,236,w-28,8);g.fillStyle='#38D6FF';g.fillRect(14,236,(w-28)*((t*.3)%1),8);g.fillStyle='#6F84A8';g.font='600 11px Figtree';g.fillText('Updated just now',14,266);ct.t.needsUpdate=true}
@@ -1199,7 +1202,7 @@ function buildHome(S){const sc=S.sc;stageFloor(sc,6.4);S.sp=sparkles(sc,90,6);S.
  const wp=wpos(band,0,.14,0),pp=wpos(pi,0,.3,0),rp=wpos(rt,0,.15,0),cp=cl.position.clone(),fp=ph.position.clone().add(V3(0,.2,0)),np=nu.position.clone().add(V3(0,.25,0));
  S.links=[Flow(sc,arc(wp,pp,.5),COL.net,4,.2),Flow(sc,arc(pp,rp,.6),COL.net,4,.2),Flow(sc,arc(rp,cp,.6),COL.net2,5,.24),Flow(sc,arc(cp,fp,.5),COL.ok,4,.22),Flow(sc,arc(cp,np,.4),COL.ok,4,.22)];
  S.vt=tag(S,'','tg-val tg-vit',H,0,.52);S.vt.el.style.background='rgba(6,19,42,.85)';S.vt.el.style.color='var(--ink)';S.vt.el.style.border='1px solid rgba(59,232,176,.5)';
- S.lab=[tag(S,'Wrist node · ESP32-S3','tg-name tg-s',wl,0,.2),tag(S,'Gateway · Raspberry Pi 5','tg-name tg-s',pi,0,.42),tag(S,'DHT22','tg-name tg-s',dh,0,.26),tag(S,'Cloud','tg-name tg-s',cl,0,.62),tag(S,'Family app','tg-name tg-s',ph,0,.55),tag(S,'Nurse','tg-name tg-s',nu,0,.45)];
+ S.lab=[tag(S,'Wrist node · ESP32-S3','tg-name tg-s',wl,0,-.62),tag(S,'Gateway · Raspberry Pi 5','tg-name tg-s',pi,.1,.62),tag(S,'DHT22','tg-name tg-s',dh,0,.26),tag(S,'Cloud','tg-name tg-s',cl,0,.62),tag(S,'Family app','tg-name tg-s',ph,0,.55),tag(S,'Nurse','tg-name tg-s',nu,0,.45)];
  S.alert=0}
 function frameHome(dt,t,S){const k=RM?0:beatK(t,S.vit.hr);S.heart.scale.setScalar(.12*(1+k*.12));S.hg.material.opacity=.2+k*.5;S.wl.material.opacity=.55+.4*Math.sin(t*6);
  S.links.forEach(l=>l.update(dt));S.waves.forEach((w,i)=>{w.material.opacity=.15+.65*Math.max(0,Math.sin(t*4-i*.9))});S.cloud.position.y=4.45+Math.sin(t*.7)*.06;S.phone.position.y=3.0+Math.sin(t*1.1)*.05;
@@ -1374,7 +1377,7 @@ function buildChain(S){const sc=S.sc;stageFloor(sc,6);sparkles(sc,90,6);
  const doc=person(0xF4F7FF);doc.scale.setScalar(1.05);doc.position.set(3.75,0,.75);doc.rotation.y=-2.6;sc.add(doc);
  const P0=V3(-3.25,1.87,.15),P1=V3(-1.3,1.4,.1),P2=V3(.9,2.8,-.2),P3=V3(3.1,1.6,0);S.P=[P0,P1,P2,P3];
  S.links=[Flow(sc,arc(P0,P1,.6),COL.net,4,.22),Flow(sc,arc(P1,P2,1),COL.net2,5,.25),Flow(sc,arc(P2,P3,1),COL.ok,5,.25)];
- S.labels2=[tag(S,'Pacemaker','tg-name',pace,0,.42),tag(S,'Phone app or Relay','tg-name',ph,0,.72),tag(S,'CareLink network','tg-name',cl,0,.78),tag(S,'Clinic','tg-name',mon,0,.62)];
+ S.labels2=[tag(S,'1 · Pacemaker','tg-name',man,0,2.25),tag(S,'2 · Phone app / Relay','tg-name',ped,0,-.62),tag(S,'3 · CareLink network','tg-name',cl,0,-.62),tag(S,'4 · Clinic','tg-name',desk,-.5,-1.02)];
  S.alert=0;S.mode='ok'}
 function drawPhone(S,t){const g=S.ptx.g;g.fillStyle='#071A33';g.fillRect(0,0,160,300);g.fillStyle='#38D6FF';g.font='700 15px Figtree,sans-serif';g.fillText('MyCareLink',14,30);g.fillStyle='#8FB8FF';g.font='600 12px Figtree,sans-serif';g.fillText('Heart app',14,48);
  g.fillStyle='#FF5C7A';g.beginPath();g.arc(80,118,30+beatK(t,72)*4,0,7);g.fill();g.fillStyle='#fff';g.font='800 18px Figtree';g.textAlign='center';g.fillText('72',80,124);g.textAlign='left';
@@ -1384,15 +1387,15 @@ function drawMon(S,t,red){const g=S.mtx.g;g.fillStyle=red?'#2A0712':'#04101F';g.
  if(red&&Math.sin(t*8)>0){g.fillStyle='#FF4D6A';g.fillRect(14,150,292,36);g.fillStyle='#fff';g.font='800 17px Figtree';g.fillText('ALERT · AF episode > 6 h',28,174)}else{g.fillStyle='#6F84A8';g.font='600 14px JetBrains Mono,monospace';g.fillText(red?'':'Battery OK · Leads OK',14,176)}S.mtx.t.needsUpdate=true}
 function frameChain(dt,t,S){const b=RM?0:beatK(t,72);S.h.scale.setScalar(.1*(1+b*.14));S.pg.material.opacity=.25+b*.5;S.cloud.position.y=2.9+Math.sin(t*.7)*.05;S.links.forEach(l=>l.update(dt));
  if(!S._d||t-S._d>.06){S._d=t;drawPhone(S,t);drawMon(S,t,S.alert>0)}}
-ENG.reg('journey',{cam:{az:0,el:.14,r:3.45,rm:4.4,tx:0,ty:1.65,fov:30,sway:.14},build(S){buildChain(S)},frame:frameChain,
+ENG.reg('journey',{cam:{az:0,el:.14,r:3.45,rm:5.3,tx:0,ty:1.65,fov:30,sway:.14},build(S){buildChain(S)},frame:frameChain,
  enter(S){S.alert=0;S.links.forEach(l=>{l.to=1;l.speed=.32})}});
 function journeyStep(k){const S=ENG.get('journey');S.alert=k===4?1:0;S.links.forEach((l,i)=>{l.to=k<0||k===4?1:(k===0?.15:(i===k-1||k===3&&i===2)?1:.12);l.speed=k===4?.9:.32;l.set(k===4?COL.bad:[COL.net,COL.net2,COL.ok][i])});
  S.pg.scale.setScalar(k===0?1.3:.7)}
-ENG.reg('threats',{cam:{az:0,el:.14,r:3.45,rm:4.4,tx:0,ty:1.65,fov:30,sway:.14},
+ENG.reg('threats',{cam:{az:0,el:.14,r:3.45,rm:5.3,tx:0,ty:1.65,fov:30,sway:.14},
  build(S){buildChain(S);const sc=S.sc;S.att=[];S.mode='ok';
-  const spots=[[S.P[0].clone().add(V3(.2,-.35,.5)),'Radio commands'],[S.P[0].clone().lerp(S.P[1],.5).add(V3(0,.15,.4)),'Eavesdropping'],[S.P[1].clone().add(V3(.15,-.25,.45)),'Fake app, weak Wi-Fi'],[S.P[2].clone().add(V3(.4,-.3,.4)),'Breach, ransomware'],[S.P[3].clone().add(V3(-.9,.35,.5)),'Phishing, insiders']];
+  const spots=[[S.P[0].clone().add(V3(0,1.1,.3)),'Radio commands'],[S.P[0].clone().lerp(S.P[1],.55).add(V3(0,-.45,.4)),'Eavesdropping'],[S.P[1].clone().add(V3(0,.75,.4)),'Fake app, weak Wi-Fi'],[S.P[2].clone().add(V3(1.05,.15,.3)),'Breach, ransomware'],[S.P[3].clone().add(V3(0,1,.4)),'Phishing, insiders']];
   spots.forEach((sp,i)=>{const g=new THREE.Group();g.position.copy(sp[0]);sc.add(g);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.11,0),MAT(COL.bad,{emissive:COL.bad,emissiveIntensity:.8,flatShading:true}));g.add(m);
-   const gl=glowSpr(COL.bad,.8,.4);g.add(gl);const rr=[];for(let j=0;j<2;j++){const r=ring(COL.bad,.3,.02,.5);g.add(r);rr.push(r)}const l=tag(S,sp[1],'tg-name',m,0,-.42);l.el.style.borderColor='rgba(255,77,106,.7)';l.el.style.color='#FFB3C0';
+   const gl=glowSpr(COL.bad,.8,.4);g.add(gl);const rr=[];for(let j=0;j<2;j++){const r=ring(COL.bad,.3,.02,.5);g.add(r);rr.push(r)}const l=tag(S,sp[1],'tg-name',m,0,.3);l.el.style.borderColor='rgba(255,77,106,.7)';l.el.style.color='#FFB3C0';
    S.att.push({g,m,gl,rr,l,on:0})});S.k=-1},
  frame(dt,t,S){frameChain(dt,t,S);S.att.forEach((a,i)=>{const on=S.k===i||S.k===9;a.on=lerp(a.on,on?1:.0,dt*4);a.m.rotation.y=t*2;a.m.rotation.x=t;a.g.scale.setScalar(.6+.4*a.on);a.gl.material.opacity=.12+.5*a.on*(.6+.4*Math.sin(t*6));
   a.rr.forEach((r,j)=>{const u=((t*.8)+j*.5)%1;r.scale.setScalar(.4+u*2.2*a.on);r.material.opacity=(1-u)*.6*a.on;r.lookAt(S.cam.position)});a.l.el.style.opacity=a.on>.5?1:0})},
@@ -1411,11 +1414,11 @@ ENG.reg('globe',{cam:{az:0,el:.12,r:2.2,tx:0,ty:1.9,fov:30,sway:.08},
   const N=5200,land=[],sea=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.39996;const v=V3(Math.cos(th)*r,y,Math.sin(th)*r);(BL.some(b=>dist(v,b[0])<b[1])?land:sea).push(v)}
   const pts=(arr,c,s,o)=>{const p=new Float32Array(arr.length*3);arr.forEach((v,i)=>p.set([v.x*R,v.y*R,v.z*R],i*3));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));return new THREE.Points(g,new THREE.PointsMaterial({color:c,size:s,map:sprTex(),transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}))};
   G.add(pts(land,0x7FE3FF,.075,1));G.add(pts(sea,0x2E5BA8,.035,.4));
-  const pins=[[38,-97,COL.net,'HIPAA · FDA'],[50,10,COL.ai,'GDPR'],[21,57,COL.ok,'Oman PDPL']];S.pins=[];
+  const pins=[[38,-97,COL.net,'HIPAA · FDA'],[50,10,COL.ai,'GDPR'],[21,57,COL.ok,'Oman PDPL',-.38]];S.pins=[];
   pins.forEach(p=>{const v=ll(p[0],p[1]);const g=new THREE.Group();g.position.copy(v.clone().multiplyScalar(R));g.quaternion.setFromUnitVectors(V3(0,1,0),v);G.add(g);
    const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.3,8),new THREE.MeshBasicMaterial({color:p[2]}));st.position.y=.15;g.add(st);const hd=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),MAT(p[2],{emissive:p[2],emissiveIntensity:.8}));hd.position.y=.32;g.add(hd);
    const gl=glowSpr(p[2],.6,.6);gl.position.y=.32;g.add(gl);const rg=ring(p[2],.2,.015,.7);rg.rotation.x=-Math.PI/2;rg.position.y=.005;g.add(rg);
-   const l=tag(S,p[3],'tg-name',hd,0,.16);l.el.style.borderColor='#'+p[2].toString(16).padStart(6,'0');S.pins.push({g,hd,gl,rg,l,v,lat:p[0],lon:p[1]})});
+   const l=tag(S,p[3],'tg-name',hd,0,p[4]||.16);l.el.style.borderColor='#'+p[2].toString(16).padStart(6,'0');S.pins.push({g,hd,gl,rg,l,v,lat:p[0],lon:p[1]})});
   const A=(a,b)=>{const va=a.v.clone().multiplyScalar(R*1.02),vb=b.v.clone().multiplyScalar(R*1.02),m=va.clone().add(vb).normalize().multiplyScalar(R*1.45);return new THREE.QuadraticBezierCurve3(va,m,vb)};
   S.arcs=[Flow(G,A(S.pins[0],S.pins[1]),COL.li,3,.16),Flow(G,A(S.pins[1],S.pins[2]),COL.li,3,.16)];
   S.shield=new THREE.Mesh(new THREE.TorusGeometry(.32,.012,8,64),new THREE.MeshBasicMaterial({color:COL.gold,transparent:true,opacity:.9}));G.add(S.shield);
@@ -1505,12 +1508,12 @@ CTRL.problem=el=>{const EV=[[12,'Night fall','02:40','fall alert to her son in 3
  let d='M0 30';for(let x=5;x<=1000;x+=5){let y=30+Math.sin(x*.21)*2.5;EV.forEach(e=>{const ex=e[0]/90*1000;if(Math.abs(x-ex)<8)y=x<ex?8:52});d+=` L${x} ${y.toFixed(1)}`}
  path.setAttribute('d',d);const L=path.getTotalLength();path.style.strokeDasharray=L;
  let prog=0,goal=0;const loop=Loop(dt=>{prog=lerp(prog,goal,Math.min(1,dt*.9));if(Math.abs(goal-prog)<.002)prog=goal;path.style.strokeDashoffset=L*(1-prog);let n=0;
-  EV.forEach((e,i)=>{const on=prog*90>=e[0];hit[i].classList.toggle('show',on);if(on)n++});if(goal>0)tlc.textContent=`RAFEEQ caught ${n} of 5 events`});
+  EV.forEach((e,i)=>{const on=prog*90>=e[0];hit[i].classList.toggle('show',on);if(on)n++});if(goal>0)tlc.textContent=`IIoT monitoring caught ${n} of 5 events`});
  const reset=()=>{goal=prog=0;path.style.strokeDashoffset=L;miss.forEach(m=>m.classList.remove('show'));hit.forEach(m=>m.classList.remove('show'));tlc.textContent='Visits saw 0 of 5 events';listOn(el,null);el.querySelector('.tl').classList.remove('r')};
  const R=Runner(el,[
   {k:'Visits only',run:async x=>{reset();SFX.up();x.cap('Three visits in 90 days','The doctor sees Salma for a few minutes each time. She feels fine on the day');await x.wait(4200)}},
   {k:'What is missed',c:'bad',run:async x=>{x.cap('Five events happen between visits','A fall at night, a fever, a missed dose, low oxygen, a hot room. Nobody knows','bad');for(const m of miss){m.classList.add('show');SFX.tick();await x.wait(600)}await x.wait(2600)}},
-  {k:'With RAFEEQ',c:'ok',run:async x=>{el.querySelector('.tl').classList.add('r');goal=1;SFX.up();x.cap('RAFEEQ watches all day, every day','Each event is seen and sent to the right person within minutes','ok');await x.wait(6800)}},
+  {k:'With IIoT',c:'ok',run:async x=>{el.querySelector('.tl').classList.add('r');goal=1;SFX.up();x.cap('IIoT monitoring watches all day, every day','Each event is seen and sent to the right person within minutes','ok');await x.wait(6800)}},
   {k:'Who we help',run:async x=>{goal=1;prog=1;el.querySelector('.tl').classList.add('r');miss.forEach(m=>m.classList.add('show'));for(let i=0;i<3;i++){listOn(el,i);x.cap(['Salma, 74','Her son','The clinic nurse'][i],['Stays independent at home, safely','Gets peace of mind, only when it matters','Gets only the alerts that need a person'][i]);SFX.step();await x.wait(3000)}}}
  ],{setup:(c,i)=>{reset();if(i>=1)miss.forEach(m=>m.classList.add('show'));if(i>=3){goal=prog=1}}});
  listClick(el,{play:()=>R.play(3)});
@@ -1569,15 +1572,15 @@ CTRL.mqtt=el=>{const box=$('#mqs',el),svg=$('#mqw',el),ins=$('#mqi',el),qq=$('#m
  const reset=()=>{say('waiting…');topic(null);hot([]);el.querySelector('.mq').classList.remove('wild');node('r').classList.remove('off');line('c').classList.remove('down');qq.textContent='';listOn(el,null)};
  const R=Runner(el,[
   {k:'Publish',run:async x=>{listOn(el,0);hot(['w']);topic('vitals');SFX.up();x.cap('Publish: the node sends to a topic','It does not know or care who is listening');
-   say('PUBLISH rafeeq/p-7f3a/vitals  QoS 0  {"hr":72,"spo2":98,"skin":36.6}');await fly(x,P.w,P.b,'vitals','',1300);hot(['w','d','a','c']);await fan(x,['d','a','c'],'vitals','');
-   topic('room');hot(['r']);say('PUBLISH rafeeq/p-7f3a/room  QoS 0  {"t":27.4,"rh":45}');await fly(x,P.r,P.b,'room','',1200);await fan(x,['d','c'],'room','');await x.wait(1000)}},
+   say('PUBLISH home/p-7f3a/vitals  QoS 0  {"hr":72,"spo2":98,"skin":36.6}');await fly(x,P.w,P.b,'vitals','',1300);hot(['w','d','a','c']);await fan(x,['d','a','c'],'vitals','');
+   topic('room');hot(['r']);say('PUBLISH home/p-7f3a/room  QoS 0  {"t":27.4,"rh":45}');await fly(x,P.r,P.b,'room','',1200);await fan(x,['d','c'],'room','');await x.wait(1000)}},
   {k:'Wildcards',run:async x=>{listOn(el,1);el.querySelector('.mq').classList.add('wild');topic('vitals');SFX.step();x.cap('Subscribe with wildcards','+ is one level (any patient). # is everything below');
    say('vitals → Dashboard (#), AI (+/vitals), Cloud (#). Not Telegram (+/motion)');hot(['w']);await fly(x,P.w,P.b,'vitals','',1200);hot(['d','a','c']);await fan(x,['d','a','c'],'vitals','');await x.wait(2600)}},
   {k:'QoS 1',c:'bad',run:async x=>{listOn(el,2);el.querySelector('.mq').classList.add('wild');topic('motion');hot(['w']);SFX.bad();x.cap('A fall: QoS 1, delivered at least once','The node resends until the broker answers PUBACK','bad');
-   say('PUBLISH rafeeq/p-7f3a/motion  QoS 1  id 42  {"fall":true,"g":3.1}','bad');await fly(x,P.w,P.b,'fall!','bad',1200);say('PUBACK id 42 → node stops resending','ok');await fly(x,P.b,P.w,'PUBACK','enc',900);
+   say('PUBLISH home/p-7f3a/motion  QoS 1  id 42  {"fall":true,"g":3.1}','bad');await fly(x,P.w,P.b,'fall!','bad',1200);say('PUBACK id 42 → node stops resending','ok');await fly(x,P.b,P.w,'PUBACK','enc',900);
    hot(['t','d','c']);await fan(x,['t','d','c'],'fall!','bad');await x.wait(1400)}},
   {k:'Last Will',c:'gold',run:async x=>{listOn(el,3);topic('status');hot([]);await x.wait(500);node('r').classList.add('off');SFX.bad();x.cap('The room node loses power','No goodbye message, but the broker knows','gold');await x.wait(1600);
-   say('LWT  rafeeq/p-7f3a/status  retain  "room-node offline"','bad');hot(['d','c']);await fan(x,['d','c'],'offline','bad');x.cap('Last Will: the broker tells everyone','The nurse sees "room node offline" at once','gold');await x.wait(2400)}},
+   say('LWT  home/p-7f3a/status  retain  "room-node offline"','bad');hot(['d','c']);await fan(x,['d','c'],'offline','bad');x.cap('Last Will: the broker tells everyone','The nurse sees "room node offline" at once','gold');await x.wait(2400)}},
   {k:'Store & forward',c:'ok',run:async x=>{listOn(el,4);node('r').classList.remove('off');line('c').classList.add('down');topic('vitals');SFX.bad();x.cap('The internet goes down','The Pi keeps working: local rules, local alarms, local storage');say('cloud bridge DOWN · messages stored on the Pi');
    for(let i=1;i<=6;i++){qq.textContent=i+' queued';hot(['w']);await fly(x,P.w,P.b,'vitals','',700)}line('c').classList.remove('down');SFX.good();say('bridge UP · TLS 8883 · 6 messages synced','ok');x.cap('Back online: everything syncs','Nothing is lost','ok');
    await Promise.all([0,1,2].map(i=>x.wait(i*250).then(()=>fly(x,P.b,P.c,'sync','enc',900))));qq.textContent='';await x.wait(1600)}}
@@ -1622,14 +1625,14 @@ CTRL.threats=el=>{const step=k=>{threatStep(k);listOn(el,k)};return sceneSlide(e
   {k:'People',c:'bad',run:async x=>{step(4);SFX.bad();x.cap('People in the clinic','Phishing, shared passwords and too much access','bad');await x.wait(4600)}}
  ],{setup:()=>step(-1)})};
 
-/* ---------- 11: securing RAFEEQ ---------- */
+/* ---------- 11: securing the system ---------- */
 CTRL.secure=el=>{const box=$('#sh',el),svg=$('#shw',el),peek=$('#peek',el),P={n:[12,30],g:[50,30],c:[88,30],at:[50,62]},fly=mkFly(box);
  svg.setAttribute('viewBox','0 0 100 100');svg.innerHTML=`<line x1="12" y1="30" x2="88" y2="30" stroke="rgba(56,214,255,.45)" stroke-width=".6" stroke-dasharray="2 1.4" vector-effect="non-scaling-stroke"/><path d="M50 62 Q 30 52 22 34" fill="none" stroke="rgba(255,77,106,.6)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>`;
  const locks=a=>['tls','acl','ota','pid'].forEach(l=>$(`.lk[data-l="${l}"]`,el).classList.toggle('on',a.includes(l)));
  const say=(t,c)=>{peek.textContent=t;peek.className='t'+(c?' '+c:'')};const gw=$$('.node .bx',el)[1];
  const hex=()=>Array.from({length:4},()=>Math.floor(Math.random()*65536).toString(16).padStart(4,'0')).join(' ');
  const R=Runner(el,[
-  {k:'No protection',c:'bad',run:async x=>{listOn(el,0);locks([]);say('listening on port 1883…');await fly(x,P.n,P.g,'salma/vitals','',1500);say('rafeeq/salma/vitals {"hr":72,"spo2":98}');SFX.bad();await x.wait(900);
+  {k:'No protection',c:'bad',run:async x=>{listOn(el,0);locks([]);say('listening on port 1883…');await fly(x,P.n,P.g,'salma/vitals','',1500);say('home/salma/vitals {"hr":72,"spo2":98}');SFX.bad();await x.wait(900);
    x.cap('Plain MQTT: readable, and fakes get in','The attacker reads her name and data, then sends a fake "all fine"','bad');await fly(x,P.at,P.g,'fall:false','bad',1400);gw.style.boxShadow='0 0 40px 0 var(--bad)';say('fake message ACCEPTED by the broker');SFX.bad();await x.wait(1800);gw.style.boxShadow=''}},
   {k:'+ TLS',run:async x=>{listOn(el,1);locks(['tls']);SFX.up();x.cap('TLS on port 8883','The same packets, now encrypted. The attacker sees noise');say('listening…');
    for(let i=0;i<2;i++){const h=hex();await fly(x,P.n,P.g,h.slice(0,9),'enc',1300);say(h+'  (unreadable)','enc');await x.wait(500)}await fly(x,P.g,P.c,'TLS 1.3','enc',1300);await x.wait(1000)}},
@@ -1638,7 +1641,7 @@ CTRL.secure=el=>{const box=$('#sh',el),svg=$('#shw',el),peek=$('#peek',el),P={n:
   {k:'+ Signed OTA',c:'ok',run:async x=>{listOn(el,3);locks(['tls','acl','ota']);SFX.up();x.cap('Secure boot and signed OTA','The ESP32-S3 checks our signature before it runs new firmware');await fly(x,P.at,P.n,'firmware (fake)','bad',1500);
    say('update BLOCKED: signature check failed','blk');SFX.good();await x.wait(1300);await fly(x,P.c,P.n,'v1.2 signed','enc',1800);say('signed update installed','enc');await x.wait(1600)}},
   {k:'+ Pseudonyms',c:'ok',run:async x=>{listOn(el,4);locks(['tls','acl','ota','pid']);SFX.good();x.cap('Pseudonyms: no names on the wire','The topic says p-7f3a. Only the gateway knows it is Salma','ok');await fly(x,P.n,P.g,'p-7f3a','enc',1400);
-   say('rafeeq/p-7f3a/… (encrypted, no name)','enc');await x.wait(1200);x.cap('Defense in depth','Each lock stops a different attack','ok');await x.wait(2600)}}
+   say('home/p-7f3a/… (encrypted, no name)','enc');await x.wait(1200);x.cap('Defense in depth','Each lock stops a different attack','ok');await x.wait(2600)}}
  ],{setup:()=>{locks([]);say('waiting…');listOn(el,null)}});
  listClick(el,R);
  return {enter(){R.start()},leave(){R.stop()},toggle:()=>R.toggle()}};
@@ -1649,7 +1652,7 @@ CTRL.laws=el=>{const step=k=>{globeTo(k);listOn(el,k)};return sceneSlide(el,[
   {k:'FDA 524B',run:async x=>{step(1);SFX.up();x.cap('United States · FDA cyber devices (2023)','Before sale: a plan for vulnerabilities, updates and an SBOM');await x.wait(4800)}},
   {k:'GDPR',run:async x=>{step(2);SFX.up();x.cap('European Union · GDPR (2018)','Health data needs a legal basis such as explicit consent. Heavy fines');await x.wait(4800)}},
   {k:'Oman PDPL',run:async x=>{step(3);SFX.up();x.cap('Oman · Personal Data Protection Law','Royal Decree 6/2022, in force February 2023. Health data needs a permit');await x.wait(5000)}},
-  {k:'For RAFEEQ',c:'ok',run:async x=>{step(4);SFX.good();x.cap('What it means for RAFEEQ','Consent, a permit, minimum data and a security plan from day one','ok');await x.wait(5200)}}
+  {k:'For our system',c:'ok',run:async x=>{step(4);SFX.good();x.cap('What it means for any health IoT system','Consent, a permit, minimum data and a security plan from day one','ok');await x.wait(5200)}}
  ],{setup:()=>step(-1)})};
 
 /* ---------- 13: smart alerts ---------- */
@@ -1746,23 +1749,23 @@ CTRL.tiers=el=>{const step=k=>{const S=ENG.get('tiers');if(S)S.k=k;listOn(el,k==
 
 /* ---------- speaker notes (about 17 minutes, 5 content slides each) ---------- */
 const NOTES=[
- '[All · 0:50] Good morning everyone. We are Group 3, and our topic is IIoT-enabled remote health monitoring and smart healthcare. We did not want to only describe the topic, so we designed a full IoT project around it. Its name is RAFEEQ, which means companion. It is a low-cost IoT system that watches over older adults at home. I will present the idea and the sensors, Theeyazan will present the gateway, MQTT and the Medtronic example, and Alwalid will present security, law, smart alerts and AI.',
- '[Bilarab · 1:00] Here is the problem. Meet Salma, a 74-year-old woman who lives alone. She sees the doctor three times in 90 days, for a few minutes each time. Between the visits, five things happen: a fall at night, a fever, a missed medicine, low oxygen and a very hot room. With visits only, nobody sees any of them. With RAFEEQ, every event is seen and sent to the right person within minutes. By 2030, one in six people in the world will be 60 or older, so this problem is growing.',
- '[Bilarab · 1:00] This is our architecture, using the five-layer IoT model from the course. Perception: the ESP32-S3 with seven sensors, and the OLED and buzzer as actuators. Network: Wi-Fi and Bluetooth, with MQTT messages protected by TLS. Processing: a Raspberry Pi 5 at home runs the broker, the database, the rules and the AI. Application: the family app, the nurse dashboard and Telegram alerts. Business: a home-care service that reduces emergency visits.',
- '[Bilarab · 1:00] First, the sensor types used in healthcare IoT. There are three families. Wearables on the body: a smartwatch uses light to read heart rate and oxygen, an ECG patch records every heartbeat, and a CGM reads glucose. Implantables inside the body: a pacemaker keeps the rhythm safe, and an insertable monitor records ECG for years. Remote monitors at home: a blood pressure cuff, a pulse oximeter and a scale. RAFEEQ is a low-cost wearable plus a home monitor.',
- '[Bilarab · 1:10] This is our own kit, all on one ESP32-S3. The MAX30102 reads heart rate and SpO2 with red and infrared light. The MLX90614 reads skin temperature without contact. The AD8232 gives a one-lead ECG. The MPU6050 detects motion and falls. The DS18B20 is a body temperature probe, and the DHT22 measures the room. Four sensors share the same two I2C wires, each with its own address. The whole node costs about 30 rials, so it is cheap enough for every home.',
+ '[All · 0:50] Good morning everyone. We are Group 3, and our topic is IIoT-enabled remote health monitoring and smart healthcare. We will explain how IIoT lets doctors follow patients at home, between hospital visits. We cover four points: the sensors and vital signs, how Medtronic pacemaker data reaches doctors, privacy, security and the law, and how AI uses long-term data for early detection. To make it clear, we use one example home system all the way through. I will present the idea and the sensors, Theeyazan will present the gateway, MQTT and the Medtronic example, and Alwalid will present security, law, smart alerts and AI.',
+ '[Bilarab · 1:00] Here is the problem. Meet Salma, a 74-year-old woman who lives alone. She sees the doctor three times in 90 days, for a few minutes each time. Between the visits, five things happen: a fall at night, a fever, a missed medicine, low oxygen and a very hot room. With visits only, nobody sees any of them. With IIoT monitoring, every event is seen and sent to the right person within minutes. By 2030, one in six people in the world will be 60 or older, so this problem is growing.',
+ '[Bilarab · 1:00] This is the architecture of an IIoT health system, using the five-layer IoT model from the course. Perception: the ESP32-S3 with seven sensors, and the OLED and buzzer as actuators. Network: Wi-Fi and Bluetooth, with MQTT messages protected by TLS. Processing: a Raspberry Pi 5 at home runs the broker, the database, the rules and the AI. Application: the family app, the nurse dashboard and Telegram alerts. Business: a home-care service that reduces emergency visits.',
+ '[Bilarab · 1:00] First, the sensor types used in healthcare IoT. There are three families. Wearables on the body: a smartwatch uses light to read heart rate and oxygen, an ECG patch records every heartbeat, and a CGM reads glucose. Implantables inside the body: a pacemaker keeps the rhythm safe, and an insertable monitor records ECG for years. Remote monitors at home: a blood pressure cuff, a pulse oximeter and a scale. Our example system is a low-cost wearable plus a home monitor.',
+ '[Bilarab · 1:10] This is an example sensor kit, all on one ESP32-S3. The MAX30102 reads heart rate and SpO2 with red and infrared light. The MLX90614 reads skin temperature without contact. The AD8232 gives a one-lead ECG. The MPU6050 detects motion and falls. The DS18B20 is a body temperature probe, and the DHT22 measures the room. Four sensors share the same two I2C wires, each with its own address. The whole node costs about 30 rials, so it is cheap enough for every home.',
  '[Bilarab · 1:00] This is what our node streams every second. The readings are simulated but follow real sensor behaviour. At rest everything is normal. When Salma walks, her heart rate rises to 112, and the motion sensor explains why, so this is not a problem. If the room reaches 41 degrees and her skin is hot, we give a heat-stress warning, which matters in Omani summers. If SpO2 drops below 90 percent, the nurse is alerted. A fall shows a big spike and then no movement. Now Theeyazan will explain where this data goes.',
  '[Theeyazan · 1:00] Thank you Bilarab. Every node needs a gateway at home. We compared the Raspberry Pi 5 and the NVIDIA Jetson Nano. The Jetson has a strong GPU for camera and video AI. The Pi 5 has a faster CPU, more memory options and a much bigger community. Our data is small numbers every second, not video, so we chose the Raspberry Pi 5. If we add camera fall detection later, we can add the AI HAT+ with 13 or 26 TOPS.',
  '[Theeyazan · 1:10] Our devices talk with MQTT, the main IoT messaging protocol. Nodes publish to topics on the Mosquitto broker on the Pi, and apps subscribe. Plus matches one level and hash matches everything below. A fall is sent with QoS 1, so it is repeated until the broker replies PUBACK. If a node loses power, its Last Will message tells everyone it is offline. And if the internet goes down, the Pi stores the data and syncs to the cloud later over TLS.',
- '[Theeyazan · 1:00] Now a real system: Medtronic. A pacemaker records rhythm, pacing, battery and lead data. BlueSync devices send it by Bluetooth to the MyCareLink Heart app on the phone. The app sends it over the internet to the secure CareLink network. The clinic reviews it on a website, and important events create an alert between planned checks. It is the same pattern as RAFEEQ: device, gateway, cloud, clinic.',
+ '[Theeyazan · 1:00] Now a real system: Medtronic. A pacemaker records rhythm, pacing, battery and lead data. BlueSync devices send it by Bluetooth to the MyCareLink Heart app on the phone. The app sends it over the internet to the secure CareLink network. The clinic reviews it on a website, and important events create an alert between planned checks. This is the general IIoT pattern: device, gateway, cloud, clinic.',
  '[Theeyazan · 1:00] This is how doctors use the data, with a simulated dashboard. A scheduled transmission arrives from home, so the patient does not travel. The doctor looks at trends, not single numbers: battery, leads and AF burden over two weeks. At night the device detects a long AF episode and an alert reaches the clinic. In the morning the nurse calls the patient and the doctor decides on treatment. The data supports the decision, but a person makes it.',
- '[Theeyazan · 1:00] Every link in this chain can be attacked. These are real cases. In 2017 the FDA said about 465,000 Abbott pacemakers in the US needed a firmware update against unauthorized radio commands. In 2019 the FDA warned that Medtronic\'s Conexus radio protocol had no encryption or authentication. No patient harm was reported. Phones, the cloud and people are also targets. Our own kit has the same weak points, and Alwalid will show how we protect it.',
+ '[Theeyazan · 1:00] Every link in this chain can be attacked. These are real cases. In 2017 the FDA said about 465,000 Abbott pacemakers in the US needed a firmware update against unauthorized radio commands. In 2019 the FDA warned that Medtronic\'s Conexus radio protocol had no encryption or authentication. No patient harm was reported. Phones, the cloud and people are also targets. Any home health system has the same weak points, and Alwalid will show how to protect it.',
  '[Alwalid · 1:00] Thank you Theeyazan. Imagine an attacker on the home Wi-Fi. With plain MQTT they can read Salma\'s data and even send a fake message. First lock: TLS on port 8883, so they only see noise. Second: every device has its own login and an access list, so fake messages are refused. Third: secure boot and signed updates, so only our firmware runs. Fourth: pseudonyms, so the topic says p-7f3a, never her name.',
- '[Alwalid · 1:00] Technology is not enough; the law also protects health data. In the US, HIPAA protects patient information, and since 2023 the FDA requires a cybersecurity plan and a software bill of materials for connected devices. In Europe, GDPR treats health data as a special category with heavy fines. In Oman, the Personal Data Protection Law, Royal Decree 6 of 2022, says health data needs a permit. For RAFEEQ this means consent, a permit, minimum data and a security plan from day one.',
+ '[Alwalid · 1:00] Technology is not enough; the law also protects health data. In the US, HIPAA protects patient information, and since 2023 the FDA requires a cybersecurity plan and a software bill of materials for connected devices. In Europe, GDPR treats health data as a special category with heavy fines. In Oman, the Personal Data Protection Law, Royal Decree 6 of 2022, says health data needs a permit. For any health IoT system this means consent, a permit, minimum data and a security plan from day one.',
  '[Alwalid · 1:10] Too many alarms are as bad as none. So each reading gets a score, based on the NEWS2 early-warning chart. Zero to two is normal. Three or four: a message on the OLED and to the family. Five or more, or any single reading that scores three: the nurse calls now. A fall with no reply: emergency, 9999. The smart part is context: if the MPU6050 shows she is walking, a higher heart rate is expected, so there is no false alarm. This is for learning only, not a medical device.',
  '[Alwalid · 1:00] Where should the AI run? We use three tiers. On the ESP32, a tiny TinyML model detects a fall in milliseconds, even with no internet. On the Raspberry Pi, edge AI learns Salma\'s personal baseline, because normal is different for every person. In the cloud, months of data from many homes, with consent and pseudonyms, train risk scores. Real studies show the scale: the Apple Heart Study had more than 419,000 people. But the human stays in the loop: AI suggests, the doctor decides.',
- '[Alwalid · 1:10] Finally, AI and long-term data. The AI first learns what is normal for this patient. Then it notices a slow drift: fluid builds up, activity falls and night heart rate rises. It combines them into one risk score weeks before an emergency, and the doctor changes treatment early. Medtronic TriageHF does this with implant data. RAFEEQ does the same at low cost, using night heart rate, SpO2, activity and skin temperature against her own baseline.',
- '[All · 0:40] To sum up: RAFEEQ uses low-cost sensors, a Raspberry Pi gateway, MQTT, strong security and smart alerts to keep older adults safe at home, between visits. Thank you for listening. We are happy to take your questions.'
+ '[Alwalid · 1:10] Finally, AI and long-term data. The AI first learns what is normal for this patient. Then it notices a slow drift: fluid builds up, activity falls and night heart rate rises. It combines them into one risk score weeks before an emergency, and the doctor changes treatment early. Medtronic TriageHF does this with implant data. A home system can do the same at low cost, using night heart rate, SpO2, activity and skin temperature against her own baseline.',
+ '[All · 0:40] To sum up: IIoT connects sensors on and inside the body to doctors through a gateway and a secure cloud. Medtronic shows it working today. Security and the law protect the data, and AI turns months of data into early warnings. Together they keep patients safe at home, between visits. Thank you for listening.'
 ];
 
 /* ---------- deck ---------- */
@@ -1773,7 +1776,9 @@ function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const
  slides.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('past',k<i);el.setAttribute('aria-hidden',k===i?'false':'true');if(k===i)el.scrollTop=0});
  const el=slides[i],by=el.dataset.by||'all';$('#who').innerHTML=by==='all'?'<span>Group 3</span>':'Presenter <b>'+WHO[by]+'</b>';$('#part').textContent=el.dataset.part?'· '+el.dataset.part:'';
  document.body.style.setProperty('--c',getComputedStyle(el).getPropertyValue('--c'));
- $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));$('#count').textContent=`${i+1} / ${slides.length}`;$('#notes').textContent=NOTES[i]||'';ctl[i].enter();if(prev>=0)SFX.slide();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+ $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));$('#count').textContent=`${i+1} / ${slides.length}`;$('#notes').textContent=NOTES[i]||'';ctl[i].enter();fitPanel(el);if(prev>=0)SFX.slide();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function fitPanel(el){const p=el.querySelector('.panel');el.classList.toggle('fit1',false);el.classList.toggle('fit2',false);if(!p||innerWidth<=900)return;const f=()=>p.scrollHeight>p.clientHeight+2;requestAnimationFrame(()=>{if(!f())return;el.classList.add('fit1');requestAnimationFrame(()=>{if(f())el.classList.add('fit2')})})}
+addEventListener('resize',()=>{const el=$$('.slide')[cur];if(el)fitPanel(el)});
 function slideDone(el){if(auto&&slides[cur]===el){if(cur<slides.length-1)go(cur+1);else setAuto(false)}}
 function setAuto(on){auto=on;$('#bAuto').classList.toggle('on',on);$('#bAuto').setAttribute('aria-pressed',on?'true':'false')}
 const next=()=>go(cur+1),prev=()=>go(cur-1);
