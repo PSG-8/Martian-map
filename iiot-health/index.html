@@ -509,12 +509,12 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>RAFEEQ<span class="bs">Smart Healthcare IoT</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 15</div></header>
+<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>RAFEEQ<span class="bs">Smart Healthcare IoT</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 17</div></header>
 
 <main id="deck">
 
 <!-- 1 HERO -->
-<section class="slide p0" data-key="hero" data-by="B" data-part="">
+<section class="slide p0" data-key="hero" data-by="all" data-part="">
  <div class="hero"><div class="gl" data-scene="home"></div>
   <div class="hero-copy">
    <div class="tagline"><i></i>Group 3 · IIoT in Healthcare</div>
@@ -624,6 +624,44 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <tr data-k="oled"><td>OLED + buzzer</td><td>actuators: show messages and beep</td><td>0x3C · GPIO7</td></tr>
    </table>
    <div class="note">Bus plan<small>I²C uses only GPIO8 (SDA) and GPIO9 (SCL) for four devices, each with its own address. The whole node costs about 30 OMR (approx.).</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 VITALS -->
+<section class="slide p1" data-key="vitals" data-by="B" data-part="Part 1 · Sensors">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 1 · Vital signs</span><span class="cl">Course · Data acquisition</span><h2>From our sensors to <span class="c">live vitals</span></h2><p class="lead">What the node streams every second. The readings are simulated but follow real sensor behaviour.</p></div>
+  <div class="vis"><div class="hv">
+   <div class="mon">
+    <div class="waves">
+     <div class="wv" style="--wc:#3BE8B0"><canvas data-w="ecg"></canvas><span class="wl">ECG · AD8232</span><span class="ws">500 Hz</span></div>
+     <div class="wv" style="--wc:#38D6FF"><canvas data-w="ppg"></canvas><span class="wl">PLETH · MAX30102</span><span class="ws">100 Hz</span></div>
+     <div class="wv" style="--wc:#FFD166"><canvas data-w="mot"></canvas><span class="wl">MOTION · MPU6050</span><span class="ws">|a| in g</span></div>
+    </div>
+    <div class="nums">
+     <div class="num" data-v="hr" style="--wc:#3BE8B0"><small>HR</small><b><span>72</span><sub>bpm</sub></b><em>AD8232 + MAX30102</em></div>
+     <div class="num" data-v="spo2" style="--wc:#38D6FF"><small>SpO₂</small><b><span>98</span><sub>%</sub></b><em>MAX30102</em></div>
+     <div class="num" data-v="skin" style="--wc:#FFB547"><small>SKIN</small><b><span>36.6</span><sub>°C</sub></b><em>MLX90614</em></div>
+     <div class="num" data-v="room" style="--wc:#FF9A8B"><small>ROOM</small><b><span>27</span><sub>°C</sub> <span>45</span><sub>%</sub></b><em>DHT22</em></div>
+     <div class="num" data-v="act" style="--wc:#A98BFF"><small>ACTIVITY</small><b><span>Rest</span></b><em>MPU6050</em></div>
+     <div class="num" data-v="fall" style="--wc:#3BE8B0"><small>STATUS</small><b><span>OK</span></b><em>fall logic</em></div>
+    </div>
+   </div>
+  </div></div>
+  <div class="cap"><div class="t">Live vitals</div><div class="d">The monitor runs by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <table class="mtab">
+    <tr><th>Reading</th><th>Sensor · normal range</th></tr>
+    <tr data-v="hr"><td style="--wc:#3BE8B0"><i></i>Heart rate</td><td>ECG pads or PPG light · 60 to 100 bpm at rest</td></tr>
+    <tr data-v="spo2"><td style="--wc:#38D6FF"><i></i>Oxygen (SpO₂)</td><td>red and infrared light · 95 to 100%</td></tr>
+    <tr data-v="skin"><td style="--wc:#FFB547"><i></i>Skin temperature</td><td>infrared, no contact · reads lower than core</td></tr>
+    <tr data-v="room"><td style="--wc:#FF9A8B"><i></i>Room</td><td>DHT22 · heat risk rises above about 35 °C</td></tr>
+    <tr data-v="act"><td style="--wc:#A98BFF"><i></i>Activity</td><td>accelerometer · rest, walking, lying</td></tr>
+    <tr data-v="fall"><td style="--wc:#3BE8B0"><i></i>Fall</td><td>impact spike, then no movement</td></tr>
+   </table>
+   <div class="note">Why combine sensors?<small>One sensor can be fooled. Motion tells us why the heart rate went up, and the room tells us why the skin is hot.</small></div>
   </div>
  </div>
 </section>
@@ -846,6 +884,26 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  </div>
 </section>
 
+<!-- 15 AI TIERS -->
+<section class="slide p4" data-key="tiers" data-by="W" data-part="Part 4 · AI">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 4 · AI on three tiers</span><span class="cl">Course · Edge AI</span><h2>The right AI in the <span class="c">right place</span></h2><p class="lead">Fast decisions run on the node, personal ones on the gateway, long-term learning in the cloud.</p></div>
+  <div class="vis"><div class="gl" data-scene="tiers"></div></div>
+  <div class="cap"><div class="t">AI tiers</div><div class="d">The tour starts by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="tiers">
+    <li data-k="0"><svg data-i="cpu"></svg><div><b>Tier 1 · TinyML on the ESP32-S3</b><span>A tiny model reads the MPU6050 and spots a fall in milliseconds, even with no Wi-Fi.</span></div></li>
+    <li data-k="1"><svg data-i="router"></svg><div><b>Tier 2 · Edge AI on the Pi 5</b><span>Learns Salma's personal baseline over days and flags anything unusual for her.</span></div></li>
+    <li data-k="2"><svg data-i="cloud"></svg><div><b>Tier 3 · Cloud models</b><span>Months of data from many homes, with consent and pseudonyms, train risk scores.</span></div></li>
+    <li data-k="3"><svg data-i="doctor"></svg><div><b>Human in the loop</b><span>AI suggests. The nurse or doctor decides.</span></div></li>
+   </ul>
+   <div class="stats"><div class="stat"><b data-count="419297">0</b><span>people in the Apple Heart Study (2019)</span></div><div class="stat"><b>0.52%</b><span>got an irregular rhythm alert</span></div><div class="stat"><b>30 days</b><span>risk window in TriageHF</span></div></div>
+   <div class="note">Limits to remember<small>False alarms cause stress, biased training data can miss some groups, and staff need to know why the model raised an alert.</small></div>
+  </div>
+ </div>
+</section>
+
 <!-- 17 AI TREND -->
 <section class="slide p4" data-key="trend" data-by="W" data-part="Part 4 · AI">
  <div class="lay">
@@ -867,13 +925,13 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <li data-k="3"><svg data-i="doctor"></svg><div><b>4 · Act early</b><span>The doctor adjusts treatment and the hospital stay may be avoided.</span></div></li>
    </ul>
    <div class="note">Real example: Medtronic TriageHF<small>Combines fluid index, activity, AF burden, night heart rate and heart rate variability into a high, medium or low 30-day heart-failure risk. In its 2013 validation study, high-risk patients had about 10 times the hospital risk of low-risk ones.</small></div>
-   <div class="note">RAFEEQ: AI on three tiers<small>ESP32-S3 spots falls (TinyML) · Pi 5 learns Salma's own baseline · cloud trains risk scores on months of data. The nurse decides.</small></div>
+   <div class="note">RAFEEQ does the same, at low cost<small>Night heart rate, SpO₂, activity and skin temperature, each compared with Salma's own baseline.</small></div>
   </div>
  </div>
 </section>
 
 <!-- 20 THANKS + REFERENCES -->
-<section class="slide p0" data-key="thanks" data-by="W" data-part="References">
+<section class="slide p0" data-key="thanks" data-by="all" data-part="References">
  <div class="thxw"><div class="gl" data-scene="home2"></div>
   <div class="thx">
    <div class="tagline"><i></i>Group 3 · RAFEEQ</div>
@@ -895,6 +953,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
     <li><b>Raspberry Pi Ltd.</b> (n.d.). Raspberry Pi 5 and AI HAT+ product briefs. raspberrypi.com</li>
     <li><b>NVIDIA.</b> (n.d.). Jetson Nano Developer Kit and Jetson Orin Nano Super Developer Kit. developer.nvidia.com</li>
     <li><b>Analog Devices.</b> (n.d.). MAX30102 pulse oximetry and heart-rate sensor datasheet. analog.com</li>
+    <li><b>Perez, M. V., et al.</b> (2019). Large-scale assessment of a smartwatch to identify atrial fibrillation. <i>New England Journal of Medicine, 381</i>(20), 1909–1917.</li>
     <li><b>Cowie, M. R., et al.</b> (2013). Development and validation of an integrated diagnostic algorithm derived from parameters monitored in implantable devices for identifying patients at risk for heart failure hospitalization. <i>European Heart Journal, 34</i>(31), 2472–2480.</li>
    </ol>
   </div>
@@ -1649,13 +1708,50 @@ CTRL.trend=el=>{const c=$('#tchart',el),g=c.getContext('2d'),gs=$('#gsvg',el),gl
 /* ---------- thanks ---------- */
 CTRL.thanks=el=>({enter(){ENG.mount(el)},leave(){}});
 
-/* ---------- speaker notes (about 15 minutes, 5 slides each) ---------- */
+/* ---------- vitals monitor ---------- */
+CTRL.vitals=el=>{const cv={};$$('canvas[data-w]',el).forEach(c=>cv[c.dataset.w]={c,g:c.getContext('2d'),x:0,py:null});
+ const N={hr:72,spo2:98,skin:36.6,rt:27,rh:45,mot:.1},T=Object.assign({},N);let ph=0,spike=0,alarm=null,act='Rest',st='OK';
+ const sp=k=>$$(`.num[data-v="${k}"] b span`,el);const set=o=>Object.assign(T,o);
+ const hi=ks=>{$$('.num',el).forEach(n=>n.classList.toggle('on',ks.includes(n.dataset.v)));$$('.mtab tr[data-v]',el).forEach(r=>r.classList.toggle('on',ks.includes(r.dataset.v)))};
+ const L=Loop((dt,t)=>{for(const k in T)N[k]=lerp(N[k],T[k],Math.min(1,dt*1.5));spike=Math.max(0,spike-dt*1.2);
+  sp('hr')[0].textContent=Math.round(N.hr);sp('spo2')[0].textContent=Math.round(N.spo2);sp('skin')[0].textContent=N.skin.toFixed(1);sp('room')[0].textContent=Math.round(N.rt);sp('room')[1].textContent=Math.round(N.rh);sp('act')[0].textContent=act;sp('fall')[0].textContent=st;
+  $$('.num',el).forEach(n=>n.classList.toggle('alarm',alarm===n.dataset.v));ph=(ph+dt*N.hr/60)%1;
+  for(const k in cv){const o=cv[k],{w,h,d}=fitCanvas(o.c),g=o.g;let v;
+   if(k==='ecg')v=ecgY(ph);else if(k==='ppg'){const p=(ph+.82)%1;v=(Math.exp(-Math.pow(p-.25,2)/.012)*.9+Math.exp(-Math.pow(p-.5,2)/.01)*.32)*(N.spo2<92?.55:1)}
+   else v=.15+N.mot*(.5+.5*Math.sin(t*11))*(.6+.4*Math.sin(t*3.1))+spike;
+   v=Math.min(1.25,v);const y=h*(.82-v*.6);const nx=o.x+dt*w/4.2;g.fillStyle='#020A18';g.fillRect(o.x,0,Math.min(w-o.x,28*d),h);
+   g.strokeStyle=getComputedStyle(o.c.parentNode).getPropertyValue('--wc');g.lineWidth=2.2*d;g.lineJoin='round';g.beginPath();g.moveTo(o.x,o.py==null?y:o.py);g.lineTo(nx,y);g.stroke();o.py=y;o.x=nx;if(o.x>w){o.x=0;o.py=null}}});
+ const base=()=>{alarm=null;act='Rest';st='OK';set({hr:72,spo2:98,skin:36.6,rt:27,rh:45,mot:.1})};
+ const R=Runner(el,[
+  {k:'Rest',run:async x=>{base();hi(['hr','spo2']);x.cap('Resting: everything normal','Heart rate from ECG and light, oxygen from red and infrared light');await x.wait(4600)}},
+  {k:'Walking',c:'gold',run:async x=>{act='Walking';set({hr:112,mot:.55});hi(['hr','act']);SFX.step();x.cap('Walking: heart rate 112','The MPU6050 shows movement, so a higher heart rate is expected','gold');await x.wait(5000)}},
+  {k:'Heat stress',c:'gold',run:async x=>{act='Rest';set({hr:104,mot:.1,rt:41,rh:30,skin:37.9});hi(['room','skin']);SFX.step();x.cap('Room 41 °C, skin 37.9 °C','Heat-stress warning: drink water, turn on the AC','gold');await x.wait(5000)}},
+  {k:'Low SpO₂',c:'bad',run:async x=>{set({hr:98,rt:27,rh:45,skin:36.7,spo2:89});hi(['spo2']);await x.wait(1300);alarm='spo2';SFX.bad();x.cap('SpO₂ 89%: below 90','The nurse is alerted at once, not at the next visit','bad');await x.wait(4200)}},
+  {k:'Fall',c:'bad',run:async x=>{alarm=null;set({spo2:97,hr:96,mot:.05});hi(['act','fall']);spike=1.1;act='Lying';SFX.bad();await x.wait(900);st='FALL?';alarm='fall';x.cap('Impact spike, then no movement','The OLED asks "Are you OK?" and waits 30 seconds','bad');await x.wait(4400)}},
+  {k:'Recovery',c:'ok',run:async x=>{base();hi(['hr','spo2','skin','room','act','fall']);SFX.good();x.cap('Back to normal','Continuous data tells the whole story, not one reading','ok');await x.wait(4400)}}
+ ],{setup:()=>{base();hi([])}});
+ $$('.mtab tr[data-v]',el).forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();R.stop();hi([r.dataset.v])}));
+ return {enter(){L.start();R.start()},leave(){R.stop();L.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- AI tiers ---------- */
+CTRL.tiers=el=>{const step=k=>{const S=ENG.get('tiers');if(S)S.k=k;listOn(el,k===9?null:k)};const cnt=$('[data-count]',el);
+ const count=async x=>{const n=+cnt.dataset.count,t0=performance.now();for(;;){const u=Math.min(1,(performance.now()-t0)/1600);cnt.textContent=Math.round(n*EZ(u)).toLocaleString('en-US');if(u>=1)break;await x.wait(40)}};
+ return sceneSlide(el,[
+  {k:'Tier 1 · Node',run:async x=>{step(0);SFX.up();x.cap('Tier 1 · TinyML on the ESP32-S3','Spots a fall in milliseconds, even with no Wi-Fi');count(x).catch(()=>{});await x.wait(4800)}},
+  {k:'Tier 2 · Edge',run:async x=>{step(1);SFX.up();x.cap('Tier 2 · Edge AI on the Pi 5','Learns Salma\'s own normal and flags what is unusual for her');await x.wait(4800)}},
+  {k:'Tier 3 · Cloud',run:async x=>{step(2);SFX.up();x.cap('Tier 3 · Cloud models','Months of pseudonymised data from many homes train risk scores');await x.wait(4800)}},
+  {k:'Doctor',c:'ok',run:async x=>{step(3);SFX.good();x.cap('Human in the loop','AI suggests, the nurse or doctor decides','ok');await x.wait(4800)}},
+  {k:'All tiers',c:'ok',run:async x=>{step(9);SFX.good();x.cap('Fast, personal and long-term','Each tier does the job it is best at','ok');await x.wait(5000)}}
+ ],{setup:(c,i)=>{step(-1);cnt.textContent=i>0?(+cnt.dataset.count).toLocaleString('en-US'):'0'}})};
+
+/* ---------- speaker notes (about 17 minutes, 5 content slides each) ---------- */
 const NOTES=[
- '[Bilarab · 0:50] Good morning everyone. We are Group 3, and our topic is IIoT-enabled remote health monitoring and smart healthcare. We did not want to only describe the topic, so we designed a full IoT project around it. Its name is RAFEEQ, which means companion. It is a low-cost IoT system that watches over older adults at home. I will present the idea and the sensors, Theeyazan will present the gateway, MQTT and the Medtronic example, and Alwalid will present security, law, smart alerts and AI.',
+ '[All · 0:50] Good morning everyone. We are Group 3, and our topic is IIoT-enabled remote health monitoring and smart healthcare. We did not want to only describe the topic, so we designed a full IoT project around it. Its name is RAFEEQ, which means companion. It is a low-cost IoT system that watches over older adults at home. I will present the idea and the sensors, Theeyazan will present the gateway, MQTT and the Medtronic example, and Alwalid will present security, law, smart alerts and AI.',
  '[Bilarab · 1:00] Here is the problem. Meet Salma, a 74-year-old woman who lives alone. She sees the doctor three times in 90 days, for a few minutes each time. Between the visits, five things happen: a fall at night, a fever, a missed medicine, low oxygen and a very hot room. With visits only, nobody sees any of them. With RAFEEQ, every event is seen and sent to the right person within minutes. By 2030, one in six people in the world will be 60 or older, so this problem is growing.',
  '[Bilarab · 1:00] This is our architecture, using the five-layer IoT model from the course. Perception: the ESP32-S3 with seven sensors, and the OLED and buzzer as actuators. Network: Wi-Fi and Bluetooth, with MQTT messages protected by TLS. Processing: a Raspberry Pi 5 at home runs the broker, the database, the rules and the AI. Application: the family app, the nurse dashboard and Telegram alerts. Business: a home-care service that reduces emergency visits.',
  '[Bilarab · 1:00] First, the sensor types used in healthcare IoT. There are three families. Wearables on the body: a smartwatch uses light to read heart rate and oxygen, an ECG patch records every heartbeat, and a CGM reads glucose. Implantables inside the body: a pacemaker keeps the rhythm safe, and an insertable monitor records ECG for years. Remote monitors at home: a blood pressure cuff, a pulse oximeter and a scale. RAFEEQ is a low-cost wearable plus a home monitor.',
- '[Bilarab · 1:10] This is our own kit, all on one ESP32-S3. The MAX30102 reads heart rate and SpO2 with red and infrared light. The MLX90614 reads skin temperature without contact. The AD8232 gives a one-lead ECG. The MPU6050 detects motion and falls. The DS18B20 is a body temperature probe, and the DHT22 measures the room. Four sensors share the same two I2C wires, each with its own address. The whole node costs about 30 rials. Now Theeyazan will explain where this data goes.',
+ '[Bilarab · 1:10] This is our own kit, all on one ESP32-S3. The MAX30102 reads heart rate and SpO2 with red and infrared light. The MLX90614 reads skin temperature without contact. The AD8232 gives a one-lead ECG. The MPU6050 detects motion and falls. The DS18B20 is a body temperature probe, and the DHT22 measures the room. Four sensors share the same two I2C wires, each with its own address. The whole node costs about 30 rials, so it is cheap enough for every home.',
+ '[Bilarab · 1:00] This is what our node streams every second. The readings are simulated but follow real sensor behaviour. At rest everything is normal. When Salma walks, her heart rate rises to 112, and the motion sensor explains why, so this is not a problem. If the room reaches 41 degrees and her skin is hot, we give a heat-stress warning, which matters in Omani summers. If SpO2 drops below 90 percent, the nurse is alerted. A fall shows a big spike and then no movement. Now Theeyazan will explain where this data goes.',
  '[Theeyazan · 1:00] Thank you Bilarab. Every node needs a gateway at home. We compared the Raspberry Pi 5 and the NVIDIA Jetson Nano. The Jetson has a strong GPU for camera and video AI. The Pi 5 has a faster CPU, more memory options and a much bigger community. Our data is small numbers every second, not video, so we chose the Raspberry Pi 5. If we add camera fall detection later, we can add the AI HAT+ with 13 or 26 TOPS.',
  '[Theeyazan · 1:10] Our devices talk with MQTT, the main IoT messaging protocol. Nodes publish to topics on the Mosquitto broker on the Pi, and apps subscribe. Plus matches one level and hash matches everything below. A fall is sent with QoS 1, so it is repeated until the broker replies PUBACK. If a node loses power, its Last Will message tells everyone it is offline. And if the internet goes down, the Pi stores the data and syncs to the cloud later over TLS.',
  '[Theeyazan · 1:00] Now a real system: Medtronic. A pacemaker records rhythm, pacing, battery and lead data. BlueSync devices send it by Bluetooth to the MyCareLink Heart app on the phone. The app sends it over the internet to the secure CareLink network. The clinic reviews it on a website, and important events create an alert between planned checks. It is the same pattern as RAFEEQ: device, gateway, cloud, clinic.',
@@ -1664,8 +1760,9 @@ const NOTES=[
  '[Alwalid · 1:00] Thank you Theeyazan. Imagine an attacker on the home Wi-Fi. With plain MQTT they can read Salma\'s data and even send a fake message. First lock: TLS on port 8883, so they only see noise. Second: every device has its own login and an access list, so fake messages are refused. Third: secure boot and signed updates, so only our firmware runs. Fourth: pseudonyms, so the topic says p-7f3a, never her name.',
  '[Alwalid · 1:00] Technology is not enough; the law also protects health data. In the US, HIPAA protects patient information, and since 2023 the FDA requires a cybersecurity plan and a software bill of materials for connected devices. In Europe, GDPR treats health data as a special category with heavy fines. In Oman, the Personal Data Protection Law, Royal Decree 6 of 2022, says health data needs a permit. For RAFEEQ this means consent, a permit, minimum data and a security plan from day one.',
  '[Alwalid · 1:10] Too many alarms are as bad as none. So each reading gets a score, based on the NEWS2 early-warning chart. Zero to two is normal. Three or four: a message on the OLED and to the family. Five or more, or any single reading that scores three: the nurse calls now. A fall with no reply: emergency, 9999. The smart part is context: if the MPU6050 shows she is walking, a higher heart rate is expected, so there is no false alarm. This is for learning only, not a medical device.',
- '[Alwalid · 1:10] Finally, AI and long-term data. The AI first learns what is normal for this patient. Then it notices a slow drift: fluid builds up, activity falls and night heart rate rises. It combines them into one risk score weeks before an emergency, and the doctor changes treatment early. Medtronic TriageHF does this with implant data. RAFEEQ uses AI on three levels: TinyML on the ESP32 for falls, the Pi learns her personal baseline, and the cloud trains on months of data. The doctor always decides.',
- '[Alwalid · 0:40] To sum up: RAFEEQ uses low-cost sensors, a Raspberry Pi gateway, MQTT, strong security and smart alerts to keep older adults safe at home, between visits. Thank you for listening. We are happy to take your questions.'
+ '[Alwalid · 1:00] Where should the AI run? We use three tiers. On the ESP32, a tiny TinyML model detects a fall in milliseconds, even with no internet. On the Raspberry Pi, edge AI learns Salma\'s personal baseline, because normal is different for every person. In the cloud, months of data from many homes, with consent and pseudonyms, train risk scores. Real studies show the scale: the Apple Heart Study had more than 419,000 people. But the human stays in the loop: AI suggests, the doctor decides.',
+ '[Alwalid · 1:10] Finally, AI and long-term data. The AI first learns what is normal for this patient. Then it notices a slow drift: fluid builds up, activity falls and night heart rate rises. It combines them into one risk score weeks before an emergency, and the doctor changes treatment early. Medtronic TriageHF does this with implant data. RAFEEQ does the same at low cost, using night heart rate, SpO2, activity and skin temperature against her own baseline.',
+ '[All · 0:40] To sum up: RAFEEQ uses low-cost sensors, a Raspberry Pi gateway, MQTT, strong security and smart alerts to keep older adults safe at home, between visits. Thank you for listening. We are happy to take your questions.'
 ];
 
 /* ---------- deck ---------- */
