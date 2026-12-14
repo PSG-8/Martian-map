@@ -126,8 +126,6 @@ h2{font:800 clamp(30px,3.4vw,58px)/1.02 var(--fd);letter-spacing:-.03em;margin-t
 .dots button.on{width:26px;border-radius:5px;background:var(--ink)}
 .dots button.s.on{background:var(--st)}.dots button.q.on{background:var(--qu)}
 .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
-#notes{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:min(900px,calc(100% - 24px));max-height:36vh;overflow:auto;z-index:21;padding:18px 22px;border-radius:20px;background:rgba(3,10,24,.95);border:1px solid var(--line);font-size:17px;line-height:1.6;color:#E2DCFF;opacity:0;pointer-events:none;transition:all .35s var(--e)}
-#notes.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 
 @media (max-width:900px),(max-aspect-ratio:4/5){
  .slide{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -509,11 +507,49 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 .slide.fit1 .il{margin-top:10px;gap:2px}.slide.fit1 .il li{padding:6px 10px}.slide.fit1 .il li>svg{width:32px;height:32px;padding:6px}.slide.fit1 .note{margin-top:8px;padding:9px 12px;font-size:13.5px}.slide.fit1 .head .lead{font-size:clamp(15px,1.12vw,19px);margin-top:6px}
 .slide.fit2 .head h2{font-size:clamp(30px,2.7vw,46px)}.slide.fit2 .il li span{font-size:13px;line-height:1.35}.slide.fit2 .il li b{font-size:15px}
 
+/* ---------- agenda road ---------- */
+.agx{position:absolute;inset:0}
+.agp{position:absolute;inset:0;width:100%;height:100%}
+.agb,.agl{fill:none;stroke-width:7;stroke-linecap:round}
+.agb{stroke:rgba(255,255,255,.1);stroke-dasharray:2 14}
+.agl{stroke:var(--c);filter:drop-shadow(0 0 8px var(--c))}
+.agd,.cyd{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent),0 0 26px var(--c);transform:translate(-50%,-50%);z-index:1;animation:pdot 1.2s ease-in-out infinite}
+@keyframes pdot{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--c) 20%,transparent),0 0 34px var(--c)}}
+.ags,.cyn{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;text-align:center;padding:14px 12px;border-radius:20px;background:rgba(6,19,42,.78);border:1px solid var(--line);opacity:.6;transition:all .45s;z-index:2}
+.ags{width:clamp(118px,11.5vw,190px)}
+.ags.on,.cyn.on{opacity:1;border-color:var(--sc);background:color-mix(in srgb,var(--sc) 20%,rgba(6,19,42,.9));box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 22%,transparent),0 14px 40px rgba(0,0,0,.4);transform:translate(-50%,-50%) scale(1.08)}
+.ags.done,.cyn.done{opacity:.9;border-color:color-mix(in srgb,var(--sc) 55%,transparent)}
+.ags>svg,.cyn>svg{width:34px;height:34px;color:var(--sc)}
+.ags b,.cyn b{font:700 clamp(13px,1.05vw,17px)/1.2 var(--fd);color:var(--ink)}
+.ags small{font:600 12px var(--fm);color:var(--sc)}
+.agn{position:absolute;top:-13px;left:-13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sc);color:#061226;font:800 16px var(--fd)}
+.agf{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;pointer-events:none}
+.agf span{display:flex;align-items:center;gap:6px;font:600 12px var(--fm);color:var(--dim)}
+.agf svg{width:16px;height:16px}
+/* ---------- takeaways loop ---------- */
+.cyx{position:absolute;inset:0;container-type:size}
+.cyq{position:absolute;left:50%;top:50%;width:min(94cqh,94cqw);aspect-ratio:1;transform:translate(-50%,-50%)}
+.cyp{position:absolute;inset:0;width:100%;height:100%}
+.cyb,.cyl{fill:none;stroke-width:12;stroke-linecap:round}
+.cyb{stroke:rgba(255,255,255,.08)}
+.cyl{stroke:var(--c);filter:drop-shadow(0 0 10px var(--c))}
+.cyn{min-width:clamp(96px,9vw,150px)}
+.cyc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;display:grid;justify-items:center;gap:6px;text-align:center}
+.cyc>svg{width:40px;height:40px;color:var(--c)}
+.cyc b{font:800 clamp(20px,2vw,34px)/1.05 var(--fd)}
+.cyc span{font:600 clamp(11px,.9vw,14px)/1.35 var(--fm);color:var(--mut)}
+.cyk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cyk span{padding:5px 10px;border-radius:999px;border:1px dashed var(--line);font:600 12px var(--fm);color:var(--mut)}
+@media (max-width:900px){
+ .ags{width:82px;padding:8px 5px;gap:3px}.ags[data-s="0"]{left:15%!important}.ags[data-s="3"]{left:85%!important}.ags.on{transform:translate(-50%,-50%) scale(1.03)}.ags b{font-size:11px}.ags small{display:none}.ags>svg{width:22px;height:22px}.agn{width:24px;height:24px;font-size:13px;top:-10px;left:-10px}
+ .cyn{min-width:0;padding:8px 10px}.cyn>svg{width:22px;height:22px}.cyn b{font-size:12px}.cyc>svg{width:26px;height:26px}.cyc b{font-size:18px}.cyc span{font-size:10px}
+}
+
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>IIoT Health<span class="bs">Remote Monitoring · Smart Healthcare</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 17</div></header>
+<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>IIoT Health<span class="bs">Remote Monitoring · Smart Healthcare</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 19</div></header>
 
 <main id="deck">
 
@@ -527,10 +563,37 @@ code{font:600 .92em var(--fm);color:var(--gold)}
    <div class="topic">Sensors · Medtronic pacemaker · Privacy and law · AI early detection</div>
    <div class="hchips"><span><svg data-i="chip"></svg>ESP32-S3 sensor node</span><span><svg data-i="router"></svg>Raspberry Pi 5 gateway</span><span><svg data-i="topic"></svg>MQTT</span><span><svg data-i="brain"></svg>Edge AI</span></div>
    <div class="team">
-    <div class="mem" style="--mc:var(--hr)"><span class="ini">BA</span><div><b>BILARAB SUWAILAM ALMUSALLAMI</b><small>The idea, the sensors and our kit</small></div><i>Part 1</i></div>
+    <div class="mem" style="--mc:var(--hr)"><span class="ini">BA</span><div><b>BILARAB SUWAILAM ALMUSALLAMI</b><small>The plan, the sensors and the conclusion</small></div><i>Part 1</i></div>
     <div class="mem" style="--mc:var(--net)"><span class="ini">TJ</span><div><b>THEEYAZAN SAIF HAMED AL JABRI</b><small>Gateway, MQTT, Medtronic and threats</small></div><i>Part 2</i></div>
     <div class="mem" style="--mc:var(--ai)"><span class="ini">AM</span><div><b>ALWALID AHMED SALIM AL-MABSALI</b><small>Security, law, smart alerts and AI</small></div><i>Part 3</i></div>
    </div>
+  </div>
+ </div>
+</section>
+
+<!-- AGENDA -->
+<section class="slide p1" data-key="agenda" data-by="B" data-part="Part 1 · The plan">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Part 1 · Our plan</span><span class="cl">Course · IIoT in healthcare</span><h2>Four questions, one <span class="c">connected system</span></h2><p class="lead">Data moves from the body to the doctor. We follow it step by step and answer one question at each stop.</p></div>
+  <div class="vis"><div class="agx" id="agx">
+   <svg class="agp" viewBox="0 0 1000 600" preserveAspectRatio="none"><path class="agb" d="M120,440 C250,440 240,170 370,170 S500,440 630,440 S750,170 880,170"/><path class="agl" id="agl" d="M120,440 C250,440 240,170 370,170 S500,440 630,440 S750,170 880,170"/></svg>
+   <div class="agd" id="agd"></div>
+   <div class="ags" data-s="0" style="left:12%;top:73%;--sc:var(--hr)"><span class="agn">1</span><svg data-i="watch"></svg><b>Sensors and vital signs</b><small>Bilarab</small></div>
+   <div class="ags" data-s="1" style="left:37%;top:28%;--sc:var(--net)"><span class="agn">2</span><svg data-i="doctor"></svg><b>Medtronic data to doctors</b><small>Theeyazan</small></div>
+   <div class="ags" data-s="2" style="left:63%;top:73%;--sc:var(--sec)"><span class="agn">3</span><svg data-i="shield"></svg><b>Privacy, security and law</b><small>Theeyazan · Alwalid</small></div>
+   <div class="ags" data-s="3" style="left:88%;top:28%;--sc:var(--ai)"><span class="agn">4</span><svg data-i="brain"></svg><b>AI and early detection</b><small>Alwalid</small></div>
+   <div class="agf"><span><svg data-i="user"></svg>Patient at home</span><span><svg data-i="doctor"></svg>Doctor in the clinic</span></div>
+  </div></div>
+  <div class="cap"><div class="t">Our plan</div><div class="d">The plan plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="agenda">
+    <li data-k="0"><svg data-i="watch"></svg><div><b>1 · Sensors and vital signs</b><span>Which devices sit on, in and around the body, and what each one measures.</span></div></li>
+    <li data-k="1"><svg data-i="doctor"></svg><div><b>2 · Medtronic: from pacemaker to doctor</b><span>How implant data travels to the clinic and how doctors use it.</span></div></li>
+    <li data-k="2"><svg data-i="shield"></svg><div><b>3 · Privacy, security and regulation</b><span>Real attacks, the protections that stop them, and the laws in the US, Europe and Oman.</span></div></li>
+    <li data-k="3"><svg data-i="brain"></svg><div><b>4 · AI and long-term data</b><span>How months of readings turn into an early warning before an emergency.</span></div></li>
+   </ul>
+   <div class="note">One example runs through the whole talk<small>A wearable sensor node (ESP32-S3), a home gateway (Raspberry Pi 5), MQTT messages and a secure cloud. We compare it with Medtronic's real system.</small></div>
   </div>
  </div>
 </section>
@@ -934,6 +997,35 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  </div>
 </section>
 
+<!-- TAKEAWAYS -->
+<section class="slide p1" data-key="takeaways" data-by="B" data-part="Conclusion">
+ <div class="lay">
+  <div class="head"><span class="tagline"><i></i>Conclusion · What we learned</span><span class="cl">Course · IIoT in healthcare</span><h2>Sense, connect, protect, <span class="c">predict</span></h2><p class="lead">The four parts work as one loop. Each part needs the others to keep a patient safe at home.</p></div>
+  <div class="vis"><div class="cyx" id="cyx"><div class="cyq">
+   <svg class="cyp" viewBox="0 0 600 600"><circle class="cyb" cx="300" cy="300" r="200"/><circle class="cyl" id="cyl" cx="300" cy="300" r="200" transform="rotate(-90 300 300)"/></svg>
+   <div class="cyd" id="cyd"></div>
+   <div class="cyn" data-s="0" style="left:50%;top:16.7%;--sc:var(--hr)"><svg data-i="watch"></svg><b>Sense</b></div>
+   <div class="cyn" data-s="1" style="left:83.3%;top:50%;--sc:var(--net)"><svg data-i="router"></svg><b>Connect</b></div>
+   <div class="cyn" data-s="2" style="left:50%;top:83.3%;--sc:var(--sec)"><svg data-i="shield"></svg><b>Protect</b></div>
+   <div class="cyn" data-s="3" style="left:16.7%;top:50%;--sc:var(--ai)"><svg data-i="brain"></svg><b>Predict</b></div>
+   <div class="cyc"><svg data-i="home"></svg><b id="cyt">Safe at home</b><span id="cys">between visits</span></div>
+  </div></div></div>
+  <div class="cap"><div class="t">What we learned</div><div class="d">The summary plays by itself</div><div class="bar"><i></i></div></div>
+  <div class="chips"></div>
+  <div class="panel">
+   <ul class="il dim" data-list="takeaways">
+    <li data-k="0"><svg data-i="watch"></svg><div><b>Sense</b><span>Low-cost sensors read heart rate, SpO₂, ECG, temperature and motion every second, not only at the clinic.</span></div></li>
+    <li data-k="1"><svg data-i="router"></svg><div><b>Connect</b><span>A gateway and MQTT move the data. Medtronic CareLink already brings pacemaker data to doctors this way.</span></div></li>
+    <li data-k="2"><svg data-i="shield"></svg><div><b>Protect</b><span>Encryption, device logins and signed updates, together with HIPAA, GDPR and Oman's PDPL.</span></div></li>
+    <li data-k="3"><svg data-i="brain"></svg><div><b>Predict</b><span>AI learns each patient's normal and warns early. The doctor still makes the decision.</span></div></li>
+   </ul>
+   <div class="gh">Challenges still open</div>
+   <div class="cyk"><span>Battery life</span><span>False alarms</span><span>Devices that cannot share data</span><span>Cost for every home</span><span>Patient trust and consent</span></div>
+   <div class="note">Our message<small>IIoT does not replace the doctor. It lets the doctor see what happens between visits.</small></div>
+  </div>
+ </div>
+</section>
+
 <!-- 20 THANKS + REFERENCES -->
 <section class="slide p0" data-key="thanks" data-by="all" data-part="References">
  <div class="thxw"><div class="gl" data-scene="home2"></div>
@@ -972,10 +1064,9 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  <span class="sep"></span>
  <button class="nb" id="bAuto" aria-label="Play the whole presentation automatically" title="Auto play (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg></button>
  <button class="nb" id="bSnd" aria-label="Mute sound" title="Sound (M)"></button>
- <button class="nb d" id="bNotes" aria-label="Speaker notes" title="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></button>
  <button class="nb d" id="bFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
-<aside id="notes" aria-live="polite"></aside>
+
 
 <script src="three.min.js"></script>
 <script>
@@ -1747,26 +1838,29 @@ CTRL.tiers=el=>{const step=k=>{const S=ENG.get('tiers');if(S)S.k=k;listOn(el,k==
   {k:'All tiers',c:'ok',run:async x=>{step(9);SFX.good();x.cap('Fast, personal and long-term','Each tier does the job it is best at','ok');await x.wait(5000)}}
  ],{setup:(c,i)=>{step(-1);cnt.textContent=i>0?(+cnt.dataset.count).toLocaleString('en-US'):'0'}})};
 
-/* ---------- speaker notes (about 17 minutes, 5 content slides each) ---------- */
-const NOTES=[
- '[All · 0:50] Good morning everyone. We are Group 3, and our topic is IIoT-enabled remote health monitoring and smart healthcare. We will explain how IIoT lets doctors follow patients at home, between hospital visits. We cover four points: the sensors and vital signs, how Medtronic pacemaker data reaches doctors, privacy, security and the law, and how AI uses long-term data for early detection. To make it clear, we use one example home system all the way through. I will present the idea and the sensors, Theeyazan will present the gateway, MQTT and the Medtronic example, and Alwalid will present security, law, smart alerts and AI.',
- '[Bilarab · 1:00] Here is the problem. Meet Salma, a 74-year-old woman who lives alone. She sees the doctor three times in 90 days, for a few minutes each time. Between the visits, five things happen: a fall at night, a fever, a missed medicine, low oxygen and a very hot room. With visits only, nobody sees any of them. With IIoT monitoring, every event is seen and sent to the right person within minutes. By 2030, one in six people in the world will be 60 or older, so this problem is growing.',
- '[Bilarab · 1:00] This is the architecture of an IIoT health system, using the five-layer IoT model from the course. Perception: the ESP32-S3 with seven sensors, and the OLED and buzzer as actuators. Network: Wi-Fi and Bluetooth, with MQTT messages protected by TLS. Processing: a Raspberry Pi 5 at home runs the broker, the database, the rules and the AI. Application: the family app, the nurse dashboard and Telegram alerts. Business: a home-care service that reduces emergency visits.',
- '[Bilarab · 1:00] First, the sensor types used in healthcare IoT. There are three families. Wearables on the body: a smartwatch uses light to read heart rate and oxygen, an ECG patch records every heartbeat, and a CGM reads glucose. Implantables inside the body: a pacemaker keeps the rhythm safe, and an insertable monitor records ECG for years. Remote monitors at home: a blood pressure cuff, a pulse oximeter and a scale. Our example system is a low-cost wearable plus a home monitor.',
- '[Bilarab · 1:10] This is an example sensor kit, all on one ESP32-S3. The MAX30102 reads heart rate and SpO2 with red and infrared light. The MLX90614 reads skin temperature without contact. The AD8232 gives a one-lead ECG. The MPU6050 detects motion and falls. The DS18B20 is a body temperature probe, and the DHT22 measures the room. Four sensors share the same two I2C wires, each with its own address. The whole node costs about 30 rials, so it is cheap enough for every home.',
- '[Bilarab · 1:00] This is what our node streams every second. The readings are simulated but follow real sensor behaviour. At rest everything is normal. When Salma walks, her heart rate rises to 112, and the motion sensor explains why, so this is not a problem. If the room reaches 41 degrees and her skin is hot, we give a heat-stress warning, which matters in Omani summers. If SpO2 drops below 90 percent, the nurse is alerted. A fall shows a big spike and then no movement. Now Theeyazan will explain where this data goes.',
- '[Theeyazan · 1:00] Thank you Bilarab. Every node needs a gateway at home. We compared the Raspberry Pi 5 and the NVIDIA Jetson Nano. The Jetson has a strong GPU for camera and video AI. The Pi 5 has a faster CPU, more memory options and a much bigger community. Our data is small numbers every second, not video, so we chose the Raspberry Pi 5. If we add camera fall detection later, we can add the AI HAT+ with 13 or 26 TOPS.',
- '[Theeyazan · 1:10] Our devices talk with MQTT, the main IoT messaging protocol. Nodes publish to topics on the Mosquitto broker on the Pi, and apps subscribe. Plus matches one level and hash matches everything below. A fall is sent with QoS 1, so it is repeated until the broker replies PUBACK. If a node loses power, its Last Will message tells everyone it is offline. And if the internet goes down, the Pi stores the data and syncs to the cloud later over TLS.',
- '[Theeyazan · 1:00] Now a real system: Medtronic. A pacemaker records rhythm, pacing, battery and lead data. BlueSync devices send it by Bluetooth to the MyCareLink Heart app on the phone. The app sends it over the internet to the secure CareLink network. The clinic reviews it on a website, and important events create an alert between planned checks. This is the general IIoT pattern: device, gateway, cloud, clinic.',
- '[Theeyazan · 1:00] This is how doctors use the data, with a simulated dashboard. A scheduled transmission arrives from home, so the patient does not travel. The doctor looks at trends, not single numbers: battery, leads and AF burden over two weeks. At night the device detects a long AF episode and an alert reaches the clinic. In the morning the nurse calls the patient and the doctor decides on treatment. The data supports the decision, but a person makes it.',
- '[Theeyazan · 1:00] Every link in this chain can be attacked. These are real cases. In 2017 the FDA said about 465,000 Abbott pacemakers in the US needed a firmware update against unauthorized radio commands. In 2019 the FDA warned that Medtronic\'s Conexus radio protocol had no encryption or authentication. No patient harm was reported. Phones, the cloud and people are also targets. Any home health system has the same weak points, and Alwalid will show how to protect it.',
- '[Alwalid · 1:00] Thank you Theeyazan. Imagine an attacker on the home Wi-Fi. With plain MQTT they can read Salma\'s data and even send a fake message. First lock: TLS on port 8883, so they only see noise. Second: every device has its own login and an access list, so fake messages are refused. Third: secure boot and signed updates, so only our firmware runs. Fourth: pseudonyms, so the topic says p-7f3a, never her name.',
- '[Alwalid · 1:00] Technology is not enough; the law also protects health data. In the US, HIPAA protects patient information, and since 2023 the FDA requires a cybersecurity plan and a software bill of materials for connected devices. In Europe, GDPR treats health data as a special category with heavy fines. In Oman, the Personal Data Protection Law, Royal Decree 6 of 2022, says health data needs a permit. For any health IoT system this means consent, a permit, minimum data and a security plan from day one.',
- '[Alwalid · 1:10] Too many alarms are as bad as none. So each reading gets a score, based on the NEWS2 early-warning chart. Zero to two is normal. Three or four: a message on the OLED and to the family. Five or more, or any single reading that scores three: the nurse calls now. A fall with no reply: emergency, 9999. The smart part is context: if the MPU6050 shows she is walking, a higher heart rate is expected, so there is no false alarm. This is for learning only, not a medical device.',
- '[Alwalid · 1:00] Where should the AI run? We use three tiers. On the ESP32, a tiny TinyML model detects a fall in milliseconds, even with no internet. On the Raspberry Pi, edge AI learns Salma\'s personal baseline, because normal is different for every person. In the cloud, months of data from many homes, with consent and pseudonyms, train risk scores. Real studies show the scale: the Apple Heart Study had more than 419,000 people. But the human stays in the loop: AI suggests, the doctor decides.',
- '[Alwalid · 1:10] Finally, AI and long-term data. The AI first learns what is normal for this patient. Then it notices a slow drift: fluid builds up, activity falls and night heart rate rises. It combines them into one risk score weeks before an emergency, and the doctor changes treatment early. Medtronic TriageHF does this with implant data. A home system can do the same at low cost, using night heart rate, SpO2, activity and skin temperature against her own baseline.',
- '[All · 0:40] To sum up: IIoT connects sensors on and inside the body to doctors through a gateway and a secure cloud. Medtronic shows it working today. Security and the law protect the data, and AI turns months of data into early warnings. Together they keep patients safe at home, between visits. Thank you for listening.'
-];
+/* ---------- agenda: the data road through four stops ---------- */
+CTRL.agenda=el=>{const path=$('#agl',el),dot=$('#agd',el),st=$$('.ags',el),L0=path.getTotalLength();path.style.strokeDasharray=L0;let prog=0,target=0;
+ const STOP=[0,.333,.667,1];const mark=k=>st.forEach((s,i)=>{s.classList.toggle('on',i===k||k===9);s.classList.toggle('done',k!==9&&k>=0&&i<k)});
+ const loop=Loop(dt=>{prog=lerp(prog,target,Math.min(1,dt*2.4));path.style.strokeDashoffset=L0*(1-prog);const p=path.getPointAtLength(L0*prog);dot.style.left=(p.x/10)+'%';dot.style.top=(p.y/6)+'%'});
+ const T=[['Stop 1 · Sensors and vital signs','What is measured on, in and around the body. Presented by Bilarab'],['Stop 2 · Medtronic data to doctors','How a pacemaker reading reaches the clinic. Presented by Theeyazan'],['Stop 3 · Privacy, security and law','Real attacks, protections and the law. Theeyazan and Alwalid'],['Stop 4 · AI and early detection','Months of data become an early warning. Presented by Alwalid']];
+ const ch=T.map((t,i)=>({k:['1 · Sensors','2 · Medtronic','3 · Security','4 · AI'][i],run:async x=>{target=STOP[i];mark(i);listOn(el,i);SFX.up();x.cap(t[0],t[1]);await x.wait(4300)}}));
+ ch.push({k:'Full journey',c:'ok',run:async x=>{target=1;mark(9);listOn(el,null);SFX.good();x.cap('From the body to the doctor','Sensors read, the network carries, security protects and AI predicts','ok');await x.wait(4500)}});
+ const R=Runner(el,ch,{color:'var(--c)',setup:(c,i)=>{if(i===0){target=0;mark(-1)}}});listClick(el,{play:i=>R.play(i)});
+ return {enter(){loop.start();R.start()},leave(){R.stop();loop.stop()},toggle:()=>R.toggle()}};
+
+/* ---------- takeaways: the loop sense -> connect -> protect -> predict ---------- */
+CTRL.takeaways=el=>{const ring=$('#cyl',el),dot=$('#cyd',el),nd=$$('.cyn',el),cyt=$('#cyt',el),cys=$('#cys',el),C=2*Math.PI*200;ring.style.strokeDasharray=C;let prog=0,target=0,spin=false,ang=0;
+ const mark=k=>nd.forEach((s,i)=>{s.classList.toggle('on',i===k||k===9);s.classList.toggle('done',k!==9&&k>=0&&i<k)});
+ const loop=Loop((dt,t)=>{if(spin){ang+=dt*1.3;prog=lerp(prog,1,Math.min(1,dt*3))}else{prog=lerp(prog,target,Math.min(1,dt*2.6));ang=prog*Math.PI*2}
+  ring.style.strokeDashoffset=C*(1-prog);const a=-Math.PI/2+ang;dot.style.left=(50+33.3*Math.cos(a))+'%';dot.style.top=(50+33.3*Math.sin(a))+'%'});
+ const T=[['Sense','vital signs read every second at home','Sense: data starts at the body','Wearables, implants and home monitors read the vital signs'],
+  ['Connect','device to gateway to clinic','Connect: data reaches the right person','The same path Medtronic CareLink uses for pacemaker data'],
+  ['Protect','encryption plus the law','Protect: health data needs strong locks','Security by design, and the law in the US, Europe and Oman'],
+  ['Predict','AI suggests, the doctor decides','Predict: months of data become a warning','AI learns each patient\'s normal and spots the slow drift early']];
+ const ch=T.map((t,i)=>({k:t[0],run:async x=>{spin=false;target=i/4;mark(i);listOn(el,i);cyt.textContent=t[0];cys.textContent=t[1];SFX.up();x.cap(t[2],t[3]);await x.wait(4300)}}));
+ ch.push({k:'One loop',c:'ok',run:async x=>{spin=true;mark(9);listOn(el,null);cyt.textContent='Safe at home';cys.textContent='between visits';SFX.good();x.cap('One loop that never stops','Each new reading makes the next decision better','ok');await x.wait(5200)}});
+ const R=Runner(el,ch,{color:'var(--c)',setup:(c,i)=>{if(i===0){spin=false;target=0;mark(-1)}}});listClick(el,{play:i=>R.play(i)});
+ return {enter(){loop.start();R.start()},leave(){R.stop();loop.stop()},toggle:()=>R.toggle()}};
 
 /* ---------- deck ---------- */
 const WHO={B:'Bilarab Almusallami',T:'Theeyazan Al Jabri',W:'Alwalid Al-Mabsali',all:'Group 3'};
@@ -1776,7 +1870,7 @@ function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const
  slides.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('past',k<i);el.setAttribute('aria-hidden',k===i?'false':'true');if(k===i)el.scrollTop=0});
  const el=slides[i],by=el.dataset.by||'all';$('#who').innerHTML=by==='all'?'<span>Group 3</span>':'Presenter <b>'+WHO[by]+'</b>';$('#part').textContent=el.dataset.part?'· '+el.dataset.part:'';
  document.body.style.setProperty('--c',getComputedStyle(el).getPropertyValue('--c'));
- $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));$('#count').textContent=`${i+1} / ${slides.length}`;$('#notes').textContent=NOTES[i]||'';ctl[i].enter();fitPanel(el);if(prev>=0)SFX.slide();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+ $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));$('#count').textContent=`${i+1} / ${slides.length}`;ctl[i].enter();fitPanel(el);if(prev>=0)SFX.slide();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
 function fitPanel(el){const p=el.querySelector('.panel');el.classList.toggle('fit1',false);el.classList.toggle('fit2',false);if(!p||innerWidth<=900)return;const f=()=>p.scrollHeight>p.clientHeight+2;requestAnimationFrame(()=>{if(!f())return;el.classList.add('fit1');requestAnimationFrame(()=>{if(f())el.classList.add('fit2')})})}
 addEventListener('resize',()=>{const el=$$('.slide')[cur];if(el)fitPanel(el)});
 function slideDone(el){if(auto&&slides[cur]===el){if(cur<slides.length-1)go(cur+1);else setAuto(false)}}
@@ -1784,12 +1878,12 @@ function setAuto(on){auto=on;$('#bAuto').classList.toggle('on',on);$('#bAuto').s
 const next=()=>go(cur+1),prev=()=>go(cur-1);
 $('#bNext').onclick=e=>{e.stopPropagation();auInit();next()};$('#bPrev').onclick=e=>{e.stopPropagation();auInit();prev()};
 $('#bAuto').onclick=e=>{e.stopPropagation();auInit();setAuto(!auto)};$('#bSnd').onclick=e=>{e.stopPropagation();auInit();setSound(!AU.on)};
-$('#bNotes').onclick=e=>{e.stopPropagation();$('#notes').classList.toggle('show')};
+
 async function full(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
 $('#bFull').onclick=e=>{e.stopPropagation();full()};
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;auInit();
  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
- else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('show');else if(e.key==='f'||e.key==='F')full();else if(e.key==='m'||e.key==='M')setSound(!AU.on);else if(e.key==='a'||e.key==='A')setAuto(!auto);
+ else if(e.key==='f'||e.key==='F')full();else if(e.key==='m'||e.key==='M')setSound(!AU.on);else if(e.key==='a'||e.key==='A')setAuto(!auto);
  else if(e.key==='p'||e.key==='P'){if(ctl[cur].toggle)ctl[cur].toggle()}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
 let sw=null;$('#deck').addEventListener('pointerdown',e=>{auInit();if(e.target.closest('.glc,button,.chips,.panel,.hv'))return;sw={x:e.clientX,y:e.clientY}});
 addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?next():prev()}});
