@@ -545,11 +545,17 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  .cyn{min-width:0;padding:8px 10px}.cyn>svg{width:22px;height:22px}.cyn b{font-size:12px}.cyc>svg{width:26px;height:26px}.cyc b{font-size:18px}.cyc span{font-size:10px}
 }
 
+/* team photos */
+.mem{grid-template-columns:auto 1fr}
+.ava{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:2px solid var(--mc);box-shadow:0 0 0 4px color-mix(in srgb,var(--mc) 22%,transparent)}
+@media (max-width:900px){.ava{width:40px;height:40px}}
+@media (max-width:900px){.thxw .tg{display:none}}
+
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>IIoT Health<span class="bs">Remote Monitoring · Smart Healthcare</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 19</div></header>
+<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>IIoT Health<span class="bs">IoT System course · Group 3</span><span class="part" id="part"></span></div><div class="who" id="who"></div><div id="count">1 / 19</div></header>
 
 <main id="deck">
 
@@ -557,15 +563,15 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 <section class="slide p0" data-key="hero" data-by="all" data-part="">
  <div class="hero"><div class="gl" data-scene="home"></div>
   <div class="hero-copy">
-   <div class="tagline"><i></i>Group 3 · Industrial IoT in Healthcare</div>
+   <div class="tagline"><i></i>IoT System course · Group 3</div>
    <h1 class="rq">IIoT-Enabled<br>Remote Health Monitoring</h1>
    <div class="sub1">and Smart Healthcare: sensors, secure data and AI that care for patients at home</div>
    <div class="topic">Sensors · Medtronic pacemaker · Privacy and law · AI early detection</div>
    <div class="hchips"><span><svg data-i="chip"></svg>ESP32-S3 sensor node</span><span><svg data-i="router"></svg>Raspberry Pi 5 gateway</span><span><svg data-i="topic"></svg>MQTT</span><span><svg data-i="brain"></svg>Edge AI</span></div>
    <div class="team">
-    <div class="mem" style="--mc:var(--hr)"><span class="ini">BA</span><div><b>BILARAB SUWAILAM ALMUSALLAMI</b><small>The plan, the sensors and the conclusion</small></div><i>Part 1</i></div>
-    <div class="mem" style="--mc:var(--net)"><span class="ini">TJ</span><div><b>THEEYAZAN SAIF HAMED AL JABRI</b><small>Gateway, MQTT, Medtronic and threats</small></div><i>Part 2</i></div>
-    <div class="mem" style="--mc:var(--ai)"><span class="ini">AM</span><div><b>ALWALID AHMED SALIM AL-MABSALI</b><small>Security, law, smart alerts and AI</small></div><i>Part 3</i></div>
+    <div class="mem" style="--mc:var(--hr)"><img class="ava" src="team/bilarab.jpg" alt="Bilarab"><b>BILARAB SUWAILAM ALMUSALLAMI</b></div>
+    <div class="mem" style="--mc:var(--net)"><img class="ava" src="team/theeyazan.jpg" alt="Theeyazan"><b>THEEYAZAN SAIF HAMED AL JABRI</b></div>
+    <div class="mem" style="--mc:var(--ai)"><img class="ava" src="team/alwalid.jpg" alt="Alwalid"><b>ALWALID AHMED SALIM AL-MABSALI</b></div>
    </div>
   </div>
  </div>
@@ -1030,8 +1036,9 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 <section class="slide p0" data-key="thanks" data-by="all" data-part="References">
  <div class="thxw"><div class="gl" data-scene="home2"></div>
   <div class="thx">
-   <div class="tagline"><i></i>Group 3 · IIoT Remote Health Monitoring</div>
+   <div class="tagline"><i></i>IoT System course · Group 3</div>
    <h1 style="margin-top:14px">Thank you</h1>
+   <div class="q2">Questions?</div>
    <ol class="refs">
     <li><b>Medtronic.</b> (n.d.). MyCareLink Heart app and CareLink remote monitoring network. medtronic.com</li>
     <li><b>Medtronic.</b> (n.d.). TriageHF technology. medtronic.com</li>
@@ -1292,7 +1299,7 @@ function buildHome(S){const sc=S.sc;stageFloor(sc,6.4);S.sp=sparkles(sc,90,6);S.
  sc.traverse(m=>{if(m.isMesh&&!m.material.transparent)m.castShadow=true});fitHolo(fig);
  const wp=wpos(band,0,.14,0),pp=wpos(pi,0,.3,0),rp=wpos(rt,0,.15,0),cp=cl.position.clone(),fp=ph.position.clone().add(V3(0,.2,0)),np=nu.position.clone().add(V3(0,.25,0));
  S.links=[Flow(sc,arc(wp,pp,.5),COL.net,4,.2),Flow(sc,arc(pp,rp,.6),COL.net,4,.2),Flow(sc,arc(rp,cp,.6),COL.net2,5,.24),Flow(sc,arc(cp,fp,.5),COL.ok,4,.22),Flow(sc,arc(cp,np,.4),COL.ok,4,.22)];
- S.vt=tag(S,'','tg-val tg-vit',H,0,.52);S.vt.el.style.background='rgba(6,19,42,.85)';S.vt.el.style.color='var(--ink)';S.vt.el.style.border='1px solid rgba(59,232,176,.5)';
+ S.vt=tag(S,'','tg-val tg-vit',H,0,.95);S.vt.el.style.background='rgba(6,19,42,.85)';S.vt.el.style.color='var(--ink)';S.vt.el.style.border='1px solid rgba(59,232,176,.5)';
  S.lab=[tag(S,'Wrist node · ESP32-S3','tg-name tg-s',wl,0,-.62),tag(S,'Gateway · Raspberry Pi 5','tg-name tg-s',pi,.1,.62),tag(S,'DHT22','tg-name tg-s',dh,0,.26),tag(S,'Cloud','tg-name tg-s',cl,0,.62),tag(S,'Family app','tg-name tg-s',ph,0,.55),tag(S,'Nurse','tg-name tg-s',nu,0,.45)];
  S.alert=0}
 function frameHome(dt,t,S){const k=RM?0:beatK(t,S.vit.hr);S.heart.scale.setScalar(.12*(1+k*.12));S.hg.material.opacity=.2+k*.5;S.wl.material.opacity=.55+.4*Math.sin(t*6);
@@ -1468,7 +1475,7 @@ function buildChain(S){const sc=S.sc;stageFloor(sc,6);sparkles(sc,90,6);
  const doc=person(0xF4F7FF);doc.scale.setScalar(1.05);doc.position.set(3.75,0,.75);doc.rotation.y=-2.6;sc.add(doc);
  const P0=V3(-3.25,1.87,.15),P1=V3(-1.3,1.4,.1),P2=V3(.9,2.8,-.2),P3=V3(3.1,1.6,0);S.P=[P0,P1,P2,P3];
  S.links=[Flow(sc,arc(P0,P1,.6),COL.net,4,.22),Flow(sc,arc(P1,P2,1),COL.net2,5,.25),Flow(sc,arc(P2,P3,1),COL.ok,5,.25)];
- S.labels2=[tag(S,'1 · Pacemaker','tg-name',man,0,2.25),tag(S,'2 · Phone app / Relay','tg-name',ped,0,-.62),tag(S,'3 · CareLink network','tg-name',cl,0,-.62),tag(S,'4 · Clinic','tg-name',desk,-.5,-1.02)];
+ S.labels2=[tag(S,'1 · Pacemaker','tg-name',man,0,2.62),tag(S,'2 · Phone app / Relay','tg-name',ped,0,-.62),tag(S,'3 · CareLink network','tg-name',cl,0,-.62),tag(S,'4 · Clinic','tg-name',desk,-.5,-1.02)];
  S.alert=0;S.mode='ok'}
 function drawPhone(S,t){const g=S.ptx.g;g.fillStyle='#071A33';g.fillRect(0,0,160,300);g.fillStyle='#38D6FF';g.font='700 15px Figtree,sans-serif';g.fillText('MyCareLink',14,30);g.fillStyle='#8FB8FF';g.font='600 12px Figtree,sans-serif';g.fillText('Heart app',14,48);
  g.fillStyle='#FF5C7A';g.beginPath();g.arc(80,118,30+beatK(t,72)*4,0,7);g.fill();g.fillStyle='#fff';g.font='800 18px Figtree';g.textAlign='center';g.fillText('72',80,124);g.textAlign='left';
@@ -1484,7 +1491,7 @@ function journeyStep(k){const S=ENG.get('journey');S.alert=k===4?1:0;S.links.for
  S.pg.scale.setScalar(k===0?1.3:.7)}
 ENG.reg('threats',{cam:{az:0,el:.14,r:3.45,rm:5.3,tx:0,ty:1.65,fov:30,sway:.14},
  build(S){buildChain(S);const sc=S.sc;S.att=[];S.mode='ok';
-  const spots=[[S.P[0].clone().add(V3(0,1.1,.3)),'Radio commands'],[S.P[0].clone().lerp(S.P[1],.55).add(V3(0,-.45,.4)),'Eavesdropping'],[S.P[1].clone().add(V3(0,.75,.4)),'Fake app, weak Wi-Fi'],[S.P[2].clone().add(V3(1.05,.15,.3)),'Breach, ransomware'],[S.P[3].clone().add(V3(0,1,.4)),'Phishing, insiders']];
+  const spots=[[S.P[0].clone().add(V3(.95,1.3,.3)),'Radio commands'],[S.P[0].clone().lerp(S.P[1],.55).add(V3(0,-.45,.4)),'Eavesdropping'],[S.P[1].clone().add(V3(0,.75,.4)),'Fake app, weak Wi-Fi'],[S.P[2].clone().add(V3(1.05,.15,.3)),'Breach, ransomware'],[S.P[3].clone().add(V3(0,1,.4)),'Phishing, insiders']];
   spots.forEach((sp,i)=>{const g=new THREE.Group();g.position.copy(sp[0]);sc.add(g);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.11,0),MAT(COL.bad,{emissive:COL.bad,emissiveIntensity:.8,flatShading:true}));g.add(m);
    const gl=glowSpr(COL.bad,.8,.4);g.add(gl);const rr=[];for(let j=0;j<2;j++){const r=ring(COL.bad,.3,.02,.5);g.add(r);rr.push(r)}const l=tag(S,sp[1],'tg-name',m,0,.3);l.el.style.borderColor='rgba(255,77,106,.7)';l.el.style.color='#FFB3C0';
    S.att.push({g,m,gl,rr,l,on:0})});S.k=-1},
