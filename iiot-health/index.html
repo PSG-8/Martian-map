@@ -20,11 +20,11 @@
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit}
-.sky{position:fixed;inset:-15%;z-index:0;pointer-events:none;filter:blur(80px);opacity:.6}
-.sky i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
-.sky i:nth-child(1){width:48vmax;height:48vmax;left:0;top:-6%;background:radial-gradient(circle,#1D4ED8 0,transparent 66%)}
-.sky i:nth-child(2){width:38vmax;height:38vmax;right:-4%;top:18%;background:radial-gradient(circle,#E0365E 0,transparent 66%);opacity:.55;animation-duration:31s}
-.sky i:nth-child(3){width:40vmax;height:40vmax;left:34%;bottom:-16%;background:radial-gradient(circle,#0EA5A0 0,transparent 66%);opacity:.5;animation-duration:37s}
+.sky{position:fixed;inset:-15%;z-index:0;pointer-events:none;opacity:.6;contain:strict}
+.sky i{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+.sky i:nth-child(1){width:48vmax;height:48vmax;left:0;top:-6%;background:radial-gradient(circle,#1D4ED8 0,transparent 70%)}
+.sky i:nth-child(2){width:38vmax;height:38vmax;right:-4%;top:18%;background:radial-gradient(circle,#E0365E 0,transparent 70%);opacity:.55;animation-duration:31s}
+.sky i:nth-child(3){width:40vmax;height:40vmax;left:34%;bottom:-16%;background:radial-gradient(circle,#0EA5A0 0,transparent 70%);opacity:.5;animation-duration:37s}
 @keyframes drift{to{transform:translate(5vmax,-4vmax) scale(1.1)}}
 
 /* top bar */
@@ -55,7 +55,7 @@ h2{font:800 clamp(30px,3.4vw,58px)/1.02 var(--fd);letter-spacing:-.03em;margin-t
 .glc{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .glc:active{cursor:grabbing}
 .lbl-l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.tg{position:absolute;left:0;top:0;white-space:nowrap;font:700 clamp(12px,1.05vw,16px)/1.2 var(--fb);padding:5px 11px;border-radius:99px;background:rgba(6,19,42,.78);border:1px solid var(--line);color:var(--ink);transition:opacity .35s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tg{position:absolute;left:0;top:0;white-space:nowrap;font:700 clamp(12px,1.05vw,16px)/1.2 var(--fb);padding:5px 11px;border-radius:99px;background:rgba(6,19,42,.9);border:1px solid var(--line);color:var(--ink);transition:opacity .35s;-webkit-}
 .tg.out{opacity:0}
 .tg-val{background:var(--c);color:#061226;border-color:transparent;font-family:var(--fm)}
 .tg-top{color:var(--gold);border-color:rgba(255,209,102,.55);font-family:var(--fm)}
@@ -116,7 +116,7 @@ h2{font:800 clamp(30px,3.4vw,58px)/1.02 var(--fd);letter-spacing:-.03em;margin-t
 .thx .q2{font:800 clamp(28px,3vw,48px) var(--fd);color:var(--gold);margin-top:8px}
 
 /* nav */
-.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:rgba(6,19,42,.82);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);max-width:calc(100% - 24px)}
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:rgba(6,19,42,.94);border:1px solid var(--line);-webkit-box-shadow:0 18px 40px -18px rgba(0,0,0,.8);max-width:calc(100% - 24px)}
 .nb{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
 .nb:hover{background:var(--glass2)}.nb:focus-visible{outline:2px solid var(--gold)}
 .nb svg{width:20px;height:20px}
@@ -550,6 +550,8 @@ code{font:600 .92em var(--fm);color:var(--gold)}
 .ava{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:50% 40%;border:2px solid var(--mc);box-shadow:0 0 0 4px color-mix(in srgb,var(--mc) 22%,transparent)}
 @media (max-width:900px){.ava{width:44px;height:44px;border-radius:10px}}
 @media (max-width:900px){.thxw .tg{display:none}}
+
+#bAuto{width:auto;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:99px}#bAuto .md{font:700 12px/1 var(--fb);letter-spacing:.02em}@media (max-width:900px){#bAuto .md{display:none}}
 
 </style>
 </head>
@@ -1069,7 +1071,7 @@ code{font:600 .92em var(--fm);color:var(--gold)}
  <div class="dots" id="dots"></div>
  <button class="nb" id="bNext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
  <span class="sep"></span>
- <button class="nb" id="bAuto" aria-label="Play the whole presentation automatically" title="Auto play (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg></button>
+ <button class="nb" id="bAuto" aria-label="Switch between automatic and manual steps" title="Auto / manual (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span class="md">Manual</span></button>
  <button class="nb" id="bSnd" aria-label="Mute sound" title="Sound (M)"></button>
  <button class="nb d" id="bFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
@@ -1111,9 +1113,9 @@ function Runner(el,chapters,o){o=o||{};const capEl=$('.cap',el),capT=$('.cap .t'
   get paused(){return paused}
  };
  async function play(from,jump){const my=++tok;paused=false;run=true;let i=from||0;if(o.setup)o.setup(chapters[i],i,jump);
-  try{for(;;){cur=i;ui();bar.style.width=((i+1)/chapters.length*100)+'%';if(o.onChapter)o.onChapter(chapters[i],i);await chapters[i].run(x);await x.wait(500);
+  try{for(;;){cur=i;ui();bar.style.width=((i+1)/chapters.length*100)+'%';if(o.onChapter)o.onChapter(chapters[i],i);await chapters[i].run(x);while(!auto)await x.wait(100);await x.wait(500);
    i++;if(i>=chapters.length){i=0;if(o.loopEnd)await o.loopEnd(x);slideDone(el);if(o.setup)o.setup(chapters[0],0,true)}}}catch(e){if(e!==STOP)console.error(e)}}
- return {start(){play(0,true)},play(i){auInit();play(i,true)},stop(){tok++;run=false;paused=false;ui()},toggle(){if(run){paused=!paused;ui()}},x};
+ const api={start(){play(0,true)},play(i){auInit();play(i,true)},stop(){tok++;run=false;paused=false;ui()},toggle(){if(run){paused=!paused;ui()}},step(d){const n=cur+d;if(n<0||n>=chapters.length)return false;auInit();play(n,d<0);return true},x};el._R=api;return api;
 }
 
 /* ---------- 3D engine: one renderer that moves into the slide on screen ---------- */
@@ -1123,7 +1125,7 @@ function rbox(w,h,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;r=Math.min(r||.1,
 function tag(S,html,cls,o,dx,dy,ax){const el=document.createElement('div');el.className='tg '+(cls||'');el.innerHTML=html;S.L.appendChild(el);const l={el,o,dx:dx||0,dy:dy||0,ax:ax||'-50%'};S.labels.push(l);return l}
 function untag(S,l){if(!l)return;l.el.classList.add('out');setTimeout(()=>{l.el.remove();const i=S.labels.indexOf(l);if(i>=0)S.labels.splice(i,1)},380)}
 function bubble(S,o,dy,txt,cls,ms){const l=tag(S,txt,'tg-bub '+(cls||''),o,0,dy);l.el.style.opacity=0;requestAnimationFrame(()=>l.el.style.opacity='');setTimeout(()=>untag(S,l),ms||2200);return l}
-function lights(sc){sc.add(new THREE.HemisphereLight(0xD6E6FF,0x0A1A3A,1));const k=new THREE.DirectionalLight(0xFFF2E6,.95);k.position.set(5,11,8);k.castShadow=true;k.shadow.mapSize.set(2048,2048);
+function lights(sc){sc.add(new THREE.HemisphereLight(0xD6E6FF,0x0A1A3A,1));const k=new THREE.DirectionalLight(0xFFF2E6,.95);k.position.set(5,11,8);k.castShadow=true;k.shadow.mapSize.set(1024,1024);
  Object.assign(k.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:45});k.shadow.camera.updateProjectionMatrix();k.shadow.bias=-.0005;sc.add(k);
  const p1=new THREE.PointLight(0xFF5C7A,.9,26);p1.position.set(-7,5,4);sc.add(p1);const p2=new THREE.PointLight(0x38D6FF,.85,26);p2.position.set(7,5,4);sc.add(p2)}
 function stageFloor(sc,r){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);
@@ -1139,8 +1141,9 @@ function sparkles(sc,n,r){const p=new Float32Array(n*3),col=new Float32Array(n*3
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.16,map:sprTex(),vertexColors:true,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);return pts}
 
 const ENG=(()=>{let R=null,cv=null,cur=null,host=null,W=1,H=1,drag=null,ro=null,V=null;const defs={},built={};
+ let PRMAX=/[?&]hq/.test(location.search)?2:1.5,fq=[],lowQ=false;function perf(dt){if(lowQ||!cur)return;fq.push(dt);if(fq.length<90)return;const avg=fq.reduce((a,b)=>a+b)/fq.length;fq=[];if(avg>1/40){if(PRMAX>1){PRMAX=1;resize()}else{lowQ=true;R.shadowMap.enabled=false;cur.sc.traverse(o=>{if(o.material)o.material.needsUpdate=true})}}}
  function init(){if(!window.THREE)return false;try{cv=document.createElement('canvas');cv.className='glc';R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){R=null;return false}
-  R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;V=new THREE.Vector3();if(window.ResizeObserver)ro=new ResizeObserver(()=>resize());else addEventListener('resize',()=>resize());
+  R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;V=new THREE.Vector3();if(window.ResizeObserver)ro=new ResizeObserver(()=>resize());else addEventListener('resize',()=>resize());
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY}});
   addEventListener('pointermove',e=>{if(!drag||!cur)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};cur.uaz-=dx*.007;cur.uel=Math.max(-.22,Math.min(.4,cur.uel+dy*.003));cur.userT=performance.now()});
   addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});return true}
@@ -1153,14 +1156,14 @@ const ENG=(()=>{let R=null,cv=null,cur=null,host=null,W=1,H=1,drag=null,ro=null,
  function mount(slide){const el=slide&&slide.querySelector('.gl');if(cur&&cur.d.leave)cur.d.leave(cur);if(host&&ro)ro.unobserve(host);
   if(!R||!el){cur=null;host=null;if(cv&&cv.parentNode)cv.remove();return}
   cur=get(el.dataset.scene);host=el;el.prepend(cv);el.appendChild(cur.L);if(ro)ro.observe(el);cur.uaz=0;cur.uel=0;resize();if(cur.d.enter)cur.d.enter(cur)}
- function resize(){if(!host||!cur)return;W=host.clientWidth||1;H=host.clientHeight||1;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(W,H,false);cur.cam.aspect=W/H;cur.cam.updateProjectionMatrix()}
+ function resize(){if(!host||!cur)return;W=host.clientWidth||1;H=host.clientHeight||1;R.setPixelRatio(Math.min(PRMAX,devicePixelRatio||1));R.setSize(W,H,false);cur.cam.aspect=W/H;cur.cam.updateProjectionMatrix()}
  function frame(dt,now){if(!cur)return;const S=cur,c=S.d.cam,t=now/1000;S.t+=dt;if(typeof HT!=='undefined')HT.value=t;
   if(S.goal){const k=Math.min(1,dt*2.2);for(const p in S.goal)c[p]=c[p]==null?S.goal[p]:c[p]+(S.goal[p]-c[p])*k}if(!drag&&now-S.userT>5000){S.uaz*=.975;S.uel*=.975}
   const sh=c.shift&&S.cam.aspect>1.15?c.shift:0;if(sh){S.cam.setViewOffset(W,H,-W*sh,0,W,H)}else if(S.cam.view&&S.cam.view.enabled){S.cam.clearViewOffset()}
   const vf=(c.fov||30)*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*S.cam.aspect*(1-2*sh)),dist=((S.cam.aspect<1.2&&c.rm)?c.rm:c.r)/Math.sin(Math.min(vf,hf)/2);
   const az=c.az+S.uaz+(RM?0:Math.sin(t*.2)*(c.sway==null?.1:c.sway)),el=c.el+S.uel;
   S.cam.position.set(c.tx+Math.sin(az)*Math.cos(el)*dist,c.ty+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);S.cam.lookAt(c.tx,c.ty,0);
-  if(S.d.frame)S.d.frame(dt,t,S);R.render(S.sc,S.cam);
+  if(S.d.frame)S.d.frame(dt,t,S);R.render(S.sc,S.cam);perf(dt);
   for(const l of S.labels){l.o.getWorldPosition(V);V.x+=l.dx;V.y+=l.dy;V.project(S.cam);l.el.style.transform=`translate(${((V.x+1)/2*W).toFixed(1)}px,${((1-V.y)/2*H).toFixed(1)}px) translate(${l.ax},-50%)`}}
  return {init,reg:(n,d)=>{defs[n]=d},get,mount,frame,ok:()=>!!R}})();
 
@@ -1881,8 +1884,8 @@ function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const
 function fitPanel(el){const p=el.querySelector('.panel');el.classList.toggle('fit1',false);el.classList.toggle('fit2',false);if(!p||innerWidth<=900)return;const f=()=>p.scrollHeight>p.clientHeight+2;requestAnimationFrame(()=>{if(!f())return;el.classList.add('fit1');requestAnimationFrame(()=>{if(f())el.classList.add('fit2')})})}
 addEventListener('resize',()=>{const el=$$('.slide')[cur];if(el)fitPanel(el)});
 function slideDone(el){if(auto&&slides[cur]===el){if(cur<slides.length-1)go(cur+1);else setAuto(false)}}
-function setAuto(on){auto=on;$('#bAuto').classList.toggle('on',on);$('#bAuto').setAttribute('aria-pressed',on?'true':'false')}
-const next=()=>go(cur+1),prev=()=>go(cur-1);
+function setAuto(on){auto=on;$('#bAuto').classList.toggle('on',on);$('#bAuto').setAttribute('aria-pressed',on?'true':'false');const m=$('#bAuto .md');if(m)m.textContent=on?'Auto':'Manual';try{localStorage.setItem('hk-auto',on?'1':'0')}catch(e){}}
+const R_=()=>slides[cur]&&slides[cur]._R;const next=()=>{const r=R_();if(r&&r.step(1))return;go(cur+1)},prev=()=>{const r=R_();if(r&&r.step(-1))return;go(cur-1)};
 $('#bNext').onclick=e=>{e.stopPropagation();auInit();next()};$('#bPrev').onclick=e=>{e.stopPropagation();auInit();prev()};
 $('#bAuto').onclick=e=>{e.stopPropagation();auInit();setAuto(!auto)};$('#bSnd').onclick=e=>{e.stopPropagation();auInit();setSound(!AU.on)};
 
@@ -1896,7 +1899,7 @@ let sw=null;$('#deck').addEventListener('pointerdown',e=>{auInit();if(e.target.c
 addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?next():prev()}});
 
 /* ---------- loop ---------- */
-ENG.init();sndIcon();let last=performance.now();
+ENG.init();sndIcon();let sa=false;try{sa=localStorage.getItem('hk-auto')==='1'}catch(e){}setAuto(sa);let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;ENG.frame(dt,now);requestAnimationFrame(tick)}
 const start=parseInt((location.hash||'').slice(1),10);go(start>=1&&start<=slides.length?start-1:0);requestAnimationFrame(tick);
 }

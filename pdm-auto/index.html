@@ -147,6 +147,8 @@ pre.js .k{color:var(--cy)}pre.js .s{color:var(--yl)}pre.js .n{color:var(--or)}pr
  .nb .tx{display:none}
 }
 @media (prefers-reduced-motion:reduce){.slide.on .pn,.slide.on .pn>*,.slide.on .ov,.slide.out .pn{animation:none!important}.hero h1 em{animation:none}}
+
+#bAuto{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:99px}#bAuto .md{font-weight:700;font-size:12.5px}#bAuto.on{background:var(--cy);color:#04121A}@media (max-width:900px){#bAuto .md{display:none}#bAuto{padding:0 8px}}
 </style></head><body>
 <div id="stage"></div><div id="lbls"></div>
 <header class="hd"><div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0B1220" stroke="#FF8A3D" stroke-width="1.5"/><path d="M6 20h5l3-9 4 13 3-7h5" fill="none" stroke="#FF8A3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Predictive Maintenance<small>IoT System course · Group 1</small></div><div class="sp"></div><div class="who"><i></i><span>Presenter:</span> <b id="whon">Whole team</b></div></header>
@@ -483,7 +485,7 @@ pre.js .k{color:var(--cy)}pre.js .s{color:var(--yl)}pre.js .n{color:var(--or)}pr
 </main>
 <footer class="ft"><button class="nb" id="bPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
 <span class="cnt" id="cnt">1 / 21</span><button class="nb pri" id="bNext" aria-label="Next slide"><span class="tx">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-<div class="dots"></div><button class="nb" id="bTh" aria-label="Light or dark mode"></button><button class="nb" id="bPause" aria-label="Pause or play the animation"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+<div class="dots"></div><button class="nb md2" id="bAuto" aria-label="Switch between automatic and manual steps" title="Auto / manual (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span class="md">Manual</span></button><button class="nb" id="bTh" aria-label="Light or dark mode"></button><button class="nb" id="bPause" aria-label="Pause or play the animation"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
 <button class="nb" id="bFs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></footer>
 <script src="three.min.js"></script>
 <script>
@@ -1401,7 +1403,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,EZ=x=>x<.
 function rnd(s){let x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)}
 const money=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const C={};
-const ST={i:-1,el:null,c:null,si:0,st0:0,last:0,paused:false};
+const ST={i:-1,el:null,c:null,si:0,st0:0,last:0,paused:false,auto:false};
 let slides=[];
 function stepCount(){return ST.el?$$('.st li',ST.el).length:0}
 function stepDur(){const c=ST.c||{};const d=c.dur;return Array.isArray(d)?(d[ST.si]||7000):(d||7000)}
@@ -1426,7 +1428,7 @@ function go(n,instant){n=clamp(n,0,slides.length-1);if(n===ST.i)return;const pre
 window.go=go;
 function loop(now){requestAnimationFrame(loop);if(!ST.el)return;const dt=Math.min(.05,(now-(ST.last||now))/1000);ST.last=now;
  if(ST.paused)ST.st0+=dt*1000;
- const d=stepDur();let p=(now-ST.st0)/d;if(p>=1&&stepCount()>0){setStep(ST.si+1);p=0}
+ const d=stepDur();let p=(now-ST.st0)/d;const n=stepCount();if(p>=1&&ST.auto&&!ST.paused){if(n&&ST.si<n-1){setStep(ST.si+1);p=0}else if(now-ST.st0>d+(n?0:2000)){go(ST.i<slides.length-1?ST.i+1:0);return}}
  const li=$$('.st li',ST.el)[ST.si];if(li)li.style.setProperty('--p',clamp(p,0,1).toFixed(3));
  try{ST.c.frame&&ST.c.frame(ST.el,ST.si,clamp(p,0,1),now/1000,dt)}catch(e){console.error(e)}
  try{W.frame(now/1000,dt)}catch(e){console.error(e)}}
@@ -1437,16 +1439,19 @@ function boot(){slides=$$('.slide');const dots=$('.dots');slides.forEach((s,i)=>
  try{if(ok)worldExtras()}catch(e){console.error(e)}
  let light=false;try{light=localStorage.getItem('pdm-theme')==='l'}catch(e){}setTheme(light);
  document.addEventListener('click',e=>{const li=e.target.closest('.st li');if(li&&ST.el&&ST.el.contains(li)){setStep($$('.st li',ST.el).indexOf(li))}});
- $('#bPrev').onclick=()=>go(ST.i-1);$('#bNext').onclick=()=>go(ST.i+1);
+ const nx=()=>{const n=stepCount();if(n&&ST.si<n-1)setStep(ST.si+1);else go(ST.i+1)},pv=()=>{if(stepCount()&&ST.si>0)setStep(ST.si-1);else go(ST.i-1)};window.nx=nx;window.pv=pv;
+ $('#bPrev').onclick=pv;$('#bNext').onclick=nx;
+ const setAuto=on=>{ST.auto=on;const b=$('#bAuto');b.classList.toggle('on',on);b.querySelector('.md').textContent=on?'Auto':'Manual';b.setAttribute('aria-pressed',on?'true':'false');ST.st0=performance.now();try{localStorage.setItem('pdm-auto',on?'1':'0')}catch(e){}};
+ let au=false;try{au=localStorage.getItem('pdm-auto')==='1'}catch(e){}setAuto(au);$('#bAuto').onclick=()=>setAuto(!ST.auto);
  $('#bPause').onclick=()=>{ST.paused=!ST.paused;$('#bPause').classList.toggle('pri',ST.paused);$('#bPause').innerHTML=ST.paused?ICO.play:ICO.pause};
  $('#bFs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
  $('#bTh').onclick=()=>setTheme(!document.documentElement.classList.contains('light'));
  addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key;
-  if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(ST.i+1)}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(ST.i-1)}
+  if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();nx()}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();pv()}else if(k==='a'||k==='A'){$('#bAuto').click()}
   else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='f'||k==='F')$('#bFs').click();else if(k==='p'||k==='P')$('#bPause').click();else if(k==='l'||k==='L')$('#bTh').click();
   else if(k==='ArrowDown'){e.preventDefault();setStep(ST.si+1)}else if(k==='ArrowUp'){e.preventDefault();setStep(ST.si-1)}});
  let tx=null,ty=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
- addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(ST.i+(dx<0?1:-1))},{passive:true});
+ addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?nx:pv)()},{passive:true});
  addEventListener('resize',()=>fitPanel(ST.el));
  const h=parseInt((location.hash||'').slice(1));go(isNaN(h)?0:h-1,true);requestAnimationFrame(loop)}
 const ICO={pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
