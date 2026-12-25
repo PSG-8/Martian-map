@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عينة نور والمساعد</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:#eef3fc;color:#0d1628;line-height:1.6}
+main{max-width:980px;margin:auto;padding:20px 16px 48px}h1{font-size:1.5rem;margin:0 0 2px}h2{font-size:1.15rem;margin:0}p{margin:0;color:#46546e}
+.g{display:grid;gap:18px;margin-top:18px}@media(min-width:820px){.g{grid-template-columns:1fr 1fr}}
+.c{background:#fff;border-radius:24px;padding:18px;box-shadow:0 18px 40px -26px rgba(13,40,100,.45)}
+.st{position:relative;height:430px;margin:12px 0;border-radius:18px;background:linear-gradient(180deg,#dceafe,#f7f2e8 78%,#eadfc9 78.2%,#efe6d4);overflow:hidden;touch-action:pan-y}
+#nv{position:absolute;bottom:14px;left:50%;width:190px;height:380px;margin-left:-95px;cursor:pointer}
+.st::after{content:"";position:absolute;bottom:28px;left:50%;width:120px;height:14px;margin-left:-60px;border-radius:50%;background:radial-gradient(rgba(13,30,70,.3),transparent 70%);z-index:0}canvas{z-index:1}
+.hop{animation:hop .42s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{0%{transform:none}35%{transform:translateY(-12px) scale(.985,1.02)}75%{transform:translateY(0) scale(1.02,.985)}100%{transform:none}}
+.b{position:absolute;top:12px;inset-inline:12px;margin:auto;width:fit-content;max-width:92%;background:#fff;border-radius:16px;padding:8px 14px;font-weight:600;font-size:.95rem;box-shadow:0 10px 24px rgba(13,40,100,.16);z-index:3;text-align:center}
+.r{display:flex;flex-wrap:wrap;gap:8px}button{font:600 .92rem/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #cddcf8;background:#f2f7ff;color:#1746b8;cursor:pointer}button:active{transform:scale(.96)}button.on{background:#1f57d6;color:#fff;border-color:#1f57d6}
+.ht{position:absolute;font-size:22px;animation:up 1.5s ease-out both;z-index:2;pointer-events:none}@keyframes up{to{transform:translate(var(--x),-150px) scale(1.3);opacity:0}}
+.ch{height:430px;margin:12px 0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#f4f7fd;border:1px solid #dfe8f8}
+.hd{position:relative;height:172px;flex:none;background:linear-gradient(135deg,#0d1b3e,#1f57d6);color:#fff;padding:18px}.hd b{font-size:1.05rem;display:block}.hd span{font-size:.85rem;opacity:.85}
+#bv{position:absolute;left:4px;top:6px;width:196px;height:196px;cursor:pointer;clip-path:inset(0 0 30px 0)}
+.ms{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}.m{background:#fff;border-radius:16px;padding:9px 13px;max-width:84%;box-shadow:0 4px 12px rgba(13,40,100,.07);font-size:.95rem;animation:in .25s both}.m.u{align-self:flex-end;background:#1f57d6;color:#fff}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.fab{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #e4ebf8}.fb{position:relative;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#dbe8ff,#8fb4ff);overflow:hidden;flex:none;box-shadow:0 8px 20px rgba(31,87,214,.35)}#fv{position:absolute;width:104px;height:104px;left:-20px;top:2px}
+.o{display:flex;align-items:end;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid #e4ebf8}.o svg{height:96px;width:auto;flex:none}
+@media(prefers-reduced-motion:reduce){.hop,.ht,.m{animation:none}}</style></head><body><main>
+<h1>نور والمساعد بالشكل الجديد</h1><p>عينة فقط. اضغط على الشخصية أو الأزرار، وحرّك إصبعك حولها وهي تتابعك.</p>
+<div class="g"><section class="c"><h2>نور</h2><div class="st" id="st"><div class="b" id="nb">السلام عليكم، أنا نور 👋</div><canvas id="nv" aria-label="نور، ممرضة آي لاب@هوم"></canvas></div>
+<div class="r"><button data-p="1">سلّمي</button><button data-p="2">قلب</button><button data-p="3">وريني وين</button><button data-p="0">صندوق العينة</button></div>
+<div class="o">__OLD__<p>نور الحالية في البرنامج، للمقارنة. كل كلامها وردودها تبقى.</p></div></section>
+<section class="c"><h2>المساعد الذكي</h2><div class="ch"><div class="hd"><b>مساعد آي لاب@هوم</b><span>عينة، الردود هنا مكتوبة مسبقاً</span><canvas id="bv" aria-label="روبوت المساعد"></canvas></div><div class="ms" id="ms"><div class="m">هلا! 👋 اسألني، وشوف كيف أفكر وأرد.</div></div></div>
+<div class="r"><button data-q="هل لازم أصوم؟">هل لازم أصوم؟</button><button data-q="كم سعر الزيارة؟">كم سعر الزيارة؟</button><button data-q="شكراً!">شكراً!</button></div>
+<div class="fab"><div class="fb"><canvas id="fv"></canvas></div><p>وكذا يصير زر المساعد الصغير في زاوية البرنامج.</p></div></section></div></main>
+<script>/*ENG*/
+var $=function(q){return document.querySelector(q)},NV=Puppet($('#nv'),{w:432,h:864,src:__N__,poses:NOOR_POSES}),L=['معك صندوق العينة، مبرّد من بيتك لين المختبر 🧊','هلا وغلا! نوّرت 👋','صحتك تهمنا 🤍','من هني تحجز فحصك 👈'],nt=0,last=Date.now();
+function hearts(n,el){for(var i=0;i<n;i++){var h=document.createElement('span');h.className='ht';h.textContent=['🤍','💙','💚','🩷'][i%4];h.style.left=(42+Math.random()*14)+'%';h.style.top='46%';h.style.setProperty('--x',(Math.random()*130-65)+'px');h.style.animationDelay=i*90+'ms';el.appendChild(h);setTimeout(function(x){x.remove()},1700+i*90,h)}}
+function noor(k,auto){if(!NV)return;NV.pose(k);$('#nb').textContent=L[k];document.querySelectorAll('[data-p]').forEach(function(b){b.classList.toggle('on',+b.dataset.p===k)});if(k===2)hearts(8,$('#st'));if(!auto)last=Date.now()}
+document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){noor(+b.dataset.p)}});$('#nv').onclick=function(){nt=(nt+1)%4;noor([1,2,3,0][nt])};
+setTimeout(function(){noor(1,1)},500);var ai=0;setInterval(function(){if(Date.now()-last>7000)noor([0,2,1,3][ai++%4],1)},5200);
+var F=BotFace(),BV=Puppet($('#bv'),{w:768,h:768,src:['__B__'],poses:BOT_POSE,face:F}),F2=BotFace(),FV=Puppet($('#fv'),{w:768,h:768,src:['__B__'],poses:BOT_POSE,face:F2});
+var A={'هل لازم أصوم؟':'بعض الفحوصات تحتاج صيام ٨ إلى ١٢ ساعة، مثل السكر الصائم والدهون. الماي مسموح.','كم سعر الزيارة؟':'رسوم الزيارة المنزلية 5.000 ر.ع، والفحوصات حسب اختيارك.','شكراً!':'في الخدمة دايماً 🤍'},busy=0;
+function msg(t,u){var d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;$('#ms').appendChild(d);$('#ms').scrollTop=9999}function mood(m){F.mood=F2.mood=m}
+document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){if(busy)return;busy=1;msg(b.dataset.q,1);mood('think');setTimeout(function(){msg(A[b.dataset.q]);mood('talk');if(BV)BV.pose(0);setTimeout(function(){mood(b.dataset.q[0]==='ش'?'love':'happy');setTimeout(function(){mood('idle');busy=0},1700)},1300)},1500)}});
+$('#bv').onclick=function(){if(busy)return;mood('happy');BV.pose(0);setTimeout(function(){mood('idle')},1600)};setTimeout(function(){if(BV)BV.pose(0)},900);
+addEventListener('pointermove',function(e){[NV,BV,FV].forEach(function(p){p&&p.look(e.clientX,e.clientY)})},{passive:true});addEventListener('pointerup',function(){setTimeout(function(){[NV,BV,FV].forEach(function(p){p&&p.rest()})},1500)});
+</script></body></html>
