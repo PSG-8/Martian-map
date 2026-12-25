@@ -1,7 +1,7 @@
 # Project status — last updated 2026-12-04
 
 > **v72 - on branch `claude/laughing-johnson-a03pqn`, NOT deployed, waiting for the owner's approval (2026-12-25).** Live is still v71.
-> App home: 9 painted banners replace the 3D scenes and phone clips (`H3_PAINTED` in js/app.js), picture cards, picture closing band (red cross van gone). Company site: picture hero and a picture in 6 sections. Logo lockup = mark with the name centred under it.
+> App home: 9 painted banners that move with touch, mouse and phone tilt (`js/living.js`: WebGL + depth maps `z*.webp`, steam, palms, drip, tap points); the old 3D scenes and phone clips are still in the repo (`H3_PAINTED=false` brings the 3D back, old pictures are in `lab-at-home`), picture cards with the old moving drawings on top, picture closing band (red cross van gone). Company site: picture hero and a picture in 6 sections. Logo lockup = mark with the name centred under it.
 > Doctor and nurse pictures in booking are untouched; the owner will say when. Sources and scripts: `project-knowledge/preview/design-v3/source/`.
 
 ## v69 + DB v69 (LIVE 2026-12-04, dpl_9h7qZzx1QNV3dxtifj4VYHDf44MY, cache `lah-v69`): medical profile, reminders, booking warnings, rules review

@@ -2437,6 +2437,15 @@ function heroHtml(compact){
     <div class="h3-nav ${compact ? '' : 'wrap-w'}"><div class="h3-dots">${sl.map((_, i) => `<button class="${i ? '' : 'on'}" data-d="${i}" aria-label="${i + 1}"><i></i></button>`).join('')}</div>
       <div class="h3-arr"><button data-pv aria-label="${t('prev')}"><span class="flip">${ic('back',18)}</span></button><button data-nx aria-label="${t('next_s')}"><span class="flip">${ic('arrow',18)}</span></button></div></div></section>`;
 }
+const LV_DATA = {"0":{"r":{"fx":[[0.038,0.133,3,0.114],[0.288,0.196,2,0.19],[0.195,0.063,2,0.19],[0.381,0.329,2,0.089]],"tips":[[0.276,0.614,"box"],[0.426,0.481,"van"]]},"d":{"fx":[[0.962,0.133,3,0.114],[0.712,0.196,2,0.19],[0.805,0.063,2,0.19],[0.619,0.329,2,0.089]],"tips":[[0.724,0.614,"box"],[0.574,0.481,"van"]]},"m":{"fx":[[0.024,0.463,3,0.075],[0.665,0.505,2,0.125],[0.428,0.417,2,0.125],[0.903,0.593,2,0.058]],"tips":[[0.635,0.78,"box"],[1.018,0.693,"van"]]}},"1":{"r":{"fx":[[0.4,0.166,3,0.245]],"tips":[[0.226,0.732,"box"],[0.247,0.487,"plaster"]]},"d":{"fx":[[0.6,0.166,3,0.245]],"tips":[[0.774,0.732,"box"],[0.753,0.487,"plaster"]]},"m":{"fx":[[0.769,0.577,3,0.121]],"tips":[[0.434,0.857,"box"],[0.475,0.735,"plaster"]]}},"2":{"r":{"fx":[[0.023,0.137,3,0.274]],"tips":[[0.217,0.455,"phone"]]},"d":{"fx":[[0.977,0.137,3,0.274]],"tips":[[0.783,0.455,"phone"]]},"m":{"fx":[[-0.022,0.552,3,0.137]],"tips":[[0.354,0.711,"phone"]]}},"3":{"r":{"fx":[[0.278,-0.046,2,0.26],[0.4,0.274,2,0.101]],"tips":[[0.172,0.404,"bp"],[0.36,0.762,"box"]]},"d":{"fx":[[0.722,-0.046,2,0.26],[0.6,0.274,2,0.101]],"tips":[[0.828,0.404,"bp"],[0.64,0.762,"box"]]},"m":{"fx":[[0.536,0.445,2,0.131],[0.775,0.607,2,0.051]],"tips":[[0.327,0.673,"bp"],[0.697,0.854,"box"]]}},"4":{"r":{"fx":[[0.326,0.39,4,0.101],[0.13,0.747,5,0.09],[0.226,0.448,2,0.137]],"tips":[[0.13,0.747,"ecg"],[0.326,0.26,"drip"]]},"d":{"fx":[[0.674,0.39,4,0.101],[0.87,0.747,5,0.09],[0.774,0.448,2,0.137]],"tips":[[0.87,0.747,"ecg"],[0.674,0.26,"drip"]]},"m":{"fx":[[0.535,0.683,4,0.052],[0.145,0.865,5,0.046],[0.335,0.712,2,0.07]],"tips":[[0.145,0.865,"ecg"],[0.535,0.616,"drip"]]}},"5":{"r":{"fx":[[0.066,0.671,1,0.274],[0.118,0.409,2,0.159]],"tips":[[0.303,0.462,"kit"],[0.249,0.52,"cup"]]},"d":{"fx":[[0.934,0.671,1,0.274],[0.882,0.409,2,0.159]],"tips":[[0.697,0.462,"kit"],[0.751,0.52,"cup"]]},"m":{"fx":[[-0.109,0.797,1,0.158],[0.009,0.645,2,0.092]],"tips":[[0.423,0.676,"kit"],[0.301,0.709,"cup"]]}},"6":{"r":{"fx":[[0.078,0.433,1,0.375],[0.165,0.578,1,0.173],[0.078,0.505,3,0.159]],"tips":[[0.416,0.712,"stamp"]]},"d":{"fx":[[0.922,0.433,1,0.375],[0.835,0.578,1,0.173],[0.922,0.505,3,0.159]],"tips":[[0.584,0.712,"stamp"]]},"m":{"fx":[[-0.052,0.695,1,0.206],[0.133,0.774,1,0.095],[-0.052,0.735,3,0.087]],"tips":[[0.668,0.848,"stamp"]]}},"7":{"r":{"fx":[[0.125,0.725,1,0.245],[0.387,0.303,2,0.188],[0.046,0.116,2,0.188]],"tips":[[0.42,0.852,"call"]]},"d":{"fx":[[0.875,0.725,1,0.245],[0.613,0.303,2,0.188],[0.954,0.116,2,0.188]],"tips":[[0.58,0.852,"call"]]},"m":{"fx":[[0.15,0.854,1,0.128],[0.684,0.634,2,0.098],[-0.012,0.535,2,0.098]],"tips":[[0.75,0.921,"call"]]}},"8":{"r":{"fx":[],"tips":[[0.261,0.54,"fit"],[0.438,0.511,"box"]]},"d":{"fx":[],"tips":[[0.739,0.54,"fit"],[0.562,0.511,"box"]]},"m":{"fx":[],"tips":[[0.443,0.764,"fit"],[0.805,0.749,"box"]]}}};
+const LV_TIP = {
+  ar: { box:'صندوق تبريد ٢–٨ °C، والحرارة تنسجّل عند كل تسليم', van:'تشوف وصول الممرض على الخريطة', plaster:'ممرضة مرخّصة للنساء والأطفال', phone:'التقرير يوصل جوالك مع شرح مبسّط', bp:'قياس الضغط والسكر في نفس الزيارة', ecg:'تخطيط القلب في البيت: قريباً', drip:'المغذّيات في البيت: قريباً', kit:'كل شي تحتاجه داخل العلبة', cup:'عبوة معقّمة، والمندوب يرجّعها للمختبر', stamp:'الزيارة الخامسة علينا', call:'فيديو أو صوت، ورسائل بعد المكالمة', fit:'لائق أو متابعة، بدون تفاصيل خاصة للشركة', road:'نبدأ من إبراء والقرى القريبة' },
+  en: { box:'2–8 °C cold box, logged at every hand-over', van:'See the nurse arriving on the map', plaster:'Licensed female nurses for women and children', phone:'The report reaches your phone, explained simply', bp:'Blood pressure and sugar in the same visit', ecg:'Home ECG: coming soon', drip:'Drips at home: coming soon', kit:'Everything you need is in the box', cup:'A sterile cup; the courier takes it to the lab', stamp:'The fifth visit is on us', call:'Video or voice, and messages afterwards', fit:'Fit or follow-up, no private details to the employer', road:'Starting with Ibra and nearby villages' } };
+const lvTips = l => l.map(x => [x[0], x[1], LV_TIP[S.lang === 'ar' ? 'ar' : 'en'][x[2]]]);
+function livingHero(root, hold){
+  const cv = $('.h3-c', root), sm = matchMedia('(max-width:760px)').matches; const L = window.LIVING && window.LIVING(root, cv, { hold }); if (!L) return null; root.classList.add('lv');
+  return n => { const k = sm ? 'm' : (S.lang === 'ar' ? 'r' : 'd'), d = LV_DATA[n][k]; L.show({ src:`img/hero/h${n}${k}.webp?v=${APP_V}`, depth:`img/hero/z${n}${k}.webp?v=${APP_V}`, pos: sm ? [.5, 1] : [.7, .5], fx:d.fx, tips:lvTips(d.tips) }); };
+}
 let H3MOD = null; const H3_PAINTED = true;
 function loadH3(){ if (!H3MOD) H3MOD = import('./hero3d.js?v=' + APP_V).catch(e => { H3MOD = null; throw e; }); return H3MOD; }
 function liteMode(){ try { const nc = navigator.connection || {}; return /lite=1/.test(location.search) || (!/lite=0/.test(location.search) && (matchMedia('(max-width: 1024px)').matches || matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) < 6 || (navigator.deviceMemory || 8) < 4 || nc.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches)); } catch(e) { return true; } }
@@ -2444,7 +2453,7 @@ function webglOk(){ try { const c = document.createElement('canvas'); return !!(
 function bindHero(){
   const root = $('#h3'); if (!root) return; const n = $$('.h3-s', root).length; let i = 0, timer = null, paused = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; const DUR = 6500;
-  let mod = null, vids = false; const asset = k => +($$('.h3-im', root)[k] || {}).dataset.a || 0;
+  let mod = null, vids = false, live = null; const asset = k => +($$('.h3-im', root)[k] || {}).dataset.a || 0;
   /* phones: the same 3D scenes as the computer, as short silent loops (only the visible one plays) */
   const playV = () => { if (!vids) return; $$('.h3-v', root).forEach((v, j) => { if (j === i) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (!v.paused) v.pause(); }); };
   /* banner pictures after the first are fetched only when needed (the next one a slide ahead) */
@@ -2453,7 +2462,7 @@ function bindHero(){
     $$('.h3-dots button', root).forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.remove('run'); });
     /* restart the progress bar on the next frames instead of forcing a full-page layout (that caused a stutter at every slide change) */
     const dot = $$('.h3-dots button', root)[i]; if (dot && !reduce && !paused) requestAnimationFrame(() => requestAnimationFrame(() => dot.classList.add('run')));
-    wake(i); wake(i + 1);
+    wake(i); wake(i + 1); if (live) live(asset(i));
     $$('.h3-im', root).forEach((m, j) => m.classList.toggle('on', j === i)); playV();
     const cv = $('.h3-c', root); if (mod) { cv.classList.add('swap'); setTimeout(() => { mod.show(asset(i)); cv.classList.remove('swap'); }, 220); } };
   const arm = () => { clearInterval(timer); if (reduce) return; timer = setInterval(() => { if (!paused && !document.hidden) go3(i + 1); }, DUR); S.timers.push(timer); };
@@ -2464,7 +2473,7 @@ function bindHero(){
   go3(0);
   SPLASH.then(() => { if (!root.isConnected) return; go3(0); arm();
   /* v72: the banners are painted pictures now, so the 3D canvas and the phone clips stay off (set H3_PAINTED to false to bring them back) */
-  if (H3_PAINTED) { root.classList.add('flat'); return; }
+  if (H3_PAINTED) { root.classList.add('painted'); live = livingHero(root, () => { paused = true; clearTimeout(root._rs); root._rs = setTimeout(() => { paused = false; }, 9000); }); if (live) live(asset(i)); return; }
   if (liteMode() || !webglOk()) { root.classList.add('flat');
     const nc = navigator.connection || {};
     if (matchMedia('(max-width:760px)').matches && !reduce && !nc.saveData && !/2g/.test(nc.effectiveType || '')) { vids = true;
@@ -2538,7 +2547,7 @@ function featBlock(){
   const F = [['kit','ft_kit', u ? 'app/tests?c=selfkit' : 'tests?c=selfkit', '#e0f6fc'], ['loy','ft_loy', u ? 'app/loyalty' : 'register', '#eaf2ff'], ['doc','ft_doc', u ? 'app/consult' : 'consult', '#efeaff'],
     ['co','ft_co', 'expat', '#eef7e9'], ['prv','ft_prv', 'app/privacy', '#eaf2ff'], ['cold','ft_cold', 'how', '#e0f6fc']];
   return `<section class="hm-sec"><div class="wrap-w"><div class="section-h"><span class="eyebrow">${t('ft_e')}</span><h2>${t('ft_t')}</h2></div>
-    <div class="ft-grid">${F.map(([k, l, h, bg]) => `<a class="ft-card hx-io" href="#/${h}"><span class="ft-art ft-pic"><img src="img/home/${FT_PIC[k]}.webp?v=72" alt="" width="640" height="480" loading="lazy" decoding="async"></span><b>${t(l)}</b><span class="small muted">${t(l + 'd')}</span></a>`).join('')}</div></div></section>`;
+    <div class="ft-grid">${F.map(([k, l, h, bg]) => `<a class="ft-card hx-io" href="#/${h}"><span class="ft-art ft-pic"><img src="img/home/${FT_PIC[k]}.webp?v=72" alt="" width="640" height="480" loading="lazy" decoding="async"><i class="ft-mini"><svg viewBox="0 0 120 90" aria-hidden="true">${FT_ART[k]}</svg></i></span><b>${t(l)}</b><span class="small muted">${t(l + 'd')}</span></a>`).join('')}</div></div></section>`;
 }
 function faqBlock(){
   const f = omr((S.catalog && S.catalog.self_fee) || 2);
@@ -2546,7 +2555,7 @@ function faqBlock(){
     <div class="faq">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<details class="fq"><summary><b>${t('fq' + i)}</b><span class="fq-i" aria-hidden="true">+</span></summary><p>${t('fq' + i + 'a', { f })}${i === 8 ? ` <a class="b" href="#/guarantee">${t('m_guarantee')}</a>` : ''}</p></details>`).join('')}</div></div></section>`;
 }
 function ctaBlock(){
-  return `<section class="hm-sec"><div class="wrap-w"><div class="cta-band cta-pic hx-io"><div class="cta-txt"><h2>${t('cta_t')}</h2><p>${t('cta_p')}</p><div class="row wrap" style="gap:10px"><a class="btn white" href="#/${S.user ? 'app/tests' : 'register'}">${ic('flask',18)} ${t('cta_b')}</a><a class="btn ghost-w" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${ic('chat',18)} ${t('cta_w')}</a></div></div></div></section>`;
+  return `<section class="hm-sec"><div class="wrap-w"><div class="cta-band cta-pic hx-io" id="ctaLv"><canvas class="lv-c" aria-hidden="true"></canvas><div class="cta-txt"><h2>${t('cta_t')}</h2><p>${t('cta_p')}</p><div class="row wrap" style="gap:10px"><a class="btn white" href="#/${S.user ? 'app/tests' : 'register'}">${ic('flask',18)} ${t('cta_b')}</a><a class="btn ghost-w" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${ic('chat',18)} ${t('cta_w')}</a></div></div></div></section>`;
 }
 /* everything here is visible from the start; the drawings only move once, when they reach the screen */
 function bindHomeFx(root){
@@ -2571,6 +2580,8 @@ function rideJourney(sec, reduce, still){
   const step = now => { if (!sec.isConnected) return; const k = Math.min(1, (now - t0) / D); set(ease(k)); if (k < 1) requestAnimationFrame(step); };
   set(0); requestAnimationFrame(step);
 }
+/* the closing picture starts moving only when it is near the screen */
+function livingCta(){ const el = $('#ctaLv'); if (!el || !window.LIVING || !('IntersectionObserver' in window)) return; const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); const L = window.LIVING(el, $('.lv-c', el)); if (L) L.show({ src:'img/home/village.webp?v=' + APP_V, depth:'img/home/village-z.webp?v=' + APP_V, pos: matchMedia('(max-width:760px)').matches ? [.12, 1] : [0, .6], fx:[[.47,.6,2,.4],[.09,.6,2,.3],[.72,.7,2,.35]], tips:lvTips([[.17,.63,'road']]) }); }, { rootMargin:'200px' }); io.observe(el); }
 async function viewLanding(){
   await loadCatalog().catch(() => null); const C = S.catalog;
   const steps = [['cal','hm_st1'],['syringe','hm_st2'],['file','hm_st3']];
@@ -2588,7 +2599,7 @@ async function viewLanding(){
   <section class="hm-sec" id="contact"><div class="wrap-w">${contactCard(false)}</div></section>
   <section class="hm-sec alt"><div class="wrap-w"><div class="hm-app"><div class="grow"><h2>${t('hm_app_t')}</h2><p>${t('hm_app_p')}</p><div class="row wrap" style="gap:10px"><a class="btn" href="#/install">${ic('download',18)} ${t('ins_cta')}</a><a class="btn ghost" href="#/contact">${ic('phone',18)} ${t('m_contact')}</a></div></div><div class="hm-app-qr" id="hqr"></div></div></div></section>
   ${footer()}${cartBar()}`;
-  bindHero(); bindHomeFx();
+  bindHero(); bindHomeFx(); livingCta();
   const lp = $('#lp'); if (lp) { const rer = () => { lp.innerHTML = C.packages.map(p => pkgCard(p, S.cart.packages.includes(p.id))).join(''); bind(); refreshCartBadges(); const cb = $('.cart-bar'); const nb = cartBar(); if (cb) cb.outerHTML = nb || '<span></span>'; else if (nb) app.insertAdjacentHTML('beforeend', nb); bindGo(); };
     const bind = () => $$('[data-add]', lp).forEach(b => b.onclick = () => { const [ty, id] = b.dataset.add.split(':'); const was = S.cart.packages.includes(id); const rect = b.getBoundingClientRect(); toggleCart(ty, id); rer(); if (!was) cartFx(rect); }); bind(); }
   try { if (window.LAHQR && $('#hqr')) $('#hqr').innerHTML = window.LAHQR.svg({ size: 132 }); } catch(e) {}

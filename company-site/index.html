@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script>
 /* language before first paint: saved choice, then ?lang=, then Arabic */
 (function(){ var l = 'ar'; try { var q = new URLSearchParams(location.search).get('lang'); var s = localStorage.getItem('ilab_lang'); l = q === 'en' || q === 'ar' ? q : (s === 'en' || s === 'ar' ? s : 'ar'); } catch (e) {}
@@ -84,7 +84,7 @@
       </div>
       <p class="who"><svg class="ic"><use href="#i-award"/></svg><span><span class="ar">مشروع ريادي طلابي من محافظة شمال الشرقية، من جامعة التقنية والعلوم التطبيقية بإبراء وكلية عُمان للعلوم الصحية بإبراء.</span><span class="en">A student-led startup from North Al Sharqiyah, by students of the University of Technology and Applied Sciences – Ibra and Oman College of Health Sciences – Ibra.</span></span></p>
     </div>
-<div class="hero-art"><img class="ha on" data-i="0" alt="" width="1920" height="1080" decoding="async" fetchpriority=high src="assets/img/village-ar.webp" data-src-ar="assets/img/village-ar.webp" data-src-en="assets/img/village-en.webp"><img class="ha" data-i="1" alt="" width="1920" height="1080" decoding="async" loading=lazy src="assets/img/visit-ar.webp" data-src-ar="assets/img/visit-ar.webp" data-src-en="assets/img/visit-en.webp"><img class="ha" data-i="2" alt="" width="1920" height="1080" decoding="async" loading=lazy src="assets/img/result-ar.webp" data-src-ar="assets/img/result-ar.webp" data-src-en="assets/img/result-en.webp"></div>
+<div class="hero-art"><canvas class="lv-c" aria-hidden="true"></canvas><img class="ha on" data-i="0" alt="" width="1920" height="1080" decoding="async" fetchpriority=high src="assets/img/village-ar.webp" data-src-ar="assets/img/village-ar.webp" data-src-en="assets/img/village-en.webp"><img class="ha" data-i="1" alt="" width="1920" height="1080" decoding="async" loading=lazy src="assets/img/visit-ar.webp" data-src-ar="assets/img/visit-ar.webp" data-src-en="assets/img/visit-en.webp"><img class="ha" data-i="2" alt="" width="1920" height="1080" decoding="async" loading=lazy src="assets/img/result-ar.webp" data-src-ar="assets/img/result-ar.webp" data-src-en="assets/img/result-en.webp"></div>
   </div>
 </section>
 
@@ -169,6 +169,125 @@
     </div>
   </div>
 </section>
+
+<!-- the moving drawings -->
+<section class="sec live-sec" aria-labelledby="h-live"><div class="wrap">
+  <div class="sec-h"><h2 id="h-live"><span class="ar">شاهد الرحلة وهي تتحرك</span><span class="en">Watch the journey move</span></h2></div>
+  <div class="live-cards">
+    <div class="route-card ha on" aria-hidden="true">
+      <svg id="route" viewBox="0 0 560 460" role="img">
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#2b3d6b"/></pattern>
+          <linearGradient id="roadg" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+        </defs>
+        <rect width="560" height="460" rx="28" fill="url(#dots)"/>
+        <path d="M0 360 C 90 330 160 350 240 340 S 400 300 560 330 V460 H0Z" fill="#1c2d57" opacity=".7"/>
+        <path d="M0 400 C 120 380 200 410 320 395 S 470 370 560 385 V460 H0Z" fill="#22356a" opacity=".8"/>
+        <path d="M20 170 L80 110 L120 150 L170 95 L230 165" fill="none" stroke="#2b3d6b" stroke-width="2"/>
+        <!-- the road -->
+        <path id="rd" d="M110 128 C 210 128 190 250 290 262 S 420 300 430 344" fill="none" stroke="#2a3b66" stroke-width="16" stroke-linecap="round"/>
+        <path d="M110 128 C 210 128 190 250 290 262 S 430 300 452 372" fill="none" stroke="url(#roadg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <!-- lab -->
+        <g transform="translate(46 84)">
+          <rect width="72" height="62" rx="12" fill="#0d1628" stroke="#60a5fa" stroke-width="2"/>
+          <path d="M30 18v12l-8 14h28l-8-14V18M27 18h18" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="t ar" x="36" y="84" text-anchor="middle">مختبر شريك</text><text class="t en" x="36" y="84" text-anchor="middle">Partner lab</text>
+        </g>
+        <!-- villages along the road -->
+        <g fill="#e9d2a6"><path d="M196 198h20v-12l10-8 10 8v12h-6v-6h-8v6z" opacity=".85"/><path d="M330 300h16v-10l8-7 8 7v10h-5v-5h-6v5z" opacity=".7"/><path d="M262 330h14v-9l7-6 7 6v9h-4v-4h-6v4z" opacity=".55"/></g>
+        <!-- home + pin -->
+        <g transform="translate(424 362)">
+          <circle class="pin-pulse" cx="28" cy="20" r="18" fill="#2dd4bf" opacity=".5"/>
+          <path d="M6 40V20L28 4l22 16v20H34V28H22v12z" fill="#f3e6c8" stroke="#2dd4bf" stroke-width="2.5" stroke-linejoin="round"/>
+          <text class="t ar" x="28" y="62" text-anchor="middle">بيتك</text><text class="t en" x="28" y="62" text-anchor="middle">Your home</text>
+        </g>
+        <!-- the van drives once from the lab to the home -->
+        <g id="van">
+          <g transform="translate(-22 -15)">
+            <rect x="0" y="4" width="44" height="22" rx="6" fill="#2563eb"/>
+            <path d="M30 4h6l8 9v13H30z" fill="#1d4ed8"/>
+            <rect x="33" y="8" width="7" height="6" rx="1.5" fill="#bfdbfe"/>
+            <rect x="0" y="16" width="44" height="3" fill="#fff" opacity=".9"/>
+            <circle cx="10" cy="27" r="4.5" fill="#0d1628" stroke="#94a3b8" stroke-width="2"/><circle cx="34" cy="27" r="4.5" fill="#0d1628" stroke="#94a3b8" stroke-width="2"/>
+          </g>
+          <animateMotion id="drive" dur="5.2s" begin="0.8s" fill="freeze" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .35 1"><mpath href="#rd"/></animateMotion>
+        </g>
+        <!-- the phone gets the result -->
+        <g id="phonecard" opacity="0" transform="translate(300 40)">
+          <rect width="232" height="92" rx="18" fill="#fff"/>
+          <rect x="14" y="16" width="40" height="40" rx="12" fill="#e3f7f4"/>
+          <path d="M25 36l7 7 13-14" fill="none" stroke="#0f8f82" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="tb ar" x="218" y="36" text-anchor="end" style="fill:#0d1628">نتيجتك جاهزة</text><text class="tb en" x="66" y="36" style="fill:#0d1628">Your result is ready</text>
+          <text class="t ar" x="218" y="57" text-anchor="end" style="fill:#5b6b86">مع شرح مبسّط</text><text class="t en" x="66" y="57" style="fill:#5b6b86">With a plain explanation</text>
+          <rect x="14" y="68" width="204" height="8" rx="4" fill="#eef2f8"/><rect x="14" y="68" width="138" height="8" rx="4" fill="#2dd4bf"/>
+          <animate attributeName="opacity" from="0" to="1" dur=".5s" begin="drive.end" fill="freeze"/>
+          <animateTransform attributeName="transform" type="translate" from="300 56" to="300 40" dur=".5s" begin="drive.end" fill="freeze"/>
+        </g>
+      </svg>
+    </div>
+    <div class="route-card ha on" aria-hidden="true">
+      <svg viewBox="0 0 560 460">
+        <rect width="560" height="460" rx="28" fill="url(#dots)"/>
+        <path d="M0 380 C 140 360 260 392 400 372 S 520 360 560 366 V460 H0Z" fill="#22356a" opacity=".8"/>
+        <g transform="translate(250 120)">
+          <path d="M0 110 L110 30 L220 110 V250 H0Z" fill="#f3e6c8"/><path d="M-14 116 L110 22 L234 116" fill="none" stroke="#e9d2a6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="80" y="150" width="62" height="100" rx="6" fill="#8a5a2b"/>
+          <rect class="door" x="80" y="150" width="62" height="100" rx="6" fill="#b07a43"/><circle cx="130" cy="202" r="4" fill="#f5b83d"/>
+          <rect x="22" y="140" width="40" height="36" rx="6" fill="#93c5fd"/><rect x="160" y="140" width="40" height="36" rx="6" fill="#93c5fd"/>
+        </g>
+        <g transform="translate(96 92)"><g class="h-pin"><rect width="150" height="66" rx="16" fill="#fff"/><circle cx="32" cy="33" r="16" fill="#e3f7f4"/><path d="M32 23v11l7 5" fill="none" stroke="#0f8f82" stroke-width="3" stroke-linecap="round"/>
+          <text class="tb ar" x="138" y="30" text-anchor="end" style="fill:#0d1628">الموعد</text><text class="tb en" x="56" y="30" style="fill:#0d1628">Visit</text>
+          <text class="t ar" x="138" y="50" text-anchor="end" style="fill:#5b6b86">اليوم 9:00 ص</text><text class="t en" x="56" y="50" style="fill:#5b6b86">Today 9:00</text></g></g>
+        <g class="h-noor" transform="translate(150 196) scale(1.15)"><svg class="ns-svg" width="120" height="172" viewBox="0 0 120 172" aria-hidden="true">
+<defs>
+ <radialGradient id="nhHj" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#5677b6"/><stop offset=".55" stop-color="#2f4d82"/><stop offset="1" stop-color="#1b3260"/></radialGradient>
+ <linearGradient id="nhSc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43d3c0"/><stop offset="1" stop-color="#0a8a7a"/></linearGradient>
+ <radialGradient id="nhSk" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#f7d3b5"/><stop offset="1" stop-color="#dda27b"/></radialGradient>
+ <linearGradient id="nhPt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d3d7a"/><stop offset="1" stop-color="#12285a"/></linearGradient>
+</defs>
+<ellipse class="ns-sh" cx="60" cy="166" rx="30" ry="5" fill="#0b2350" opacity=".18"/>
+<g class="ns-fig">
+ <g class="ns-ll"><rect x="46" y="122" width="12" height="40" rx="6" fill="url(#nhPt)"/><ellipse cx="51" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <g class="ns-lr"><rect x="62" y="122" width="12" height="40" rx="6" fill="url(#nhPt)"/><ellipse cx="69" cy="162.5" rx="9.5" ry="4.6" fill="#f4f6fa" stroke="#cbd5e1"/></g>
+ <path d="M33 130 Q31 94 44 86 L76 86 Q89 94 87 130 Q60 137 33 130Z" fill="url(#nhSc)"/>
+ <path d="M40 104 h40" stroke="#0a8a7a" stroke-width="1.4" opacity=".35"/>
+ <g class="ns-al"><rect x="27" y="90" width="11" height="34" rx="5.5" fill="url(#nhSc)" transform="rotate(12 32 92)"/><circle cx="26.5" cy="123" r="5.6" fill="url(#nhSk)"/>
+  <g class="ns-box"><rect x="13" y="114" width="25" height="19" rx="4" fill="#fff" stroke="#c9d6ea"/><rect x="13" y="114" width="25" height="5.5" rx="2.5" fill="#1257d6"/><path d="M25.5 122.5v7M22 126h7" stroke="#e2474f" stroke-width="2.2" stroke-linecap="round"/></g></g>
+ <g class="ns-ar"><rect x="82" y="90" width="11" height="34" rx="5.5" fill="url(#nhSc)" transform="rotate(-10 88 92)"/><circle cx="92.5" cy="123" r="5.6" fill="url(#nhSk)"/></g>
+ <g class="ns-head">
+  <path d="M29 94 Q25 50 60 28 Q95 50 91 94 Q77 106 60 107 Q43 106 29 94Z" fill="url(#nhHj)"/>
+  <ellipse cx="60" cy="58" rx="27.5" ry="29.5" fill="url(#nhHj)"/>
+  <ellipse cx="60" cy="63" rx="17.5" ry="20" fill="url(#nhSk)"/>
+  <path d="M41.5 58 Q60 35 78.5 58" stroke="#1b3260" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <g class="ns-eyes"><ellipse cx="53" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><ellipse cx="67" cy="63" rx="2.7" ry="3.4" fill="#1d2433"/><circle cx="54" cy="61.8" r=".95" fill="#fff"/><circle cx="68" cy="61.8" r=".95" fill="#fff"/></g>
+  <circle cx="48" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/><circle cx="72" cy="70" r="3.6" fill="#f08a8a" opacity=".3"/>
+  <path class="ns-mouth" d="M55 72 Q60 76.5 65 72" stroke="#8a3f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="46" cy="42" rx="9" ry="4" fill="#fff" opacity=".16" transform="rotate(-28 46 42)"/>
+ </g>
+ <path d="M49 100 Q47 113 56.5 117 Q66 113 64 100" stroke="#1f2633" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="56.5" cy="118.5" r="3.2" fill="#d9e0ea" stroke="#1f2633" stroke-width="1.4"/>
+ <rect x="68" y="106" width="11" height="8" rx="1.6" fill="#fff"/><path d="M73.5 107.6v4.8M71.1 110h4.8" stroke="#0fae9b" stroke-width="1.5"/>
+</g></svg></g>
+      </svg>
+    </div>
+    <div class="route-card ha on" aria-hidden="true">
+      <svg viewBox="0 0 560 460">
+        <rect width="560" height="460" rx="28" fill="url(#dots)"/>
+        <g transform="translate(180 40)">
+          <rect width="200" height="380" rx="34" fill="#0d1628" stroke="#2b3d6b" stroke-width="4"/><rect x="12" y="14" width="176" height="352" rx="26" fill="#f4f7fc"/>
+          <rect x="28" y="36" width="144" height="40" rx="12" fill="#1d4ed8"/><text class="tb ar" x="160" y="61" text-anchor="end">تقرير مخبري</text><text class="tb en" x="40" y="61">Lab report</text>
+          <g class="r-row" style="--d:.2s"><text class="t ar" x="164" y="104" text-anchor="end" style="fill:#33415c">فيتامين د</text><text class="t en" x="36" y="104" style="fill:#33415c">Vitamin D</text><rect x="36" y="112" width="128" height="10" rx="5" fill="#e6ebf5"/><rect class="bar" x="36" y="112" width="74" height="10" rx="5" fill="#f5b83d"/></g>
+          <g class="r-row" style="--d:.5s"><text class="t ar" x="164" y="148" text-anchor="end" style="fill:#33415c">الهيموجلوبين</text><text class="t en" x="36" y="148" style="fill:#33415c">Haemoglobin</text><rect x="36" y="156" width="128" height="10" rx="5" fill="#e6ebf5"/><rect class="bar" x="36" y="156" width="104" height="10" rx="5" fill="#14b8a6"/></g>
+          <g class="r-row" style="--d:.8s"><text class="t ar" x="164" y="192" text-anchor="end" style="fill:#33415c">السكر الصائم</text><text class="t en" x="36" y="192" style="fill:#33415c">Fasting sugar</text><rect x="36" y="200" width="128" height="10" rx="5" fill="#e6ebf5"/><rect class="bar" x="36" y="200" width="92" height="10" rx="5" fill="#14b8a6"/></g>
+          <rect x="28" y="236" width="144" height="70" rx="14" fill="#fff" stroke="#dbe3f0"/><circle cx="56" cy="271" r="16" fill="#fff4e8"/><path d="M50 271h12M56 265v12" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+          <text class="t ar" x="160" y="266" text-anchor="end" style="fill:#0d1628">راجعها طبيب</text><text class="t en" x="80" y="266" style="fill:#0d1628">Doctor reviewed</text>
+          <text class="t ar" x="160" y="286" text-anchor="end" style="fill:#5b6b86">مع خطة متابعة</text><text class="t en" x="80" y="286" style="fill:#5b6b86">With a plan</text>
+        </g>
+        <g transform="translate(52 300)"><g class="h-chip"><rect width="140" height="54" rx="27" fill="#fff"/><circle cx="27" cy="27" r="14" fill="#e3f7f4"/><path d="M21 27l5 5 9-10" fill="none" stroke="#0f8f82" stroke-width="3" stroke-linecap="round"/><text class="tb ar" x="126" y="33" text-anchor="end" style="fill:#0d1628">طبيعي</text><text class="tb en" x="50" y="33" style="fill:#0d1628">Normal</text></g></g>
+        <g transform="translate(392 110)"><g class="h-chip b"><rect width="128" height="54" rx="27" fill="#fff"/><circle cx="27" cy="27" r="14" fill="#eef2ff"/><path d="M20 27h14M27 20v14" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><text class="tb ar" x="114" y="33" text-anchor="end" style="fill:#0d1628">استشارة</text><text class="tb en" x="50" y="33" style="fill:#0d1628">Consult</text></g></g>
+      </svg>
+    </div>
+  </div>
+</div></section>
 
 <!-- THE PROBLEM -->
 <section class="sec" id="problem" aria-labelledby="h-problem">
@@ -541,6 +660,7 @@
     <p class="copy"><span class="ar">مشروع ريادي طلابي، سلطنة عُمان. ابتكار في الرعاية الصحية، يقرّب الناس، ويصنع أثراً.</span><span class="en">A student-led startup, Sultanate of Oman. Innovating healthcare, connecting people, creating impact.</span><br><span class="ar">© <span data-year>2026</span> آي لاب@هوم · بلعرب المسلمي. جميع الحقوق محفوظة.</span><span class="en">© <span data-year>2026</span> iLab@home · Bilarab Al Musallami. All rights reserved.</span></p>
   </div>
 </footer>
-<script src="assets/site.js?v=4" defer></script>
+<script src="assets/living.js?v=1" defer></script>
+<script src="assets/site.js?v=5" defer></script>
 </body>
 </html>
