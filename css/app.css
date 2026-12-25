@@ -1510,22 +1510,46 @@ input.input[type=date].empty:not(:focus)::before{content:attr(data-ph);position:
 @media (max-width:760px){.cta-band.cta-pic,[dir=ltr] .cta-band.cta-pic{grid-template-columns:1fr;min-height:400px;align-items:start;justify-content:stretch;background-position:12% 100%;background-size:auto 100%}.cta-band.cta-pic::before{background:linear-gradient(180deg,rgba(9,18,42,.88),rgba(9,18,42,.6) 45%,rgba(9,18,42,0) 72%)}}
 
 /* living pictures (js/living.js) */
-.lv-tips{position:absolute;inset:0;pointer-events:none;direction:ltr;z-index:0}
-.lv-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto}
-.lv-dot[hidden]{display:none}
-.lv-dot::before{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(37,99,235,.55),0 4px 14px rgba(9,18,42,.35);transition:transform .2s}
-.lv-dot::after{content:"";position:absolute;left:9px;top:9px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;animation:lvp 2.2s ease-out infinite}
-.lv-dot:hover::before,.lv-dot.on::before{transform:scale(1.2)}
-@keyframes lvp{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
-.lv-dot span{position:absolute;bottom:46px;left:50%;width:max-content;max-width:210px;padding:9px 13px;border-radius:14px;background:#fff;color:#0d1628;font:600 14px/1.45 inherit;font-family:inherit;box-shadow:0 12px 30px rgba(9,18,42,.28);transform:translate(-50%,8px) scale(.94);opacity:0;visibility:hidden;transition:.22s;unicode-bidi:plaintext;text-align:center}
-.lv-dot.flip span{bottom:auto;top:46px}.lv-dot.es span{left:0;transform:translate(0,8px) scale(.94)}.lv-dot.ee span{left:auto;right:0;transform:translate(0,8px) scale(.94)}
-.lv-dot.on{z-index:3}.lv-dot.on span,.lv-dot:focus-visible span{opacity:1;visibility:visible;transform:translate(-50%,0)}.lv-dot.es.on span,.lv-dot.ee.on span{transform:none}
-@media (hover:hover){.lv-dot:hover span{opacity:1;visibility:visible;transform:translate(-50%,0)}.lv-dot.es:hover span,.lv-dot.ee:hover span{transform:none}}
-@media (prefers-reduced-motion:reduce){.lv-dot::after{animation:none}}
 .h3.lv .h3-c{opacity:0;transition:opacity .55s ease}.h3.lv .h3-c.lv-on{opacity:1}
 .h3.lv .h3-im.on img{animation:none;transform:scale(1.045)}
 .h3-in,.h3-nav{z-index:2}.h3-in{pointer-events:none}.h3-s.on{pointer-events:auto}
 .ft-pic{position:relative}.ft-mini{position:absolute;inset-inline-end:10px;bottom:10px;width:88px;padding:5px;border-radius:14px;background:rgba(255,255,255,.93);box-shadow:0 8px 20px rgba(9,18,42,.2)}.ft-mini svg{max-height:none}
 @media (max-width:520px){.ft-mini{width:58px;inset-inline-end:6px;bottom:6px;border-radius:10px;padding:3px}}
 .cta-pic .lv-c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.cta-pic .lv-c.lv-on{opacity:1}
-.cta-band.cta-pic::before{z-index:1}.cta-pic .lv-tips{z-index:1}.cta-band.cta-pic .cta-txt{z-index:2}
+.cta-band.cta-pic::before{z-index:1}.cta-band.cta-pic .cta-txt{z-index:2}
+/* v73 Noor redrawn: elbows, moving pupils, laughing and dizzy faces, an opening sample box, smoother moves (css order matters: keep last) */
+#nurse .ns-ar{transform-box:view-box;transform-origin:83px 94px}#nurse .ns-al{transform-box:view-box;transform-origin:37px 94px}#nurse .ns-fr{transform-box:view-box;transform-origin:88.500px 109px}
+#nurse .ns-ll{transform-box:view-box;transform-origin:52px 126px}#nurse .ns-lr{transform-box:view-box;transform-origin:68px 126px}#nurse .ns-head{transform-box:view-box;transform-origin:60px 92px}
+#nurse .ns-lid{transform-box:view-box;transform-origin:41px 122px;transition:transform .35s cubic-bezier(.3,1.500,.5,1)}
+.ns-joy,.ns-diz,.ns-laugh,.ns-palm{opacity:0}#nurse .ns-vials{opacity:0;transform:translateY(8px);transition:transform .35s ease,opacity .2s}
+#nurse .ns-pup{transform:translate(calc(var(--hx,0) * 1.300px),calc(var(--hy,0) * .900px));transition:transform .18s ease}
+#nurse .ns-fig{transform-box:view-box;transform-origin:60px 166px;animation:nsBreath 3.600s ease-in-out infinite}
+#nurse .ns-al{animation:nsRest 3.600s ease-in-out infinite}#nurse:not(.in) .ns-fig,#nurse:not(.in) .ns-al,#nurse.away .ns-fig,#nurse.away .ns-al{animation:none}
+@keyframes nsBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(.994,1.012)}}@keyframes nsRest{0%,100%{transform:rotate(0)}50%{transform:rotate(1.800deg)}}
+#nurse:is(.wave,.dance,.somer,.clap,.giggle,.jump) .ns-laugh{opacity:1}#nurse:is(.wave,.dance,.somer,.clap,.giggle,.jump) .ns-mouth{opacity:0}
+#nurse:is(.dance,.somer,.clap,.giggle,.salam,.bow) .ns-joy{opacity:1}#nurse:is(.dance,.somer,.clap,.giggle,.salam,.bow,.dizzy,.fall) .ns-eyes{opacity:0}
+#nurse:is(.dizzy,.fall) .ns-diz{opacity:1}#nurse:is(.giggle,.salam) .ns-blush{transform-box:fill-box;transform-origin:center;transform:scale(1.050,1.500)}
+#nurse:is(.wave,.point,.clap,.dance) .ns-palm{opacity:1}#nurse:is(.wave,.point,.clap,.dance) .ns-rest{opacity:0}
+#nurse.walk .ns-ll,#nurse.stroll .ns-ll{animation:nsStep .42s ease-in-out infinite alternate}#nurse.walk .ns-lr,#nurse.stroll .ns-lr{animation:nsStep .42s ease-in-out infinite alternate-reverse}
+#nurse.walk .ns-fig,#nurse.stroll .ns-fig{animation:nsBob .21s ease-in-out infinite alternate}#nurse.walk .ns-ar,#nurse.stroll .ns-ar{animation:nsSwing .42s ease-in-out infinite alternate-reverse}#nurse.walk .ns-al,#nurse.stroll .ns-al{animation:nsSwing .42s ease-in-out infinite alternate}
+#nurse.stroll .ns-svg{animation:nsStroll 2.600s ease-in-out}@keyframes nsStroll{0%,100%{transform:translateX(0)}30%{transform:translateX(12px)}70%{transform:translateX(-10px)}}
+#nurse.wave .ns-ar{animation:nsUp 2.200s cubic-bezier(.4,.1,.3,1)}#nurse.wave .ns-fr{animation:nsHello 2.200s ease-in-out}#nurse.wave .ns-head{animation:nsTilt 2.200s ease-in-out}
+@keyframes nsUp{0%,100%{transform:rotate(0)}18%,82%{transform:rotate(-112deg)}}@keyframes nsHello{0%,100%{transform:rotate(0)}18%{transform:rotate(-44deg)}30%{transform:rotate(-16deg)}42%{transform:rotate(-50deg)}54%{transform:rotate(-16deg)}66%{transform:rotate(-50deg)}82%{transform:rotate(-30deg)}}@keyframes nsTilt{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-5deg)}}
+#nurse.point .ns-ar{animation:nsUp 1.200s ease-in-out}#nurse.point .ns-fr{animation:none;transform:rotate(-30deg)}
+#nurse.clap .ns-ar{animation:nsClapA 1.800s cubic-bezier(.3,1.300,.5,1)}#nurse.clap .ns-fr{animation:nsClapF 1.800s ease-in-out}#nurse.clap .ns-svg{animation:nsJump .600s .350s cubic-bezier(.3,1.600,.5,1)}
+@keyframes nsClapA{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-96deg)}}@keyframes nsClapF{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}40%{transform:rotate(-52deg) scale(1.180)}75%{transform:rotate(-46deg)}}
+#nurse.salam .ns-ar{animation:nsHeartA 2.100s ease-in-out}#nurse.salam .ns-fr{animation:nsHeartF 2.100s ease-in-out}#nurse.salam .ns-head,#nurse.bow .ns-head{animation:nsNod 2s ease-in-out}
+@keyframes nsHeartA{0%,100%{transform:rotate(0)}22%,80%{transform:rotate(-14deg)}}@keyframes nsHeartF{0%,100%{transform:rotate(0)}22%,80%{transform:rotate(118deg)}}@keyframes nsNod{0%,100%{transform:none}30%,70%{transform:translateY(3px) rotate(4deg)}}
+#nurse.bow .ns-svg{transform-origin:50% 96%;animation:nsBow 1.700s ease-in-out}@keyframes nsBow{0%,100%{transform:none}35%,65%{transform:scale(1,.94) rotate(4deg)}}
+#nurse.giggle .ns-svg{transform-origin:50% 96%;animation:nsGig .180s ease-in-out 8 alternate}@keyframes nsGig{from{transform:translateY(0) rotate(-1.200deg)}to{transform:translateY(-2px) rotate(1.200deg)}}
+#nurse.box .ns-lid{transform:rotate(68deg)}#nurse.box .ns-vials{opacity:1;transform:none}#nurse.box .ns-al{animation:nsShow 2.500s ease-in-out}#nurse.box .ns-head{animation:nsLookB 2.500s ease-in-out}
+@keyframes nsShow{0%,100%{transform:rotate(0)}20%,80%{transform:rotate(9deg) translateY(-3px)}}@keyframes nsLookB{0%,100%{transform:none}20%,80%{transform:rotate(-7deg) translateX(-2px)}}
+#nurse.dance .ns-ar{animation:nsArmL .440s ease-in-out 5 alternate}#nurse.dance .ns-al{animation:nsArmR .440s ease-in-out 5 alternate}@keyframes nsArmR{from{transform:rotate(12deg)}to{transform:rotate(46deg)}}
+@media (prefers-reduced-motion:reduce){#nurse .ns-fig,#nurse .ns-fr{animation:none!important}}
+/* v73 welcome screen: still picture first, then the 3D scene fades in over it */
+.start-art{position:relative;min-height:clamp(170px,36vh,340px);touch-action:pan-y}.start-art img,.start-art canvas{position:absolute;left:-20px;right:-20px;top:-6px;width:calc(100% + 40px);height:calc(100% + 34px)}.start-art img{object-fit:contain;transition:opacity .4s;pointer-events:none}
+.start-3d{opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.start-3d:active{cursor:grabbing}.start-3d.on{opacity:1}.start-art:has(.start-3d.on) img{opacity:0}
+.start-top,.start-body{position:relative;z-index:2}.start-body h1,.start-body p{animation:stIn .5s cubic-bezier(.2,.9,.3,1) both}.start-body p{animation-delay:.07s}@keyframes stIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.start-body h1,.start-body p{animation:none}}
+@media (max-height:640px){.start-body{padding:16px 18px 10px}.start-body h1{font-size:1.3rem;margin:6px 0 4px}.start-body p{margin-bottom:12px;font-size:.92rem;line-height:1.5}.start-body [data-skip]{margin-top:6px!important}}
+@media (max-height:760px){.start-body{padding:18px 20px 12px}.start-body p{margin-bottom:12px}.start-body .btn+.btn{margin-top:8px!important}}

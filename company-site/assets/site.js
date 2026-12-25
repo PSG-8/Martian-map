@@ -135,12 +135,13 @@
   function bindBanners() {
     var nb = $('#nb'); if (!nb) return;
     var slides = $$('.nb-slide', nb), dots = $$('.nb-dots [data-to]', nb), i = 0, t = null, hold = false, seen = true, N = slides.length;
-    var show = function (k) { i = (k + N) % N; nb.setAttribute('data-s', i);
+    var noor = null, show = function (k) { i = (k + N) % N; nb.setAttribute('data-s', i); if (noor) noor(i);
       slides.forEach(function (s, j) { s.classList.toggle('on', j === i); });
       dots.forEach(function (d, j) { d.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); var cn = $('.nb-count', nb); if (cn) cn.textContent = (i + 1) + ' / ' + N; };
     var tick = function () { clearTimeout(t); if (RM || hold || !seen || document.hidden) return; t = setTimeout(function () { show(i + 1); tick(); }, 6500); };
     $$('[data-nb]', nb).forEach(function (b) { b.addEventListener('click', function () { show(i + +b.getAttribute('data-nb')); tick(); }); });
     dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-to')); tick(); }); });
+    nb.addEventListener('noor-hold', function () { hold = true; clearTimeout(t); clearTimeout(nb._h); nb._h = setTimeout(function () { hold = false; tick(); }, 12000); });
     nb.addEventListener('mouseenter', function () { hold = true; clearTimeout(t); }); nb.addEventListener('mouseleave', function () { hold = false; tick(); });
     nb.addEventListener('focusin', function () { hold = true; clearTimeout(t); }); nb.addEventListener('focusout', function () { hold = false; tick(); });
     document.addEventListener('visibilitychange', tick);
@@ -148,6 +149,9 @@
     var x0 = null; nb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     nb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { var fwd = L() === 'ar' ? dx > 0 : dx < 0; show(i + (fwd ? 1 : -1)); tick(); } }, { passive: true });
     show(0); tick();
+    /* painted Noor loads only when her section comes near */
+    var wake = function () { if (nb._n) return; nb._n = 1; var c = document.createElement('script'); c.src = 'assets/noor.js?v=1'; c.onload = function () { noor = window.NOOR(nb); if (noor) noor(i); }; document.head.appendChild(c); };
+    if ('IntersectionObserver' in window) { var wo = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { wo.disconnect(); wake(); } }, { rootMargin: '400px' }); wo.observe(nb); } else wake();
   }
 
   /* ---------- hero banners ---------- */
@@ -169,13 +173,13 @@
 
   /* ---------- living pictures: hero + the section picture on screen (one shared canvas) ---------- */
   var SC = [
-    { n: 'village', fx: [[.47, .66, 2, .32], [.09, .66, 2, .26], [.75, .74, 2, .3], [.04, .27, 3, .35]], tips: [[.17, .7, 'نبدأ من إبراء والقرى القريبة', 'Starting with Ibra and nearby villages'], [.155, .3, 'برج من تراث الشرقية', 'A watch-tower from Sharqiyah’s heritage']] },
-    { n: 'visit', fx: [[.456, .27, 3, .25]], tips: [[.257, .705, 'صندوق تبريد ٢–٨ °C، والحرارة تنسجّل', '2–8 °C cold box, temperature logged'], [.281, .523, 'ممرضة مرخّصة للنساء والأطفال', 'Licensed female nurses for women and children']] },
-    { n: 'result', fx: [[.026, .21, 3, .26]], tips: [[.247, .463, 'التقرير يصل جوالك مع شرح مبسّط', 'The report reaches your phone, explained simply']] }];
+    { n: 'village', fx: [[.47, .66, 2, .32], [.09, .66, 2, .26], [.75, .74, 2, .3], [.04, .27, 3, .35]] },
+    { n: 'visit', fx: [[.456, .27, 3, .25]] },
+    { n: 'result', fx: [[.026, .21, 3, .26]] }];
   function livingHero(hold) {
     var r = $('.hero-art'), c = r && $('.lv-c', r); if (!c || !window.LIVING) return null; var E = window.LIVING(r, c, { hold: hold }); if (!E) return null; r.classList.add('lv');
     return function (k) { var s = SC[k], l = L(), en = l !== 'ar', f = function (x) { return en ? 1 - x : x; }, sm = matchMedia('(max-width:960px)').matches;
-      E.show({ src: 'assets/img/' + s.n + '-' + l + '.webp', depth: 'assets/img/' + s.n + '-' + l + '-z.webp', pos: sm ? [en ? .88 : .12, .6] : [.5, .7], fx: s.fx.map(function (x) { return [f(x[0]), x[1], x[2], x[3]]; }), tips: s.tips.map(function (x) { return [f(x[0]), x[1], en ? x[3] : x[2]]; }) }); };
+      E.show({ src: 'assets/img/' + s.n + '-' + l + '.webp', depth: 'assets/img/' + s.n + '-' + l + '-z.webp', pos: sm ? [en ? .88 : .12, .6] : [.5, .7], fx: s.fx.map(function (x) { return [f(x[0]), x[1], x[2], x[3]]; }) }); };
   }
   function bindPics() {
     var ps = $$('.pic'); if (!('IntersectionObserver' in window)) return; var E = null, on = null;
