@@ -30,7 +30,7 @@ async function screen(p, route){
       el.scrollIntoView({ block: 'center', inline: 'center' }); await sleep(30);
       const r = el.getBoundingClientRect(); const cx = Math.min(Math.max(r.left + r.width / 2, 1), innerWidth - 2), cy = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 2);
       const hit = document.elementFromPoint(cx, cy);
-      if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) { const c = hit.closest('[id],[class]'); out.covered.push(s + ' <- ' + (c ? c.tagName + (c.id ? '#' + c.id : '') + '.' + String(c.className.baseVal !== undefined ? c.className.baseVal : c.className).split(' ').slice(0, 2).join('.') : hit.tagName)); }
+      if (el.isConnected && hit && hit !== el && !el.contains(hit) && !hit.contains(el)) { const c = hit.closest('[id],[class]'); out.covered.push(s + ' <- ' + (c ? c.tagName + (c.id ? '#' + c.id : '') + '.' + String(c.className.baseVal !== undefined ? c.className.baseVal : c.className).split(' ').slice(0, 2).join('.') : hit.tagName)); }
       let muts = 0; const mo = new MutationObserver(ms => { muts += ms.filter(m => !(m.target.id === 'navbar' || (m.target.closest && m.target.closest('#navbar')))).length; }); mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
       window.__fx = 0; const h0 = location.hash; const sy = scrollY;
       try { el.click(); } catch (e) { out.errs.push(s + ' ' + e.message); }

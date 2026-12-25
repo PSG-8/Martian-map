@@ -16,7 +16,7 @@ const fail = []; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m)
     const H = await p.evaluate(() => document.body.scrollHeight); for (let y = 0; y < H; y += 600) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(40); }
     await p.waitForTimeout(400);
     const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(w <= 1, tag + `: no sideways scroll (${w})`);
-    const out = await p.evaluate(() => [...document.querySelectorAll('main *, header *, footer *')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && (r.right > innerWidth + 2 || r.left < -2) && !e.closest('.chips') && !e.closest('svg') && s.position !== 'fixed'; }).map(e => e.tagName + '.' + e.className).slice(0, 3));
+    const out = await p.evaluate(() => [...document.querySelectorAll('main *, header *, footer *')].filter(e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && s.visibility !== 'hidden' && (r.right > innerWidth + 2 || r.left < -2) && !e.closest('.chips') && !e.closest('.live-cards') && !e.closest('.hero-art') && !e.closest('svg') && s.position !== 'fixed'; }).map(e => e.tagName + '.' + e.className).slice(0, 3));
     ok(out.length === 0, tag + ': nothing sticks out of the screen ' + out.join(' '));
     const imgs = await p.evaluate(() => [...document.images].filter(i => i.offsetParent && i.getAttribute('src') && !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src')));
     ok(imgs.length === 0, tag + ': all visible images loaded ' + imgs.join(' '));

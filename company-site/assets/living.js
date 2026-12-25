@@ -54,11 +54,13 @@
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); }
       var ia = cur.im.naturalWidth / cur.im.naturalHeight, ca = W / H; S = ca > ia ? [1, ia / ca] : [ca / ia, 1]; var o = cur.pos || [.5, .5]; P = [S[0] / 2 + (1 - S[0]) * o[0], S[1] / 2 + (1 - S[1]) * o[1]];
       gl.uniform1f(U.A, ia); gl.uniform2f(U.S, S[0], S[1]); gl.uniform2f(U.P, P[0], P[1]); gl.uniform2f(U.R, W, H); }
+    var first = 0, early = 0;
     function draw(now) { raf = 0; if (dead || !cur || !seen || document.hidden) return;
       if (now - scr < 180) { prev = 0; if (!wait) wait = setTimeout(function () { wait = 0; go(); }, 200); return; }
       raf = requestAnimationFrame(draw);
       /* a slow device: draw fewer pixels first, then fall back to the plain picture */
-      if (prev) { sum += now - prev; if (++cnt === 40) { if (sum / cnt > 40) { if (q > .5) { q = q > .8 ? .7 : .5; fit(); } else { canvas.classList.remove('lv-on'); kill(); return; } } sum = cnt = 0; } } prev = now; if (small && (frame++ & 1)) return; var t = (now - t0) / 1000;
+      if (prev) { /* no graphics card at all: give up early (12 frames, after the page has settled) */ if (++first > 6 && first <= 18) { early += now - prev; if (first === 18 && early / 12 > 85) { canvas.classList.remove('lv-on'); kill(); return; } }
+        sum += now - prev; if (++cnt === 40) { if (sum / cnt > 40) { if (q > .5) { q = q > .8 ? .7 : .5; fit(); } else { canvas.classList.remove('lv-on'); kill(); return; } } sum = cnt = 0; } } prev = now; if (small && (frame++ & 1)) return; var t = (now - t0) / 1000;
       var idle = now / 1000 - touched > 2.5; if (idle) { tx = Math.sin(t * .42) * .75; ty = Math.sin(t * .31 + 1) * .45; } mx += (tx - mx) * (small ? .09 : .05); my += (ty - my) * (small ? .09 : .05);
       gl.uniform2f(U.M, mx * .021 * Math.min(1, S[0] * 1.3), my * .014); gl.uniform1f(U.T, t % 600); people(t, now);
       if (vid && vid.readyState >= 2 && !vid.error) { if (vid.paused) vid.play().catch(function () {}); gl.activeTexture(gl.TEXTURE2); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid); if (vid.currentTime > 0) vf = Math.min(1, vf + .06); } catch (e) { vid = null; vf = 0; } } if (rig) { if (rig.tick(t)) { gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, rig); } vf = 1; } gl.uniform1f(U.W, vid || rig ? vf : 0); gl.uniform3f(U.C, click[0], click[1], now / 1000 - click[2]); gl.drawArrays(gl.TRIANGLES, 0, 3); }
