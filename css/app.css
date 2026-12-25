@@ -1490,3 +1490,21 @@ input.input[type=date].empty:not(:focus)::before{content:attr(data-ph);position:
 .gcard[open] .ggrid .gsec:nth-child(2){animation-delay:.14s}.gcard[open] .ggrid .gsec:nth-child(3){animation-delay:.2s}.gcard[open] .ggrid .gsec:nth-child(4){animation-delay:.26s}
 @media(max-width:600px){.iprof{font-size:1rem}.iprof .ip-h{padding:18px 16px 12px}.ip-s{margin:12px 12px 0;padding:13px 14px}.ip-f{padding-inline:16px}}
 @media (prefers-reduced-motion: reduce){.ip-s,.gcard[open] .gsec{animation:none}}
+
+/* v72: painted banners, picture cards, picture closing band */
+.h3.pt .h3-bg{background:#e9e2d4}.h3.pt.dk .h3-bg{background:#141f3d}
+.h3.pt .h3-scrim{background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%)}
+.h3.pt.dk .h3-scrim{background:linear-gradient(90deg,rgba(10,18,40,.5),rgba(10,18,40,0) 58%)}
+.h3.pt .h3-dots button::before{background:rgba(13,22,40,.25)}.h3.pt.dk .h3-dots button::before{background:rgba(255,255,255,.4)}
+.h3.pt .h3-dots button i{background:var(--blue)}.h3.pt.dk .h3-dots button i{background:#fff}
+.h3.pt .h3-s.dark{background:rgba(10,18,40,.5)}
+.h3.pt .h3-s:not(.dark){background:rgba(255,255,255,.72)}
+@media (max-width:760px){.h3.pt .h3-scrim{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%)}.h3.pt.dk .h3-scrim{background:linear-gradient(180deg,rgba(10,18,40,.45),rgba(10,18,40,0) 52%)}}
+.ft-art.ft-pic{padding:0;overflow:hidden;aspect-ratio:4/3}
+.ft-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ft-card:hover .ft-pic img{transform:scale(1.04)}
+.cta-band.cta-pic{min-height:320px;grid-template-columns:minmax(0,440px);background:#0f1c3a url(../img/home/village.webp?v=72) 0 60%/cover no-repeat}
+.cta-band.cta-pic::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,18,42,.86),rgba(9,18,42,.55) 42%,rgba(9,18,42,0) 70%)}
+[dir=ltr] .cta-band.cta-pic{grid-template-columns:minmax(0,440px);justify-content:end}
+.cta-band.cta-pic .cta-txt{position:relative}
+@media (max-width:760px){.cta-band.cta-pic,[dir=ltr] .cta-band.cta-pic{grid-template-columns:1fr;min-height:400px;align-items:start;justify-content:stretch;background-position:12% 100%;background-size:auto 100%}.cta-band.cta-pic::before{background:linear-gradient(180deg,rgba(9,18,42,.88),rgba(9,18,42,.6) 45%,rgba(9,18,42,0) 72%)}}

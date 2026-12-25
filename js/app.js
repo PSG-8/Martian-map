@@ -2114,7 +2114,7 @@ async function viewInstall(){
 
 /* native-app behaviour on phones: no pinch/double-tap zoom of the page, hide bars while typing */
 function labelTables(root){ $$('table.table', root).forEach(tb => { const hs = $$('thead th', tb).map(th => th.textContent.trim()); $$('tbody tr', tb).forEach(tr => { [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }); }); tb.classList.add('mcards'); }); }
-const APP_V = 71;
+const APP_V = 72;
 let updChecking = false;
 async function checkUpdate(){
   if (updChecking || location.protocol !== 'https:') return; updChecking = true;
@@ -2421,23 +2421,23 @@ function heroSlides(){
     { a:0, k:'van', tone:'dark', e:'h3_e1', t:'h3_t1', p:t('h3_p1'), c:['h3_c1', u ? 'app/tests' : 'register'], c2:['nav_how', 'how'] },
     { a:5, k:'selfkit', tone:'light', e:'h3_e6', t:'h3_t6', p:t('h3_p6',{f:omr((S.catalog && S.catalog.self_fee) || 2)}), c:['h3_c6', u ? 'app/tests?c=selfkit' : 'tests?c=selfkit'] },
     { a:1, k:'kit', tone:'light', e:'h3_e2', t:'h3_t2', p:t('h3_p2',{k:pr('kids'), s:pr('seniors'), b:pr('bp_sugar')}), c:['h3_c2', u ? 'app/tests?c=packages' : 'tests'] },
-    { a:7, k:'doctor', tone:'light', e:'h3_e8', t:'h3_t8', p:t('h3_p8'), c:['h3_c8', u ? 'app/consult' : 'consult'], c2:['m_dental', 'dental'] },
-    { a:2, k:'phone', tone:'light', e:'h3_e3', t:'h3_t3', p:t('h3_p3'), c: u ? ['h3_c3', 'app/orders?r=1'] : ['h3_c3v', 'how'] },
-    { a:6, k:'loyalty', tone:'light', e:'h3_e7', t:'h3_t7', p:t('h3_p7'), c:['h3_c7', u ? 'app/loyalty' : 'register'] },
+    { a:7, k:'doctor', tone:'dark', e:'h3_e8', t:'h3_t8', p:t('h3_p8'), c:['h3_c8', u ? 'app/consult' : 'consult'], c2:['m_dental', 'dental'] },
+    { a:2, k:'phone', tone:'dark', e:'h3_e3', t:'h3_t3', p:t('h3_p3'), c: u ? ['h3_c3', 'app/orders?r=1'] : ['h3_c3v', 'how'] },
+    { a:6, k:'loyalty', tone:'dark', e:'h3_e7', t:'h3_t7', p:t('h3_p7'), c:['h3_c7', u ? 'app/loyalty' : 'register'] },
     { a:3, k:'seniors', tone:'light', e:'h3_e4', t:'h3_t4', p:t('h3_p4'), c:['h3_c4', u ? 'app/tests?c=packages' : 'tests'] },
     { a:8, k:'company', tone:'light', e:'h3_e9', t:'h3_t9', p:t('h3_p9'), c:['h3_c9', 'expat'] },
-    { a:4, k:'soon', tone:'light', e:'h3_e5', t:'h3_t5', p:t('h3_p5'), c:['h3_c5', u ? 'app/tests#soon' : 'tests#soon'] }
+    { a:4, k:'soon', tone:'dark', e:'h3_e5', t:'h3_t5', p:t('h3_p5'), c:['h3_c5', u ? 'app/tests#soon' : 'tests#soon'] }
   ];
 }
 function heroHtml(compact){
   const sl = heroSlides(); const D = S.lang === 'ar' ? 'r' : 'd'; /* desktop pictures: 'r' has the scene on the left for Arabic */
-  return `<section class="h3 ${compact ? 'compact' : ''}" id="h3" data-i="0"><div class="h3-bg"></div><div class="h3-imgs" aria-hidden="true">${sl.map((x, i) => { const a = i ? 'data-' : '', n = x.a; return `<picture class="h3-im ${i ? '' : 'on'}" data-a="${n}"><source media="(max-width:760px)" ${a}srcset="img/hero/h${n}m.webp?v=55" type="image/webp"><source ${a}srcset="img/hero/h${n}${D}.webp?v=55" type="image/webp"><source media="(max-width:760px)" ${a}srcset="img/hero/h${n}m.jpg?v=55"><img ${a}src="img/hero/h${n}${D}.jpg?v=55" alt="" ${i ? '' : 'fetchpriority="high"'} decoding="async"></picture>`; }).join('')}</div><canvas class="h3-c" aria-hidden="true"></canvas><div class="h3-scrim"></div>
+  return `<section class="h3 pt ${sl[0].tone === 'dark' ? 'dk' : ''} ${compact ? 'compact' : ''}" id="h3" data-i="0"><div class="h3-bg"></div><div class="h3-imgs" aria-hidden="true">${sl.map((x, i) => { const a = i ? 'data-' : '', n = x.a; return `<picture class="h3-im ${i ? '' : 'on'}" data-a="${n}"><source media="(max-width:760px)" ${a}srcset="img/hero/h${n}m.webp?v=72" type="image/webp"><source ${a}srcset="img/hero/h${n}${D}.webp?v=72" type="image/webp"><source media="(max-width:760px)" ${a}srcset="img/hero/h${n}m.jpg?v=72"><img ${a}src="img/hero/h${n}${D}.jpg?v=72" alt="" ${i ? '' : 'fetchpriority="high"'} decoding="async"></picture>`; }).join('')}</div><canvas class="h3-c" aria-hidden="true"></canvas><div class="h3-scrim"></div>
     <div class="h3-in ${compact ? '' : 'wrap-w'}">${sl.map((x, i) => `<div class="h3-s ${x.tone} ${i ? '' : 'on'}" data-s="${i}" ${i ? 'aria-hidden="true"' : ''}><span class="h3-e">${t(x.e)}</span><h2>${t(x.t)}</h2><p>${esc(x.p)}</p>
       <div class="h3-cta"><a class="btn" href="#/${x.c[1]}">${t(x.c[0])} <span class="flip">${ic('arrow',18)}</span></a>${x.c2 ? `<a class="btn ghost" href="#/${x.c2[1]}">${t(x.c2[0])}</a>` : ''}</div></div>`).join('')}</div>
     <div class="h3-nav ${compact ? '' : 'wrap-w'}"><div class="h3-dots">${sl.map((_, i) => `<button class="${i ? '' : 'on'}" data-d="${i}" aria-label="${i + 1}"><i></i></button>`).join('')}</div>
       <div class="h3-arr"><button data-pv aria-label="${t('prev')}"><span class="flip">${ic('back',18)}</span></button><button data-nx aria-label="${t('next_s')}"><span class="flip">${ic('arrow',18)}</span></button></div></div></section>`;
 }
-let H3MOD = null;
+let H3MOD = null; const H3_PAINTED = true;
 function loadH3(){ if (!H3MOD) H3MOD = import('./hero3d.js?v=' + APP_V).catch(e => { H3MOD = null; throw e; }); return H3MOD; }
 function liteMode(){ try { const nc = navigator.connection || {}; return /lite=1/.test(location.search) || (!/lite=0/.test(location.search) && (matchMedia('(max-width: 1024px)').matches || matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) < 6 || (navigator.deviceMemory || 8) < 4 || nc.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches)); } catch(e) { return true; } }
 function webglOk(){ try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch(e) { return false; } }
@@ -2449,7 +2449,7 @@ function bindHero(){
   const playV = () => { if (!vids) return; $$('.h3-v', root).forEach((v, j) => { if (j === i) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (!v.paused) v.pause(); }); };
   /* banner pictures after the first are fetched only when needed (the next one a slide ahead) */
   const wake = k => { const pic = $$('.h3-im', root)[(k + n) % n]; if (!pic || pic._w) return; pic._w = true; $$('[data-srcset]', pic).forEach(x => { x.srcset = x.dataset.srcset; delete x.dataset.srcset; }); const im = $('img[data-src]', pic); if (im) { im.src = im.dataset.src; delete im.dataset.src; } };
-  const go3 = k => { i = (k + n) % n; root.dataset.i = i; $$('.h3-s', root).forEach((s, j) => { s.classList.toggle('on', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+  const go3 = k => { i = (k + n) % n; root.dataset.i = i; root.classList.toggle('dk', $$('.h3-s', root)[i].classList.contains('dark')); $$('.h3-s', root).forEach((s, j) => { s.classList.toggle('on', j === i); s.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
     $$('.h3-dots button', root).forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.remove('run'); });
     /* restart the progress bar on the next frames instead of forcing a full-page layout (that caused a stutter at every slide change) */
     const dot = $$('.h3-dots button', root)[i]; if (dot && !reduce && !paused) requestAnimationFrame(() => requestAnimationFrame(() => dot.classList.add('run')));
@@ -2463,6 +2463,8 @@ function bindHero(){
   root.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { const fwd = S.lang === 'ar' ? dx > 0 : dx < 0; go3(i + (fwd ? 1 : -1)); arm(); } x0 = null; }, { passive:true });
   go3(0);
   SPLASH.then(() => { if (!root.isConnected) return; go3(0); arm();
+  /* v72: the banners are painted pictures now, so the 3D canvas and the phone clips stay off (set H3_PAINTED to false to bring them back) */
+  if (H3_PAINTED) { root.classList.add('flat'); return; }
   if (liteMode() || !webglOk()) { root.classList.add('flat');
     const nc = navigator.connection || {};
     if (matchMedia('(max-width:760px)').matches && !reduce && !nc.saveData && !/2g/.test(nc.effectiveType || '')) { vids = true;
@@ -2530,12 +2532,13 @@ const FT_ART = {
   prv: `<path d="M60 10l32 12v22c0 20-14 32-32 38-18-6-32-18-32-38V22z" fill="#eaf2ff" stroke="#1257d6" stroke-width="3"/><g class="fa-sh"><path d="M50 44v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#0b2350" stroke-width="4" stroke-linecap="round"/></g><rect x="45" y="43" width="30" height="24" rx="5" fill="#0b2350"/><circle cx="60" cy="53" r="3.4" fill="#fff"/><path d="M60 55v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`,
   cold: `<rect x="30" y="14" width="16" height="54" rx="8" fill="#fff" stroke="#9fb3d6" stroke-width="2.5"/><circle cx="38" cy="72" r="11" fill="#18b5d8"/><rect class="fa-liq" x="34" y="34" width="8" height="38" rx="4" fill="#18b5d8"/><path d="M50 30h8M50 42h8" stroke="#0fae9b" stroke-width="2.4" stroke-linecap="round"/><text x="62" y="40" font-size="11" font-weight="800" fill="#0fae9b">2–8°</text><g transform="translate(88 62)"><g class="fa-snow"><path d="M0-13v26M-11-6.5l22 13M-11 6.5l22-13" stroke="#18b5d8" stroke-width="2.6" stroke-linecap="round"/><circle r="3" fill="#18b5d8"/></g></g>`
 };
+const FT_PIC = { kit:'kit', loy:'loyalty', doc:'doctor', co:'company', prv:'privacy', cold:'cold' };
 function featBlock(){
   const u = !!S.user;
   const F = [['kit','ft_kit', u ? 'app/tests?c=selfkit' : 'tests?c=selfkit', '#e0f6fc'], ['loy','ft_loy', u ? 'app/loyalty' : 'register', '#eaf2ff'], ['doc','ft_doc', u ? 'app/consult' : 'consult', '#efeaff'],
     ['co','ft_co', 'expat', '#eef7e9'], ['prv','ft_prv', 'app/privacy', '#eaf2ff'], ['cold','ft_cold', 'how', '#e0f6fc']];
   return `<section class="hm-sec"><div class="wrap-w"><div class="section-h"><span class="eyebrow">${t('ft_e')}</span><h2>${t('ft_t')}</h2></div>
-    <div class="ft-grid">${F.map(([k, l, h, bg]) => `<a class="ft-card hx-io" href="#/${h}"><span class="ft-art" style="background:${bg}"><svg viewBox="0 0 120 90" aria-hidden="true">${FT_ART[k]}</svg></span><b>${t(l)}</b><span class="small muted">${t(l + 'd')}</span></a>`).join('')}</div></div></section>`;
+    <div class="ft-grid">${F.map(([k, l, h, bg]) => `<a class="ft-card hx-io" href="#/${h}"><span class="ft-art ft-pic"><img src="img/home/${FT_PIC[k]}.webp?v=72" alt="" width="640" height="480" loading="lazy" decoding="async"></span><b>${t(l)}</b><span class="small muted">${t(l + 'd')}</span></a>`).join('')}</div></div></section>`;
 }
 function faqBlock(){
   const f = omr((S.catalog && S.catalog.self_fee) || 2);
@@ -2543,9 +2546,7 @@ function faqBlock(){
     <div class="faq">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<details class="fq"><summary><b>${t('fq' + i)}</b><span class="fq-i" aria-hidden="true">+</span></summary><p>${t('fq' + i + 'a', { f })}${i === 8 ? ` <a class="b" href="#/guarantee">${t('m_guarantee')}</a>` : ''}</p></details>`).join('')}</div></div></section>`;
 }
 function ctaBlock(){
-  return `<section class="hm-sec"><div class="wrap-w"><div class="cta-band hx-io"><div class="cta-txt"><h2>${t('cta_t')}</h2><p>${t('cta_p')}</p><div class="row wrap" style="gap:10px"><a class="btn white" href="#/${S.user ? 'app/tests' : 'register'}">${ic('flask',18)} ${t('cta_b')}</a><a class="btn ghost-w" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${ic('chat',18)} ${t('cta_w')}</a></div></div>
-    <div class="cta-art" aria-hidden="true"><svg viewBox="0 0 300 150"><path d="M0 128h300" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="14 12" class="cta-road"/><g class="cta-house"><rect x="206" y="66" width="70" height="56" rx="4" fill="#f5efe2"/><path d="M198 70l43-30 43 30z" fill="#e2d3b5"/><rect x="232" y="92" width="18" height="30" rx="2" fill="#7a4a26"/><rect x="212" y="80" width="14" height="12" rx="2" fill="#2a4a7a"/><rect x="256" y="80" width="14" height="12" rx="2" fill="#2a4a7a"/></g>
-      <g class="cta-van"><rect x="20" y="78" width="96" height="44" rx="10" fill="#fff"/><path d="M116 88h22l16 18v16h-38z" fill="#dbe7ff"/><rect x="122" y="92" width="16" height="12" rx="2" fill="#2a4a7a"/><rect x="30" y="88" width="34" height="18" rx="3" fill="#cfe0ff"/><path d="M84 92v18M75 101h18" stroke="#e2474f" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="124" r="10" fill="#0f1b33"/><circle cx="130" cy="124" r="10" fill="#0f1b33"/><circle cx="46" cy="124" r="4" fill="#c9d2de"/><circle cx="130" cy="124" r="4" fill="#c9d2de"/></g></svg></div></div></div></section>`;
+  return `<section class="hm-sec"><div class="wrap-w"><div class="cta-band cta-pic hx-io"><div class="cta-txt"><h2>${t('cta_t')}</h2><p>${t('cta_p')}</p><div class="row wrap" style="gap:10px"><a class="btn white" href="#/${S.user ? 'app/tests' : 'register'}">${ic('flask',18)} ${t('cta_b')}</a><a class="btn ghost-w" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${ic('chat',18)} ${t('cta_w')}</a></div></div></div></section>`;
 }
 /* everything here is visible from the start; the drawings only move once, when they reach the screen */
 function bindHomeFx(root){

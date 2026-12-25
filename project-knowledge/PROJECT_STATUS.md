@@ -1,5 +1,9 @@
 # Project status — last updated 2026-12-04
 
+> **v72 - on branch `claude/laughing-johnson-a03pqn`, NOT deployed, waiting for the owner's approval (2026-12-25).** Live is still v71.
+> App home: 9 painted banners replace the 3D scenes and phone clips (`H3_PAINTED` in js/app.js), picture cards, picture closing band (red cross van gone). Company site: picture hero and a picture in 6 sections. Logo lockup = mark with the name centred under it.
+> Doctor and nurse pictures in booking are untouched; the owner will say when. Sources and scripts: `project-knowledge/preview/design-v3/source/`.
+
 ## v69 + DB v69 (LIVE 2026-12-04, dpl_9h7qZzx1QNV3dxtifj4VYHDf44MY, cache `lah-v69`): medical profile, reminders, booking warnings, rules review
 - SQL: `sql/v69_medical_profile.sql`, applied as migrations v69a/v69b/v69c after a dry run.
   - Tables `med_rules` and `med_acks`. RLS is on and anon/authenticated have no table rights, so everything goes through RPCs.
